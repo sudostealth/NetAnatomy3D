@@ -1,0 +1,469 @@
+{
+  "deviceId": "mikrotik-ccr2004-1g-12s-2xs",
+  "brand": "mikrotik",
+  "model": "CCR2004-1G-12S+2XS",
+  "name": "MikroTik CCR2004-1G-12S+2XS",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 443,
+    "height": 44,
+    "depth": 224,
+    "rackUnits": 1
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "MikroTik CCR2004-1G-12S+2XS Product Specifications",
+      "url": "https://mikrotik.com/product/ccr2004_1g_12s_2xs",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "product-page"
+    },
+    {
+      "title": "MikroTik Help / Quick Guide: CCR2004-1G-12S+2XS",
+      "url": "https://help.mikrotik.com/docs/spaces/UM/pages/328068/CCR2004-1G-12S+2XS",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "quick-guide"
+    }
+  ],
+  "notes": "Official specs confirm 443 x 224 x 44 mm, 1x 1G RJ45, 12x 10G SFP+, 2x 25G SFP28, 1x RJ45 console, USER/PWR LEDs, Reset button, and dual redundant AC IEC C14 PSUs + 2 rear fans.",
+  "faces": {
+    "front": {
+      "widthMM": 443,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": -10,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ear-right",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": 453,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR1/2 USR",
+          "position": {
+            "x": 18,
+            "y": 29.15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent blue",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; Bank of 3 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "btn-reset",
+          "kind": "reset",
+          "label": "RES",
+          "position": {
+            "x": 18,
+            "y": 13.31,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "console",
+          "kind": "console",
+          "label": "CONSOLE",
+          "position": {
+            "x": 44,
+            "y": 21.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Cyan/Blue accent shield (#0284c7)",
+          "material": "Shielded RJ45 8P8C RS-232 port",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"console\"; Interface subtype: console-rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ether1",
+          "kind": "port",
+          "label": "ether1",
+          "position": {
+            "x": 64,
+            "y": 21.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ether1\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "sfp-plus-1",
+          "kind": "sfp-cage",
+          "label": "SFP+ 1–6",
+          "position": {
+            "x": 134,
+            "y": 21.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 88,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfp-plus-1\"; Bank of 6 grouped interfaces; Interface subtype: sfpPlus. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "sfp-plus-2",
+          "kind": "sfp-cage",
+          "label": "SFP+ 7–12",
+          "position": {
+            "x": 234,
+            "y": 21.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 88,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfp-plus-2\"; Bank of 6 grouped interfaces; Interface subtype: sfpPlus. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "sfp28-1",
+          "kind": "sfp-cage",
+          "label": "25G-1",
+          "position": {
+            "x": 308,
+            "y": 21.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfp28-1\"; Interface subtype: sfp28. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "sfp28-2",
+          "kind": "sfp-cage",
+          "label": "25G-2",
+          "position": {
+            "x": 326,
+            "y": 21.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfp28-2\"; Interface subtype: sfp28. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "front-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 368,
+            "y": 21.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 34,
+            "heightMM": 24
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: honeycomb. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "front-sn-tab",
+          "kind": "sticker",
+          "label": "CCR2004",
+          "position": {
+            "x": 412,
+            "y": 21.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 16
+          },
+          "shape": "rect",
+          "color": "Off-white (#e8edf2) + Black ink",
+          "material": "Matte polyester barcode / MAC label",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "sticker physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "CCR2004-1G-12S+2XS",
+          "position": {
+            "x": 28,
+            "y": 37.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 443,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "psu-1",
+          "kind": "psu",
+          "label": "PSU 1 · AC",
+          "position": {
+            "x": 64,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 74,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "PSU module: ac-iec. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "fan-1",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 165,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 36,
+            "heightMM": 36
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "fan-2",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 215,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 36,
+            "heightMM": 36
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "gnd-rear",
+          "kind": "ground-lug",
+          "label": "GND",
+          "position": {
+            "x": 274,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Brass / Zinc silver (#d4af37)",
+          "material": "M4/M5 threaded copper-alloy stud + serrated washer",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "ground-lug physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "psu-2",
+          "kind": "psu",
+          "label": "PSU 2 · AC",
+          "position": {
+            "x": 374,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 74,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "PSU module: ac-iec. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 224,
+      "heightMM": 44,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 224,
+      "heightMM": 44,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 443,
+      "heightMM": 224,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 443,
+      "heightMM": 224,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

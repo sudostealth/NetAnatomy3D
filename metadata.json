@@ -1,0 +1,6 @@
+{
+  "name": "NetAnatomy 3D",
+  "description": "Interactive 3D network hardware anatomy, port compatibility, and FTTH optical budget learning lab for ISP and NOC engineers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

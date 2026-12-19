@@ -1,0 +1,429 @@
+{
+  "deviceId": "mikrotik-hex-rb750gr3",
+  "brand": "mikrotik",
+  "model": "RB750Gr3 (hEX)",
+  "name": "MikroTik hEX (RB750Gr3)",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 113,
+    "height": 28,
+    "depth": 89
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "MikroTik hEX (RB750Gr3) Product Page",
+      "url": "https://mikrotik.com/product/RB750Gr3",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "product-page"
+    },
+    {
+      "title": "MikroTik Help: hEX RB750Gr3 Quick Guide",
+      "url": "https://help.mikrotik.com/docs/spaces/UM/pages/328154/RB750Gr3",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "quick-guide"
+    }
+  ],
+  "notes": "Official specs confirm 113 x 89 x 28 mm, 5x 1G RJ45 (eth1 Passive PoE-in 8-30V), 1x USB 2.0 Type-A, 1x microSD slot, DC jack, Reset/Mode button, PWR/USR/port LEDs.",
+  "faces": {
+    "front": {
+      "widthMM": 113,
+      "heightMM": 28,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 13.6,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent blue",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; Bank of 2 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mikrotik-hex-rb750gr3-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 13.6,
+            "y": 7.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ether1",
+          "kind": "port",
+          "label": "ETHER1",
+          "position": {
+            "x": 31,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11.3,
+            "heightMM": 12.6
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ether1\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ether2-5",
+          "kind": "port",
+          "label": "ETHER2-5",
+          "position": {
+            "x": 61.6,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 45,
+            "heightMM": 12.6
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ether2-5\"; Bank of 4 grouped interfaces; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "usb1",
+          "kind": "usb",
+          "label": "USB1",
+          "position": {
+            "x": 92.5,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11.9,
+            "heightMM": 12.6
+          },
+          "shape": "rect",
+          "color": "Blue/Black (#1d4ed8)",
+          "material": "Nickel shell + LCP insulator",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"usb1\"; Interface subtype: usbA. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "RB750Gr3 (hEX)",
+          "position": {
+            "x": 13.56,
+            "y": 21.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 113,
+      "heightMM": 28,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "mikrotik-hex-rb750gr3-rear-dc",
+          "kind": "dc-jack",
+          "label": "DC IN",
+          "position": {
+            "x": 28.3,
+            "y": 13.4,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Black (#0f172a)",
+          "material": "5.5/2.1 mm barrel jack",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Interface subtype: dc-barrel. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mikrotik-hex-rb750gr3-rear-lbl",
+          "kind": "label",
+          "label": "RB750Gr3 (hEX)",
+          "position": {
+            "x": 72.3,
+            "y": 13.4,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "White silkscreen ink (#e2e8f0)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 89,
+      "heightMM": 28,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "mikrotik-hex-rb750gr3-l-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 44.5,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 55.2,
+            "heightMM": 15.7
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 89,
+      "heightMM": 28,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "mikrotik-hex-rb750gr3-r-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 44.5,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 55.2,
+            "heightMM": 15.7
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hex-microsd-slot",
+          "kind": "port",
+          "label": "microSD",
+          "position": {
+            "x": 44.5,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 2.2
+          },
+          "shape": "slot",
+          "color": "Dark slot interior",
+          "material": "ABS chassis cutout + spring microSD reader",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Confirmed 1x microSD slot on RB750Gr3 datasheet; exact side-wall mm center requires ruler photo."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 113,
+      "heightMM": 89,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "t-tl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 77,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "t-tr",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 101,
+            "y": 77,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "t-bl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "t-br",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 101,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mikrotik-hex-rb750gr3-top-model",
+          "kind": "label",
+          "label": "RB750Gr3 (hEX)",
+          "position": {
+            "x": 56.5,
+            "y": 44.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "White silkscreen ink (#e2e8f0)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 113,
+      "heightMM": 89,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

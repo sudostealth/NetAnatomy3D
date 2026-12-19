@@ -1,0 +1,37 @@
+[
+  {
+    "id": "polish-mismatch",
+    "title": "APC vs UPC End-Face Polish Mismatch",
+    "severity": "error",
+    "description": "Mating an angled APC (8°) ferrule with a flat UPC ferrule creates an air gap, 3–5+ dB insertion loss, and permanent ceramic scratching.",
+    "fixSuggestion": "Use matching polish on both patch cord ends and adapters (SC/APC to SC/APC, or an APC-to-UPC hybrid transition cord)."
+  },
+  {
+    "id": "medium-mismatch",
+    "title": "Copper vs Optical or SMF vs MMF Mismatch",
+    "severity": "error",
+    "description": "Copper Ethernet, single-mode fiber (9/125 µm), and multi-mode fiber (50/125 µm) are physically incompatible without media conversion.",
+    "fixSuggestion": "Match single-mode ports with yellow OS2 fiber and multi-mode ports with aqua OM3/OM4 fiber, or use a Media Converter."
+  },
+  {
+    "id": "bidi-wavelength-pair",
+    "title": "BiDi Single-Fiber Wavelength Pairing",
+    "severity": "error",
+    "description": "Single-fiber BiDi transceivers and media converters must use opposite Tx/Rx wavelengths (e.g., 1310/1550 paired with 1550/1310, or 1270/1330 with 1330/1270).",
+    "fixSuggestion": "Install a complementary Side-A / Side-B BiDi pair so local Tx matches remote Rx."
+  },
+  {
+    "id": "pon-standard-mismatch",
+    "title": "GPON vs EPON vs XGS-PON Protocol Mismatch",
+    "severity": "error",
+    "description": "GPON (2.488G/1.244G ITU-T G.984), EPON (1.25G IEEE 802.3ah), and XGS-PON (10G G.9807.1) use incompatible framing and wavelengths unless on a dual-mode XPON ONU or Combo-PON port.",
+    "fixSuggestion": "Match OLT PON technology with an ONU supporting that mode (or use an XPON auto-negotiating ONU for GPON/EPON)."
+  },
+  {
+    "id": "power-budget-overload",
+    "title": "Optical Power Budget & Receiver Overload",
+    "severity": "warning",
+    "description": "Patching a +5 dBm OLT PON port directly into an ONU without a splitter/attenuator exceeds -8 dBm overload; exceeding 28–32 dB total loss causes LOS drops.",
+    "fixSuggestion": "Target -16 dBm to -25 dBm at the ONU receiver using appropriate PLC splitters and clean splices."
+  }
+]

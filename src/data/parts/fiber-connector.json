@@ -1,0 +1,142 @@
+{
+  "id": "fiber-connector",
+  "title": "Optical Connectors (SC / LC / FC / ST)",
+  "subtitle": "2.5 mm SC/FC/ST vs 1.25 mm LC · Blue UPC (0°) vs Green APC (8° angled ferrule)",
+  "category": "optical",
+  "scaleMm": 82,
+  "cameraDistanceFactor": 1.45,
+  "defaultProps": {
+    "variant": "SC",
+    "polish": "APC",
+    "duplex": false,
+    "dustCap": true,
+    "showAdapter": true,
+    "inserted": true,
+    "explode": 0
+  },
+  "whatIsIt": "Precision optical termination assemblies centering a 125 µm fiber inside a zirconia ceramic ferrule (2.5 mm for SC/FC/ST or 1.25 mm for LC) mated via a zirconia split sleeve inside a panel adapter.",
+  "whereUsedInIsp": "SC/APC on GPON/EPON splitters & subscriber ONUs; LC/UPC duplex on SFP/SFP+ transceivers; FC/ST on legacy OTDR/metro racks.",
+  "howToIdentify": [
+    "Green housing + Green boot = APC (8° angled ferrule, >= 60 dB return loss) — NEVER mate to Blue UPC!",
+    "Blue housing + Blue boot = UPC (0° dome polish, >= 50 dB return loss).",
+    "Measure ferrule tip: LC uses slender 1.25 mm (6.25 mm duplex pitch); SC uses 2.5 mm (12.5 mm duplex pitch)."
+  ],
+  "specs": [
+    { "label": "SC / FC / ST Ferrule", "value": "2.50 mm zirconia ceramic" },
+    { "label": "LC Ferrule", "value": "1.25 mm zirconia ceramic" },
+    { "label": "LC Duplex Pitch", "value": "6.25 mm center-to-center" },
+    { "label": "SC Duplex Pitch", "value": "12.5 mm center-to-center" },
+    { "label": "APC Polish Angle", "value": "8° angled end-face · >= 60 dB Return Loss" },
+    { "label": "UPC Polish", "value": "0° convex dome · >= 50 dB Return Loss" }
+  ],
+  "commonFaults": [
+    "Plugging Green SC/APC into Blue SC/UPC creates an angled air gap costing 3–5 dB loss and chipping the ferrule.",
+    "Skin oil or airborne dust on the 250 µm contact zone burning under high optical Tx power.",
+    "Dirty zirconia split sleeves inside ODF adapters contaminating every clean cord inserted."
+  ],
+  "explodeSequence": [
+    { "key": "boot", "label": "1. Strain-Relief Boot", "order": 1 },
+    { "key": "latch", "label": "2. Outer Snap Shell / Latch", "order": 2 },
+    { "key": "housing", "label": "3. Inner Keyed Body", "order": 3 },
+    { "key": "ferrule", "label": "4. Zirconia Ceramic Ferrule & Spring", "order": 4 },
+    { "key": "adapter", "label": "5. Adapter Coupler & Split Sleeve", "order": 5 }
+  ],
+  "snapPoints": [
+    { "id": "snap-ferrule-tip", "label": "Ferrule End-Face", "position": [0, 0, -18.2] },
+    { "id": "snap-ferrule-base", "label": "Ferrule Collar", "position": [0, 0, -10.8] },
+    { "id": "snap-lc-left", "label": "Duplex Channel A", "position": [-3.125, 0, -14] },
+    { "id": "snap-lc-right", "label": "Duplex Channel B", "position": [3.125, 0, -14] }
+  ],
+  "walkthroughType": "pigtail-term",
+  "sectionCutDefaults": {
+    "axis": "x",
+    "rangeMm": [-8, 8],
+    "defaultOffsetMm": 0
+  },
+  "hotspots": [
+    {
+      "id": "conn-ferrule",
+      "partKey": "ferrule",
+      "label": "Zirconia Ceramic Ferrule & Polish Face",
+      "kind": "port",
+      "position": [0, 2.5, -14],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 22,
+      "dimensionLabelMm": "2.5 mm SC / 1.25 mm LC · 8° APC",
+      "whatIsIt": "High-density white zirconia ceramic cylinder holding the glass fiber concentric to < 1 µm. APC tips are ground at an 8° bevel.",
+      "whereUsedInIsp": "Optical mating interface inside every OLT SFP, FDB splitter, and ONU BOSA.",
+      "specs": {
+        "SC Ferrule": "2.50 mm",
+        "LC Ferrule": "1.25 mm",
+        "APC Angle": "8° (-60 dB RL)",
+        "UPC Angle": "0° (-50 dB RL)"
+      },
+      "commonFaults": [
+        "Mating APC (8°) into UPC (0°) leaving a wedge air gap",
+        "Micro-scratches from dry wiping without an optical cleaner"
+      ]
+    },
+    {
+      "id": "conn-adapter",
+      "partKey": "adapter",
+      "label": "Adapter Coupler & Ceramic Split Sleeve",
+      "kind": "slot",
+      "position": [0, 5.2, -26],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 30,
+      "dimensionLabelMm": "< 1.0 µm sleeve concentricity",
+      "whatIsIt": "Bulkhead coupler holding a precision-slotted ceramic sleeve that aligns two ferrules face-to-face under spring pressure.",
+      "whereUsedInIsp": "ODF 1U patch panels, pole FDB boxes, and wall outlets.",
+      "specs": {
+        "Insertion Loss": "<= 0.25 dB",
+        "Sleeve Material": "Zirconia Ceramic"
+      },
+      "commonFaults": [
+        "Cheap phosphor-bronze sleeves elongating over time",
+        "Trapped dust inside sleeve scratching fresh ferrules"
+      ]
+    },
+    {
+      "id": "conn-dustcap",
+      "partKey": "dustcap",
+      "label": "Protective Ferrule Dust Cap",
+      "kind": "led",
+      "position": [0, 2.5, -38],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 24,
+      "dimensionLabelMm": "Keep capped until cleaned & mated",
+      "whatIsIt": "Translucent cap protecting the polished ferrule from dust and physical impacts prior to cleaning and mating.",
+      "whereUsedInIsp": "Always inspect and click-clean the ferrule immediately after removing the cap.",
+      "specs": {
+        "Rule": "Inspect under scope (IEC 61300-3-35) before mating"
+      },
+      "commonFaults": [
+        "Assuming new cords out of the bag do not need cleaning (dust caps shed plastic lint)"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "fc-q1",
+      "question": "Why does an APC connector have an 8° angled end-face instead of flat 0°?",
+      "options": [
+        "Back-reflected light bounces into the cladding instead of back toward the laser source, achieving >= 60 dB return loss",
+        "To make the ferrule fit into a 1.25 mm LC sleeve",
+        "To double Ethernet link speed to 20 Gbps"
+      ],
+      "correctIndex": 0,
+      "explanation": "The 8° angle directs Fresnel reflections out through the cladding rather than straight back down the core, reducing return reflections to <= -60 dB."
+    },
+    {
+      "id": "fc-q2",
+      "question": "What are the ferrule diameters and duplex pitches of LC vs SC connectors?",
+      "options": [
+        "LC is 1.25 mm ferrule / 6.25 mm duplex pitch; SC is 2.5 mm ferrule / 12.5 mm duplex pitch",
+        "LC is 2.5 mm / 12.5 mm; SC is 1.25 mm / 6.25 mm",
+        "Both use 1.016 mm ferrules"
+      ],
+      "correctIndex": 0,
+      "explanation": "LC (Lucent Connector) halves the ferrule size to 1.25 mm and duplex pitch to 6.25 mm so two fibers fit inside a single 13.7 mm SFP cage."
+    }
+  ]
+}

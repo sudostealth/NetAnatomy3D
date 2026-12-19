@@ -1,0 +1,243 @@
+[
+  {
+    "id": "utp-cat5e",
+    "name": "Cat5e UTP Patch / Drop Cable",
+    "brand": "commscope",
+    "category": "utp",
+    "medium": "copper",
+    "fiberStandard": "TIA-568 Cat5e (100 MHz)",
+    "strands": "twisted-pair",
+    "connectorA": "RJ45",
+    "connectorB": "RJ45",
+    "polishA": "N/A",
+    "polishB": "N/A",
+    "jacketColor": "Blue / Grey",
+    "maxSpeedGbps": 1,
+    "maxReachM": 100,
+    "whatIsIt": "4-pair unshielded twisted-pair copper cable rated for 1000BASE-T up to 100 meters.",
+    "whereUsedInIsp": "ONU-to-router patch cords and budget last-mile Ethernet drops.",
+    "commonFaults": [
+      "Using low-cost CCA (copper-clad aluminium) cables degrades PoE and limits reliable gigabit reach under 60 m."
+    ]
+  },
+  {
+    "id": "utp-cat6",
+    "name": "Cat6 UTP Patch / Horizontal Cable",
+    "brand": "commscope",
+    "category": "utp",
+    "medium": "copper",
+    "fiberStandard": "TIA-568 Cat6 (250 MHz)",
+    "strands": "twisted-pair",
+    "connectorA": "RJ45",
+    "connectorB": "RJ45",
+    "polishA": "N/A",
+    "polishB": "N/A",
+    "jacketColor": "Blue",
+    "maxSpeedGbps": 10,
+    "maxReachM": 100,
+    "whatIsIt": "23 AWG twisted-pair cable with internal spline separator supporting 1G to 100 m and 10GBASE-T up to 55 m.",
+    "whereUsedInIsp": "Standard POP rack patching between OLT management ports, MikroTik routers, and PoE switches.",
+    "commonFaults": [
+      "Untwisting pairs more than 13 mm at RJ45 plug causes high NEXT crosstalk."
+    ]
+  },
+  {
+    "id": "utp-cat6a",
+    "name": "Cat6a S/FTP 10G Copper Cable",
+    "brand": "commscope",
+    "category": "utp",
+    "medium": "copper",
+    "fiberStandard": "TIA-568 Cat6a (500 MHz)",
+    "strands": "twisted-pair",
+    "connectorA": "RJ45",
+    "connectorB": "RJ45",
+    "polishA": "N/A",
+    "polishB": "N/A",
+    "jacketColor": "Aqua / Blue",
+    "maxSpeedGbps": 10,
+    "maxReachM": 100,
+    "whatIsIt": "Shielded or augmented 500 MHz twisted-pair cable supporting full 10GBASE-T to 100 m and IEEE 802.3bt PoE++.",
+    "whereUsedInIsp": "2.5G/10G uplinks to Wi-Fi 6/7 access points and high-power PoE runs.",
+    "commonFaults": [
+      "Ungrounded shielded connectors acting as an antenna in noisy electrical risers."
+    ]
+  },
+  {
+    "id": "fiber-sm-g652d-lc-upc-duplex",
+    "name": "Single-Mode G.652D LC/UPC Duplex Patch Cord",
+    "brand": "corning",
+    "category": "fiber-patch",
+    "medium": "smf",
+    "fiberStandard": "ITU-T G.652D OS2 (9/125 µm)",
+    "strands": "duplex",
+    "connectorA": "LC/UPC",
+    "connectorB": "LC/UPC",
+    "polishA": "UPC",
+    "polishB": "UPC",
+    "jacketColor": "Yellow",
+    "maxSpeedGbps": 100,
+    "maxReachM": 40000,
+    "attenuationDbPerKm1310": 0.35,
+    "attenuationDbPerKm1550": 0.22,
+    "whatIsIt": "Yellow dual-strand 9/125 µm OS2 fiber patch cable with flat-polished blue LC/UPC duplex connectors.",
+    "whereUsedInIsp": "Connecting 1G LX, 10G LR, and 25G LR SFP/SFP+/SFP28 modules inside ODF racks and core routers.",
+    "commonFaults": [
+      "A-to-A straight polarity instead of A-to-B crossover prevents Tx reaching remote Rx."
+    ]
+  },
+  {
+    "id": "fiber-sm-g652d-sc-upc-simplex",
+    "name": "Single-Mode G.652D SC/UPC Simplex Patch Cord",
+    "brand": "corning",
+    "category": "fiber-patch",
+    "medium": "smf",
+    "fiberStandard": "ITU-T G.652D OS2 (9/125 µm)",
+    "strands": "simplex",
+    "connectorA": "SC/UPC",
+    "connectorB": "SC/UPC",
+    "polishA": "UPC",
+    "polishB": "UPC",
+    "jacketColor": "Yellow",
+    "maxSpeedGbps": 10,
+    "maxReachM": 20000,
+    "attenuationDbPerKm1310": 0.35,
+    "attenuationDbPerKm1550": 0.22,
+    "whatIsIt": "Single-strand yellow OS2 patch cord with blue SC/UPC 2.5 mm connectors on both ends.",
+    "whereUsedInIsp": "Patching OLT GPON/EPON SFP modules (SC/UPC) to ODF bulkheads or SC/UPC media converters.",
+    "commonFaults": [
+      "Plugging blue SC/UPC cord into green SC/APC splitter or ONU ports."
+    ]
+  },
+  {
+    "id": "fiber-sm-g657a2-sc-apc-patch",
+    "name": "Bend-Insensitive G.657A2 SC/APC Simplex Patch Cord",
+    "brand": "furukawa",
+    "category": "fiber-patch",
+    "medium": "smf",
+    "fiberStandard": "ITU-T G.657A2 (7.5 mm min bend radius)",
+    "strands": "simplex",
+    "connectorA": "SC/APC",
+    "connectorB": "SC/APC",
+    "polishA": "APC",
+    "polishB": "APC",
+    "jacketColor": "Yellow",
+    "maxSpeedGbps": 10,
+    "maxReachM": 20000,
+    "attenuationDbPerKm1310": 0.35,
+    "attenuationDbPerKm1550": 0.22,
+    "whatIsIt": "Bend-insensitive single-mode simplex fiber patch cable with 8° angled green SC/APC connectors.",
+    "whereUsedInIsp": "Connecting wall optical rosette boxes to GPON/XPON ONTs (Huawei HG8145V5, ZTE F670L) and APC splitters.",
+    "commonFaults": [
+      "Mating green SC/APC cord into blue SC/UPC port causes 3–5 dB loss."
+    ]
+  },
+  {
+    "id": "fiber-mm-om3-lc-upc-duplex",
+    "name": "Multi-Mode OM3 LC/UPC Duplex Patch Cord",
+    "brand": "corning",
+    "category": "fiber-patch",
+    "medium": "mmf",
+    "fiberStandard": "OM3 50/125 µm Laser-Optimized",
+    "strands": "duplex",
+    "connectorA": "LC/UPC",
+    "connectorB": "LC/UPC",
+    "polishA": "UPC",
+    "polishB": "UPC",
+    "jacketColor": "Aqua",
+    "maxSpeedGbps": 10,
+    "maxReachM": 300,
+    "whatIsIt": "Aqua-jacketed 50/125 µm multi-mode duplex fiber patch cord for 850 nm 1G-SX and 10G-SR optics.",
+    "whereUsedInIsp": "Intra-rack NOC connections between core switches and hypervisor/RADIUS servers.",
+    "commonFaults": [
+      "Accidentally using aqua MMF cable on yellow SMF 1310 nm optics causes modal dispersion drop."
+    ]
+  },
+  {
+    "id": "fiber-mm-om4-lc-upc-duplex",
+    "name": "Multi-Mode OM4 LC/UPC Duplex Patch Cord",
+    "brand": "corning",
+    "category": "fiber-patch",
+    "medium": "mmf",
+    "fiberStandard": "OM4 50/125 µm (4700 MHz·km)",
+    "strands": "duplex",
+    "connectorA": "LC/UPC",
+    "connectorB": "LC/UPC",
+    "polishA": "UPC",
+    "polishB": "UPC",
+    "jacketColor": "Aqua / Erika Violet",
+    "maxSpeedGbps": 100,
+    "maxReachM": 400,
+    "whatIsIt": "High-bandwidth 50/125 µm multi-mode cable extending 10G-SR to 400 m and supporting 40G/100G-SR4.",
+    "whereUsedInIsp": "Data-center and IIG core rack interconnects.",
+    "commonFaults": [
+      "Dirty LC ferrules degrade high-speed 25G/40G PAM4/NRZ margins."
+    ]
+  },
+  {
+    "id": "dac-sfp-plus-10g-1m",
+    "name": "10G SFP+ Passive Twinax DAC Cable (1–3 m)",
+    "brand": "mikrotik",
+    "category": "dac",
+    "medium": "dac",
+    "fiberStandard": "SFF-8431 Passive Twinax Copper",
+    "strands": "twinax",
+    "connectorA": "SFP+",
+    "connectorB": "SFP+",
+    "polishA": "N/A",
+    "polishB": "N/A",
+    "jacketColor": "Black",
+    "maxSpeedGbps": 10,
+    "maxReachM": 5,
+    "whatIsIt": "Pre-terminated twinax copper assembly with integrated SFP+ transceivers at both ends—no separate optics or fiber needed.",
+    "whereUsedInIsp": "Connecting MikroTik CCR2004/CCR2116 to CRS326 or OLT 10G uplink inside the same POP rack at lowest cost and latency.",
+    "commonFaults": [
+      "Using passive DAC beyond 5 m causes excessive high-frequency signal loss.",
+      "Vendor EEPROM lock on Cisco/Huawei ports rejecting generic MikroTik DAC."
+    ]
+  },
+  {
+    "id": "ftth-drop-gjxh-g657a2",
+    "name": "FTTH Butterfly Drop Cable (GJXH G.657A2)",
+    "brand": "furukawa",
+    "category": "drop-cable",
+    "medium": "smf",
+    "fiberStandard": "ITU-T G.657A2 Single-Core + FRP/Steel Messenger",
+    "strands": "simplex",
+    "connectorA": "SC/APC",
+    "connectorB": "SC/APC",
+    "polishA": "APC",
+    "polishB": "APC",
+    "jacketColor": "Black",
+    "maxSpeedGbps": 10,
+    "maxReachM": 2000,
+    "attenuationDbPerKm1310": 0.36,
+    "attenuationDbPerKm1550": 0.24,
+    "whatIsIt": "Outdoor/indoor flat figure-8 FTTH drop cable with a bend-insensitive G.657A2 core and steel/FRP strength members.",
+    "whereUsedInIsp": "Last-mile overhead pole-to-home drop from neighborhood splitter TJ box to subscriber ONU in Bangladesh FTTH.",
+    "commonFaults": [
+      "Sharp staple/nail bends along building walls causing sudden > 4 dB macro-bend loss.",
+      "Water ingress in poorly sealed outdoor fast-connector."
+    ]
+  },
+  {
+    "id": "pigtail-sm-sc-apc",
+    "name": "Single-Mode SC/APC Pigtail (1.5 m)",
+    "brand": "furukawa",
+    "category": "pigtail",
+    "medium": "smf",
+    "fiberStandard": "ITU-T G.657A1 / G.652D 0.9 mm Buffered",
+    "strands": "simplex",
+    "connectorA": "SC/APC",
+    "connectorB": "Bare Fiber",
+    "polishA": "APC",
+    "polishB": "N/A",
+    "jacketColor": "Yellow / White",
+    "maxSpeedGbps": 10,
+    "maxReachM": 2,
+    "whatIsIt": "Factory-terminated SC/APC connector on one end and bare 250/900 µm fiber on the other for fusion splicing.",
+    "whereUsedInIsp": "Fusion-spliced inside ODF trays and subscriber wall termination boxes for reliable low-loss (< 0.2 dB) termination.",
+    "commonFaults": [
+      "Poor cleave angle (> 1.5°) before fusion splicing adds 0.5–2 dB splice loss."
+    ]
+  }
+]

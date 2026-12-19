@@ -1,0 +1,655 @@
+{
+  "deviceId": "huawei-echolife-hg8145v5",
+  "brand": "huawei",
+  "model": "EchoLife HG8145V5",
+  "name": "Huawei EchoLife HG8145V5 ONT",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 173,
+    "height": 30,
+    "depth": 120
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Huawei EchoLife HG8145V5 Product & Quick Start Documentation",
+      "url": "https://support.huawei.com/enterprise/en/access-network/echolife-hg8145v5-pid-250427481",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "quick-guide"
+    }
+  ],
+  "notes": "Production batches exist in 173 x 120 x 30 mm and 155 x 105 x 30 mm (without antennas). Confirmed 4x GE RJ45, 1x POTS RJ11, 1x USB 2.0, 1x SC/APC GPON, 12V DC, ON/OFF/WLAN/WPS/Reset buttons, POWER/PON/LOS/LAN1-4/TEL/USB/WLAN/WPS LEDs, 2 external 5dBi antennas.",
+  "faces": {
+    "front": {
+      "widthMM": 173,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "hg-front-lbl",
+          "kind": "label",
+          "label": "EchoLife HG8145V5",
+          "position": {
+            "x": 86.5,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark slate ink (#0f172a)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hg-front-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 86.5,
+            "y": 6,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 96,
+            "heightMM": 5
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "EchoLife HG8145V5",
+          "position": {
+            "x": 20.76,
+            "y": 23.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 173,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ant-l",
+          "kind": "antenna",
+          "label": "WLAN ANT 1",
+          "position": {
+            "x": 12,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "White or Matte black",
+          "material": "ABS dipole paddle / articulated hinge",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "antenna physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "btn-pwr",
+          "kind": "switch",
+          "label": "ON/OFF",
+          "position": {
+            "x": 29,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 7,
+            "heightMM": 7
+          },
+          "shape": "rect",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "switch physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "dc",
+          "kind": "dc-jack",
+          "label": "12V",
+          "position": {
+            "x": 44,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Black (#0f172a)",
+          "material": "5.5/2.1 mm barrel jack",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dc\"; Interface subtype: dc-barrel. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "usb",
+          "kind": "usb",
+          "label": "USB",
+          "position": {
+            "x": 60,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13,
+            "heightMM": 7
+          },
+          "shape": "rect",
+          "color": "Blue/Black (#1d4ed8)",
+          "material": "Nickel shell + LCP insulator",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Interface subtype: usbA. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "tel",
+          "kind": "port",
+          "label": "TEL",
+          "position": {
+            "x": 78,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Matte grey/black (#1e293b)",
+          "material": "ABS 6P2C socket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Interface subtype: pots-rj11. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "lan1-4",
+          "kind": "port",
+          "label": "LAN 1–4",
+          "position": {
+            "x": 120,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 56,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lan1-4\"; Bank of 4 grouped interfaces; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ant-r",
+          "kind": "antenna",
+          "label": "WLAN ANT 2",
+          "position": {
+            "x": 161,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "White or Matte black",
+          "material": "ABS dipole paddle / articulated hinge",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "antenna physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 120,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "hg-l-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 60,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 72,
+            "heightMM": 12
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 120,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "btn-wps",
+          "kind": "button",
+          "label": "WPS",
+          "position": {
+            "x": 30,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 7,
+            "heightMM": 6
+          },
+          "shape": "rect",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "button physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "btn-wlan",
+          "kind": "button",
+          "label": "WLAN",
+          "position": {
+            "x": 52,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 7,
+            "heightMM": 6
+          },
+          "shape": "rect",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "button physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "btn-rst",
+          "kind": "reset",
+          "label": "RESET",
+          "position": {
+            "x": 74,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hg-r-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 98,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 28,
+            "heightMM": 12
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 173,
+      "heightMM": 120,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "led-pon",
+          "kind": "led",
+          "label": "PWR · PON · LOS · NET · LAN1-4 · WLAN · WPS",
+          "position": {
+            "x": 86.5,
+            "y": 104,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 128,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pon\"; Bank of 10 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hg-top-lbl",
+          "kind": "label",
+          "label": "GPON HOME GATEWAY",
+          "position": {
+            "x": 86.5,
+            "y": 74,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark slate ink (#0f172a)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hg-top-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 86.5,
+            "y": 36,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 120,
+            "heightMM": 36
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 173,
+      "heightMM": 120,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "hg-ft-1",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 26,
+            "y": 100.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Elastomer bench foot pad (corners). Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hg-ft-2",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 147,
+            "y": 100.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Elastomer bench foot pad (corners). Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hg-ft-3",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 26,
+            "y": 19.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Elastomer bench foot pad (corners). Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hg-ft-4",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 147,
+            "y": 19.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Elastomer bench foot pad (corners). Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "kh-1",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 42,
+            "y": 96,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Chassis finish / Dark keyhole",
+          "material": "Stamped keyhole slot / bayonet mount",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "mounting-hole physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "kh-2",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 131,
+            "y": 96,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Chassis finish / Dark keyhole",
+          "material": "Stamped keyhole slot / bayonet mount",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "mounting-hole physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hg-bot-stk",
+          "kind": "sticker",
+          "label": "HG8145V5",
+          "position": {
+            "x": 106,
+            "y": 62,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 56,
+            "heightMM": 28
+          },
+          "shape": "rect",
+          "color": "Off-white (#e8edf2) + Black ink",
+          "material": "Matte polyester barcode / MAC label",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "sticker physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "pon",
+          "kind": "port",
+          "label": "PON SC/APC",
+          "position": {
+            "x": 44,
+            "y": 38,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green (#15803d)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"pon\"; Interface subtype: scApc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "hg-bot-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 108,
+            "y": 26,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 68,
+            "heightMM": 20
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    }
+  }
+}

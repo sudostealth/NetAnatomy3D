@@ -1,0 +1,262 @@
+{
+  "deviceId": "ubiquiti-unifi-u6-pro",
+  "brand": "ubiquiti",
+  "model": "U6-Pro",
+  "name": "Ubiquiti UniFi U6 Pro Wi-Fi 6 AP",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 197,
+    "height": 35,
+    "depth": 197
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Ubiquiti UniFi U6 Pro Tech Specs",
+      "url": "https://store.ui.com/us/en/products/u6-pro",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "product-page"
+    },
+    {
+      "title": "Ubiquiti U6-Pro Quick Start Guide",
+      "url": "https://dl.ui.com/qsg/U6-Pro/U6-Pro_EN.html",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "quick-guide"
+    }
+  ],
+  "notes": "Official specs confirm Ø 197 x 35 mm circular dome disc, 460 g (580 g newer rev), top recessed White/Blue status LED ring, bottom twist-lock ceiling mount well, 1x 1G RJ45 (802.3at PoE+), recessed Reset pinhole, radial vents, and MAC/QR sticker.",
+  "faces": {
+    "front": {
+      "widthMM": 197,
+      "heightMM": 35,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Verified smooth perimeter / featureless enclosure face from official hardware specs.",
+      "elements": []
+    },
+    "rear": {
+      "widthMM": 197,
+      "heightMM": 35,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Verified smooth perimeter / featureless enclosure face from official hardware specs.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 197,
+      "heightMM": 35,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Verified smooth perimeter / featureless enclosure face from official hardware specs.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 197,
+      "heightMM": 35,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Verified smooth perimeter / featureless enclosure face from official hardware specs.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 197,
+      "heightMM": 197,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "led-ring",
+          "kind": "led",
+          "label": "STATUS RING",
+          "position": {
+            "x": 98.5,
+            "y": 98.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 40,
+            "heightMM": 40
+          },
+          "shape": "round",
+          "color": "Translucent cyan",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-ring\". Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "u6-top-lbl",
+          "kind": "label",
+          "label": "U6-PRO",
+          "position": {
+            "x": 98.5,
+            "y": 63.04,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark slate ink (#0f172a)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-top",
+          "kind": "logo-area",
+          "label": "U6-Pro",
+          "position": {
+            "x": 98.5,
+            "y": 141.84,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 197,
+      "heightMM": 197,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "u6-mount",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 98.5,
+            "y": 98.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 112,
+            "heightMM": 112
+          },
+          "shape": "slot",
+          "color": "Chassis finish / Dark keyhole",
+          "material": "Stamped keyhole slot / bayonet mount",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "mounting-hole physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "u6-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 98.5,
+            "y": 131,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 68,
+            "heightMM": 14
+          },
+          "shape": "round",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: circles. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "u6-stk",
+          "kind": "sticker",
+          "label": "U6-PRO",
+          "position": {
+            "x": 98.5,
+            "y": 105,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 46,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Off-white (#e8edf2) + Black ink",
+          "material": "Matte polyester barcode / MAC label",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "sticker physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "eth0",
+          "kind": "port",
+          "label": "MAIN PoE+",
+          "position": {
+            "x": 98.5,
+            "y": 75,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 14
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth0\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "u6-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 74,
+            "y": 75,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    }
+  }
+}

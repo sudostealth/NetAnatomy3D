@@ -1,0 +1,443 @@
+[
+  {
+    "id": "cables-connectors",
+    "order": 1,
+    "title": "01. Cables & Connectors",
+    "subtitle": "RJ45 T568B copper pairs, SMF vs MMF glass, and APC vs UPC polish geometry",
+    "durationMin": 6,
+    "badgeId": "badge-cables-connectors",
+    "badgeTitle": "Physical Layer Technician",
+    "summary": "Physical-layer faults account for over 60% of ISP NOC tickets. Learn why 1000BASE-T drops to 100M on a bad crimp, why 9 µm SMF never mixes with 50 µm MMF, and how an 8° APC ferrule differs physically from flat UPC.",
+    "sections": [
+      {
+        "heading": "Copper Pairs & T568B Continuity",
+        "body": "Ethernet over UTP uses 4 twisted pairs (8P8C RJ45). Fast Ethernet (100BASE-TX) only uses pins 1-2 and 3-6, whereas Gigabit 1000BASE-T transmits simultaneously across all 4 pairs including blue (4-5) and brown (7-8). Cat6 adds a central spline to isolate crosstalk up to 250 MHz, while Cat6a adds foil shielding for full 100 m 10GBASE-T.",
+        "keyRule": "If a Gigabit port negotiates 100 Mbps full-duplex, test pins 4-5 and 7-8 first before blaming the router."
+      },
+      {
+        "heading": "Single-Mode (SMF) vs Multi-Mode (MMF)",
+        "body": "Both SMF and MMF share a 125 µm glass cladding, but their light-guiding cores differ radically: SMF uses a 9 µm core (yellow OS2 jacket) carrying one laser mode across kilometers, while MMF uses a 50 µm core (aqua OM3/OM4 jacket) for 850 nm short-reach rack links. Always keep bend radii above 30 mm on standard G.652D fiber.",
+        "keyRule": "Never patch yellow SMF trunks into aqua MMF optics—core mismatch injects > 15 dB loss and modal dispersion."
+      },
+      {
+        "heading": "Blue UPC (0°) vs Green APC (8°)",
+        "body": "SC and LC connectors come in two incompatible end-face polishes. Blue UPC ferrules meet flat at 0° (>= 50 dB return loss), typical on switches and media converters. Green APC ferrules are ground at an 8° bevel (>= 60 dB return loss) so back-reflections escape into the cladding on high-power GPON/EPON OLT trees.",
+        "keyRule": "Green APC only mates with Green APC; forcing APC into Blue UPC leaves an air wedge causing 3–5 dB loss and ceramic chipping."
+      }
+    ],
+    "scene": {
+      "mode": "part",
+      "partId": "fiber-connector",
+      "defaultProps": {
+        "variant": "SC",
+        "polish": "APC",
+        "duplex": false,
+        "dustCap": false,
+        "showAdapter": true,
+        "explode": 0.35
+      },
+      "cameraHint": "Inspect the angled 8° zirconia ferrule face and split ceramic alignment sleeve."
+    },
+    "tryIt": {
+      "prompt": "Switch between Green SC/APC (8° angled end-face) and Blue SC/UPC (0° flat end-face), or toggle LC duplex to compare 2.50 mm vs 1.25 mm ferrules.",
+      "controlType": "part-polish",
+      "hint": "Look closely at the white ceramic tip in 3D: notice the slant when APC is active."
+    },
+    "quiz": [
+      {
+        "id": "l1-q1",
+        "question": "A subscriber's Cat6 link to a MikroTik RB5009 negotiates at 100 Mbps instead of 1 Gbps. Which conductor fault most commonly causes this?",
+        "options": [
+          "Pin 4-5 (Blue) or Pin 7-8 (Brown) is open or mis-crimped",
+          "T568B was used on both ends instead of crossover",
+          "The strain-relief boot color is yellow instead of blue"
+        ],
+        "correctIndex": 0,
+        "explanation": "100BASE-TX only needs pins 1-2 and 3-6; Gigabit 1000BASE-T requires all 8 pins, so an open conductor on pairs 4-5 or 7-8 forces silent 100M fallback."
+      },
+      {
+        "id": "l1-q2",
+        "question": "What happens if you plug a Green SC/APC patch cord into a Blue SC/UPC bulkhead adapter?",
+        "options": [
+          "Return loss improves because the colors blend",
+          "An angled air gap introduces ~3–5 dB attenuation and can chip the ceramic ferrule rims",
+          "Auto-negotiation adjusts the wavelength from 1310 nm to 850 nm"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mating an 8-degree APC ferrule against a flat 0-degree UPC ferrule prevents full core physical contact, creating an air gap and risking permanent ferrule damage."
+      },
+      {
+        "id": "l1-q3",
+        "question": "What is the standard outer cladding diameter shared by both 9 µm Single-Mode and 50 µm Multi-Mode glass fibers?",
+        "options": ["62.5 µm", "125 µm", "250 µm"],
+        "correctIndex": 1,
+        "explanation": "Both SMF and MMF standardize on 125 µm glass cladding so SC/LC ferrules and fusion splicers align them mechanically."
+      }
+    ]
+  },
+  {
+    "id": "optics-sfp",
+    "order": 2,
+    "title": "02. Optics & SFP Modules",
+    "subtitle": "SFP vs SFP+ vs QSFP+, BiDi Tx/Rx wavelength pairing, DDM telemetry, and vendor coding",
+    "durationMin": 7,
+    "badgeId": "badge-optics-sfp",
+    "badgeTitle": "Optical Transceiver Specialist",
+    "summary": "Transceivers bridge electrical backplanes and optical glass. Master cage form factors, single-fiber BiDi pairing rules, SFF-8472 DDM diagnostics, and why vendor EEPROM checks matter.",
+    "sections": [
+      {
+        "heading": "Cage Speed Tiers: SFP, SFP+, SFP28, QSFP+",
+        "body": "SFP (1G/1.25G), SFP+ (10G), and SFP28 (25G) share the same physical 13.7 × 8.95 mm cage footprint, whereas QSFP+ (40G) is wider and carries 4 parallel 10G lanes. Many 10G SFP+ switch ports accept 1G SFP optics, but 1G-only SFP cages cannot clock a 10G SFP+ module up to 10 Gbps.",
+        "keyRule": "Verify whether a cage supports dual-rate 1G/10G or requires manual speed forcing (e.g. turning off auto-negotiation on MikroTik)."
+      },
+      {
+        "heading": "Duplex vs Single-Fiber BiDi Wavelengths",
+        "body": "Standard LR/SR optics use two fibers (LC duplex: one Tx strand, one Rx strand) at the same wavelength. ISP metro and FTTB links save half their dark-fiber rental cost using BiDi simplex optics—pairing opposite 1310 nm Tx / 1550 nm Rx against 1550 nm Tx / 1310 nm Rx.",
+        "keyRule": "Two identical BiDi optics (both 1310T/1550R) will NEVER link up—each laser shines into the opposite wavelength filter."
+      },
+      {
+        "heading": "DDM Telemetry & EEPROM Vendor Locks",
+        "body": "Modules with DDM (SFF-8472) expose live temperature, laser bias current (mA), Tx power, and Rx sensitivity over I2C. Enterprise vendors like Cisco and Huawei often reject generic uncoded SFPs unless OEM-compatible EEPROM coding is flashed; MikroTik is vendor-agnostic but rejects 2.5G GPON sticks on cages lacking SGMII clock support.",
+        "keyRule": "Always monitor Rx power trends via DDM: a slow drop from -16 dBm to -26 dBm warns of water ingress or a pinching splice before total outage."
+      }
+    ],
+    "scene": {
+      "mode": "part",
+      "partId": "transceiver-module",
+      "defaultProps": {
+        "variant": "SFP+",
+        "color": "blue",
+        "explode": 0.4,
+        "inserted": false
+      },
+      "cameraHint": "Examine the 20-pin gold edge connector, internal TOSA/ROSA optical cans, DDM PCB, and bail latch."
+    },
+    "tryIt": {
+      "prompt": "Seat or eject the transceiver from its EMI cage and switch MSA bail latch colors (Blue = 1310 nm SMF, Black = 850 nm MMF, Yellow = 1550 nm, Green = PON OLT).",
+      "controlType": "sfp-state",
+      "hint": "Explode or eject the module to view the TOSA laser can and SFF-8472 DDM PCB inside."
+    },
+    "quiz": [
+      {
+        "id": "l2-q1",
+        "question": "You install a 1G BiDi SFP (Tx 1310 nm / Rx 1550 nm) at your POP switch. Which SFP must go at the far building?",
+        "options": [
+          "Another identical Tx 1310 nm / Rx 1550 nm BiDi SFP",
+          "The opposite pair: Tx 1550 nm / Rx 1310 nm BiDi SFP",
+          "An 850 nm multimode SX duplex SFP"
+        ],
+        "correctIndex": 1,
+        "explanation": "Single-fiber BiDi optics use WDM filters so each transmitter must match the remote receiver's passband (1310T <-> 1310R and 1550T <-> 1550R)."
+      },
+      {
+        "id": "l2-q2",
+        "question": "Which real-time optical metrics are provided by SFF-8472 DDM telemetry inside an SFP+ module?",
+        "options": [
+          "BGP prefix count and PPPoE session table",
+          "Module temperature, Vcc voltage, laser bias current, Tx power (dBm), and Rx power (dBm)",
+          "UTP cable length in meters via TDR"
+        ],
+        "correctIndex": 1,
+        "explanation": "SFF-8472 DDM reports optical/electrical health (Temp, Vcc, Tx Bias mA, Tx dBm, Rx dBm) over the cage I2C management bus."
+      },
+      {
+        "id": "l2-q3",
+        "question": "What does a black bail latch on an enterprise SFP/SFP+ transceiver indicate by MSA color convention?",
+        "options": [
+          "850 nm Multi-Mode short reach (SR / SX)",
+          "1550 nm 80 km single-mode ZR reach",
+          "GPON OLT Class C++ PON transceiver"
+        ],
+        "correctIndex": 0,
+        "explanation": "MSA conventions color-code 850 nm MMF latches black/beige, 1310 nm SMF latches blue, and 1550 nm / CWDM latches yellow or specialty colors."
+      }
+    ]
+  },
+  {
+    "id": "switches-routers",
+    "order": 3,
+    "title": "03. Switches & Routers",
+    "subtitle": "L2 switching vs L3 routing, SFP+ uplinks, PoE budgets, and 1U chassis architecture",
+    "durationMin": 6,
+    "badgeId": "badge-switches-routers",
+    "badgeTitle": "POP Routing & Switching Engineer",
+    "summary": "Understand how Layer-2 switches (VLAN forwarding in hardware ASICs) differ from core/BRAS routers (BGP, PPPoE, NAT, EoIP), and inspect real 1U internals.",
+    "sections": [
+      {
+        "heading": "Layer-2 Switches vs Layer-3 Core Routers",
+        "body": "Switches forward Ethernet frames using MAC address tables and 802.1Q VLAN tags inside dedicated switch-chip ASICs at full wire speed (e.g., MikroTik CRS326, Cisco 2960X, Huawei S5720). Routers like CCR2004 or CCR2116 run full BGP routing tables, PPPoE subscriber termination, NAT, and firewalling in powerful multi-core CPUs.",
+        "keyRule": "Never enable heavy software bridge filtering on a CRS switch CPU—keep L2 bridging offloaded to the switch chip and route PPPoE/BGP on a CCR."
+      },
+      {
+        "heading": "Uplink Architecture: DAC vs Optical Trunks",
+        "body": "Inside a POP cabinet, link your CCR router's SFP+/SFP28 port to your distribution switch or OLT uplink via passive DAC twinax (1–3 m) or 10GBASE-SR/LR optics. Avoid daisy-chaining 1G copper ports for multi-gigabit subscriber aggregation.",
+        "keyRule": "Keep intra-rack 10G/25G links on DAC twinax <= 5 m; use OS2 SMF optics whenever leaving the cabinet."
+      },
+      {
+        "heading": "Out-of-Band Management & Serial Console",
+        "body": "Core routers and enterprise switches expose dedicated RJ45 serial consoles (9600 or 115200 baud) and isolated management Ethernet ports. During a BGP misconfiguration or bridge loop, the serial console remains reachable when in-band SSH/Winbox drops.",
+        "keyRule": "Dedicated mgmt ports belong on an isolated OOB management VLAN—never expose Winbox/SSH directly to public internet IPs."
+      }
+    ],
+    "scene": {
+      "mode": "device",
+      "deviceId": "mikrotik-ccr2004-1g-12s-2xs",
+      "cameraHint": "Inspect the 12x 10G SFP+ cages, 2x 25G SFP28 uplinks, RJ45 console, and dual PSU inside the CCR2004 chassis."
+    },
+    "tryIt": {
+      "prompt": "Drag the Explode slider or toggle X-Ray view to inspect the CCR2004 mainboard, dual power supplies, fans, and SFP+ cages in 3D.",
+      "controlType": "device-explode",
+      "hint": "Click any front-panel SFP+ or SFP28 port in the 3D scene to inspect RouterOS verify commands."
+    },
+    "quiz": [
+      {
+        "id": "l3-q1",
+        "question": "In a busy POP, why should PPPoE termination and BGP full-table routing run on a CCR2116 rather than a CRS326 switch?",
+        "options": [
+          "CRS326 uses an L2 switch chip with a lightweight management CPU incapable of high-PPS PPPoE queues and full BGP",
+          "CRS326 cannot pass 802.1Q VLAN tags",
+          "CCR2116 has 24 PoE+ copper ports for wireless APs"
+        ],
+        "correctIndex": 0,
+        "explanation": "Switches excel at hardware ASIC L2 forwarding; PPPoE accounting, queuing, and BGP convergence require high-throughput router CPUs."
+      },
+      {
+        "id": "l3-q2",
+        "question": "Which interconnect gives the lowest cost and latency for linking two 10G SFP+ ports 2 meters apart in the same POP rack?",
+        "options": [
+          "Cat5e RJ45 patch cord with two 10G-T copper SFPs",
+          "2 m Passive SFP+ Direct Attach Copper (DAC) twinax cable",
+          "10 km 1310 nm LR optics with 2 m OS2 patch cord"
+        ],
+        "correctIndex": 1,
+        "explanation": "Passive DAC twinax draws near-zero power, adds sub-microsecond latency, and costs far less than two active optical transceivers for short <= 5 m rack hops."
+      },
+      {
+        "id": "l3-q3",
+        "question": "What is the primary purpose of the dedicated RJ45 Console port on a router or switch?",
+        "options": [
+          "Providing 802.3at PoE power to rooftop antennas",
+          "Out-of-band RS-232 CLI recovery when network interfaces or management IPs are unreachable",
+          "Carrying 10G LACP uplink traffic"
+        ],
+        "correctIndex": 1,
+        "explanation": "A serial console provides direct local CLI access even if routing, VLANs, or firewall rules break remote SSH/Winbox access."
+      }
+    ]
+  },
+  {
+    "id": "pon-architecture",
+    "order": 4,
+    "title": "04. PON: OLT, Splitter & ONU",
+    "subtitle": "1490/1310 nm TDM/TDMA wavelengths, Class B+/C+ optical budgets, and PLC split ratios",
+    "durationMin": 8,
+    "badgeId": "badge-pon-ftth",
+    "badgeTitle": "FTTH PON Architect",
+    "summary": "Passive Optical Networks eliminate powered street switches. Master GPON/EPON downstream/upstream wavelengths, passive PLC splitter attenuation math, and Class B+ (28 dB) vs C+ (32 dB) budgets.",
+    "sections": [
+      {
+        "heading": "How One OLT Fiber Feeds 64 Subscribers",
+        "body": "An OLT PON port broadcasts encrypted downstream traffic at 1490 nm (2.5G on GPON, 1.25G on EPON). Every subscriber ONU reads only its own GEM/LLID frames and replies upstream at 1310 nm in microsecond TDMA bursts scheduled by the OLT's Dynamic Bandwidth Allocation (DBA) engine so signals never collide.",
+        "keyRule": "Downstream is continuous 1490 nm TDM broadcast; upstream is strict 1310 nm TDMA burst scheduling."
+      },
+      {
+        "heading": "Optical Power Budget Math (Class B+ vs C+)",
+        "body": "A Class B+ OLT SFP transmits around +3 dBm with a 28 dB maximum ODN loss budget (ONU Rx down to -27 dBm). Class C+ raises the budget to 32 dB (+5 dBm Tx, -30 dBm Rx). Total link loss equals PLC splitter loss + fiber loss (0.35 dB/km @ 1310 nm) + connectors (~0.3 dB each) + fusion splices (~0.1 dB each).",
+        "keyRule": "A 1:64 split (~20.5 dB) plus 5 km fiber and 4 connectors (~3.0 dB) leaves slim margin on B+; Class C+ is safer for deep FTTH."
+      },
+      {
+        "heading": "Protecting Receivers Against Overload",
+        "body": "Plugging an ONU straight into an OLT port with a 1 m patch cord delivers +3 to +5 dBm, exceeding the ONU BOSA's -8 dBm overload limit and risking permanent photodiode damage. Always test through at least a 1:8 splitter or inline optical attenuator.",
+        "keyRule": "Target -16 dBm to -24 dBm at the subscriber ONU—never test OLT-to-ONU directly without attenuation."
+      }
+    ],
+    "scene": {
+      "mode": "part",
+      "partId": "plc-splitter",
+      "defaultProps": {
+        "variant": "abs-box",
+        "splitRatio": "1:16",
+        "explode": 0.45
+      },
+      "cameraHint": "Inspect the passive quartz PLC waveguide chip dividing the single feeder fiber into distributed output fan-outs."
+    },
+    "tryIt": {
+      "prompt": "Change the passive PLC split ratio from 1:2 up to 1:64 and watch the waveguide fan-out and real-time optical loss (dB) update.",
+      "controlType": "split-ratio",
+      "hint": "Notice how every 2x split adds roughly +3.3 dB attenuation with zero electrical power."
+    },
+    "quiz": [
+      {
+        "id": "l4-q1",
+        "question": "A Class B+ OLT (+3 dBm Tx) feeds a 1:8 splitter (10.5 dB) -> 1:8 splitter (10.5 dB) -> 4 km fiber (1.4 dB) -> 4 connectors (1.2 dB) + 6 splices (0.6 dB). What is the approximate ONU Rx level?",
+        "options": [
+          "-11.2 dBm (abundant margin)",
+          "-21.2 dBm (safe and well within -8 to -27 dBm)",
+          "-31.2 dBm (LOS failure)"
+        ],
+        "correctIndex": 1,
+        "explanation": "Total loss = 10.5 + 10.5 + 1.4 + 1.2 + 0.6 = 24.2 dB. Rx = +3 - 24.2 = -21.2 dBm, right in the sweet spot for Class B+!"
+      },
+      {
+        "id": "l4-q2",
+        "question": "Why should you never connect an ONU directly to a live GPON OLT port with a short 2 m patch cord without an attenuator or splitter?",
+        "options": [
+          "The 1310 nm wavelength turns into 850 nm",
+          "Receiving > -8 dBm can saturate or burn out the ONU's sensitive BOSA photodiode",
+          "The OLT requires at least 1 km of glass delay to boot"
+        ],
+        "correctIndex": 1,
+        "explanation": "OLT PON optics launch +1.5 to +7 dBm, whereas ONU receivers saturate around -8 dBm and can suffer permanent damage without optical loss in between."
+      },
+      {
+        "id": "l4-q3",
+        "question": "What happens across a 1:32 splitter if one faulty ONU suffers a 'Rogue ONU' laser hardware fault?",
+        "options": [
+          "Only that single subscriber loses internet",
+          "Its continuous 1310 nm transmission jams upstream TDMA bursts, taking down all sibling ONUs on that PON port",
+          "The passive PLC splitter burns an internal fuse"
+        ],
+        "correctIndex": 1,
+        "explanation": "Because all 32 ONUs share one common feeder fiber upstream at 1310 nm, a continuously glowing rogue laser blinds the OLT receiver for the entire PON tree."
+      }
+    ]
+  },
+  {
+    "id": "mc-access-points",
+    "order": 5,
+    "title": "05. Media Converters & Access Points",
+    "subtitle": "Point-to-point BiDi media converters (A/B pairs) and 802.3af/at PoE Wi-Fi 6 access points",
+    "durationMin": 6,
+    "badgeId": "badge-mc-ap",
+    "badgeTitle": "Edge Access & Wireless Specialist",
+    "summary": "Media converters extend single Ethernet runs across single-mode fiber, while enterprise Access Points rely on standard 802.3af/at PoE and tagged VLANs.",
+    "sections": [
+      {
+        "heading": "Media Converter Side-A vs Side-B Pairing",
+        "body": "A simplex single-fiber Gigabit Media Converter (like TP-Link MC220L-BiDi or HTB-GS-03) uses fixed WDM optics: Side A transmits 1310 nm and receives 1550 nm, while Side B transmits 1550 nm and receives 1310 nm. Unlike smart switches, basic unmanaged MCs lack DDM diagnostics and pass link-loss states only if LFP (Link Fault Pass-through) DIP switches are enabled.",
+        "keyRule": "Always deploy one Side-A (1310T/1550R) with one Side-B (1550T/1310R); two Side-A boxes will never link."
+      },
+      {
+        "heading": "Standard 802.3af/at PoE vs Passive 24V PoE",
+        "body": "Enterprise Wi-Fi 6 Access Points (TP-Link Omada EAP610, Ubiquiti UniFi U6-Pro) negotiate 48V IEEE 802.3af (15.4W) or 802.3at (30W) via LLDP/resistor signature before receiving power. Legacy ISP CPEs and some MikroTik devices use always-on Passive 24V PoE, which neither powers 802.3at APs nor protects non-PoE laptops.",
+        "keyRule": "Check the PoE spec table before plugging in: 802.3at APs need an 802.3af/at switch or 48V injector, never 24V passive."
+      }
+    ],
+    "scene": {
+      "mode": "device",
+      "deviceId": "mc-1000-sc-sm-bidi-a",
+      "cameraHint": "Inspect the SC/UPC BiDi WDM optical port, 1000BASE-T RJ45 handoff, and status LEDs on the media converter."
+    },
+    "tryIt": {
+      "prompt": "Simulate a Side-A + Side-A mismatch vs a valid Side-A + Side-B BiDi pairing and check the FDX/FX link LED and wavelength state.",
+      "controlType": "mc-pair",
+      "hint": "Notice how FX Link only lights up when Side A (1310T/1550R) faces Side B (1550T/1310R)."
+    },
+    "quiz": [
+      {
+        "id": "l5-q1",
+        "question": "You install a 1310T/1550R Media Converter (Side A) in a customer office and connect a single OS2 fiber back to the POP. Which unit must be at the POP?",
+        "options": [
+          "Another identical Side A (1310T/1550R) converter",
+          "A Side B (1550T/1310R) converter or a matching 1550T/1310R BiDi SFP",
+          "A passive 1:8 SC/APC splitter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Side A transmits on 1310 nm and expects 1550 nm back, so the POP side must transmit 1550 nm and receive 1310 nm (Side B)."
+      },
+      {
+        "id": "l5-q2",
+        "question": "Why does a Ubiquiti UniFi U6-Pro or Omada EAP610 fail to power up when connected to a 24V Passive PoE injector?",
+        "options": [
+          "Both APs require IEEE 802.3af/at 48V active PoE negotiation",
+          "Wi-Fi 6 APs only run over fiber SC/APC cables",
+          "Passive PoE uses pins 1-2 only"
+        ],
+        "correctIndex": 0,
+        "explanation": "Modern Wi-Fi 6 enterprise APs require 48V IEEE 802.3af/at negotiation and ignore 24V passive injectors."
+      },
+      {
+        "id": "l5-q3",
+        "question": "Why do NOC engineers prefer SFP-based managed switches over standalone unmanaged Media Converters for enterprise DIA clients?",
+        "options": [
+          "Media converters cannot pass IPv4 packets",
+          "Standalone MCs typically lack DDM optical power telemetry, VLAN tagging, and remote SNMP alarms",
+          "Media converters double fiber attenuation per km"
+        ],
+        "correctIndex": 1,
+        "explanation": "Managed fiber switches expose live Rx/Tx dBm via DDM, per-port VLANs, rate-limiting, and link-down SNMP traps."
+      }
+    ]
+  },
+  {
+    "id": "full-isp-chain",
+    "order": 6,
+    "title": "06. Full ISP Chain (IIG to CPE)",
+    "subtitle": "End-to-end packet & light path: IIG -> NTTN -> POP -> OLT -> Splitter -> ONU -> CPE",
+    "durationMin": 8,
+    "badgeId": "badge-full-isp-chain",
+    "badgeTitle": "End-to-End ISP Network Architect",
+    "summary": "Connect every piece of hardware into one live production topology. Follow how international transit flows from submarine cables through IIG, NTTN metro fiber, POP BRAS, OLT, passive ODN splitters, and into the customer's CPE.",
+    "sections": [
+      {
+        "heading": "Tier 1–2 Core: IIG & NTTN Metro Haul",
+        "body": "At the top, an International Internet Gateway (IIG) hands off BGP IP transit and local CDN caches over 10G/40G/100G OS2 optical links. An NTTN carrier transports that wavelength across city rings or district backbones into your regional ISP POP via redundant DWDM/MPLS fiber trunks.",
+        "keyRule": "Keep BGP core links redundant across diverse NTTN physical fiber paths so a single highway cut never isolates a POP."
+      },
+      {
+        "heading": "POP Aggregation & OLT Access Shelf",
+        "body": "Inside the POP, your CCR core/BRAS router authenticates PPPoE subscribers, shapes bandwidth, and routes VLAN trunks via 10G SFP+ DAC or optical uplinks into the OLT chassis. The OLT encapsulates Ethernet frames into 1490 nm GPON/EPON optical frames.",
+        "keyRule": "Isolate management, PPPoE service, and corporate DIA traffic on separate 802.1Q VLANs between CCR and OLT."
+      },
+      {
+        "heading": "Outside Plant ODN to Subscriber CPE",
+        "body": "Leaving the POP ODF panel, yellow/black OS2 single-mode feeder fiber runs to pole FDB boxes containing passive PLC splitters (e.g. 1:8 -> 1:8 or 1:16). Drop cables enter the home SC/APC ONU, which hands off 1G copper Ethernet to the subscriber's Wi-Fi router (CPE).",
+        "keyRule": "Every stage uses distinct connectors and speeds—mismatching any single boundary breaks end-to-end reachability."
+      }
+    ],
+    "scene": {
+      "mode": "isp-chain",
+      "cameraHint": "Click any hop in the 3D pipeline—IIG, NTTN, POP Router, OLT, PLC Splitter, ONU, or CPE—to inspect its physical link."
+    },
+    "tryIt": {
+      "prompt": "Select any hop along the 3D ISP chain or inject a simulated fault (NTTN cut vs ODN splitter loss) to trace which downstream stages go dark.",
+      "controlType": "isp-hop-trace",
+      "hint": "Notice that an NTTN fault drops the entire POP, whereas a drop-cable cut affects only the single subscriber ONU."
+    },
+    "quiz": [
+      {
+        "id": "l6-q1",
+        "question": "In the Bangladesh ISP hierarchy, which operator provides physical dark-fiber / DWDM metro transport linking an IIG exchange to your regional POP?",
+        "options": [
+          "Subscriber ONU",
+          "NTTN (Nationwide Telecommunication Transmission Network)",
+          "Passive 1:64 PLC Splitter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Licensed NTTN carriers (such as Fiber@Home or Summit Communications) provide inter-city and metro optical transport between IIGs and ISP POPs."
+      },
+      {
+        "id": "l6-q2",
+        "question": "Where does PPPoE subscriber authentication and bandwidth queue shaping typically execute in a POP?",
+        "options": [
+          "Inside the passive outdoor PLC splitter",
+          "On the POP BRAS / Core Router (e.g. MikroTik CCR2116) upstream of the OLT",
+          "Inside the SC/APC bulkhead adapter"
+        ],
+        "correctIndex": 1,
+        "explanation": "The OLT aggregates Layer-2 VLAN traffic from PON ports and passes it upstream via 10G SFP+ to the POP BRAS/Core router where PPPoE and queues live."
+      },
+      {
+        "id": "l6-q3",
+        "question": "If 100% of subscribers across all 8 PON ports of an OLT lose internet simultaneously while their ONU PON LEDs stay solid green, where is the fault most likely?",
+        "options": [
+          "Upstream of the OLT (OLT->CCR uplink, BRAS router, or NTTN/IIG transit link)",
+          "Every customer's home SC/APC drop cable snapped at the exact same second",
+          "100M auto-negotiation on one CPE router"
+        ],
+        "correctIndex": 0,
+        "explanation": "Solid green PON LEDs prove the OLT-to-ONU optical layer is healthy; a total internet outage with green PON links points to the OLT uplink, BRAS, or NTTN/IIG."
+      }
+    ]
+  }
+]

@@ -1,0 +1,252 @@
+{
+  "deviceId": "cdata-fd1104s",
+  "brand": "c-data",
+  "model": "FD1104S",
+  "name": "C-Data FD1104S 4-Port EPON OLT",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 440,
+    "height": 44,
+    "depth": 200,
+    "rackUnits": 1
+  },
+  "verified": false,
+  "confidence": "low",
+  "sources": [
+    {
+      "title": "C-Data FD1104S Series 4-Port EPON OLT Reference",
+      "url": "https://www.cdatatec.com/product/fd1104s-b0/",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "product-page"
+    }
+  ],
+  "notes": "Sub-revisions vary (440 x 200 x 44 mm 1U vs mini-chassis FD1104S-B0); 4x EPON SFP, GE RJ45 + SFP uplinks, Console/MGMT.",
+  "faces": {
+    "front": {
+      "widthMM": 440,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": -9.95,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ear-right",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": 449.95,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR SYS",
+          "position": {
+            "x": 23.89,
+            "y": 30.14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; Bank of 3 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "cdata-fd1104s-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 23.89,
+            "y": 12.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mgmt",
+          "kind": "port",
+          "label": "MGMT",
+          "position": {
+            "x": 175,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12.9,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"mgmt\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "pon-1-4",
+          "kind": "sfp-cage",
+          "label": "PON-1-4",
+          "position": {
+            "x": 211.44,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 54.5,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"pon-1-4\"; Bank of 4 grouped interfaces; Interface subtype: pon-sc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "sfp-1-4",
+          "kind": "sfp-cage",
+          "label": "SFP-1-4",
+          "position": {
+            "x": 270.37,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 54.5,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfp-1-4\"; Bank of 4 grouped interfaces; Interface subtype: sfp. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "FD1104S",
+          "position": {
+            "x": 28,
+            "y": 37.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 440,
+      "heightMM": 44,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the rear face. No port or LED counts invented; please supply a rear photo or mechanical datasheet.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 200,
+      "heightMM": 44,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 200,
+      "heightMM": 44,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 440,
+      "heightMM": 200,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 440,
+      "heightMM": 200,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

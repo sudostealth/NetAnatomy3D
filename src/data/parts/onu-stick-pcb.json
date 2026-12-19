@@ -1,0 +1,154 @@
+{
+  "id": "onu-stick-pcb",
+  "title": "ONU SFP Stick & Open-Case ONU PCB",
+  "subtitle": "Customer FTTH internals: BOSA (1490/1310 nm), PON SoC, Flash/RAM, PHY & 12V DC",
+  "category": "cpe",
+  "scaleMm": 135,
+  "cameraDistanceFactor": 1.4,
+  "defaultProps": {
+    "variant": "open-onu-pcb",
+    "polish": "APC",
+    "explode": 0.55
+  },
+  "whatIsIt": "Complete internal optical-to-Ethernet hardware inside a GPON/EPON Optical Network Unit—shown both as an open-chassis motherboard and as a compact SFP-sized GPON ONU Stick.",
+  "whereUsedInIsp": "Subscriber premises terminals (Huawei HG8310M/HG8145V5, ZTE F660, VSOL XPON ONUs) or SFP ONU sticks plugged directly into MikroTik routers.",
+  "howToIdentify": [
+    "Locate the metallic BOSA barrel behind the green SC/APC (or blue SC/UPC) optical receptacle.",
+    "Identify the central PON MAC SoC under the finned aluminium heatsink surrounded by DDR RAM & SPI/NAND Flash.",
+    "Trace the RJ45 LAN jack back through the black isolation magnetics block and Gigabit PHY IC."
+  ],
+  "specs": [
+    { "label": "BOSA Wavelengths", "value": "Rx 1490 nm (-8 to -28 dBm) · Tx 1310 nm burst (+0.5 to +5 dBm)" },
+    { "label": "Board Dimensions (Open PCB)", "value": "~130 × 26 × 95 mm", "unverified": true },
+    { "label": "ONU SFP Stick Size", "value": "13.7 × 8.5 × 64 mm MSA form factor", "unverified": true },
+    { "label": "DC Input", "value": "12 V DC 0.5A–1.5A -> 3.3 V / 1.1 V buck rails" },
+    { "label": "Management Plane", "value": "OMCI (GPON) / OAM (EPON) + TR-069" }
+  ],
+  "commonFaults": [
+    "BOSA photodiode overload from plugging straight into an OLT port without splitter attenuation (> -8 dBm).",
+    "Failing 12 V wall adapter causing ONU reboot loops whenever the 1310 nm laser bursts.",
+    "Lightning surge traveling up outdoor UTP LAN cable and frying the Ethernet isolation magnetics."
+  ],
+  "explodeSequence": [
+    { "key": "cover", "label": "1. Top ABS Cover / Shield Lid", "order": 1 },
+    { "key": "heatsink", "label": "2. Finned Aluminium Heatsink", "order": 2 },
+    { "key": "components", "label": "3. BOSA, SoC, Flash/RAM & PHY", "order": 3 },
+    { "key": "pcb", "label": "4. Main Multi-Layer PCB", "order": 4 },
+    { "key": "base", "label": "5. Lower Enclosure Tray", "order": 5 }
+  ],
+  "snapPoints": [
+    { "id": "snap-onu-w-left", "label": "PCB Left Edge (-61 mm)", "position": [-61, -7.5, 0] },
+    { "id": "snap-onu-w-right", "label": "PCB Right Edge (+61 mm)", "position": [61, -7.5, 0] },
+    { "id": "snap-onu-bosa", "label": "BOSA Optical Can", "position": [-38, -3.5, -26] },
+    { "id": "snap-onu-rj45", "label": "LAN RJ45 Center", "position": [16, -3.5, -37.5] }
+  ],
+  "walkthroughType": null,
+  "sectionCutDefaults": {
+    "axis": "z",
+    "rangeMm": [-45, 45],
+    "defaultOffsetMm": 0
+  },
+  "hotspots": [
+    {
+      "id": "onu-bosa",
+      "partKey": "bosa",
+      "label": "BOSA (Bi-Directional Optical Sub-Assembly)",
+      "kind": "port",
+      "position": [-38, -1, -32],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 38,
+      "dimensionLabelMm": "1490 nm Rx / 1310 nm burst Tx",
+      "whatIsIt": "WDM optical module housing both the 1490 nm photodiode receiver and 1310 nm burst DFB laser behind the SC/APC sleeve.",
+      "whereUsedInIsp": "Terminates the customer FTTH drop fiber directly on the ONU PCB.",
+      "specs": {
+        "Rx Range": "-8 to -28 dBm",
+        "Tx Burst": "+0.5 to +5 dBm"
+      },
+      "commonFaults": [
+        "Receiver saturation/burnout if plugged directly into OLT SFP without splitter",
+        "Cracked internal ceramic sleeve from lateral cord tug"
+      ]
+    },
+    {
+      "id": "onu-soc",
+      "partKey": "soc",
+      "label": "PON MAC SoC & Aluminium Heatsink",
+      "kind": "slot",
+      "position": [0, 2, 0],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 40,
+      "dimensionLabelMm": "24 × 24 mm heatsink",
+      "whatIsIt": "System-on-Chip performing OMCI/OAM framing, AES-128 decryption, upstream DBA burst timing, and L2/L3 bridge switching.",
+      "whereUsedInIsp": "Brain of subscriber ONUs and SFP ONU sticks.",
+      "specs": {
+        "Power": "3–10 W",
+        "Protocols": "OMCI / OAM / TR-069"
+      },
+      "commonFaults": [
+        "Thermal lockups inside unventilated wall boxes or hot SFP cages"
+      ]
+    },
+    {
+      "id": "onu-phy",
+      "partKey": "phy",
+      "label": "Gigabit PHY + Magnetics + RJ45",
+      "kind": "port",
+      "position": [16, -1, -34],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 36,
+      "dimensionLabelMm": "1500 Vrms transformer isolation",
+      "whatIsIt": "Ethernet PHY transceiver driving center-tapped isolation magnetics into the 11.68 mm subscriber RJ45 LAN jack.",
+      "whereUsedInIsp": "Hands off Ethernet to customer router or corporate firewall.",
+      "specs": {
+        "Rate": "10/100/1000BASE-T",
+        "Isolation": "1500 Vrms"
+      },
+      "commonFaults": [
+        "Thunderstorm lightning surge frying magnetics via rooftop Cat5e/6"
+      ]
+    },
+    {
+      "id": "onu-power",
+      "partKey": "power",
+      "label": "12V DC Input & Buck Regulator",
+      "kind": "led",
+      "position": [48, -1, -30],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 36,
+      "dimensionLabelMm": "12 V -> 3.3 V / 1.1 V rails",
+      "whatIsIt": "Barrel power jack, surge TVS diode, ferrite buck inductor, and filter capacitors stepping 12V down to 3.3V and 1.1V SoC power.",
+      "whereUsedInIsp": "Connected to 12V wall adapters or mini-UPS LiFePO4 battery backups.",
+      "specs": {
+        "Input": "12 V DC",
+        "Rails": "3.3 V / 1.1 V"
+      },
+      "commonFaults": [
+        "Aging 12V adapter causing brownout resets during PPPoE load"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "onu-q1",
+      "question": "Why does an ONU SFP stick often run much hotter than a regular desktop ONU?",
+      "options": [
+        "It packs a full PON MAC SoC, RAM, and 1310 nm BOSA inside a tiny 13.7 mm SFP enclosure with zero internal fan",
+        "It amplifies 48V PoE inside the glass fiber",
+        "Its gold edge contacts draw 50 watts"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cramming a full PON CPU and laser driver into a 13.7 × 8.5 mm SFP shell dissipates 2–3 W over minimal surface area, requiring host switch airflow."
+    },
+    {
+      "id": "onu-q2",
+      "question": "What protects the Gigabit PHY chip from high-voltage ground potential differences on an Ethernet cable?",
+      "options": [
+        "The galvanic isolation magnetics transformer between the PHY and the RJ45 jack",
+        "The green SC/APC dust cap",
+        "The 12V DC buck inductor"
+      ],
+      "correctIndex": 0,
+      "explanation": "Every Ethernet port includes center-tapped isolation transformers rated >= 1500 Vrms to isolate the PCB PHY from cable surges."
+    }
+  ]
+}

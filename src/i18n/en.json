@@ -1,0 +1,35 @@
+{
+  "brand": "NetAnatomy 3D",
+  "nav": {
+    "home": "Overview",
+    "catalog": "Catalog",
+    "inspector": "3D Lab",
+    "labs": "Labs",
+    "connect": "Connect",
+    "learn": "Learn",
+    "compare": "Compare",
+    "partsLab": "Parts Lab",
+    "exploreHardware": "Explore Hardware"
+  },
+  "actions": {
+    "openLab": "Open 3D Lab",
+    "resetCamera": "Reset View",
+    "screenshot": "Screenshot",
+    "lowQuality": "Low Quality",
+    "highQuality": "High Quality",
+    "fallbackTest": "Fallback Box"
+  },
+  "landing": {
+    "eyebrow": "ISP · FTTH · 3D Hardware Lab",
+    "h1": "Understand network hardware by touching it.",
+    "sub": "Explore routers, OLTs, optics and cables in real 3D. See what connects to what, and why a link fails.",
+    "ctaPrimary": "Explore Hardware",
+    "ctaSecondary": "Open Parts Lab",
+    "ctaTertiary": "Build a Fiber Link"
+  },
+  "footer": {
+    "mission": "Interactive 3D network hardware anatomy, optical link validation, and FTTH fault training.",
+    "tagline": "Built for ISP and NOC engineers",
+    "disclaimer": "Specs for educational use. Brand names belong to their owners; no affiliation."
+  }
+}

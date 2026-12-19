@@ -1,0 +1,3376 @@
+[
+  {
+    "id": "huawei-ma5608t",
+    "brand": "huawei",
+    "model": "SmartAX MA5608T",
+    "name": "Huawei SmartAX MA5608T OLT",
+    "category": "olt",
+    "formFactor": "2U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 88.9,
+      "depth": 244.5,
+      "rackUnits": 2
+    },
+    "weightKg": 9.8,
+    "powerInput": "Dual -48V DC or AC Power Module (MPWC)",
+    "powerW": 180,
+    "typicalIspRole": "Compact Carrier-Class Modular GPON/XG-PON OLT",
+    "datasheetNote": "2 service slots (up to 32 GPON ports via GPFD/GPBD), 2 control/uplink slots (MCUD1: 4×10G SFP+/GE), 2U subrack (442×88.9×244.5 mm).",
+    "whatIsIt": "Modular 2U carrier-grade GPON OLT chassis accepting hot-swappable MCUD uplink control boards and 8/16-port GPON service boards.",
+    "useCases": [
+      "Regional FTTH POP serving 2,000–4,000 subscribers",
+      "Tier-1 NTTN / telco access node with dual -48V rectifier backup"
+    ],
+    "commonFaults": [
+      "Using non-Huawei coded GPON C+ SFP triggers optical parameter warnings or port shutdown.",
+      "Single-slot MCUD1 uplink failure if dual-control board redundancy is not populated."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "eth-mgmt",
+        "label": "ETH · Management 10/100/1000",
+        "type": "mgmt",
+        "position": [
+          -95,
+          19.5,
+          122.3
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Out-of-band management Ethernet port on MCUD1."
+      },
+      {
+        "id": "con",
+        "label": "CON · RJ45 Serial",
+        "type": "console",
+        "position": [
+          -113,
+          19.5,
+          122.3
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "RS-232 serial CLI management."
+      }
+    ],
+    "slots": [
+      {
+        "id": "uplink-0",
+        "label": "MCUD1 0/2/0–3 (4×10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          111,
+          19.5,
+          122.3
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "10G/1G optical NNI uplink ports on MCUD1 control board."
+      },
+      {
+        "id": "pon-0-0",
+        "label": "GPFD 0/0/0–15 (GPON PON)",
+        "acceptedModuleTypes": [
+          "GPON-OLT-SFP",
+          "XGS-PON-SFP+"
+        ],
+        "position": [
+          -25,
+          -20.5,
+          122.3
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "gpon-olt-sfp-c-plus",
+        "notes": "GPON Class B+/C+ OLT SFP slots (Tx 1490 nm / Rx 1310 nm, SC/UPC)."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-run",
+        "label": "RUN / ALM",
+        "color": "green",
+        "position": [
+          -143,
+          24.5,
+          122.3
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "1 Hz blinking green = normal operation",
+        "faultMeaning": "Steady red ALM = service board fault, LOS surge, or PSU rectifier alarm"
+      }
+    ],
+    "macSerialNote": "Chassis Serial & Base MAC label sits on the right rack ear; individual MCUD1/GPFD board SNs are readable via 'display version'.",
+    "parts": [
+      {
+        "id": "part-cover",
+        "label": "2U Subrack Top Shield",
+        "kind": "cover",
+        "role": "Carrier subrack top enclosure",
+        "position": [
+          0,
+          42,
+          0
+        ],
+        "size": [
+          440,
+          2.5,
+          240
+        ],
+        "explodeOffset": [
+          0,
+          95,
+          0
+        ]
+      },
+      {
+        "id": "part-mcud",
+        "label": "MCUD1 Control & 10G Uplink Card",
+        "kind": "linecard",
+        "role": "Control plane + 4×10G SFP+ NNI uplinks",
+        "position": [
+          14,
+          19,
+          15
+        ],
+        "size": [
+          345,
+          28,
+          195
+        ],
+        "explodeOffset": [
+          0,
+          30,
+          95
+        ],
+        "notes": "Hot-swappable control & switching board running Huawei SmartAX software."
+      },
+      {
+        "id": "part-gpfd",
+        "label": "GPFD 16-Port GPON Service Board",
+        "kind": "linecard",
+        "role": "16× GPON MAC & B+/C+ optical cages",
+        "position": [
+          -32,
+          -19,
+          15
+        ],
+        "size": [
+          262,
+          28,
+          195
+        ],
+        "explodeOffset": [
+          0,
+          -25,
+          110
+        ],
+        "notes": "Serves up to 2,048 subscribers per board at 1:128 split."
+      },
+      {
+        "id": "part-mpwc",
+        "label": "MPWC Dual -48V DC Power Module",
+        "kind": "psu",
+        "role": "Redundant telecom -48V DC rectifier input",
+        "position": [
+          152,
+          -19,
+          10
+        ],
+        "size": [
+          88,
+          30,
+          175
+        ],
+        "explodeOffset": [
+          95,
+          0,
+          75
+        ]
+      },
+      {
+        "id": "part-fan-tray",
+        "label": "Hot-Swap Fan Tray Assembly",
+        "kind": "fan",
+        "role": "Left side-intake high-CFM cooling tray",
+        "position": [
+          -194,
+          0,
+          0
+        ],
+        "size": [
+          36,
+          76,
+          200
+        ],
+        "explodeOffset": [
+          -105,
+          0,
+          0
+        ]
+      }
+    ],
+    "tourStops": [
+      {
+        "id": "ma5608t-uplink",
+        "title": "01. MCUD1 10G SFP+ Uplinks",
+        "description": "4× 10G SFP+ NNI ports aggregate subscriber traffic upstream to core BGP/BNG routers.",
+        "cameraOffsetMm": [
+          185,
+          70,
+          295
+        ],
+        "targetOffsetMm": [
+          110,
+          19,
+          122
+        ],
+        "hotspotId": "uplink-0"
+      },
+      {
+        "id": "ma5608t-pon",
+        "title": "02. GPFD GPON Service Slots",
+        "description": "Carrier GPON Class B+/C+ SFP cages deliver 2.488G DS / 1.244G US over SC/UPC or SC/APC ODN.",
+        "cameraOffsetMm": [
+          -55,
+          45,
+          290
+        ],
+        "targetOffsetMm": [
+          -32,
+          -19,
+          122
+        ],
+        "hotspotId": "pon-0-0"
+      },
+      {
+        "id": "ma5608t-control",
+        "title": "03. Control Plane & OOB Management",
+        "description": "Dedicated ETH management & RS-232 serial console interfaces on the MCUD1 board.",
+        "cameraOffsetMm": [
+          -185,
+          65,
+          275
+        ],
+        "targetOffsetMm": [
+          -115,
+          19,
+          122
+        ],
+        "hotspotId": "eth-mgmt"
+      },
+      {
+        "id": "ma5608t-power",
+        "title": "04. MPWC Power & Hot-Swap Fan Tray",
+        "description": "Dual -48V DC power modules and left-side hot-swap fan tray for 24/7 telco availability.",
+        "cameraOffsetMm": [
+          -280,
+          145,
+          210
+        ],
+        "targetOffsetMm": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "brushedAluminium"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 44.45,
+            "w": 20,
+            "h": 86.9
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 44.45,
+            "w": 20,
+            "h": 86.9
+          },
+          {
+            "id": "fan-tray-front",
+            "kind": "vent",
+            "x": 28,
+            "y": 44.45,
+            "w": 32,
+            "h": 68,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 4,
+              "rows": 8
+            }
+          },
+          {
+            "id": "led-fan",
+            "kind": "led",
+            "x": 28,
+            "y": 12,
+            "w": 10,
+            "h": 4,
+            "props": {
+              "portCount": 2,
+              "pitchMM": 5,
+              "ledColor": "green",
+              "ledRole": "sys",
+              "labelText": "FAN"
+            }
+          },
+          {
+            "id": "slot-mcud1",
+            "kind": "line-card-slot",
+            "x": 236,
+            "y": 24,
+            "w": 356,
+            "h": 32,
+            "props": {
+              "cardCode": "MCUD1",
+              "labelText": "MCUD1 · CTRL / 10G"
+            }
+          },
+          {
+            "id": "led-run",
+            "kind": "led",
+            "portId": "led-run",
+            "x": 78,
+            "y": 20,
+            "w": 10,
+            "h": 4,
+            "props": {
+              "portCount": 2,
+              "pitchMM": 5,
+              "ledColor": "green",
+              "ledRole": "sys",
+              "labelText": "RUN/ALM"
+            }
+          },
+          {
+            "id": "con",
+            "kind": "port",
+            "portId": "con",
+            "x": 108,
+            "y": 25,
+            "w": 13,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "eth-mgmt",
+            "kind": "port",
+            "portId": "eth-mgmt",
+            "x": 126,
+            "y": 25,
+            "w": 13,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "ETH"
+            }
+          },
+          {
+            "id": "uplink-0",
+            "kind": "port",
+            "portId": "uplink-0",
+            "x": 332,
+            "y": 25,
+            "w": 60,
+            "h": 11,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14.5,
+              "withOptic": true,
+              "labelText": "10GE UPLINK"
+            }
+          },
+          {
+            "id": "slot-gpfd",
+            "kind": "line-card-slot",
+            "x": 192,
+            "y": 64,
+            "w": 266,
+            "h": 32,
+            "props": {
+              "cardCode": "GPFD",
+              "labelText": "GPFD · 16×GPON"
+            }
+          },
+          {
+            "id": "pon-0-0",
+            "kind": "port",
+            "portId": "pon-0-0",
+            "x": 196,
+            "y": 65,
+            "w": 218,
+            "h": 11,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 16,
+              "cols": 16,
+              "rows": 1,
+              "pitchMM": 13.5,
+              "withOptic": true,
+              "labelText": "PON 0–15"
+            }
+          },
+          {
+            "id": "slot-mpwc",
+            "kind": "psu-bay",
+            "x": 374,
+            "y": 64,
+            "w": 86,
+            "h": 32,
+            "props": {
+              "psuType": "dc-48v",
+              "labelText": "MPWC -48V"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "galvanizedSteel"
+        },
+        "elements": [
+          {
+            "id": "ma-r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 10
+          },
+          {
+            "id": "ma-r-tr",
+            "kind": "screw",
+            "x": 430,
+            "y": 10
+          },
+          {
+            "id": "ma-r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 78.9
+          },
+          {
+            "id": "ma-r-br",
+            "kind": "screw",
+            "x": 430,
+            "y": 78.9
+          },
+          {
+            "id": "ma-r-gnd",
+            "kind": "groundStud",
+            "x": 38,
+            "y": 44.45,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "labelText": "ESD GND"
+            }
+          },
+          {
+            "id": "ma-r-vent",
+            "kind": "vent",
+            "x": 221,
+            "y": 44.45,
+            "w": 240,
+            "h": 52,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 16,
+              "rows": 3
+            }
+          },
+          {
+            "id": "ma-r-lbl",
+            "kind": "label",
+            "x": 385,
+            "y": 44.45,
+            "props": {
+              "labelText": "MA5608T 2U",
+              "subLabel": "BACKPLANE",
+              "fontSizeMM": 3.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 244.5,
+        "material": {
+          "finish": "galvanizedSteel"
+        },
+        "elements": [
+          {
+            "id": "ma-t-tl",
+            "kind": "screw",
+            "x": 14,
+            "y": 14
+          },
+          {
+            "id": "ma-t-tr",
+            "kind": "screw",
+            "x": 428,
+            "y": 14
+          },
+          {
+            "id": "ma-t-bl",
+            "kind": "screw",
+            "x": 14,
+            "y": 230.5
+          },
+          {
+            "id": "ma-t-br",
+            "kind": "screw",
+            "x": 428,
+            "y": 230.5
+          },
+          {
+            "id": "ma-t-lbl",
+            "kind": "label",
+            "x": 221,
+            "y": 122.25,
+            "props": {
+              "labelText": "SMARTAX MA5608T",
+              "subLabel": "2U GPON/XG-PON SUBRACK",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 244.5,
+        "material": {
+          "finish": "galvanizedSteel"
+        },
+        "elements": [
+          {
+            "id": "ma-b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "ma-b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "ma-b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 220.5,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "ma-b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 220.5,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "ma-b-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 122.25,
+            "w": 72,
+            "h": 36,
+            "props": {
+              "labelText": "MA5608T"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 244.5,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "galvanizedSteel"
+        },
+        "elements": [
+          {
+            "id": "ma-l-vent",
+            "kind": "vent",
+            "x": 122.25,
+            "y": 44.45,
+            "w": 170,
+            "h": 64,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 14,
+              "rows": 5
+            }
+          },
+          {
+            "id": "ma-l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 10
+          },
+          {
+            "id": "ma-l-tr",
+            "kind": "screw",
+            "x": 232.5,
+            "y": 10
+          },
+          {
+            "id": "ma-l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 78.9
+          },
+          {
+            "id": "ma-l-br",
+            "kind": "screw",
+            "x": 232.5,
+            "y": 78.9
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 244.5,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "galvanizedSteel"
+        },
+        "elements": [
+          {
+            "id": "ma-rside-vent",
+            "kind": "vent",
+            "x": 108.25,
+            "y": 44.45,
+            "w": 140,
+            "h": 64,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 12,
+              "rows": 5
+            }
+          },
+          {
+            "id": "ma-rside-gnd",
+            "kind": "groundStud",
+            "x": 218.5,
+            "y": 44.45,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "huawei-s5720-28p-li-ac",
+    "brand": "huawei",
+    "model": "S5720-28P-LI-AC",
+    "name": "Huawei S5720-28P-LI-AC Switch",
+    "category": "switch",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 43.6,
+      "depth": 220,
+      "rackUnits": 1
+    },
+    "weightKg": 3.1,
+    "powerInput": "AC 100–240V",
+    "powerW": 25,
+    "typicalIspRole": "Carrier Metro Access / Enterprise L2/L3 Switch",
+    "datasheetNote": "24×1G RJ45 + 4×1G SFP uplinks, VRP OS.",
+    "whatIsIt": "1U Gigabit access switch running Huawei VRP with 24 copper ports and 4 Gigabit SFP optical uplinks.",
+    "useCases": [
+      "ISP NOC management and server VLAN aggregation",
+      "Enterprise building distribution switch"
+    ],
+    "commonFaults": [
+      "VRP default 'port link-type' blocking tagged trunks until configured as trunk."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ge-1-24",
+        "label": "GE0/0/1–24 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -22.6,
+          0,
+          110
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "24× 1G copper ports."
+      },
+      {
+        "id": "con",
+        "label": "CONSOLE · RJ45",
+        "type": "console",
+        "position": [
+          68.4,
+          0,
+          110
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "VRP serial console."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp-1-4",
+        "label": "GE0/0/25–28 (4×1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          105,
+          0,
+          110
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-1g-lx"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-sys",
+        "label": "SYS / PWR",
+        "color": "green",
+        "position": [
+          -197,
+          7.8,
+          110
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "System & power status"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 43.6,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 21.8,
+            "w": 20,
+            "h": 41.6
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 21.8,
+            "w": 20,
+            "h": 41.6
+          },
+          {
+            "id": "led-sys",
+            "kind": "led",
+            "portId": "led-sys",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "huawei-s5720-28p-li-ac-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 31.4,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "ge-1-24",
+            "kind": "port",
+            "portId": "ge-1-24",
+            "x": 198.4,
+            "y": 21.8,
+            "w": 154.6,
+            "h": 27,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 24,
+              "cols": 12,
+              "rows": 2,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "GE-1-24"
+            }
+          },
+          {
+            "id": "con",
+            "kind": "port",
+            "portId": "con",
+            "x": 289.4,
+            "y": 21.8,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "sfp-1-4",
+            "kind": "port",
+            "portId": "sfp-1-4",
+            "x": 326,
+            "y": 21.8,
+            "w": 54.5,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFP-1-4"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 43.6,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "huawei-s5720-28p-li-ac-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 21.8,
+            "w": 72,
+            "h": 31.4,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "huawei-s5720-28p-li-ac-fan-1",
+            "kind": "fan",
+            "x": 185.6,
+            "y": 21.8,
+            "w": 34.008,
+            "h": 34.008,
+            "props": {
+              "diameterMM": 34.008,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "huawei-s5720-28p-li-ac-fan-2",
+            "kind": "fan",
+            "x": 238.7,
+            "y": 21.8,
+            "w": 34.008,
+            "h": 34.008,
+            "props": {
+              "diameterMM": 34.008,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "huawei-s5720-28p-li-ac-gnd",
+            "kind": "groundStud",
+            "x": 300.6,
+            "y": 21.8,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "huawei-s5720-28p-li-ac-rear-vent",
+            "kind": "vent",
+            "x": 378,
+            "y": 21.8,
+            "w": 76,
+            "h": 27,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 8,
+              "rows": 3
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 220,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 430,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 208
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 430,
+            "y": 208
+          },
+          {
+            "id": "huawei-s5720-28p-li-ac-top-model",
+            "kind": "label",
+            "x": 221,
+            "y": 110,
+            "props": {
+              "labelText": "S5720-28P-LI-AC",
+              "subLabel": "SWITCH",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 220,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 196,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 196,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "huawei-s5720-28p-li-ac-bot-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 110,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "S5720-28P-LI-AC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 220,
+        "heightMM": 43.6,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "huawei-s5720-28p-li-ac-l-vent",
+            "kind": "vent",
+            "x": 110,
+            "y": 21.8,
+            "w": 136.4,
+            "h": 24.4,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 14,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 208,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 35.6
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 208,
+            "y": 35.6
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 220,
+        "heightMM": 43.6,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "huawei-s5720-28p-li-ac-r-vent",
+            "kind": "vent",
+            "x": 110,
+            "y": 21.8,
+            "w": 136.4,
+            "h": 24.4,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 14,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 208,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 35.6
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 208,
+            "y": 35.6
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "huawei-echolife-hg8145v5",
+    "brand": "huawei",
+    "model": "EchoLife HG8145V5",
+    "name": "Huawei EchoLife HG8145V5 ONT",
+    "category": "onu",
+    "formFactor": "desktop",
+    "dimensionsMM": {
+      "width": 173,
+      "height": 30,
+      "depth": 120
+    },
+    "weightKg": 0.25,
+    "powerInput": "12V DC 1.5A",
+    "powerW": 12,
+    "typicalIspRole": "Dual-Band AC1200 GPON HGU Home Gateway ONT",
+    "datasheetNote": "1×GPON SC/APC (Class B+), 4×1G RJ45, 1×POTS FXS, 1×USB, AC1200 Dual-Band Wi-Fi.",
+    "whatIsIt": "All-in-one Home Gateway Unit (HGU) GPON ONT with integrated PPPoE routing, dual-band Wi-Fi, 4 Gigabit LAN ports, and VoIP.",
+    "useCases": [
+      "Residential FTTH subscriber router eliminating separate Wi-Fi router",
+      "TR-069 / OMCI remotely provisioned ISP broadband CPE"
+    ],
+    "commonFaults": [
+      "Plugging blue SC/UPC patch cord into the green SC/APC underside optical bay causes high loss or broken ferrule.",
+      "Optical Rx power weaker than -27 dBm triggers blinking red LOS."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "pon",
+        "label": "PON · SC/APC GPON",
+        "type": "SC/APC",
+        "position": [
+          -42.5,
+          -15,
+          -22
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "2.5G DS / 1.25G US"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "ponType": "GPON",
+        "wavelengthNm": [
+          1310,
+          1490
+        ],
+        "notes": "Green SC/APC optical GPON subscriber port (Rx 1490 nm / Tx 1310 nm)."
+      },
+      {
+        "id": "lan1-4",
+        "label": "LAN1–LAN4 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -33.5,
+          -1,
+          -60
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "4× Gigabit Ethernet subscriber LAN ports."
+      },
+      {
+        "id": "dc",
+        "label": "12V DC Power",
+        "type": "DC",
+        "position": [
+          42.5,
+          -1,
+          -60
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "DC"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "notes": "12V DC barrel adapter input."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pon",
+        "label": "POWER / PON / LOS",
+        "color": "green",
+        "position": [
+          0,
+          15,
+          -44
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "Solid PON = O5 registered; Blinking PON = ranging",
+        "faultMeaning": "Blinking Red LOS = optical fiber break or Rx < -28 dBm"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 8
+    },
+    "faces": {
+      "front": {
+        "widthMM": 173,
+        "heightMM": 30,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "hg-front-lbl",
+            "kind": "label",
+            "x": 86.5,
+            "y": 12,
+            "props": {
+              "labelText": "EchoLife HG8145V5",
+              "subLabel": "AC1200 GPON ONT",
+              "fontSizeMM": 2.8
+            }
+          },
+          {
+            "id": "hg-front-vent",
+            "kind": "vent",
+            "x": 86.5,
+            "y": 24,
+            "w": 96,
+            "h": 5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 12,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 173,
+        "heightMM": 30,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "ant-l",
+            "kind": "antenna",
+            "x": 12,
+            "y": 15,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "lengthMM": 132,
+              "angleDeg": 20,
+              "labelText": "WLAN ANT 1"
+            }
+          },
+          {
+            "id": "btn-pwr",
+            "kind": "button",
+            "x": 29,
+            "y": 16,
+            "w": 7,
+            "h": 7,
+            "props": {
+              "buttonStyle": "push",
+              "labelText": "ON/OFF"
+            }
+          },
+          {
+            "id": "dc",
+            "kind": "port",
+            "portId": "dc",
+            "x": 44,
+            "y": 16,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "usb",
+            "kind": "port",
+            "x": 60,
+            "y": 16,
+            "w": 13,
+            "h": 7,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB"
+            }
+          },
+          {
+            "id": "tel",
+            "kind": "port",
+            "x": 78,
+            "y": 16,
+            "w": 10,
+            "h": 11,
+            "props": {
+              "subtype": "pots-rj11",
+              "labelText": "TEL"
+            }
+          },
+          {
+            "id": "lan1-4",
+            "kind": "port",
+            "portId": "lan1-4",
+            "x": 120,
+            "y": 16,
+            "w": 56,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 13.8,
+              "labelText": "LAN 1–4"
+            }
+          },
+          {
+            "id": "ant-r",
+            "kind": "antenna",
+            "x": 161,
+            "y": 15,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "lengthMM": 132,
+              "angleDeg": 20,
+              "labelText": "WLAN ANT 2"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 173,
+        "heightMM": 120,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "led-pon",
+            "kind": "led",
+            "portId": "led-pon",
+            "x": 86.5,
+            "y": 16,
+            "w": 128,
+            "h": 5,
+            "props": {
+              "portCount": 10,
+              "pitchMM": 12.2,
+              "ledColor": "green",
+              "ledRole": "pon",
+              "labelText": "PWR · PON · LOS · NET · LAN1-4 · WLAN · WPS"
+            }
+          },
+          {
+            "id": "hg-top-lbl",
+            "kind": "label",
+            "x": 86.5,
+            "y": 46,
+            "props": {
+              "labelText": "GPON HOME GATEWAY",
+              "fontSizeMM": 3.2
+            }
+          },
+          {
+            "id": "hg-top-vent",
+            "kind": "vent",
+            "x": 86.5,
+            "y": 84,
+            "w": 120,
+            "h": 36,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 14,
+              "rows": 2
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 173,
+        "heightMM": 120,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "hg-ft-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 19.2,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "hg-ft-2",
+            "kind": "foot",
+            "x": 147,
+            "y": 19.2,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "hg-ft-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 100.8,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "hg-ft-4",
+            "kind": "foot",
+            "x": 147,
+            "y": 100.8,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "kh-1",
+            "kind": "wallBracket",
+            "x": 42,
+            "y": 24,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "kh-2",
+            "kind": "wallBracket",
+            "x": 131,
+            "y": 24,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "hg-bot-stk",
+            "kind": "stickerArea",
+            "x": 106,
+            "y": 58,
+            "w": 56,
+            "h": 28,
+            "props": {
+              "labelText": "HG8145V5"
+            }
+          },
+          {
+            "id": "pon",
+            "kind": "port",
+            "portId": "pon",
+            "x": 44,
+            "y": 82,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "PON SC/APC"
+            }
+          },
+          {
+            "id": "hg-bot-vent",
+            "kind": "vent",
+            "x": 108,
+            "y": 94,
+            "w": 68,
+            "h": 20,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 8,
+              "rows": 2
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 120,
+        "heightMM": 30,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "hg-l-vent",
+            "kind": "vent",
+            "x": 60,
+            "y": 15,
+            "w": 72,
+            "h": 12,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 9,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 120,
+        "heightMM": 30,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "btn-wps",
+            "kind": "button",
+            "x": 30,
+            "y": 15,
+            "w": 7,
+            "h": 6,
+            "props": {
+              "buttonStyle": "push",
+              "labelText": "WPS"
+            }
+          },
+          {
+            "id": "btn-wlan",
+            "kind": "button",
+            "x": 52,
+            "y": 15,
+            "w": 7,
+            "h": 6,
+            "props": {
+              "buttonStyle": "push",
+              "labelText": "WLAN"
+            }
+          },
+          {
+            "id": "btn-rst",
+            "kind": "button",
+            "x": 74,
+            "y": 15,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RESET"
+            }
+          },
+          {
+            "id": "hg-r-vent",
+            "kind": "vent",
+            "x": 98,
+            "y": 15,
+            "w": 28,
+            "h": 12,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 4,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "huawei-hg8310m",
+    "brand": "huawei",
+    "model": "EchoLife HG8310M",
+    "name": "Huawei EchoLife HG8310M SFU ONU",
+    "category": "onu",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 115,
+      "height": 27,
+      "depth": 75
+    },
+    "weightKg": 0.14,
+    "powerInput": "12V DC 0.5A",
+    "powerW": 3.5,
+    "typicalIspRole": "Pure Layer-2 GPON Bridge SFU ONU",
+    "datasheetNote": "1×GPON SC/APC, 1×1G RJ45 bridge port, ultra-compact low-power SFU.",
+    "whatIsIt": "Single-Family Unit (SFU) pure bridge GPON ONU providing a transparent 1 Gbps Ethernet handoff to a customer's own Wi-Fi or MikroTik router.",
+    "useCases": [
+      "FTTH deployments where subscribers use their own TP-Link/MikroTik router for PPPoE",
+      "Corporate fiber handoff in transparent VLAN bridge mode"
+    ],
+    "commonFaults": [
+      "Scratched SC/APC port from repeated UPC cord insertion.",
+      "Bridge VLAN mismatch between OLT service-port and subscriber router."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "pon",
+        "label": "PON · SC/APC GPON",
+        "type": "SC/APC",
+        "position": [
+          7,
+          -0.5,
+          -37.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "2.5G DS / 1.25G US"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "ponType": "GPON",
+        "wavelengthNm": [
+          1310,
+          1490
+        ],
+        "notes": "GPON SC/APC optical interface."
+      },
+      {
+        "id": "lan1",
+        "label": "LAN · 1G RJ45 Bridge",
+        "type": "RJ45",
+        "position": [
+          -7,
+          -0.5,
+          -37.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Single Gigabit Ethernet bridge handoff."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-los",
+        "label": "POWER / PON / LOS / LAN",
+        "color": "green",
+        "position": [
+          0,
+          13.5,
+          -24
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "Solid PON = OLT sync established",
+        "faultMeaning": "Red LOS = no downstream 1490 nm signal"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    },
+    "faces": {
+      "front": {
+        "widthMM": 115,
+        "heightMM": 27,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "huawei-hg8310m-front-lbl",
+            "kind": "label",
+            "x": 57.5,
+            "y": 11.3,
+            "props": {
+              "labelText": "EchoLife HG8310M",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.8
+            }
+          },
+          {
+            "id": "huawei-hg8310m-front-vent",
+            "kind": "vent",
+            "x": 57.5,
+            "y": 21.1,
+            "w": 63.3,
+            "h": 5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 115,
+        "heightMM": 27,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "pon",
+            "kind": "port",
+            "portId": "pon",
+            "x": 50.5,
+            "y": 14,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "PON"
+            }
+          },
+          {
+            "id": "lan1",
+            "kind": "port",
+            "portId": "lan1",
+            "x": 64.5,
+            "y": 14,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "LAN1"
+            }
+          },
+          {
+            "id": "huawei-hg8310m-dc-rear",
+            "kind": "port",
+            "x": 101.2,
+            "y": 14,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "huawei-hg8310m-rst-rear",
+            "kind": "button",
+            "x": 10,
+            "y": 14,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 115,
+        "heightMM": 75,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "led-los",
+            "kind": "led",
+            "portId": "led-los",
+            "x": 57.5,
+            "y": 13.5,
+            "w": 56,
+            "h": 4,
+            "props": {
+              "portCount": 4,
+              "pitchMM": 12,
+              "ledColor": "green",
+              "ledRole": "pon",
+              "labelText": "POWER / PON / LOS / LA"
+            }
+          },
+          {
+            "id": "huawei-hg8310m-top-vent",
+            "kind": "vent",
+            "x": 57.5,
+            "y": 51,
+            "w": 78.2,
+            "h": 22.5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 2
+            }
+          },
+          {
+            "id": "huawei-hg8310m-top-model",
+            "kind": "label",
+            "x": 57.5,
+            "y": 33.8,
+            "props": {
+              "labelText": "EchoLife HG8310M",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 115,
+        "heightMM": 75,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 18.4,
+            "y": 12,
+            "w": 9.200000000000001,
+            "h": 9.200000000000001
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 96.6,
+            "y": 12,
+            "w": 9.200000000000001,
+            "h": 9.200000000000001
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 18.4,
+            "y": 63,
+            "w": 9.200000000000001,
+            "h": 9.200000000000001
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 96.6,
+            "y": 63,
+            "w": 9.200000000000001,
+            "h": 9.200000000000001
+          },
+          {
+            "id": "huawei-hg8310m-bot-stk",
+            "kind": "stickerArea",
+            "x": 57.5,
+            "y": 37.5,
+            "w": 62.1,
+            "h": 31.5,
+            "props": {
+              "labelText": "EchoLife HG8310M"
+            }
+          },
+          {
+            "id": "huawei-hg8310m-kh1",
+            "kind": "wallBracket",
+            "x": 28.8,
+            "y": 16.5,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "huawei-hg8310m-kh2",
+            "kind": "wallBracket",
+            "x": 86.3,
+            "y": 16.5,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 75,
+        "heightMM": 27,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "huawei-hg8310m-l-vent",
+            "kind": "vent",
+            "x": 37.5,
+            "y": 13.5,
+            "w": 46.5,
+            "h": 15.1,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 75,
+        "heightMM": 27,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "huawei-hg8310m-r-vent",
+            "kind": "vent",
+            "x": 37.5,
+            "y": 13.5,
+            "w": 46.5,
+            "h": 15.1,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zte-zxa10-c320",
+    "brand": "zte",
+    "model": "ZXA10 C320",
+    "name": "ZTE ZXA10 C320 OLT",
+    "category": "olt",
+    "formFactor": "2U",
+    "dimensionsMM": {
+      "width": 482.6,
+      "height": 88.9,
+      "depth": 240,
+      "rackUnits": 2
+    },
+    "weightKg": 9.2,
+    "powerInput": "Dual -48V DC",
+    "powerW": 160,
+    "typicalIspRole": "Compact 2U Carrier GPON/EPON/XGS-PON OLT",
+    "datasheetNote": "2U rack chassis with 2 service slots (up to 32 GPON/EPON ports via GTGH/ETGH) and SMXA uplink control cards.",
+    "whatIsIt": "2U modular FTTx OLT supporting GPON, EPON, and 10G PON line cards inside a space-saving 240 mm deep rack enclosure.",
+    "useCases": [
+      "Medium-density ISP POPs needing 16–32 PON ports",
+      "Mixed GPON and EPON service migration in one chassis"
+    ],
+    "commonFaults": [
+      "Loose SMXA control card latch or unseated GTGH card causing offline PON board.",
+      "EPON vs GPON optical transceiver swapped into wrong line card."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mng",
+        "label": "MNG · 100/1000M RJ45",
+        "type": "mgmt",
+        "position": [
+          -59.6,
+          0,
+          120
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Out-of-band management port on SMXA."
+      },
+      {
+        "id": "cli",
+        "label": "CLI · RJ45 Console",
+        "type": "console",
+        "position": [
+          -45.6,
+          0,
+          120
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "RS-232 serial console."
+      }
+    ],
+    "slots": [
+      {
+        "id": "smxa-uplink",
+        "label": "SMXA Uplink (10G SFP+ / GE)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          -31.2,
+          16.1,
+          120
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr"
+      },
+      {
+        "id": "gtgh-pon",
+        "label": "GTGH 16×GPON PON Slots",
+        "acceptedModuleTypes": [
+          "GPON-OLT-SFP",
+          "EPON-OLT-SFP"
+        ],
+        "position": [
+          35.4,
+          -19.5,
+          120
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "gpon-olt-sfp-c-plus"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-run",
+        "label": "RUN / ALM",
+        "color": "green",
+        "position": [
+          -217.3,
+          30.5,
+          120
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Chassis health & board sync"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 482.6,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 44.45,
+            "w": 20,
+            "h": 86.9
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 492.6,
+            "y": 44.45,
+            "w": 20,
+            "h": 86.9
+          },
+          {
+            "id": "led-run",
+            "kind": "led",
+            "portId": "led-run",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "zte-zxa10-c320-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 64,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "mng",
+            "kind": "port",
+            "portId": "mng",
+            "x": 181.7,
+            "y": 44.5,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "MNG"
+            }
+          },
+          {
+            "id": "cli",
+            "kind": "port",
+            "portId": "cli",
+            "x": 195.7,
+            "y": 44.5,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "CLI"
+            }
+          },
+          {
+            "id": "smxa-uplink",
+            "kind": "port",
+            "portId": "smxa-uplink",
+            "x": 210.1,
+            "y": 28.4,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SMXA-UPLINK"
+            }
+          },
+          {
+            "id": "gtgh-pon",
+            "kind": "port",
+            "portId": "gtgh-pon",
+            "x": 276.7,
+            "y": 64,
+            "w": 108.9,
+            "h": 27,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 16,
+              "cols": 8,
+              "rows": 2,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "GTGH-PON"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 482.6,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "zte-zxa10-c320-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 44.5,
+            "w": 72,
+            "h": 34,
+            "props": {
+              "psuType": "dc-48v",
+              "labelText": "PSU 1 -48V"
+            }
+          },
+          {
+            "id": "zte-zxa10-c320-fan-1",
+            "kind": "fan",
+            "x": 202.7,
+            "y": 44.5,
+            "w": 36,
+            "h": 36,
+            "props": {
+              "diameterMM": 36,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "zte-zxa10-c320-fan-2",
+            "kind": "fan",
+            "x": 260.6,
+            "y": 44.5,
+            "w": 36,
+            "h": 36,
+            "props": {
+              "diameterMM": 36,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "zte-zxa10-c320-gnd",
+            "kind": "groundStud",
+            "x": 328.2,
+            "y": 44.5,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "zte-zxa10-c320-psu-2",
+            "kind": "psu-bay",
+            "x": 420.6,
+            "y": 44.5,
+            "w": 72,
+            "h": 34,
+            "props": {
+              "psuType": "dc-48v",
+              "labelText": "PSU 2 -48V"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 482.6,
+        "heightMM": 240,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 470.6,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 228
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 470.6,
+            "y": 228
+          },
+          {
+            "id": "zte-zxa10-c320-top-model",
+            "kind": "label",
+            "x": 241.3,
+            "y": 120,
+            "props": {
+              "labelText": "ZXA10 C320",
+              "subLabel": "OLT",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 482.6,
+        "heightMM": 240,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 456.6,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 216,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 456.6,
+            "y": 216,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "zte-zxa10-c320-bot-stk",
+            "kind": "stickerArea",
+            "x": 241.3,
+            "y": 120,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "ZXA10 C320"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 240,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "zte-zxa10-c320-l-vent",
+            "kind": "vent",
+            "x": 120,
+            "y": 44.5,
+            "w": 148.8,
+            "h": 48,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 15,
+              "rows": 4
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 228,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 80.9
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 228,
+            "y": 80.9
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 240,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "zte-zxa10-c320-r-vent",
+            "kind": "vent",
+            "x": 120,
+            "y": 44.5,
+            "w": 148.8,
+            "h": 48,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 15,
+              "rows": 4
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 228,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 80.9
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 228,
+            "y": 80.9
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zte-zxhn-f670l",
+    "brand": "zte",
+    "model": "ZXHN F670L",
+    "name": "ZTE ZXHN F670L Dual-Band GPON ONT",
+    "category": "onu",
+    "formFactor": "desktop",
+    "dimensionsMM": {
+      "width": 175,
+      "height": 34,
+      "depth": 124
+    },
+    "weightKg": 0.28,
+    "powerInput": "12V DC 1.5A",
+    "powerW": 13,
+    "typicalIspRole": "Dual-Band AC1200 GPON HGU Subscriber ONT",
+    "datasheetNote": "1×GPON SC/APC, 4×1G RJ45, 1×POTS, 1×USB, AC1200 Wi-Fi.",
+    "whatIsIt": "Dual-band wireless GPON HGU ONT commonly issued by Bangladeshi ISPs for 20–100 Mbps residential packages.",
+    "useCases": [
+      "Home FTTH broadband + Wi-Fi CPE",
+      "Bridge or PPPoE routed mode via ZTE OLT OMCI"
+    ],
+    "commonFaults": [
+      "APC/UPC mismatch on underside SC/APC socket.",
+      "Overheating when stacked directly on top of a UPS or stabilizer."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "pon",
+        "label": "PON · SC/APC GPON",
+        "type": "SC/APC",
+        "position": [
+          28,
+          -0.7,
+          -62
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "2.5G DS / 1.25G US"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "ponType": "GPON",
+        "wavelengthNm": [
+          1310,
+          1490
+        ],
+        "notes": "SC/APC GPON fiber input."
+      },
+      {
+        "id": "lan1-4",
+        "label": "LAN1–LAN4 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -7,
+          -0.7,
+          -62
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "4× Gigabit Ethernet ports."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pon",
+        "label": "Power / PON / LOS",
+        "color": "green",
+        "position": [
+          0,
+          17,
+          -42
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "PON solid green = registered",
+        "faultMeaning": "LOS red = fiber break"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    },
+    "faces": {
+      "front": {
+        "widthMM": 175,
+        "heightMM": 34,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "zte-zxhn-f670l-front-lbl",
+            "kind": "label",
+            "x": 87.5,
+            "y": 14.3,
+            "props": {
+              "labelText": "ZXHN F670L",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.8
+            }
+          },
+          {
+            "id": "zte-zxhn-f670l-front-vent",
+            "kind": "vent",
+            "x": 87.5,
+            "y": 26.5,
+            "w": 96.3,
+            "h": 5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 175,
+        "heightMM": 34,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "pon",
+            "kind": "port",
+            "portId": "pon",
+            "x": 59.5,
+            "y": 17.7,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "PON"
+            }
+          },
+          {
+            "id": "lan1-4",
+            "kind": "port",
+            "portId": "lan1-4",
+            "x": 94.5,
+            "y": 17.7,
+            "w": 51.5,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "LAN1-4"
+            }
+          },
+          {
+            "id": "zte-zxhn-f670l-dc-rear",
+            "kind": "port",
+            "x": 154,
+            "y": 17.7,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "zte-zxhn-f670l-rst-rear",
+            "kind": "button",
+            "x": 10,
+            "y": 17.7,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "zte-zxhn-f670l-ant-l",
+            "kind": "antenna",
+            "x": 10,
+            "y": 17,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "lengthMM": 128,
+              "angleDeg": 20
+            }
+          },
+          {
+            "id": "zte-zxhn-f670l-ant-r",
+            "kind": "antenna",
+            "x": 165,
+            "y": 17,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "lengthMM": 128,
+              "angleDeg": 20
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 175,
+        "heightMM": 124,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "led-pon",
+            "kind": "led",
+            "portId": "led-pon",
+            "x": 87.5,
+            "y": 20,
+            "w": 56,
+            "h": 4,
+            "props": {
+              "portCount": 4,
+              "pitchMM": 12,
+              "ledColor": "green",
+              "ledRole": "pon",
+              "labelText": "Power / PON / LOS"
+            }
+          },
+          {
+            "id": "zte-zxhn-f670l-top-vent",
+            "kind": "vent",
+            "x": 87.5,
+            "y": 84.3,
+            "w": 110,
+            "h": 34,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 2
+            }
+          },
+          {
+            "id": "zte-zxhn-f670l-top-model",
+            "kind": "label",
+            "x": 87.5,
+            "y": 55.8,
+            "props": {
+              "labelText": "ZXHN F670L",
+              "subLabel": "ONU",
+              "fontSizeMM": 3.15
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 175,
+        "heightMM": 124,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 19.8,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 149,
+            "y": 19.8,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 104.2,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 149,
+            "y": 104.2,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "zte-zxhn-f670l-bot-stk",
+            "kind": "stickerArea",
+            "x": 87.5,
+            "y": 62,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "ZXHN F670L"
+            }
+          },
+          {
+            "id": "zte-zxhn-f670l-kh1",
+            "kind": "wallBracket",
+            "x": 43.8,
+            "y": 27.3,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "zte-zxhn-f670l-kh2",
+            "kind": "wallBracket",
+            "x": 131.3,
+            "y": 27.3,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 124,
+        "heightMM": 34,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "zte-zxhn-f670l-l-vent",
+            "kind": "vent",
+            "x": 62,
+            "y": 17,
+            "w": 76.9,
+            "h": 19,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 8,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 124,
+        "heightMM": 34,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "zte-zxhn-f670l-r-vent",
+            "kind": "vent",
+            "x": 62,
+            "y": 17,
+            "w": 76.9,
+            "h": 19,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 8,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zte-zxhn-f660",
+    "brand": "zte",
+    "model": "ZXHN F660",
+    "name": "ZTE ZXHN F660 GPON ONT",
+    "category": "onu",
+    "formFactor": "desktop",
+    "dimensionsMM": {
+      "width": 168,
+      "height": 34,
+      "depth": 115
+    },
+    "weightKg": 0.24,
+    "powerInput": "12V DC 1.0A",
+    "powerW": 10,
+    "typicalIspRole": "2.4 GHz N300 GPON HGU Subscriber ONT",
+    "datasheetNote": "1×GPON SC/APC, 4×1G/FE RJ45 (hardware revision dependent), 2×POTS, 2.4 GHz Wi-Fi.",
+    "whatIsIt": "Classic single-band GPON HGU ONT widely deployed across legacy and budget FTTH subscriber installs.",
+    "useCases": [
+      "Entry-level residential FTTH connections",
+      "Bridge handoff to a dedicated dual-band router"
+    ],
+    "commonFaults": [
+      "Earlier hardware revisions have LAN2–4 limited to 100 Mbps Fast Ethernet (only LAN1 is 1G)."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "pon",
+        "label": "PON · SC/APC GPON",
+        "type": "SC/APC",
+        "position": [
+          28,
+          -0.7,
+          -57.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "2.5G DS / 1.25G US"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "ponType": "GPON",
+        "wavelengthNm": [
+          1310,
+          1490
+        ],
+        "notes": "SC/APC GPON optical input."
+      },
+      {
+        "id": "lan1-4",
+        "label": "LAN1–4 · RJ45",
+        "type": "RJ45",
+        "position": [
+          -7,
+          -0.7,
+          -57.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "LAN1 is 1G; LAN2–4 may be 100M depending on hardware revision."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pon",
+        "label": "Power / PON / LOS",
+        "color": "green",
+        "position": [
+          0,
+          17,
+          -37.5
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "PON solid = registered",
+        "faultMeaning": "LOS red = optical signal lost"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    },
+    "faces": {
+      "front": {
+        "widthMM": 168,
+        "heightMM": 34,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "zte-zxhn-f660-front-lbl",
+            "kind": "label",
+            "x": 84,
+            "y": 14.3,
+            "props": {
+              "labelText": "ZXHN F660",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.8
+            }
+          },
+          {
+            "id": "zte-zxhn-f660-front-vent",
+            "kind": "vent",
+            "x": 84,
+            "y": 26.5,
+            "w": 92.4,
+            "h": 5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 168,
+        "heightMM": 34,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "pon",
+            "kind": "port",
+            "portId": "pon",
+            "x": 56,
+            "y": 17.7,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "PON"
+            }
+          },
+          {
+            "id": "lan1-4",
+            "kind": "port",
+            "portId": "lan1-4",
+            "x": 91,
+            "y": 17.7,
+            "w": 51.5,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "LAN1-4"
+            }
+          },
+          {
+            "id": "zte-zxhn-f660-dc-rear",
+            "kind": "port",
+            "x": 147.8,
+            "y": 17.7,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "zte-zxhn-f660-rst-rear",
+            "kind": "button",
+            "x": 10,
+            "y": 17.7,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "zte-zxhn-f660-ant-l",
+            "kind": "antenna",
+            "x": 10,
+            "y": 17,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "lengthMM": 128,
+              "angleDeg": 20
+            }
+          },
+          {
+            "id": "zte-zxhn-f660-ant-r",
+            "kind": "antenna",
+            "x": 158,
+            "y": 17,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "lengthMM": 128,
+              "angleDeg": 20
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 168,
+        "heightMM": 115,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "led-pon",
+            "kind": "led",
+            "portId": "led-pon",
+            "x": 84,
+            "y": 20,
+            "w": 56,
+            "h": 4,
+            "props": {
+              "portCount": 4,
+              "pitchMM": 12,
+              "ledColor": "green",
+              "ledRole": "pon",
+              "labelText": "Power / PON / LOS"
+            }
+          },
+          {
+            "id": "zte-zxhn-f660-top-vent",
+            "kind": "vent",
+            "x": 84,
+            "y": 78.2,
+            "w": 110,
+            "h": 34,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 2
+            }
+          },
+          {
+            "id": "zte-zxhn-f660-top-model",
+            "kind": "label",
+            "x": 84,
+            "y": 51.8,
+            "props": {
+              "labelText": "ZXHN F660",
+              "subLabel": "ONU",
+              "fontSizeMM": 3.0239999999999996
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 168,
+        "heightMM": 115,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 18.4,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 142,
+            "y": 18.4,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 96.6,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 142,
+            "y": 96.6,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "zte-zxhn-f660-bot-stk",
+            "kind": "stickerArea",
+            "x": 84,
+            "y": 57.5,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "ZXHN F660"
+            }
+          },
+          {
+            "id": "zte-zxhn-f660-kh1",
+            "kind": "wallBracket",
+            "x": 42,
+            "y": 25.3,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "zte-zxhn-f660-kh2",
+            "kind": "wallBracket",
+            "x": 126,
+            "y": 25.3,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 115,
+        "heightMM": 34,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "zte-zxhn-f660-l-vent",
+            "kind": "vent",
+            "x": 57.5,
+            "y": 17,
+            "w": 71.3,
+            "h": 19,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 7,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 115,
+        "heightMM": 34,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "zte-zxhn-f660-r-vent",
+            "kind": "vent",
+            "x": 57.5,
+            "y": 17,
+            "w": 71.3,
+            "h": 19,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 7,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+]

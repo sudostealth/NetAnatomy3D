@@ -1,0 +1,140 @@
+{
+  "id": "transceiver-module",
+  "title": "SFP / SFP+ / QSFP+ / GPON OLT Transceiver",
+  "subtitle": "13.7 × 8.5 × 56.5 mm SFP+ (20-pin edge) · 18.35 mm QSFP+ · Spring cage & bail latch",
+  "category": "transceiver",
+  "scaleMm": 94,
+  "cameraDistanceFactor": 1.48,
+  "defaultProps": {
+    "variant": "SFP+",
+    "color": "blue",
+    "explode": 0,
+    "inserted": true
+  },
+  "whatIsIt": "Hot-pluggable MSA optical transceiver converting electrical SerDes signals on a 20-pin (SFP/SFP+) or 38-pin (QSFP+) card edge into laser pulses via internal TOSA/ROSA optical cans monitored by an SFF-8472 DDM chip.",
+  "whereUsedInIsp": "MikroTik CCR2004/CCR2116/CRS326 10G uplinks, Huawei/ZTE/VSOL GPON OLT PON ports, and Cisco/Juniper 40G core trunks.",
+  "howToIdentify": [
+    "Width check: SFP/SFP+ is 13.7 mm wide with 20-pin edge; QSFP+ is 18.35 mm wide with 38-pin edge.",
+    "Bail latch color hint (MSA common): Black = 850 nm MMF, Blue = 1310 nm SMF/BiDi, Yellow = 1550 nm / BiDi pair, Green = PON / CWDM.",
+    "GPON OLT SFP carries a single SC/UPC or SC/APC port and Class B+/C+ laser label."
+  ],
+  "specs": [
+    { "label": "SFP / SFP+ Dimensions", "value": "~13.7 mm (W) × 8.5 mm (H) × 56.5 mm (L)" },
+    { "label": "SFP+ Host Edge", "value": "20-pin sequential-mate gold PCB fingers" },
+    { "label": "QSFP+ Width / Edge", "value": "18.35 mm wide · 38-pin edge (4×10G lanes)" },
+    { "label": "Optical Cans", "value": "TOSA (laser transmitter) + ROSA (photodiode receiver)" },
+    { "label": "Telemetry Standard", "value": "SFF-8472 DDM (Temp, Vcc, Bias mA, Tx/Rx dBm)" },
+    { "label": "LC Duplex Cage Pitch", "value": "6.25 mm center-to-center" }
+  ],
+  "commonFaults": [
+    "Yanking module without flipping the bail latch down, bending the EMI cage retention spring.",
+    "Running 10GBASE-LR inside unventilated shelves > 70°C causing laser bias runaway.",
+    "Plugging a 10G-only SFP+ optic into a 1G SFP cage without dual-rate firmware support."
+  ],
+  "explodeSequence": [
+    { "key": "bail", "label": "1. Color-Coded Bail Latch", "order": 1 },
+    { "key": "cover", "label": "2. Die-Cast Top Cover & Label", "order": 2 },
+    { "key": "optics", "label": "3. TOSA / ROSA Cans & DDM IC", "order": 3 },
+    { "key": "pcb", "label": "4. Main PCB & 20-Pin Gold Edge", "order": 4 },
+    { "key": "cage", "label": "5. Host EMI Cage & Spring Fingers", "order": 5 }
+  ],
+  "snapPoints": [
+    { "id": "snap-sfp-left", "label": "Module Left Side (-6.85 mm)", "position": [-6.85, 0, 0] },
+    { "id": "snap-sfp-right", "label": "Module Right Side (+6.85 mm)", "position": [6.85, 0, 0] },
+    { "id": "snap-sfp-front", "label": "Module Nose (Z +28.25 mm)", "position": [0, 0, 28.25] },
+    { "id": "snap-sfp-rear", "label": "20-Pin Edge Tip (Z -28.25 mm)", "position": [0, 0, -28.25] }
+  ],
+  "walkthroughType": null,
+  "sectionCutDefaults": {
+    "axis": "y",
+    "rangeMm": [-8, 8],
+    "defaultOffsetMm": 1.5
+  },
+  "hotspots": [
+    {
+      "id": "sfp-bail",
+      "partKey": "bail",
+      "label": "Color-Coded Bail Latch & Delatch Cam",
+      "kind": "port",
+      "position": [0, -3.2, 34],
+      "normal": [0, 0, 1],
+      "zoomDistanceMm": 26,
+      "dimensionLabelMm": "Rotates 75° to release cage lock",
+      "whatIsIt": "Pivoting wire/plastic bail whose cam tab pushes the host cage spring finger clear so the module slides out smoothly.",
+      "whereUsedInIsp": "Visual wavelength check and safe hot-swap extraction in live routers.",
+      "specs": {
+        "Black": "850 nm MMF",
+        "Blue": "1310 nm SMF / BiDi",
+        "Yellow": "1550 nm / BiDi Pair",
+        "Green": "PON OLT"
+      },
+      "commonFaults": [
+        "Forcing extraction with bail closed, tearing the host cage latch"
+      ]
+    },
+    {
+      "id": "sfp-ddm",
+      "partKey": "optics",
+      "label": "TOSA / ROSA Cans & DDM Controller",
+      "kind": "slot",
+      "position": [0, 4.2, 6],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 28,
+      "dimensionLabelMm": "13.7 × 8.5 × 56.5 mm MSA",
+      "whatIsIt": "Internal laser transmitter barrel (TOSA), receiver photodiode barrel (ROSA), and SFF-8472 microcontroller reporting live dBm telemetry.",
+      "whereUsedInIsp": "Reading Rx power & optic temperature via RouterOS / OLT CLI.",
+      "specs": {
+        "SFP+": "13.7 × 8.5 × 56.5 mm",
+        "QSFP+": "18.35 × 8.5 × 72 mm",
+        "Supply": "3.3 V DC"
+      },
+      "commonFaults": [
+        "Thermal drift above 70°C inside fanless cabinets",
+        "Vendor EEPROM lock rejecting uncoded optics"
+      ]
+    },
+    {
+      "id": "sfp-edge",
+      "partKey": "pcb",
+      "label": "20-Pin Gold Host Edge Connector",
+      "kind": "port",
+      "position": [0, 0.8, -32],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 24,
+      "dimensionLabelMm": "20-pin SFP+ / 38-pin QSFP+",
+      "whatIsIt": "Sequential-mate gold card-edge fingers carrying 3.3V power, ground, differential Tx/Rx SerDes pairs, and I2C EEPROM lines.",
+      "whereUsedInIsp": "Slides blindly into the motherboard receptacle inside the EMI cage.",
+      "specs": {
+        "SFP+": "20 gold pins",
+        "QSFP+": "38 gold pins"
+      },
+      "commonFaults": [
+        "Dust or oxide film causing EEPROM read timeout"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "sfp-q1",
+      "question": "Why should you always rotate the SFP+ bail latch downward before pulling a transceiver out of its switch cage?",
+      "options": [
+        "The bail cam depresses the cage locking tab; pulling without opening bends the host EMI cage",
+        "It powers off the switch PSU safely",
+        "It resets the router BGP table"
+      ],
+      "correctIndex": 0,
+      "explanation": "SFP cages catch a bottom triangular detent on the module; rotating the bail pushes a release ramp that frees the detent without bending the metal cage."
+    },
+    {
+      "id": "sfp-q2",
+      "question": "What are the nominal MSA body dimensions and edge-pin count of a standard SFP/SFP+ module?",
+      "options": [
+        "13.7 mm wide × 8.5 mm high × 56.5 mm long with a 20-pin PCB edge connector",
+        "18.35 mm wide × 44.45 mm high with an 8P8C plug",
+        "25 mm wide × 100 mm long with a 12-pin connector"
+      ],
+      "correctIndex": 0,
+      "explanation": "SFF-8432 defines SFP+ at ~13.7 × 8.5 × 56.5 mm with a 20-pin host card-edge connector (QSFP+ widens to ~18.35 mm with 38 pins)."
+    }
+  ]
+}

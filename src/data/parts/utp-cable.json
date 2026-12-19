@@ -1,0 +1,135 @@
+{
+  "id": "utp-cable",
+  "title": "UTP / S-FTP Cable Cross-Section",
+  "subtitle": "4 twisted copper pairs · Cat5e vs Cat6 spline vs Cat6a foil shield",
+  "category": "copper",
+  "scaleMm": 90,
+  "cameraDistanceFactor": 1.38,
+  "defaultProps": {
+    "variant": "cat6",
+    "color": "blue",
+    "explode": 0.45
+  },
+  "whatIsIt": "Balanced 100-ohm four-pair twisted copper cable engineered with progressively tighter twist pitches, a central cross-filler spline (Cat6), and metallic foil shielding (Cat6a) to reject crosstalk up to 500 MHz.",
+  "whereUsedInIsp": "Campus horizontal wiring, rooftop PoE access point/radio drops (UV-PE jacket), and rack copper patch links up to 100 m.",
+  "howToIdentify": [
+    "Cat5e (~5.2 mm OD) has no internal separator between the 4 pairs.",
+    "Cat6 (~6.2 mm OD) includes a longitudinal polyethylene cross-spline separating every pair.",
+    "Cat6a F/UTP or S/FTP (~7.6 mm OD) wraps pairs in aluminium/Mylar foil plus a braided drain wire."
+  ],
+  "specs": [
+    { "label": "Cat5e Bandwidth", "value": "100 MHz · 1GBASE-T to 100 m" },
+    { "label": "Cat6 Bandwidth", "value": "250 MHz · 10GBASE-T to 55 m (with spline)" },
+    { "label": "Cat6a Bandwidth", "value": "500 MHz · 10GBASE-T to 100 m (foil shielded)" },
+    { "label": "Characteristic Impedance", "value": "100 Ohm differential" },
+    { "label": "Conductor Gauge", "value": "24 AWG (Cat5e) / 23 AWG solid copper (Cat6/6a)" }
+  ],
+  "commonFaults": [
+    "Counterfeit Copper-Clad Aluminium (CCA) wire causing severe PoE voltage drop and brittle breaks.",
+    "Untwisting pairs further than 13 mm at keystone/plug termination, creating NEXT errors.",
+    "Indoor PVC jacket splitting within a year under outdoor rooftop sunlight."
+  ],
+  "explodeSequence": [
+    { "key": "jacket", "label": "1. Outer PVC / LSZH Jacket", "order": 1 },
+    { "key": "shield", "label": "2. Cat6a Foil & Ripcord", "order": 2 },
+    { "key": "spline", "label": "3. Central Cross-Spline", "order": 3 },
+    { "key": "pairs", "label": "4. 4x Helical Copper Pairs", "order": 4 }
+  ],
+  "snapPoints": [
+    { "id": "snap-jacket-front", "label": "Stripped Jacket Edge", "position": [0, 3.1, -6] },
+    { "id": "snap-tip-front", "label": "Exposed Copper Tips", "position": [1.55, 1.55, 44] },
+    { "id": "snap-outer-top", "label": "Jacket Outer Top", "position": [0, 3.8, -28] },
+    { "id": "snap-outer-bottom", "label": "Jacket Outer Bottom", "position": [0, -3.8, -28] }
+  ],
+  "walkthroughType": "rj45-crimp",
+  "sectionCutDefaults": {
+    "axis": "z",
+    "rangeMm": [-35, 35],
+    "defaultOffsetMm": 10
+  },
+  "hotspots": [
+    {
+      "id": "utp-pairs",
+      "partKey": "pairs",
+      "label": "4 Differential Twisted Pairs",
+      "kind": "port",
+      "position": [2.2, 2.2, 24],
+      "normal": [0.6, 0.6, 0.4],
+      "zoomDistanceMm": 28,
+      "dimensionLabelMm": "23–24 AWG solid copper · 100 Ω",
+      "whatIsIt": "Blue, Orange, Green, and Brown copper pairs twisted at staggered rates so electromagnetic noise couples equally and cancels differentially.",
+      "whereUsedInIsp": "Data + IEEE 802.3af/at/bt DC PoE delivery to APs, switches, and subscriber ONUs.",
+      "specs": {
+        "Impedance": "100 Ω",
+        "Max Channel": "100 m"
+      },
+      "commonFaults": [
+        "CCA aluminium core overheating under PoE+",
+        "Excessive untwist (>13 mm) causing CRC errors"
+      ]
+    },
+    {
+      "id": "utp-spline",
+      "partKey": "spline",
+      "label": "Cross-Filler Spline & Foil Shield",
+      "kind": "slot",
+      "position": [0, 3.2, 10],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 30,
+      "dimensionLabelMm": "Cat6 Spline / Cat6a Foil",
+      "whatIsIt": "Polyethylene cross separator in Cat6 holding pairs in isolated quadrants; Cat6a adds metallic foil against alien crosstalk (ANEXT).",
+      "whereUsedInIsp": "10GBASE-T top-of-rack uplinks and electrically noisy utility shafts.",
+      "specs": {
+        "Cat6": "250 MHz",
+        "Cat6a": "500 MHz"
+      },
+      "commonFaults": [
+        "Floating shielded foil with ungrounded drain wire acting as an antenna"
+      ]
+    },
+    {
+      "id": "utp-jacket",
+      "partKey": "jacket",
+      "label": "PVC / LSZH Jacket & Nylon Ripcord",
+      "kind": "port",
+      "position": [0, 3.8, -26],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 34,
+      "dimensionLabelMm": "5.2–7.6 mm Outer Diameter",
+      "whatIsIt": "Protective sheath (LSZH indoors, UV-PE outdoors) plus a nylon ripcord used to split the jacket cleanly without nicking copper insulation.",
+      "whereUsedInIsp": "Building risers, rooftop wireless backhauls, and POP patch trunks.",
+      "specs": {
+        "Indoor": "LSZH / CMR",
+        "Outdoor": "UV-PE Black"
+      },
+      "commonFaults": [
+        "Knife nicks into conductor insulation during stripping",
+        "Sun-cracked PVC jackets in outdoor runs"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "utp-q1",
+      "question": "Why does Cat6 cable include a central longitudinal cross-spline?",
+      "options": [
+        "To physically separate the 4 pairs and reduce internal crosstalk (NEXT) up to 250 MHz",
+        "To supply 48V DC power without copper conductors",
+        "To convert differential copper signals into single-mode light"
+      ],
+      "correctIndex": 0,
+      "explanation": "Separating each pair into its own quadrant keeps pair-to-pair geometry uniform and suppresses near-end crosstalk at 250 MHz."
+    },
+    {
+      "id": "utp-q2",
+      "question": "How far can Cat6a reliably carry 10GBASE-T compared to Cat6?",
+      "options": [
+        "Cat6a reaches 100 m; standard Cat6 is rated to 55 m for 10GBASE-T",
+        "Both are limited to 15 m",
+        "Cat6a reaches 10 km"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cat6a adds 500 MHz shielding against alien crosstalk, extending full 10GBASE-T reach to the full 100-meter channel."
+    }
+  ]
+}

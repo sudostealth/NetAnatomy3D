@@ -1,0 +1,5667 @@
+[
+  {
+    "id": "vsol-v1600d4",
+    "brand": "vsol",
+    "model": "V1600D4",
+    "name": "VSOL V1600D4 4-Port EPON OLT",
+    "category": "olt",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 44.45,
+      "depth": 200,
+      "rackUnits": 1
+    },
+    "weightKg": 2.6,
+    "powerInput": "AC 100–240V (Dual AC/DC variants available)",
+    "powerW": 35,
+    "typicalIspRole": "4-Port EPON Pizza-Box OLT (up to 256 ONUs @ 1:64)",
+    "datasheetNote": "4×EPON SFP (PX20+), 4×1G RJ45 + 4×1G SFP (or 2×10G SFP+ on D4-DP), Console & Aux.",
+    "whatIsIt": "1U pizza-box 4-port EPON OLT serving up to 256 ONUs, hugely popular among neighborhood and upazila ISPs in Bangladesh.",
+    "useCases": [
+      "Local ISP sub-POP serving 150–250 FTTH subscribers",
+      "Low-power rooftop or roadside POP cabinet with inverter/UPS backup"
+    ],
+    "commonFaults": [
+      "Inserting a GPON Class C+ SFP instead of an EPON PX20+ SFP prevents ONU discovery.",
+      "Single rogue ONU laser holding 1310 nm open drops all 64 clients on that PON port."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt",
+        "label": "AUX · 1G Management",
+        "type": "mgmt",
+        "position": [
+          -155,
+          -0.8,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Dedicated out-of-band web/SSH management port."
+      },
+      {
+        "id": "console",
+        "label": "CON · RJ45 Serial",
+        "type": "console",
+        "position": [
+          -173,
+          -0.8,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "Serial console CLI port."
+      },
+      {
+        "id": "ge-uplink",
+        "label": "GE1–4 · 1G RJ45 Uplink",
+        "type": "RJ45",
+        "position": [
+          33,
+          -0.8,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Copper Gigabit uplink ports."
+      }
+    ],
+    "slots": [
+      {
+        "id": "pon1-4",
+        "label": "PON1–PON4 (4×EPON SFP)",
+        "acceptedModuleTypes": [
+          "EPON-OLT-SFP"
+        ],
+        "position": [
+          -73,
+          -0.8,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "epon-olt-sfp-px20-plus",
+        "notes": "4× IEEE 802.3ah EPON SFP cages accepting PX20+ SC/UPC modules."
+      },
+      {
+        "id": "uplink-sfp",
+        "label": "Uplink SFP1–4 (1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          135,
+          -0.8,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-1g-bidi-1310-1550"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR / SYS",
+        "color": "green",
+        "position": [
+          -201,
+          8.2,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Power & OLT OS boot state",
+        "faultMeaning": "Red ALM = high temperature, fan failure, or PON optical fault"
+      }
+    ],
+    "macSerialNote": "Chassis Base MAC & Serial barcode sticker is on the underside and rear left ear; PON port MACs increment from Base MAC+1.",
+    "parts": [
+      {
+        "id": "part-cover",
+        "label": "Top Steel Lid",
+        "kind": "cover",
+        "role": "EMI shield & airflow duct cover",
+        "position": [
+          0,
+          21,
+          0
+        ],
+        "size": [
+          440,
+          2.2,
+          198
+        ],
+        "explodeOffset": [
+          0,
+          95,
+          0
+        ],
+        "notes": "Removable galvanized top cover directing side-to-side fan airflow."
+      },
+      {
+        "id": "part-psu",
+        "label": "AC/DC Dual Power Board",
+        "kind": "psu",
+        "role": "100–240V AC → +12V/+3.3V regulated rail",
+        "position": [
+          135,
+          -4,
+          -35
+        ],
+        "size": [
+          125,
+          28,
+          95
+        ],
+        "explodeOffset": [
+          90,
+          28,
+          -55
+        ],
+        "notes": "Isolated switching PSU feeding OLT switch fabric and SFP cages."
+      },
+      {
+        "id": "part-fans",
+        "label": "Dual 40 mm Cooling Fans",
+        "kind": "fan",
+        "role": "Forced chassis airflow exhaust",
+        "position": [
+          -185,
+          0,
+          -55
+        ],
+        "size": [
+          42,
+          36,
+          40
+        ],
+        "explodeOffset": [
+          -95,
+          22,
+          -45
+        ],
+        "notes": "PWM-monitored 40×40×20 mm ball-bearing fans; fan stall triggers ALM LED."
+      },
+      {
+        "id": "part-mainboard",
+        "label": "OLT Switch & PON Mainboard",
+        "kind": "mainboard",
+        "role": "EPON MAC ASIC + Management CPU PCB",
+        "position": [
+          -20,
+          -14,
+          5
+        ],
+        "size": [
+          275,
+          4,
+          165
+        ],
+        "explodeOffset": [
+          0,
+          0,
+          0
+        ],
+        "notes": "Houses Broadcom/Realtek EPON MAC, DDR3 RAM, flash, and DC-DC VRM."
+      },
+      {
+        "id": "part-heatsink",
+        "label": "EPON ASIC Heatsink",
+        "kind": "heatsink",
+        "role": "Aluminum finned thermal sink",
+        "position": [
+          -35,
+          -3,
+          10
+        ],
+        "size": [
+          68,
+          16,
+          68
+        ],
+        "explodeOffset": [
+          0,
+          46,
+          0
+        ]
+      },
+      {
+        "id": "part-pon-cages",
+        "label": "4× EPON PX20+ SFP Cages",
+        "kind": "sfp-cage",
+        "role": "TDMA 1490/1310 nm optical transceivers",
+        "position": [
+          -70,
+          0,
+          82
+        ],
+        "size": [
+          86,
+          14,
+          34
+        ],
+        "explodeOffset": [
+          0,
+          18,
+          72
+        ]
+      }
+    ],
+    "tourStops": [
+      {
+        "id": "olt-uplinks",
+        "title": "01. NNI Uplinks (1G SFP & GE)",
+        "description": "4× 1G SFP fiber cages and 4× 1G RJ45 ports link the OLT upstream to your MikroTik CCR PPPoE/BGP core.",
+        "cameraOffsetMm": [
+          180,
+          75,
+          290
+        ],
+        "targetOffsetMm": [
+          110,
+          0,
+          100
+        ],
+        "hotspotId": "uplink-sfp"
+      },
+      {
+        "id": "olt-pon",
+        "title": "02. 4× EPON PON Ports (PX20+)",
+        "description": "Each PON cage accepts an EPON PX20+ SFP (1490 nm Tx / 1310 nm Rx) feeding up to 64 ONUs via passive splitters.",
+        "cameraOffsetMm": [
+          -90,
+          70,
+          270
+        ],
+        "targetOffsetMm": [
+          -70,
+          0,
+          100
+        ],
+        "hotspotId": "pon1-4"
+      },
+      {
+        "id": "olt-control",
+        "title": "03. Control Console & Switching Board",
+        "description": "Out-of-band AUX management, RS-232 console, and central EPON MAC ASIC board.",
+        "cameraOffsetMm": [
+          -185,
+          110,
+          250
+        ],
+        "targetOffsetMm": [
+          -170,
+          0,
+          60
+        ],
+        "hotspotId": "mgmt"
+      },
+      {
+        "id": "olt-power",
+        "title": "04. Dual Power Supply & Thermal Path",
+        "description": "Internal AC/DC PSU stage and side-exhaust fans keep SFP cages below 70 °C in rooftop cabinets.",
+        "cameraOffsetMm": [
+          240,
+          145,
+          -180
+        ],
+        "targetOffsetMm": [
+          80,
+          0,
+          -25
+        ]
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 20,
+            "y": 14,
+            "w": 14,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS ALM"
+            }
+          },
+          {
+            "id": "btn-rst",
+            "kind": "button",
+            "x": 20,
+            "y": 31,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 48,
+            "y": 23,
+            "w": 13,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "labelText": "CONSOLE"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 66,
+            "y": 23,
+            "w": 13,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "AUX"
+            }
+          },
+          {
+            "id": "pon1-4",
+            "kind": "port",
+            "portId": "pon1-4",
+            "x": 148,
+            "y": 23,
+            "w": 60,
+            "h": 11,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 15.2,
+              "withOptic": true,
+              "labelText": "EPON PON1–4"
+            }
+          },
+          {
+            "id": "ge-uplink",
+            "kind": "port",
+            "portId": "ge-uplink",
+            "x": 254,
+            "y": 23,
+            "w": 58,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14.2,
+              "labelText": "GE 1–4"
+            }
+          },
+          {
+            "id": "uplink-sfp",
+            "kind": "port",
+            "portId": "uplink-sfp",
+            "x": 356,
+            "y": 23,
+            "w": 60,
+            "h": 11,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 15.2,
+              "withOptic": true,
+              "labelText": "UPLINK SFP1–4"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vsol-gnd",
+            "kind": "groundStud",
+            "x": 36,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "vsol-ac",
+            "kind": "psu-bay",
+            "x": 98,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "AC 100–240V"
+            }
+          },
+          {
+            "id": "vsol-sw",
+            "kind": "button",
+            "x": 148,
+            "y": 22.2,
+            "w": 12,
+            "h": 16,
+            "props": {
+              "buttonStyle": "rocker",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "vsol-fan1",
+            "kind": "fan",
+            "x": 312,
+            "y": 22.2,
+            "w": 36,
+            "h": 36,
+            "props": {
+              "diameterMM": 34,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "vsol-fan2",
+            "kind": "fan",
+            "x": 366,
+            "y": 22.2,
+            "w": 36,
+            "h": 36,
+            "props": {
+              "diameterMM": 34,
+              "bladeCount": 7
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 200,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vs-t-tl",
+            "kind": "screw",
+            "x": 14,
+            "y": 14
+          },
+          {
+            "id": "vs-t-tr",
+            "kind": "screw",
+            "x": 428,
+            "y": 14
+          },
+          {
+            "id": "vs-t-bl",
+            "kind": "screw",
+            "x": 14,
+            "y": 186
+          },
+          {
+            "id": "vs-t-br",
+            "kind": "screw",
+            "x": 428,
+            "y": 186
+          },
+          {
+            "id": "vs-t-lbl",
+            "kind": "label",
+            "x": 221,
+            "y": 100,
+            "props": {
+              "labelText": "V1600D4 · 4-PORT EPON OLT",
+              "subLabel": "IEEE 802.3ah · UP TO 256 ONUs",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 200,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vs-b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "vs-b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "vs-b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 176,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "vs-b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 176,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "vs-b-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 100,
+            "w": 70,
+            "h": 34,
+            "props": {
+              "labelText": "V1600D4"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 200,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vs-l-vent",
+            "kind": "vent",
+            "x": 100,
+            "y": 22.225,
+            "w": 120,
+            "h": 24,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 12,
+              "rows": 3
+            }
+          },
+          {
+            "id": "vs-l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "vs-l-tr",
+            "kind": "screw",
+            "x": 188,
+            "y": 8
+          },
+          {
+            "id": "vs-l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "vs-l-br",
+            "kind": "screw",
+            "x": 188,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 200,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vs-r-vent",
+            "kind": "vent",
+            "x": 100,
+            "y": 22.225,
+            "w": 120,
+            "h": 24,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 12,
+              "rows": 3
+            }
+          },
+          {
+            "id": "vs-r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "vs-r-tr",
+            "kind": "screw",
+            "x": 188,
+            "y": 8
+          },
+          {
+            "id": "vs-r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "vs-r-br",
+            "kind": "screw",
+            "x": 188,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vsol-v1600g1-b",
+    "brand": "vsol",
+    "model": "V1600G1-B",
+    "name": "VSOL V1600G1-B 8-Port GPON OLT",
+    "category": "olt",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 44.45,
+      "depth": 320,
+      "rackUnits": 1
+    },
+    "weightKg": 4.2,
+    "powerInput": "Dual AC + DC Redundant",
+    "powerW": 65,
+    "typicalIspRole": "8-Port GPON Pizza-Box OLT with 10G Uplinks",
+    "datasheetNote": "8×GPON SFP (Class B+/C+), 4×1G RJ45 + 2×10G SFP+ + 2×1G SFP uplinks.",
+    "whatIsIt": "1U 8-port GPON OLT serving up to 1,024 ONUs (1:128) with 10G SFP+ NNI uplinks to MikroTik CCR routers.",
+    "useCases": [
+      "Primary GPON OLT in expanding urban/suburban ISP POPs",
+      "Multi-vendor OMCI deployment with VSOL, Huawei, and ZTE ONUs"
+    ],
+    "commonFaults": [
+      "OMCI profile mismatch when provisioning non-VSOL third-party ONUs in router mode."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt",
+        "label": "MGMT · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          -67,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "OOB management port."
+      },
+      {
+        "id": "con",
+        "label": "CON · RJ45 Console",
+        "type": "console",
+        "position": [
+          -53,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "Serial CLI port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "pon1-8",
+        "label": "PON1–PON8 (8×GPON SFP)",
+        "acceptedModuleTypes": [
+          "GPON-OLT-SFP"
+        ],
+        "position": [
+          13.2,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "gpon-olt-sfp-c-plus"
+      },
+      {
+        "id": "uplink-10g",
+        "label": "XG1–XG2 (2×10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          87.2,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR / RUN / ALM",
+        "color": "green",
+        "position": [
+          -197,
+          8.2,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "System & alarm indicators"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "vsol-v1600g1-b-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 154,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "con",
+            "kind": "port",
+            "portId": "con",
+            "x": 168,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "pon1-8",
+            "kind": "port",
+            "portId": "pon1-8",
+            "x": 234.2,
+            "y": 22.2,
+            "w": 108.9,
+            "h": 13,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 8,
+              "cols": 8,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "PON1-8"
+            }
+          },
+          {
+            "id": "uplink-10g",
+            "kind": "port",
+            "portId": "uplink-10g",
+            "x": 308.2,
+            "y": 22.2,
+            "w": 27.2,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 2,
+              "cols": 2,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "UPLINK-10G"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vsol-v1600g1-b-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "vsol-v1600g1-b-fan-1",
+            "kind": "fan",
+            "x": 185.6,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "vsol-v1600g1-b-fan-2",
+            "kind": "fan",
+            "x": 238.7,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "vsol-v1600g1-b-gnd",
+            "kind": "groundStud",
+            "x": 300.6,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "vsol-v1600g1-b-psu-2",
+            "kind": "psu-bay",
+            "x": 380,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 2 AC"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 320,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 430,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 308
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 430,
+            "y": 308
+          },
+          {
+            "id": "vsol-v1600g1-b-top-model",
+            "kind": "label",
+            "x": 221,
+            "y": 160,
+            "props": {
+              "labelText": "V1600G1-B",
+              "subLabel": "OLT",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 320,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 296,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 296,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "vsol-v1600g1-b-bot-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 160,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "V1600G1-B"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 320,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vsol-v1600g1-b-l-vent",
+            "kind": "vent",
+            "x": 160,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 308,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 308,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 320,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vsol-v1600g1-b-r-vent",
+            "kind": "vent",
+            "x": 160,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 308,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 308,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vsol-v2801q",
+    "brand": "vsol",
+    "model": "V2801Q",
+    "name": "VSOL V2801Q XPON Bridge ONU",
+    "category": "onu",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 82,
+      "height": 25,
+      "depth": 82
+    },
+    "weightKg": 0.1,
+    "powerInput": "12V DC 0.5A",
+    "powerW": 3,
+    "typicalIspRole": "Dual-Mode EPON/GPON (XPON) 1G Bridge ONU",
+    "datasheetNote": "1×XPON SC/APC (or SC/UPC variant), 1×1G RJ45, auto-detects EPON & GPON OLTs.",
+    "whatIsIt": "Ultra-compact XPON ONU that automatically negotiates either EPON or GPON depending on the upstream OLT.",
+    "useCases": [
+      "Universal subscriber stock for Bangladeshi ISPs running both EPON and GPON OLTs"
+    ],
+    "commonFaults": [
+      "Verify whether unit has green SC/APC or blue SC/UPC optical socket before patching drop cable."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "pon",
+        "label": "PON · SC/APC XPON",
+        "type": "SC/APC",
+        "position": [
+          7,
+          -0.5,
+          -41
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1.25G",
+          "2.5G"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "ponType": "XPON",
+        "wavelengthNm": [
+          1310,
+          1490
+        ],
+        "notes": "Auto-switching GPON/EPON optical port."
+      },
+      {
+        "id": "lan1",
+        "label": "GE · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -7,
+          -0.5,
+          -41
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "1000BASE-T bridge handoff."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pon",
+        "label": "PWR / PON / LOS",
+        "color": "green",
+        "position": [
+          0,
+          12.5,
+          -26.2
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "PON green = sync; LOS red = no light"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    },
+    "faces": {
+      "front": {
+        "widthMM": 82,
+        "heightMM": 25,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "vsol-v2801q-front-lbl",
+            "kind": "label",
+            "x": 41,
+            "y": 10.5,
+            "props": {
+              "labelText": "V2801Q",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.8
+            }
+          },
+          {
+            "id": "vsol-v2801q-front-vent",
+            "kind": "vent",
+            "x": 41,
+            "y": 19.5,
+            "w": 45.1,
+            "h": 5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 82,
+        "heightMM": 25,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "pon",
+            "kind": "port",
+            "portId": "pon",
+            "x": 34,
+            "y": 13,
+            "w": 12.9,
+            "h": 12.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "PON"
+            }
+          },
+          {
+            "id": "lan1",
+            "kind": "port",
+            "portId": "lan1",
+            "x": 48,
+            "y": 13,
+            "w": 12.9,
+            "h": 12.5,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "LAN1"
+            }
+          },
+          {
+            "id": "vsol-v2801q-dc-rear",
+            "kind": "port",
+            "x": 72,
+            "y": 13,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "vsol-v2801q-rst-rear",
+            "kind": "button",
+            "x": 10,
+            "y": 13,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 82,
+        "heightMM": 82,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "led-pon",
+            "kind": "led",
+            "portId": "led-pon",
+            "x": 41,
+            "y": 14.8,
+            "w": 53.3,
+            "h": 4,
+            "props": {
+              "portCount": 4,
+              "pitchMM": 9.84,
+              "ledColor": "green",
+              "ledRole": "pon",
+              "labelText": "PWR / PON / LOS"
+            }
+          },
+          {
+            "id": "vsol-v2801q-top-vent",
+            "kind": "vent",
+            "x": 41,
+            "y": 55.8,
+            "w": 55.8,
+            "h": 24.6,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 2
+            }
+          },
+          {
+            "id": "vsol-v2801q-top-model",
+            "kind": "label",
+            "x": 41,
+            "y": 36.9,
+            "props": {
+              "labelText": "V2801Q",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 82,
+        "heightMM": 82,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 13.1,
+            "y": 13.1,
+            "w": 6.5600000000000005,
+            "h": 6.5600000000000005
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 68.9,
+            "y": 13.1,
+            "w": 6.5600000000000005,
+            "h": 6.5600000000000005
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 13.1,
+            "y": 68.9,
+            "w": 6.5600000000000005,
+            "h": 6.5600000000000005
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 68.9,
+            "y": 68.9,
+            "w": 6.5600000000000005,
+            "h": 6.5600000000000005
+          },
+          {
+            "id": "vsol-v2801q-bot-stk",
+            "kind": "stickerArea",
+            "x": 41,
+            "y": 41,
+            "w": 44.3,
+            "h": 32,
+            "props": {
+              "labelText": "V2801Q"
+            }
+          },
+          {
+            "id": "vsol-v2801q-kh1",
+            "kind": "wallBracket",
+            "x": 20.5,
+            "y": 18,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "vsol-v2801q-kh2",
+            "kind": "wallBracket",
+            "x": 61.5,
+            "y": 18,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 82,
+        "heightMM": 25,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "vsol-v2801q-l-vent",
+            "kind": "vent",
+            "x": 41,
+            "y": 12.5,
+            "w": 50.8,
+            "h": 14,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 82,
+        "heightMM": 25,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "vsol-v2801q-r-vent",
+            "kind": "vent",
+            "x": 41,
+            "y": 12.5,
+            "w": 50.8,
+            "h": 14,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bdcom-p3310c",
+    "brand": "bdcom",
+    "model": "P3310C",
+    "name": "BDCOM P3310C 4-Port EPON OLT",
+    "category": "olt",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 44.45,
+      "depth": 315,
+      "rackUnits": 1
+    },
+    "weightKg": 4.2,
+    "powerInput": "AC 100–240V or -48V DC",
+    "powerW": 45,
+    "typicalIspRole": "Classic 4-Port EPON OLT (up to 256 ONUs)",
+    "datasheetNote": "4×EPON SFP (PX20+), 2×Combo GE SFP/RJ45 + 2×1G SFP + 2×1G RJ45 uplinks.",
+    "whatIsIt": "One of the most widely deployed 1U 4-port EPON OLTs in Bangladeshi ISP history, managed via Cisco-like BDCOM CLI.",
+    "useCases": [
+      "Neighborhood EPON FTTH distribution POP",
+      "Reliable L2 VLAN-per-PON aggregation"
+    ],
+    "commonFaults": [
+      "Default 1:64 split saturation without DBA bandwidth profiles.",
+      "Optical transceiver incompatibility when using GPON SFP instead of EPON PX20+."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "con",
+        "label": "CONSOLE · RJ45",
+        "type": "console",
+        "position": [
+          -30,
+          0,
+          157.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "Serial console port."
+      },
+      {
+        "id": "ge-uplink",
+        "label": "G0/1–G0/4 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -16,
+          0,
+          157.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "1G copper uplink ports."
+      }
+    ],
+    "slots": [
+      {
+        "id": "epon-1-4",
+        "label": "EPON0/1–0/4 (4×EPON SFP)",
+        "acceptedModuleTypes": [
+          "EPON-OLT-SFP"
+        ],
+        "position": [
+          20.6,
+          0,
+          157.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "epon-olt-sfp-px20-plus"
+      },
+      {
+        "id": "sfp-uplink",
+        "label": "G0/5–G0/6 (1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          57.6,
+          0,
+          157.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-1g-lx"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-sys",
+        "label": "PWR / SYS",
+        "color": "green",
+        "position": [
+          -197,
+          8.2,
+          157.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Power & BDCOM IOS boot LED"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-sys",
+            "kind": "led",
+            "portId": "led-sys",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "bdcom-p3310c-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "con",
+            "kind": "port",
+            "portId": "con",
+            "x": 191,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "ge-uplink",
+            "kind": "port",
+            "portId": "ge-uplink",
+            "x": 205,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "GE-UPLINK"
+            }
+          },
+          {
+            "id": "epon-1-4",
+            "kind": "port",
+            "portId": "epon-1-4",
+            "x": 241.6,
+            "y": 22.2,
+            "w": 54.5,
+            "h": 13,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "EPON-1-4"
+            }
+          },
+          {
+            "id": "sfp-uplink",
+            "kind": "port",
+            "portId": "sfp-uplink",
+            "x": 278.6,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFP-UPLINK"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "bdcom-p3310c-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "bdcom-p3310c-fan-1",
+            "kind": "fan",
+            "x": 185.6,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "bdcom-p3310c-fan-2",
+            "kind": "fan",
+            "x": 238.7,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "bdcom-p3310c-gnd",
+            "kind": "groundStud",
+            "x": 300.6,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "bdcom-p3310c-rear-vent",
+            "kind": "vent",
+            "x": 378,
+            "y": 22.2,
+            "w": 76,
+            "h": 27.6,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 8,
+              "rows": 3
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 315,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 430,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 303
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 430,
+            "y": 303
+          },
+          {
+            "id": "bdcom-p3310c-top-model",
+            "kind": "label",
+            "x": 221,
+            "y": 157.5,
+            "props": {
+              "labelText": "P3310C",
+              "subLabel": "OLT",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 315,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 291,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 291,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "bdcom-p3310c-bot-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 157.5,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "P3310C"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 315,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "bdcom-p3310c-l-vent",
+            "kind": "vent",
+            "x": 157.5,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 303,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 303,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 315,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "bdcom-p3310c-r-vent",
+            "kind": "vent",
+            "x": 157.5,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 303,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 303,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bdcom-gp3600-08",
+    "brand": "bdcom",
+    "model": "GP3600-08",
+    "name": "BDCOM GP3600-08 8-Port GPON OLT",
+    "category": "olt",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 44.45,
+      "depth": 320,
+      "rackUnits": 1
+    },
+    "weightKg": 4.4,
+    "powerInput": "Dual AC + DC",
+    "powerW": 70,
+    "typicalIspRole": "8-Port GPON Pizza-Box OLT with 10G SFP+ Uplinks",
+    "datasheetNote": "8×GPON SFP (Class B+/C+), 4×1G RJ45 + 4×10G SFP+ uplinks.",
+    "whatIsIt": "1U 8-port GPON OLT with four 10G SFP+ uplink ports and dual power redundancy.",
+    "useCases": [
+      "High-speed GPON migration replacing legacy 1G EPON OLTs"
+    ],
+    "commonFaults": [
+      "Unsaved 'write all' config lost on sudden power outage."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt",
+        "label": "MGMT · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          -74.8,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "OOB management port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "gpon-1-8",
+        "label": "GPON0/1–0/8 (8×GPON SFP)",
+        "acceptedModuleTypes": [
+          "GPON-OLT-SFP"
+        ],
+        "position": [
+          -8.6,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "gpon-olt-sfp-c-plus"
+      },
+      {
+        "id": "tg-1-4",
+        "label": "TG0/1–0/4 (4×10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          80.2,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-sys",
+        "label": "PWR / SYS",
+        "color": "green",
+        "position": [
+          -197,
+          8.2,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "System & PSU LED"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-sys",
+            "kind": "led",
+            "portId": "led-sys",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "bdcom-gp3600-08-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 146.2,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "gpon-1-8",
+            "kind": "port",
+            "portId": "gpon-1-8",
+            "x": 212.4,
+            "y": 22.2,
+            "w": 108.9,
+            "h": 13,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 8,
+              "cols": 8,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "GPON-1-8"
+            }
+          },
+          {
+            "id": "tg-1-4",
+            "kind": "port",
+            "portId": "tg-1-4",
+            "x": 301.2,
+            "y": 22.2,
+            "w": 54.5,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "TG-1-4"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "bdcom-gp3600-08-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "bdcom-gp3600-08-fan-1",
+            "kind": "fan",
+            "x": 185.6,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "bdcom-gp3600-08-fan-2",
+            "kind": "fan",
+            "x": 238.7,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "bdcom-gp3600-08-gnd",
+            "kind": "groundStud",
+            "x": 300.6,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "bdcom-gp3600-08-psu-2",
+            "kind": "psu-bay",
+            "x": 380,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 2 AC"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 320,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 430,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 308
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 430,
+            "y": 308
+          },
+          {
+            "id": "bdcom-gp3600-08-top-model",
+            "kind": "label",
+            "x": 221,
+            "y": 160,
+            "props": {
+              "labelText": "GP3600-08",
+              "subLabel": "OLT",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 320,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 296,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 296,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "bdcom-gp3600-08-bot-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 160,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "GP3600-08"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 320,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "bdcom-gp3600-08-l-vent",
+            "kind": "vent",
+            "x": 160,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 308,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 308,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 320,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "bdcom-gp3600-08-r-vent",
+            "kind": "vent",
+            "x": 160,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 308,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 308,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bdcom-gp1702-1g",
+    "brand": "bdcom",
+    "model": "GP1702-1G",
+    "name": "BDCOM GP1702-1G XPON ONU",
+    "category": "onu",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 100,
+      "height": 26,
+      "depth": 75
+    },
+    "weightKg": 0.12,
+    "powerInput": "12V DC 0.5A",
+    "powerW": 3.5,
+    "typicalIspRole": "1-Port XPON Bridge ONU",
+    "datasheetNote": "1×XPON SC/UPC or SC/APC port, 1×1G RJ45.",
+    "whatIsIt": "Single-port Gigabit XPON bridge ONU supporting both EPON and GPON OLTs.",
+    "useCases": [
+      "Low-cost transparent fiber handoff to subscriber Wi-Fi router"
+    ],
+    "commonFaults": [
+      "Check SC connector color (blue UPC vs green APC) on specific batch revision."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "pon",
+        "label": "PON · SC/APC XPON",
+        "type": "SC/APC",
+        "position": [
+          7,
+          -0.5,
+          -37.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1.25G",
+          "2.5G"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "ponType": "XPON",
+        "wavelengthNm": [
+          1310,
+          1490
+        ],
+        "notes": "XPON optical port."
+      },
+      {
+        "id": "lan1",
+        "label": "GE · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -7,
+          -0.5,
+          -37.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Gigabit Ethernet port."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pon",
+        "label": "PWR / PON / LOS",
+        "color": "green",
+        "position": [
+          0,
+          13,
+          -24
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "Link & optical status"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    },
+    "faces": {
+      "front": {
+        "widthMM": 100,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "bdcom-gp1702-1g-front-lbl",
+            "kind": "label",
+            "x": 50,
+            "y": 10.9,
+            "props": {
+              "labelText": "GP1702-1G",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.8
+            }
+          },
+          {
+            "id": "bdcom-gp1702-1g-front-vent",
+            "kind": "vent",
+            "x": 50,
+            "y": 20.3,
+            "w": 55,
+            "h": 5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 100,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "pon",
+            "kind": "port",
+            "portId": "pon",
+            "x": 43,
+            "y": 13.5,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "PON"
+            }
+          },
+          {
+            "id": "lan1",
+            "kind": "port",
+            "portId": "lan1",
+            "x": 57,
+            "y": 13.5,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "LAN1"
+            }
+          },
+          {
+            "id": "bdcom-gp1702-1g-dc-rear",
+            "kind": "port",
+            "x": 88,
+            "y": 13.5,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "bdcom-gp1702-1g-rst-rear",
+            "kind": "button",
+            "x": 10,
+            "y": 13.5,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 100,
+        "heightMM": 75,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "led-pon",
+            "kind": "led",
+            "portId": "led-pon",
+            "x": 50,
+            "y": 13.5,
+            "w": 56,
+            "h": 4,
+            "props": {
+              "portCount": 4,
+              "pitchMM": 12,
+              "ledColor": "green",
+              "ledRole": "pon",
+              "labelText": "PWR / PON / LOS"
+            }
+          },
+          {
+            "id": "bdcom-gp1702-1g-top-vent",
+            "kind": "vent",
+            "x": 50,
+            "y": 51,
+            "w": 68,
+            "h": 22.5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 2
+            }
+          },
+          {
+            "id": "bdcom-gp1702-1g-top-model",
+            "kind": "label",
+            "x": 50,
+            "y": 33.8,
+            "props": {
+              "labelText": "GP1702-1G",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 100,
+        "heightMM": 75,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 16,
+            "y": 12,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 84,
+            "y": 12,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 16,
+            "y": 63,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 84,
+            "y": 63,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "bdcom-gp1702-1g-bot-stk",
+            "kind": "stickerArea",
+            "x": 50,
+            "y": 37.5,
+            "w": 54,
+            "h": 31.5,
+            "props": {
+              "labelText": "GP1702-1G"
+            }
+          },
+          {
+            "id": "bdcom-gp1702-1g-kh1",
+            "kind": "wallBracket",
+            "x": 25,
+            "y": 16.5,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "bdcom-gp1702-1g-kh2",
+            "kind": "wallBracket",
+            "x": 75,
+            "y": 16.5,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 75,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "bdcom-gp1702-1g-l-vent",
+            "kind": "vent",
+            "x": 37.5,
+            "y": 13,
+            "w": 46.5,
+            "h": 14.6,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 75,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "bdcom-gp1702-1g-r-vent",
+            "kind": "vent",
+            "x": 37.5,
+            "y": 13,
+            "w": 46.5,
+            "h": 14.6,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cdata-fd1104s",
+    "brand": "c-data",
+    "model": "FD1104S",
+    "name": "C-Data FD1104S 4-Port EPON OLT",
+    "category": "olt",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 44.45,
+      "depth": 220,
+      "rackUnits": 1
+    },
+    "weightKg": 2.8,
+    "powerInput": "AC 100–240V / DC Dual",
+    "powerW": 35,
+    "typicalIspRole": "4-Port EPON Pizza-Box OLT",
+    "datasheetNote": "4×EPON SFP, 4×1G RJ45 + 4×1G SFP uplinks.",
+    "whatIsIt": "Compact 1U 4-port EPON OLT with Web/CLI management for small-to-medium FTTH POPs.",
+    "useCases": [
+      "Upazila / neighborhood EPON distribution POP"
+    ],
+    "commonFaults": [
+      "Loopback on subscriber ONU port causing MAC flapping across PON tree if storm-control is off."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt",
+        "label": "MGMT · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          -45.2,
+          0,
+          110
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "OOB management interface."
+      }
+    ],
+    "slots": [
+      {
+        "id": "pon-1-4",
+        "label": "PON1–4 (4×EPON SFP)",
+        "acceptedModuleTypes": [
+          "EPON-OLT-SFP"
+        ],
+        "position": [
+          -8.6,
+          0,
+          110
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "epon-olt-sfp-px20-plus"
+      },
+      {
+        "id": "sfp-1-4",
+        "label": "GE SFP1–4 (1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          50.6,
+          0,
+          110
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-1g-lx"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR / SYS",
+        "color": "green",
+        "position": [
+          -197,
+          8.2,
+          110
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Power & system indicator"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "cdata-fd1104s-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 175.8,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "pon-1-4",
+            "kind": "port",
+            "portId": "pon-1-4",
+            "x": 212.4,
+            "y": 22.2,
+            "w": 54.5,
+            "h": 13,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "PON-1-4"
+            }
+          },
+          {
+            "id": "sfp-1-4",
+            "kind": "port",
+            "portId": "sfp-1-4",
+            "x": 271.6,
+            "y": 22.2,
+            "w": 54.5,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFP-1-4"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cdata-fd1104s-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "cdata-fd1104s-fan-1",
+            "kind": "fan",
+            "x": 185.6,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cdata-fd1104s-fan-2",
+            "kind": "fan",
+            "x": 238.7,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cdata-fd1104s-gnd",
+            "kind": "groundStud",
+            "x": 300.6,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "cdata-fd1104s-psu-2",
+            "kind": "psu-bay",
+            "x": 380,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 2 AC"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 220,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 430,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 208
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 430,
+            "y": 208
+          },
+          {
+            "id": "cdata-fd1104s-top-model",
+            "kind": "label",
+            "x": 221,
+            "y": 110,
+            "props": {
+              "labelText": "FD1104S",
+              "subLabel": "OLT",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 220,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 196,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 196,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "cdata-fd1104s-bot-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 110,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "FD1104S"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 220,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cdata-fd1104s-l-vent",
+            "kind": "vent",
+            "x": 110,
+            "y": 22.2,
+            "w": 136.4,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 14,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 208,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 208,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 220,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cdata-fd1104s-r-vent",
+            "kind": "vent",
+            "x": 110,
+            "y": 22.2,
+            "w": 136.4,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 14,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 208,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 208,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cdata-fd1608s-b0",
+    "brand": "c-data",
+    "model": "FD1608S-B0",
+    "name": "C-Data FD1608S-B0 8-Port GPON OLT",
+    "category": "olt",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 44.45,
+      "depth": 320,
+      "rackUnits": 1
+    },
+    "weightKg": 4.1,
+    "powerInput": "Dual AC + DC",
+    "powerW": 55,
+    "typicalIspRole": "8-Port GPON Pizza-Box OLT with 10G Uplinks",
+    "datasheetNote": "8×GPON SFP, 4×1G RJ45 + 2×10G SFP+ + 2×1G SFP uplinks.",
+    "whatIsIt": "8-port 1U GPON OLT offering 10G SFP+ uplinks and standard OMCI interoperability.",
+    "useCases": [
+      "Mid-size ISP GPON access node supporting up to 1,024 ONUs"
+    ],
+    "commonFaults": [
+      "Using Class B+ SFP in a 1:64 split tree exceeding 28 dB optical loss."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt",
+        "label": "MGMT · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          -60,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Management port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "pon-1-8",
+        "label": "PON1–8 (8×GPON SFP)",
+        "acceptedModuleTypes": [
+          "GPON-OLT-SFP"
+        ],
+        "position": [
+          6.2,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "gpon-olt-sfp-c-plus"
+      },
+      {
+        "id": "xge-1-2",
+        "label": "XGE1–2 (2×10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          80.2,
+          0,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-sys",
+        "label": "PWR / SYS",
+        "color": "green",
+        "position": [
+          -197,
+          8.2,
+          160
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Chassis power & status"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-sys",
+            "kind": "led",
+            "portId": "led-sys",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "cdata-fd1608s-b0-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 161,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "pon-1-8",
+            "kind": "port",
+            "portId": "pon-1-8",
+            "x": 227.2,
+            "y": 22.2,
+            "w": 108.9,
+            "h": 13,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 8,
+              "cols": 8,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "PON-1-8"
+            }
+          },
+          {
+            "id": "xge-1-2",
+            "kind": "port",
+            "portId": "xge-1-2",
+            "x": 301.2,
+            "y": 22.2,
+            "w": 27.2,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 2,
+              "cols": 2,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "XGE-1-2"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cdata-fd1608s-b0-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "cdata-fd1608s-b0-fan-1",
+            "kind": "fan",
+            "x": 185.6,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cdata-fd1608s-b0-fan-2",
+            "kind": "fan",
+            "x": 238.7,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cdata-fd1608s-b0-gnd",
+            "kind": "groundStud",
+            "x": 300.6,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "cdata-fd1608s-b0-psu-2",
+            "kind": "psu-bay",
+            "x": 380,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 2 AC"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 320,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 430,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 308
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 430,
+            "y": 308
+          },
+          {
+            "id": "cdata-fd1608s-b0-top-model",
+            "kind": "label",
+            "x": 221,
+            "y": 160,
+            "props": {
+              "labelText": "FD1608S-B0",
+              "subLabel": "OLT",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 320,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 296,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 296,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "cdata-fd1608s-b0-bot-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 160,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "FD1608S-B0"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 320,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cdata-fd1608s-b0-l-vent",
+            "kind": "vent",
+            "x": 160,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 308,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 308,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 320,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cdata-fd1608s-b0-r-vent",
+            "kind": "vent",
+            "x": 160,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 308,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 308,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cdata-fd511g-x",
+    "brand": "c-data",
+    "model": "FD511G-X",
+    "name": "C-Data FD511G-X XPON ONU",
+    "category": "onu",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 95,
+      "height": 26,
+      "depth": 78
+    },
+    "weightKg": 0.11,
+    "powerInput": "12V DC 0.5A",
+    "powerW": 3.5,
+    "typicalIspRole": "1G XPON Bridge Subscriber ONU",
+    "datasheetNote": "1×XPON SC/APC, 1×1G RJ45.",
+    "whatIsIt": "Compact dual-mode XPON ONU auto-adapting to GPON or EPON OLTs.",
+    "useCases": [
+      "Bridge FTTH subscriber termination"
+    ],
+    "commonFaults": [
+      "Incorrect bridge VLAN tag in mixed OLT deployments."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "pon",
+        "label": "PON · SC/APC XPON",
+        "type": "SC/APC",
+        "position": [
+          7,
+          -0.5,
+          -39
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1.25G",
+          "2.5G"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "ponType": "XPON",
+        "wavelengthNm": [
+          1310,
+          1490
+        ],
+        "notes": "XPON SC/APC input."
+      },
+      {
+        "id": "lan1",
+        "label": "GE · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -7,
+          -0.5,
+          -39
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "1G RJ45 LAN."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pon",
+        "label": "PWR / PON / LOS",
+        "color": "green",
+        "position": [
+          0,
+          13,
+          -25
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "Optical registration status"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    },
+    "faces": {
+      "front": {
+        "widthMM": 95,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "cdata-fd511g-x-front-lbl",
+            "kind": "label",
+            "x": 47.5,
+            "y": 10.9,
+            "props": {
+              "labelText": "FD511G-X",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.8
+            }
+          },
+          {
+            "id": "cdata-fd511g-x-front-vent",
+            "kind": "vent",
+            "x": 47.5,
+            "y": 20.3,
+            "w": 52.3,
+            "h": 5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 95,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "pon",
+            "kind": "port",
+            "portId": "pon",
+            "x": 40.5,
+            "y": 13.5,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "PON"
+            }
+          },
+          {
+            "id": "lan1",
+            "kind": "port",
+            "portId": "lan1",
+            "x": 54.5,
+            "y": 13.5,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "LAN1"
+            }
+          },
+          {
+            "id": "cdata-fd511g-x-dc-rear",
+            "kind": "port",
+            "x": 83.6,
+            "y": 13.5,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "cdata-fd511g-x-rst-rear",
+            "kind": "button",
+            "x": 10,
+            "y": 13.5,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 95,
+        "heightMM": 78,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "led-pon",
+            "kind": "led",
+            "portId": "led-pon",
+            "x": 47.5,
+            "y": 14,
+            "w": 56,
+            "h": 4,
+            "props": {
+              "portCount": 4,
+              "pitchMM": 11.4,
+              "ledColor": "green",
+              "ledRole": "pon",
+              "labelText": "PWR / PON / LOS"
+            }
+          },
+          {
+            "id": "cdata-fd511g-x-top-vent",
+            "kind": "vent",
+            "x": 47.5,
+            "y": 53,
+            "w": 64.6,
+            "h": 23.4,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 2
+            }
+          },
+          {
+            "id": "cdata-fd511g-x-top-model",
+            "kind": "label",
+            "x": 47.5,
+            "y": 35.1,
+            "props": {
+              "labelText": "FD511G-X",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 95,
+        "heightMM": 78,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 15.2,
+            "y": 12.5,
+            "w": 7.6000000000000005,
+            "h": 7.6000000000000005
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 79.8,
+            "y": 12.5,
+            "w": 7.6000000000000005,
+            "h": 7.6000000000000005
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 15.2,
+            "y": 65.5,
+            "w": 7.6000000000000005,
+            "h": 7.6000000000000005
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 79.8,
+            "y": 65.5,
+            "w": 7.6000000000000005,
+            "h": 7.6000000000000005
+          },
+          {
+            "id": "cdata-fd511g-x-bot-stk",
+            "kind": "stickerArea",
+            "x": 47.5,
+            "y": 39,
+            "w": 51.3,
+            "h": 32,
+            "props": {
+              "labelText": "FD511G-X"
+            }
+          },
+          {
+            "id": "cdata-fd511g-x-kh1",
+            "kind": "wallBracket",
+            "x": 23.8,
+            "y": 17.2,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "cdata-fd511g-x-kh2",
+            "kind": "wallBracket",
+            "x": 71.3,
+            "y": 17.2,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 78,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "cdata-fd511g-x-l-vent",
+            "kind": "vent",
+            "x": 39,
+            "y": 13,
+            "w": 48.4,
+            "h": 14.6,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 78,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "cdata-fd511g-x-r-vent",
+            "kind": "vent",
+            "x": 39,
+            "y": 13,
+            "w": 48.4,
+            "h": 14.6,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fiberhome-an5006-04",
+    "brand": "fiberhome",
+    "model": "AN5006-04",
+    "name": "Fiberhome AN5006-04 EPON OLT / MDU",
+    "category": "olt",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 44.45,
+      "depth": 240,
+      "rackUnits": 1
+    },
+    "weightKg": 3.4,
+    "powerInput": "AC 220V / -48V DC",
+    "powerW": 40,
+    "typicalIspRole": "Compact EPON Access Platform",
+    "datasheetNote": "4×EPON SFP ports, 2×GE SFP + 2×GE RJ45 uplinks.",
+    "whatIsIt": "1U Fiberhome EPON access chassis deployed in telecom and ISP fiber distribution nodes.",
+    "useCases": [
+      "Small-POP EPON access aggregation"
+    ],
+    "commonFaults": [
+      "Requires Fiberhome UNM2000 or CLI optical profile matching."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt",
+        "label": "MGMT · RJ45",
+        "type": "mgmt",
+        "position": [
+          -30.4,
+          0,
+          120
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Management port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "pon-1-4",
+        "label": "PON1–4 (4×EPON SFP)",
+        "acceptedModuleTypes": [
+          "EPON-OLT-SFP"
+        ],
+        "position": [
+          6.2,
+          0,
+          120
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "epon-olt-sfp-px20-plus"
+      },
+      {
+        "id": "uplink-sfp",
+        "label": "GE SFP1–2 (1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          50.6,
+          0,
+          120
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-1g-lx"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-run",
+        "label": "RUN / ALM",
+        "color": "green",
+        "position": [
+          -197,
+          8.2,
+          120
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Chassis run & alarm state"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-run",
+            "kind": "led",
+            "portId": "led-run",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "fiberhome-an5006-04-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 190.6,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "pon-1-4",
+            "kind": "port",
+            "portId": "pon-1-4",
+            "x": 227.2,
+            "y": 22.2,
+            "w": 54.5,
+            "h": 13,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "PON-1-4"
+            }
+          },
+          {
+            "id": "uplink-sfp",
+            "kind": "port",
+            "portId": "uplink-sfp",
+            "x": 271.6,
+            "y": 22.2,
+            "w": 27.2,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 2,
+              "cols": 2,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "UPLINK-SFP"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "fiberhome-an5006-04-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "fiberhome-an5006-04-fan-1",
+            "kind": "fan",
+            "x": 185.6,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "fiberhome-an5006-04-fan-2",
+            "kind": "fan",
+            "x": 238.7,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "fiberhome-an5006-04-gnd",
+            "kind": "groundStud",
+            "x": 300.6,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "fiberhome-an5006-04-rear-vent",
+            "kind": "vent",
+            "x": 378,
+            "y": 22.2,
+            "w": 76,
+            "h": 27.6,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 8,
+              "rows": 3
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 240,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 430,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 228
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 430,
+            "y": 228
+          },
+          {
+            "id": "fiberhome-an5006-04-top-model",
+            "kind": "label",
+            "x": 221,
+            "y": 120,
+            "props": {
+              "labelText": "AN5006-04",
+              "subLabel": "OLT",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 240,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 216,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 216,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "fiberhome-an5006-04-bot-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 120,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "AN5006-04"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 240,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "fiberhome-an5006-04-l-vent",
+            "kind": "vent",
+            "x": 120,
+            "y": 22.2,
+            "w": 148.8,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 15,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 228,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 228,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 240,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "fiberhome-an5006-04-r-vent",
+            "kind": "vent",
+            "x": 120,
+            "y": 22.2,
+            "w": 148.8,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 15,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 228,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 228,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fiberhome-an5516-04",
+    "brand": "fiberhome",
+    "model": "AN5516-04",
+    "name": "Fiberhome AN5516-04 GPON OLT",
+    "category": "olt",
+    "formFactor": "2U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 88.9,
+      "depth": 265,
+      "rackUnits": 2
+    },
+    "weightKg": 8.5,
+    "powerInput": "Dual -48V DC",
+    "powerW": 150,
+    "typicalIspRole": "2U Carrier GPON/XGS-PON Modular OLT",
+    "datasheetNote": "2U modular chassis with 2×GPON service card slots (up to 32 GPON ports) and HSWA/HU2A 10G uplink cards.",
+    "whatIsIt": "Carrier-grade 2U modular GPON OLT used by telecom operators and large FTTH ISPs.",
+    "useCases": [
+      "Carrier FTTH aggregation POP with redundant -48V power"
+    ],
+    "commonFaults": [
+      "Strict Fiberhome optical module EEPROM validation on certain firmware releases."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt",
+        "label": "MGMT · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          -52.6,
+          0,
+          132.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "OOB management port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "uplink-10g",
+        "label": "HU2A Uplink (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          -38.2,
+          -19.5,
+          132.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr"
+      },
+      {
+        "id": "pon-slot",
+        "label": "GC16B (16×GPON SFP)",
+        "acceptedModuleTypes": [
+          "GPON-OLT-SFP"
+        ],
+        "position": [
+          28.4,
+          16.1,
+          132.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "gpon-olt-sfp-c-plus"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-run",
+        "label": "RUN / ALM",
+        "color": "green",
+        "position": [
+          -197,
+          30.5,
+          132.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Chassis health status"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 44.45,
+            "w": 20,
+            "h": 86.9
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 44.45,
+            "w": 20,
+            "h": 86.9
+          },
+          {
+            "id": "led-run",
+            "kind": "led",
+            "portId": "led-run",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "fiberhome-an5516-04-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 64,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 168.4,
+            "y": 44.5,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "uplink-10g",
+            "kind": "port",
+            "portId": "uplink-10g",
+            "x": 182.8,
+            "y": 64,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "UPLINK-10G"
+            }
+          },
+          {
+            "id": "pon-slot",
+            "kind": "port",
+            "portId": "pon-slot",
+            "x": 249.4,
+            "y": 28.4,
+            "w": 108.9,
+            "h": 27,
+            "props": {
+              "subtype": "pon-sc",
+              "portCount": 16,
+              "cols": 8,
+              "rows": 2,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "PON-SLOT"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "fiberhome-an5516-04-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 44.5,
+            "w": 72,
+            "h": 34,
+            "props": {
+              "psuType": "dc-48v",
+              "labelText": "PSU 1 -48V"
+            }
+          },
+          {
+            "id": "fiberhome-an5516-04-fan-1",
+            "kind": "fan",
+            "x": 185.6,
+            "y": 44.5,
+            "w": 36,
+            "h": 36,
+            "props": {
+              "diameterMM": 36,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "fiberhome-an5516-04-fan-2",
+            "kind": "fan",
+            "x": 238.7,
+            "y": 44.5,
+            "w": 36,
+            "h": 36,
+            "props": {
+              "diameterMM": 36,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "fiberhome-an5516-04-gnd",
+            "kind": "groundStud",
+            "x": 300.6,
+            "y": 44.5,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "fiberhome-an5516-04-psu-2",
+            "kind": "psu-bay",
+            "x": 380,
+            "y": 44.5,
+            "w": 72,
+            "h": 34,
+            "props": {
+              "psuType": "dc-48v",
+              "labelText": "PSU 2 -48V"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 265,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 430,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 253
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 430,
+            "y": 253
+          },
+          {
+            "id": "fiberhome-an5516-04-top-model",
+            "kind": "label",
+            "x": 221,
+            "y": 132.5,
+            "props": {
+              "labelText": "AN5516-04",
+              "subLabel": "OLT",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 265,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 416,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 241,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 416,
+            "y": 241,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "fiberhome-an5516-04-bot-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 132.5,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "AN5516-04"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 265,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "fiberhome-an5516-04-l-vent",
+            "kind": "vent",
+            "x": 132.5,
+            "y": 44.5,
+            "w": 160,
+            "h": 48,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 4
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 253,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 80.9
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 253,
+            "y": 80.9
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 265,
+        "heightMM": 88.9,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "fiberhome-an5516-04-r-vent",
+            "kind": "vent",
+            "x": 132.5,
+            "y": 44.5,
+            "w": 160,
+            "h": 48,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 4
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 253,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 80.9
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 253,
+            "y": 80.9
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fiberhome-hg6143d",
+    "brand": "fiberhome",
+    "model": "HG6143D",
+    "name": "Fiberhome HG6143D XPON Dual-Band ONT",
+    "category": "onu",
+    "formFactor": "desktop",
+    "dimensionsMM": {
+      "width": 170,
+      "height": 32,
+      "depth": 120
+    },
+    "weightKg": 0.26,
+    "powerInput": "12V DC 1.5A",
+    "powerW": 12,
+    "typicalIspRole": "Dual-Band AC1200 XPON HGU ONT",
+    "datasheetNote": "1×XPON SC/APC, 4×1G RJ45, 1×POTS, AC1200 Wi-Fi.",
+    "whatIsIt": "Dual-band wireless XPON HGU ONT interoperable with both GPON and EPON OLTs.",
+    "useCases": [
+      "Subscriber FTTH home gateway"
+    ],
+    "commonFaults": [
+      "Dirty SC/APC connector under bottom recess."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "pon",
+        "label": "PON · SC/APC XPON",
+        "type": "SC/APC",
+        "position": [
+          28,
+          -0.6,
+          -60
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1.25G",
+          "2.5G"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "ponType": "XPON",
+        "wavelengthNm": [
+          1310,
+          1490
+        ],
+        "notes": "XPON SC/APC port."
+      },
+      {
+        "id": "lan1-4",
+        "label": "LAN1–4 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -7,
+          -0.6,
+          -60
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "4× Gigabit LAN ports."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pon",
+        "label": "POWER / PON / LOS",
+        "color": "green",
+        "position": [
+          0,
+          16,
+          -40
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "Optical sync & power"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    },
+    "faces": {
+      "front": {
+        "widthMM": 170,
+        "heightMM": 32,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "fiberhome-hg6143d-front-lbl",
+            "kind": "label",
+            "x": 85,
+            "y": 13.4,
+            "props": {
+              "labelText": "HG6143D",
+              "subLabel": "ONU",
+              "fontSizeMM": 2.8
+            }
+          },
+          {
+            "id": "fiberhome-hg6143d-front-vent",
+            "kind": "vent",
+            "x": 85,
+            "y": 25,
+            "w": 93.5,
+            "h": 5,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 170,
+        "heightMM": 32,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "pon",
+            "kind": "port",
+            "portId": "pon",
+            "x": 57,
+            "y": 16.6,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "PON"
+            }
+          },
+          {
+            "id": "lan1-4",
+            "kind": "port",
+            "portId": "lan1-4",
+            "x": 92,
+            "y": 16.6,
+            "w": 51.5,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "LAN1-4"
+            }
+          },
+          {
+            "id": "fiberhome-hg6143d-dc-rear",
+            "kind": "port",
+            "x": 149.6,
+            "y": 16.6,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "fiberhome-hg6143d-rst-rear",
+            "kind": "button",
+            "x": 10,
+            "y": 16.6,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "fiberhome-hg6143d-ant-l",
+            "kind": "antenna",
+            "x": 10,
+            "y": 16,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "lengthMM": 128,
+              "angleDeg": 20
+            }
+          },
+          {
+            "id": "fiberhome-hg6143d-ant-r",
+            "kind": "antenna",
+            "x": 160,
+            "y": 16,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "lengthMM": 128,
+              "angleDeg": 20
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 170,
+        "heightMM": 120,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "led-pon",
+            "kind": "led",
+            "portId": "led-pon",
+            "x": 85,
+            "y": 20,
+            "w": 56,
+            "h": 4,
+            "props": {
+              "portCount": 4,
+              "pitchMM": 12,
+              "ledColor": "green",
+              "ledRole": "pon",
+              "labelText": "POWER / PON / LOS"
+            }
+          },
+          {
+            "id": "fiberhome-hg6143d-top-vent",
+            "kind": "vent",
+            "x": 85,
+            "y": 81.6,
+            "w": 110,
+            "h": 34,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 2
+            }
+          },
+          {
+            "id": "fiberhome-hg6143d-top-model",
+            "kind": "label",
+            "x": 85,
+            "y": 54,
+            "props": {
+              "labelText": "HG6143D",
+              "subLabel": "ONU",
+              "fontSizeMM": 3.0599999999999996
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 170,
+        "heightMM": 120,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 19.2,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 144,
+            "y": 19.2,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 100.8,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 144,
+            "y": 100.8,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "fiberhome-hg6143d-bot-stk",
+            "kind": "stickerArea",
+            "x": 85,
+            "y": 60,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "HG6143D"
+            }
+          },
+          {
+            "id": "fiberhome-hg6143d-kh1",
+            "kind": "wallBracket",
+            "x": 42.5,
+            "y": 26.4,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "fiberhome-hg6143d-kh2",
+            "kind": "wallBracket",
+            "x": 127.5,
+            "y": 26.4,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 120,
+        "heightMM": 32,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "fiberhome-hg6143d-l-vent",
+            "kind": "vent",
+            "x": 60,
+            "y": 16,
+            "w": 74.4,
+            "h": 17.9,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 7,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 120,
+        "heightMM": 32,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "fiberhome-hg6143d-r-vent",
+            "kind": "vent",
+            "x": 60,
+            "y": 16,
+            "w": 74.4,
+            "h": 17.9,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 7,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+]

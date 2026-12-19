@@ -1,0 +1,107 @@
+[
+  {
+    "id": "mikrotik",
+    "name": "MikroTik",
+    "country": "Latvia",
+    "focus": "ISP Core Routers, BNG/PPPoE Concentrators, Cloud Core Switches",
+    "bangladeshRelevance": "Dominant PPPoE BRAS and BNG router platform across Bangladeshi nationwide and zonal ISPs."
+  },
+  {
+    "id": "cisco",
+    "name": "Cisco",
+    "country": "USA",
+    "focus": "Enterprise & Carrier Routing/Switching",
+    "bangladeshRelevance": "Widely deployed in IIG, NIX, bank WANs, and enterprise core NOCs."
+  },
+  {
+    "id": "juniper",
+    "name": "Juniper",
+    "country": "USA",
+    "focus": "Carrier Core & BGP Edge Routers",
+    "bangladeshRelevance": "Commonly deployed at IIG peering edges and high-capacity BGP borders."
+  },
+  {
+    "id": "huawei",
+    "name": "Huawei",
+    "country": "China",
+    "focus": "Carrier GPON/XGS-PON OLTs, ONTs, Metro Switches",
+    "bangladeshRelevance": "Primary OLT/ONT vendor for Tier-1 NTTN and nationwide FTTH networks."
+  },
+  {
+    "id": "zte",
+    "name": "ZTE",
+    "country": "China",
+    "focus": "GPON/EPON OLTs & FTTx Access Hardware",
+    "bangladeshRelevance": "Heavily deployed across metro aggregation and regional FTTH POPs."
+  },
+  {
+    "id": "vsol",
+    "name": "VSOL",
+    "country": "China",
+    "focus": "EPON/GPON Pizza-Box OLTs & XPON ONUs",
+    "bangladeshRelevance": "Top choice for local district and neighborhood ISPs building last-mile FTTH."
+  },
+  {
+    "id": "bdcom",
+    "name": "BDCOM",
+    "country": "China",
+    "focus": "EPON/GPON OLTs & Access Switches",
+    "bangladeshRelevance": "Long-standing staple in Bangladeshi ISP POPs for EPON and GPON distribution."
+  },
+  {
+    "id": "c-data",
+    "name": "C-Data",
+    "country": "China",
+    "focus": "GPON/XGS-PON OLTs & Compact ONUs",
+    "bangladeshRelevance": "Popular modular and 1U pizza-box OLT brand among expanding local ISPs."
+  },
+  {
+    "id": "fiberhome",
+    "name": "Fiberhome",
+    "country": "China",
+    "focus": "FTTH Optical Access & Transmission",
+    "bangladeshRelevance": "Deployed in large-scale FTTH builds and telecom operator access rings."
+  },
+  {
+    "id": "tp-link",
+    "name": "TP-Link",
+    "country": "China",
+    "focus": "Access Points, Media Converters, SMB Switches",
+    "bangladeshRelevance": "Ubiquitous subscriber CPE routers, gigabit media converters, and Omada APs."
+  },
+  {
+    "id": "ubiquiti",
+    "name": "Ubiquiti",
+    "country": "USA",
+    "focus": "Enterprise Wi-Fi & ISP PtP/PtMP Wireless Links",
+    "bangladeshRelevance": "Used for rural backhaul PtP bridges, UISP aggregation, and managed campus Wi-Fi."
+  },
+  {
+    "id": "corning",
+    "name": "Corning",
+    "country": "USA",
+    "focus": "Optical Fiber, PLC Splitters & Bend-Insensitive Drop Cables",
+    "bangladeshRelevance": "Industry reference for G.652D/G.657A2 single-mode fiber and passive optical splitters."
+  },
+  {
+    "id": "commscope",
+    "name": "CommScope",
+    "country": "USA",
+    "focus": "Structured Cabling, Patch Cords & Fiber Closures",
+    "bangladeshRelevance": "Standard Cat6/Cat6a structured cabling and carrier ODF distribution frames."
+  },
+  {
+    "id": "furukawa",
+    "name": "Furukawa",
+    "country": "Japan",
+    "focus": "FTTx Optical Splitters, Drop Cables & Fusion Splicing Hardware",
+    "bangladeshRelevance": "Known across NTTN and telecom builds for low-loss PLC splitters and optical cables."
+  },
+  {
+    "id": "netanatomy-lab",
+    "name": "NetAnatomy Reference Lab",
+    "country": "Engineering Reference",
+    "focus": "Physical Layer Calibration & Port Standards",
+    "bangladeshRelevance": "Standardized reference geometries matching MSA, TIA-568, and ITU-T G.984 FTTH specifications."
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "id": "patch-cord",
+  "title": "Flexible Patch Cord & Pigtail",
+  "subtitle": "G.652D 30 mm minimum bend-radius threshold · Live macro-bend warning",
+  "category": "optical",
+  "scaleMm": 124,
+  "cameraDistanceFactor": 1.45,
+  "defaultProps": {
+    "variant": "patch-cord",
+    "polish": "APC",
+    "bendRadiusMm": 35,
+    "color": "yellow",
+    "lightPathActive": true
+  },
+  "whatIsIt": "Factory-terminated optical patch cords (connectors at both ends) and splice pigtails (connector at one end, bare 900 µm/250 µm fiber at the other) engineered to obey strict bend-radius limits.",
+  "whereUsedInIsp": "Patch cords bridge ODF bulkhead panels to OLT/router SFP cages; pigtails fusion-splice onto outdoor trunk cores inside ODF trays.",
+  "howToIdentify": [
+    "Patch cord has factory connectors at both ends and a rugged 2.0/3.0 mm Kevlar-reinforced outer jacket.",
+    "Pigtail has one connector and one bare 0.9 mm (900 µm) buffered end stripped for fusion splicing.",
+    "Inspect slack loops: anything tighter than a 30 mm radius on G.652D risks 1490/1550 nm macro-bend attenuation."
+  ],
+  "specs": [
+    { "label": "G.652D Min Bend Radius", "value": "30 mm dynamic / 15-20 mm static" },
+    { "label": "G.657A2 FTTH Bend Radius", "value": "7.5 mm bend-insensitive" },
+    { "label": "Patch Cord Jacket OD", "value": "2.0 mm or 3.0 mm LSZH/PVC" },
+    { "label": "Pigtail Buffer OD", "value": "0.9 mm (900 µm) tight buffer" }
+  ],
+  "commonFaults": [
+    "Tight zip-ties pinching patch cords around sharp cabinet corners causing high Rx attenuation at 1550 nm.",
+    "Forgetting to slide the heat-shrink protection sleeve over the fiber before fusion splicing a pigtail."
+  ],
+  "explodeSequence": [
+    { "key": "jacket", "label": "1. Outer Bendable Jacket", "order": 1 },
+    { "key": "connectors", "label": "2. Terminated SC/LC Plugs", "order": 2 },
+    { "key": "core", "label": "3. Internal Waveguide Path", "order": 3 }
+  ],
+  "snapPoints": [
+    { "id": "snap-left-end", "label": "Left Connector End", "position": [-64, -18, 0] },
+    { "id": "snap-right-end", "label": "Right End / Cleave Tip", "position": [64, -18, 0] },
+    { "id": "snap-apex", "label": "Loop Apex Top", "position": [0, 50, 0] },
+    { "id": "snap-center", "label": "Loop Center Origin", "position": [0, 15, 0] }
+  ],
+  "walkthroughType": "pigtail-term",
+  "sectionCutDefaults": {
+    "axis": "z",
+    "rangeMm": [-12, 12],
+    "defaultOffsetMm": 0
+  },
+  "hotspots": [
+    {
+      "id": "cord-bend",
+      "partKey": "bend",
+      "label": "Macro-Bend Stress Zone (30 mm Limit)",
+      "kind": "led",
+      "position": [0, 48, 0],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 45,
+      "dimensionLabelMm": "G.652D R >= 30 mm limit",
+      "whatIsIt": "Critical curvature zone where light angles exceed the Total Internal Reflection critical angle and leak out through the cladding.",
+      "whereUsedInIsp": "ODF splice cassettes, vertical rack guides, and subscriber wall boxes.",
+      "specs": {
+        "G.652D Limit": ">= 30 mm",
+        "1550 nm Penalty": "High macro-bend loss"
+      },
+      "commonFaults": [
+        "Sharp 90° bend behind closed ONU wall mount causing -29 dBm Rx LOS",
+        "Crushed cord inside rack door hinge"
+      ]
+    },
+    {
+      "id": "cord-term",
+      "partKey": "connectors",
+      "label": "Factory Plug vs Cleaved Pigtail End",
+      "kind": "port",
+      "position": [62, -18, 0],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 36,
+      "dimensionLabelMm": "2.0/3.0 mm cord · 0.9 mm pigtail",
+      "whatIsIt": "Patch cords terminate with polished plugs at both ends; pigtails expose bare 250/900 µm fiber for low-loss (< 0.05 dB) fusion splicing.",
+      "whereUsedInIsp": "Bridging trunk splice trays to ODF adapter plates.",
+      "specs": {
+        "Patch Cord": "Dual Connector",
+        "Pigtail": "Single Connector + Bare End"
+      },
+      "commonFaults": [
+        "Missing heat-shrink protector before arc weld"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "pc-q1",
+      "question": "A G.652D patch cord shows -21 dBm at 1310 nm upstream but drops to -31 dBm at 1490/1550 nm downstream. What is the first physical check?",
+      "options": [
+        "Tight macro-bend (< 30 mm radius) pinching the cord in a tray or zip-tie",
+        "Swap T568B pairs 4-5",
+        "The RJ45 latch is broken"
+      ],
+      "correctIndex": 0,
+      "explanation": "Longer wavelengths (1490 nm and especially 1550 nm) leak out of the core much faster than 1310 nm at sharp bends."
+    },
+    {
+      "id": "pc-q2",
+      "question": "How does a fiber pigtail differ from a patch cord?",
+      "options": [
+        "A pigtail has one factory connector and one bare fiber end meant for fusion splicing",
+        "A pigtail carries copper twisted pairs",
+        "A pigtail has four connectors"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pigtails are fusion-spliced onto trunk cables inside ODF trays so every trunk strand gets a factory-polished connector at the patch panel."
+    }
+  ]
+}

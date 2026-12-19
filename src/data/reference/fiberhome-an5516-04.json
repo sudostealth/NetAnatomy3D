@@ -1,0 +1,358 @@
+{
+  "deviceId": "fiberhome-an5516-04",
+  "brand": "fiberhome",
+  "model": "AN5516-04",
+  "name": "Fiberhome AN5516-04 GPON OLT",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 443,
+    "height": 88,
+    "depth": 239.5,
+    "rackUnits": 2
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "FiberHome AN5516-04 OLT Hardware Description",
+      "url": "https://www.fiberhome.com/en/products/an5516-04",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "installation-manual"
+    }
+  ],
+  "notes": "443 x 239.5 x 88 mm without ears (480 x 241.5 x 88 mm with 19\" brackets), 2U chassis with service & uplink card slots + -48V DC PSU.",
+  "faces": {
+    "front": {
+      "widthMM": 443,
+      "heightMM": 88,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": -10.02,
+            "y": 44,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 86.9
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ear-right",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": 453.02,
+            "y": 44,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 86.9
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "led-run",
+          "kind": "led",
+          "label": "PWR SYS",
+          "position": {
+            "x": 24.05,
+            "y": 74.14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-run\"; Bank of 3 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "fiberhome-an5516-04-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 24.05,
+            "y": 24.65,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mgmt",
+          "kind": "port",
+          "label": "MGMT",
+          "position": {
+            "x": 168.78,
+            "y": 43.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12.9,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"mgmt\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "uplink-10g",
+          "kind": "sfp-cage",
+          "label": "UPLINK-10G",
+          "position": {
+            "x": 183.21,
+            "y": 24.65,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13.6,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"uplink-10g\"; Interface subtype: sfpPlus. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "pon-slot",
+          "kind": "sfp-cage",
+          "label": "PON-SLOT",
+          "position": {
+            "x": 249.96,
+            "y": 59.89,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 108.9,
+            "heightMM": 27
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"pon-slot\"; Bank of 16 grouped interfaces; Interface subtype: pon-sc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "AN5516-04",
+          "position": {
+            "x": 28,
+            "y": 81.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 443,
+      "heightMM": 88,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "fiberhome-an5516-04-psu-1",
+          "kind": "psu",
+          "label": "PSU 1 -48V",
+          "position": {
+            "x": 62.14,
+            "y": 43.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 72,
+            "heightMM": 34
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "PSU module: dc-48v. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "fiberhome-an5516-04-fan-1",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 186.02,
+            "y": 43.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 36,
+            "heightMM": 36
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "fiberhome-an5516-04-fan-2",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 239.24,
+            "y": 43.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 36,
+            "heightMM": 36
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "fiberhome-an5516-04-gnd",
+          "kind": "ground-lug",
+          "label": "GND",
+          "position": {
+            "x": 301.28,
+            "y": 43.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Brass / Zinc silver (#d4af37)",
+          "material": "M4/M5 threaded copper-alloy stud + serrated washer",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "ground-lug physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "fiberhome-an5516-04-psu-2",
+          "kind": "psu",
+          "label": "PSU 2 -48V",
+          "position": {
+            "x": 380.86,
+            "y": 43.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 72,
+            "heightMM": 34
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "PSU module: dc-48v. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 239.5,
+      "heightMM": 88,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 239.5,
+      "heightMM": 88,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 443,
+      "heightMM": 239.5,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 443,
+      "heightMM": 239.5,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

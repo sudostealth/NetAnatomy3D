@@ -1,0 +1,141 @@
+{
+  "id": "rj45-assembly",
+  "title": "RJ45 8P8C Plug & Shielded Jack",
+  "subtitle": "TIA/EIA-568 T568B copper termination · 1.016 mm pitch · 11.68 mm jack cavity",
+  "category": "copper",
+  "scaleMm": 64,
+  "cameraDistanceFactor": 1.5,
+  "defaultProps": {
+    "variant": "mated",
+    "color": "blue",
+    "explode": 0,
+    "inserted": true
+  },
+  "whatIsIt": "An 8-position 8-contact (8P8C) polycarbonate modular plug crimped onto 4-pair twisted copper cable, paired with an EMI-shielded board-mounted modular jack containing eight spring-loaded gold contacts.",
+  "whereUsedInIsp": "MikroTik CCR/CRS Gigabit copper ports, Cisco switch access banks, OLT out-of-band management interfaces, and subscriber GPON/EPON ONU LAN handoffs.",
+  "howToIdentify": [
+    "Count 8 gold blade contacts spaced cleanly at 1.016 mm pitch across an 11.68 mm wide plug nose.",
+    "Check T568B wire order through the clear polycarbonate housing: White-Orange, Orange, White-Green, Blue, White-Blue, Green, White-Brown, Brown.",
+    "Shielded Cat6a jacks show brushed metal EMI wrap with spring grounding tabs on the side walls."
+  ],
+  "specs": [
+    { "label": "Contact Pitch", "value": "1.016 mm (0.040 in, IEC 60603-7)" },
+    { "label": "Jack Cavity Width", "value": "11.68 mm (standard 8P8C)" },
+    { "label": "Wire Standard", "value": "TIA/EIA-568B (ISP default)" },
+    { "label": "Plating", "value": "50 µin Gold over Nickel-Phosphor Bronze" },
+    { "label": "Max Ethernet", "value": "10GBASE-T (Cat6a) up to 100 m" },
+    { "label": "Mating Durability", "value": ">= 750 insertion cycles", "unverified": true }
+  ],
+  "commonFaults": [
+    "Single open pin on pair 4-5 or 7-8 forcing Gigabit links to negotiate down to 100BASE-TX.",
+    "Untwisting conductors > 13 mm behind the crimp bar, causing excessive NEXT crosstalk.",
+    "Broken retention latch allowing patch cords to vibrate loose in busy distribution racks."
+  ],
+  "explodeSequence": [
+    { "key": "boot", "label": "1. Snagless Strain Boot", "order": 1 },
+    { "key": "latch", "label": "2. Flexible Locking Latch", "order": 2 },
+    { "key": "housing", "label": "3. Polycarbonate 8P8C Body", "order": 3 },
+    { "key": "contacts", "label": "4. 8x Gold Piercing Contacts", "order": 4 },
+    { "key": "wire-guide", "label": "5. T568B Load Bar & Pairs", "order": 5 }
+  ],
+  "snapPoints": [
+    { "id": "snap-pin1", "label": "Pin 1 Contact (-3.556 mm)", "position": [-3.556, 3.2, 6.2] },
+    { "id": "snap-pin8", "label": "Pin 8 Contact (+3.556 mm)", "position": [3.556, 3.2, 6.2] },
+    { "id": "snap-jack-left", "label": "Jack Cavity Left (-5.84 mm)", "position": [-5.84, 0, -2.5] },
+    { "id": "snap-jack-right", "label": "Jack Cavity Right (+5.84 mm)", "position": [5.84, 0, -2.5] }
+  ],
+  "walkthroughType": "rj45-crimp",
+  "sectionCutDefaults": {
+    "axis": "x",
+    "rangeMm": [-12, 12],
+    "defaultOffsetMm": 0
+  },
+  "hotspots": [
+    {
+      "id": "rj45-pins",
+      "partKey": "contacts",
+      "label": "8 Gold-Plated 8P8C Contacts",
+      "kind": "port",
+      "position": [0, 3.6, 5.5],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 24,
+      "dimensionLabelMm": "1.016 mm pitch · 7.11 mm span",
+      "whatIsIt": "Eight gold-plated phosphor-bronze knife blades on an exact 1.016 mm pitch that pierce wire insulation during crimping.",
+      "whereUsedInIsp": "1G/2.5G/10G copper Ethernet interfaces and PoE powered drops.",
+      "specs": {
+        "Pitch": "1.016 mm",
+        "Positions": "8P8C",
+        "Wiring": "T568B"
+      },
+      "commonFaults": [
+        "Under-crimped pin 4/5/7/8 dropping link speed from 1 Gbps to 100 Mbps",
+        "Oxidized green corrosion from moisture on outdoor PoE lines"
+      ]
+    },
+    {
+      "id": "rj45-latch",
+      "partKey": "latch",
+      "label": "Polycarbonate Latch & Strain Boot",
+      "kind": "port",
+      "position": [0, 5.4, 21.5],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 28,
+      "dimensionLabelMm": "12.5 mm snagless boot",
+      "whatIsIt": "Cantilever polycarbonate locking tab shielded by a molded snagless boot that flexes during insertion and clicks behind the jack lip.",
+      "whereUsedInIsp": "Prevents accidental disconnects when dressing dense rack patch bundles.",
+      "specs": {
+        "Body": "Clear Polycarbonate (IOR 1.49)",
+        "Boot": "Matte PVC / LSZH"
+      },
+      "commonFaults": [
+        "Snapped locking tab causing micro-disconnects when cabinet doors close",
+        "Missing boot flexing conductors directly at crimp bar"
+      ]
+    },
+    {
+      "id": "rj45-jack",
+      "partKey": "jack",
+      "label": "Shielded 11.68 mm RJ45 Receptacle",
+      "kind": "slot",
+      "position": [0, 5.2, -9.0],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 32,
+      "dimensionLabelMm": "11.68 × 10.6 mm opening",
+      "whatIsIt": "EMI-shielded brushed metal modular receptacle with angled internal gold spring wires and status LED windows.",
+      "whereUsedInIsp": "Router/switch front panels and GPON ONU subscriber LAN jacks.",
+      "specs": {
+        "Opening Width": "11.68 mm",
+        "EMI Shield": "Anisotropic brushed tin-brass",
+        "PoE Support": "802.3af/at/bt magnetics"
+      },
+      "commonFaults": [
+        "Splayed pins 1 and 8 caused by forcing an RJ11 plug into an RJ45 jack",
+        "ESD surge failure on ungrounded rooftop cables"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "rj45-q1",
+      "question": "A customer port links at only 100 Mbps instead of 1 Gbps over a freshly crimped Cat6 patch cord. Which fault is most likely?",
+      "options": [
+        "Open or mis-crimped conductor on pins 4-5 or 7-8 (Blue or Brown pair)",
+        "Optical return loss is below -50 dB",
+        "The SFP+ bail latch is yellow instead of blue"
+      ],
+      "correctIndex": 0,
+      "explanation": "100BASE-TX only needs pins 1, 2, 3, and 6. 1000BASE-T requires all 8 pins (pairs 4-5 and 7-8 included); one bad crimp on 4-5 or 7-8 forces fallback to 100 Mbps."
+    },
+    {
+      "id": "rj45-q2",
+      "question": "What is the standard center-to-center contact pitch of an 8P8C RJ45 modular plug?",
+      "options": [
+        "1.25 mm",
+        "1.016 mm",
+        "2.50 mm"
+      ],
+      "correctIndex": 1,
+      "explanation": "IEC 60603-7 specifies 1.016 mm (0.040 inch) contact pitch inside an 11.68 mm jack cavity."
+    }
+  ]
+}

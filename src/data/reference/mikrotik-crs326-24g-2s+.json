@@ -1,0 +1,280 @@
+{
+  "deviceId": "mikrotik-crs326-24g-2s+",
+  "brand": "mikrotik",
+  "model": "CRS326-24G-2S+RM",
+  "name": "MikroTik CRS326-24G-2S+",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 443,
+    "height": 44,
+    "depth": 144,
+    "rackUnits": 1
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "MikroTik CRS326-24G-2S+RM Product Page",
+      "url": "https://mikrotik.com/product/CRS326-24G-2SplusRM",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "product-page"
+    },
+    {
+      "title": "MikroTik Help: CRS326-24G-2S+RM Manual",
+      "url": "https://help.mikrotik.com/docs/spaces/UM/pages/328114/CRS326-24G-2S+RM",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "quick-guide"
+    }
+  ],
+  "notes": "Official specs confirm 443 x 144 x 44 mm fanless 1U rack chassis, 24x 1G RJ45, 2x 10G SFP+, 1x RJ45 console (115200 8N1), PWR/USR LEDs, Reset button, and rear DC jack (10-30V) + Passive PoE-in on eth1.",
+  "faces": {
+    "front": {
+      "widthMM": 443,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": -10,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ear-right",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": 453,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR SYS",
+          "position": {
+            "x": 24,
+            "y": 30.14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; Bank of 3 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mikrotik-crs326-24g-2s+-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 24,
+            "y": 12.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ether1-24",
+          "kind": "port",
+          "label": "ETHER1-24",
+          "position": {
+            "x": 220.7,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 154.6,
+            "heightMM": 27
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ether1-24\"; Bank of 24 grouped interfaces; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "sfpplus1",
+          "kind": "sfp-cage",
+          "label": "SFPPLUS1",
+          "position": {
+            "x": 312.1,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13.6,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfpplus1\"; Interface subtype: sfpPlus. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "sfpplus2",
+          "kind": "sfp-cage",
+          "label": "SFPPLUS2",
+          "position": {
+            "x": 326.9,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13.6,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfpplus2\"; Interface subtype: sfpPlus. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "CRS326-24G-2S+RM",
+          "position": {
+            "x": 28,
+            "y": 37.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 443,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "dc-in",
+          "kind": "dc-jack",
+          "label": "DC-IN",
+          "position": {
+            "x": 221.5,
+            "y": 21.13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 270.5,
+            "heightMM": 13
+          },
+          "shape": "round",
+          "color": "Black (#0f172a)",
+          "material": "5.5/2.1 mm barrel jack",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dc-in\"; Bank of 21 grouped interfaces; Interface subtype: dc-barrel. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 144,
+      "heightMM": 44,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 144,
+      "heightMM": 44,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 443,
+      "heightMM": 144,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 443,
+      "heightMM": 144,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

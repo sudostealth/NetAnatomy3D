@@ -1,0 +1,3008 @@
+[
+  {
+    "id": "mikrotik-ccr2004-1g-12s-2xs",
+    "brand": "mikrotik",
+    "model": "CCR2004-1G-12S+2XS",
+    "name": "MikroTik CCR2004-1G-12S+2XS",
+    "category": "router",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 443,
+      "height": 44.45,
+      "depth": 224,
+      "rackUnits": 1
+    },
+    "weightKg": 2.4,
+    "powerInput": "Dual Redundant AC 100–240V",
+    "powerW": 49,
+    "typicalIspRole": "10G/25G ISP Aggregation Router, BGP Edge & PPPoE Concentrator",
+    "datasheetNote": "Annapurna Labs AL32400 4-core ARMv8 1.7 GHz CPU, 4 GB RAM, 12×10G SFP+, 2×25G SFP28, 1×1G RJ45, RJ45 Console.",
+    "whatIsIt": "A 1U rackmount Cloud Core Router featuring twelve 10G SFP+ cages, two 25G SFP28 cages, one Gigabit management port, and dual redundant AC power supplies.",
+    "useCases": [
+      "Mid-size ISP core router terminating PPPoE subscribers and BGP peering",
+      "10G optical aggregation hub feeding multiple GPON/EPON OLTs"
+    ],
+    "commonFaults": [
+      "Inserting 25G SFP28 modules into SFP+ cages without setting manual 10G speed/FEC.",
+      "High CPU load if FastTrack or L3 Hardware Offload is misconfigured alongside complex queue trees."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "console",
+        "label": "CONSOLE · RJ45 Serial",
+        "type": "console",
+        "position": [
+          -177.5,
+          -0.8,
+          112
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "115200 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "Cisco-pinout RS-232 serial console port."
+      },
+      {
+        "id": "ether1",
+        "label": "ether1 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -157.5,
+          -0.8,
+          112
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "poe": "none",
+        "notes": "Dedicated 1G copper management or WAN port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp-plus-1",
+        "label": "sfp-sfpplus1 (10G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          -87.5,
+          -0.8,
+          112
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "12× SFP+ cages (sfp-sfpplus1..12) supporting 1G SFP and 10G SFP+ optics or passive DAC."
+      },
+      {
+        "id": "sfp-plus-2",
+        "label": "sfp-sfpplus2 (10G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          12.5,
+          -0.8,
+          112
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sfp28-1",
+        "label": "sfp28-1 (25G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+",
+          "SFP28"
+        ],
+        "position": [
+          86.5,
+          -0.8,
+          112
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp28-25g-lr",
+        "notes": "2× SFP28 cages (sfp28-1..2) supporting 1G/10G/25G optics."
+      },
+      {
+        "id": "sfp28-2",
+        "label": "sfp28-2 (25G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+",
+          "SFP28"
+        ],
+        "position": [
+          104.5,
+          -0.8,
+          112
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR1 / PWR2 / USR",
+        "color": "blue",
+        "position": [
+          -203.5,
+          7.2,
+          112
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Dual power supply status and RouterOS user LED",
+        "faultMeaning": "PWR1 or PWR2 dark = single AC feed or rectifier rail down"
+      }
+    ],
+    "macSerialNote": "White pull-out tab on front right and bottom chassis sticker list Serial Number and Base MAC (ether1); SFP+ cages increment sequentially.",
+    "parts": [
+      {
+        "id": "part-cover",
+        "label": "Top Anodized Cover",
+        "kind": "cover",
+        "role": "1U rack enclosure lid",
+        "position": [
+          0,
+          21,
+          0
+        ],
+        "size": [
+          441,
+          2.2,
+          222
+        ],
+        "explodeOffset": [
+          0,
+          95,
+          0
+        ]
+      },
+      {
+        "id": "part-psu-1",
+        "label": "Redundant AC PSU 1 & 2",
+        "kind": "psu",
+        "role": "Dual 100–240V AC hot-failover power",
+        "position": [
+          145,
+          -4,
+          -45
+        ],
+        "size": [
+          125,
+          28,
+          110
+        ],
+        "explodeOffset": [
+          95,
+          30,
+          -60
+        ]
+      },
+      {
+        "id": "part-fans",
+        "label": "2× Rear PWM Blower Fans",
+        "kind": "fan",
+        "role": "Chassis thermal exhaust",
+        "position": [
+          -175,
+          0,
+          -75
+        ],
+        "size": [
+          75,
+          32,
+          35
+        ],
+        "explodeOffset": [
+          -95,
+          24,
+          -55
+        ]
+      },
+      {
+        "id": "part-mainboard",
+        "label": "Annapurna AL32400 Router Board",
+        "kind": "mainboard",
+        "role": "4-core ARMv8 CPU + 25G/10G SerDes lanes",
+        "position": [
+          -25,
+          -14,
+          10
+        ],
+        "size": [
+          320,
+          4,
+          180
+        ],
+        "explodeOffset": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "part-heatsink",
+        "label": "AL32400 SoC Aluminum Heatsink",
+        "kind": "heatsink",
+        "role": "Passively cools 1.7 GHz routing ASIC",
+        "position": [
+          -35,
+          -3,
+          0
+        ],
+        "size": [
+          72,
+          16,
+          72
+        ],
+        "explodeOffset": [
+          0,
+          48,
+          0
+        ]
+      },
+      {
+        "id": "part-sfp-bank",
+        "label": "12×10G SFP+ & 2×25G SFP28 Cages",
+        "kind": "sfp-cage",
+        "role": "EMI-shielded high-speed optical cages",
+        "position": [
+          10,
+          0,
+          95
+        ],
+        "size": [
+          290,
+          18,
+          34
+        ],
+        "explodeOffset": [
+          0,
+          16,
+          75
+        ]
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 443,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 453,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 18,
+            "y": 15,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 5.5,
+              "ledColor": "blue",
+              "ledRole": "pwr",
+              "labelText": "PWR1/2 USR"
+            }
+          },
+          {
+            "id": "btn-reset",
+            "kind": "button",
+            "x": 18,
+            "y": 31,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RES"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 44,
+            "y": 23,
+            "w": 13,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "labelText": "CONSOLE"
+            }
+          },
+          {
+            "id": "ether1",
+            "kind": "port",
+            "portId": "ether1",
+            "x": 64,
+            "y": 23,
+            "w": 13,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "ether1"
+            }
+          },
+          {
+            "id": "sfp-plus-1",
+            "kind": "port",
+            "portId": "sfp-plus-1",
+            "x": 134,
+            "y": 23,
+            "w": 88,
+            "h": 11,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 6,
+              "cols": 6,
+              "rows": 1,
+              "pitchMM": 14.8,
+              "withOptic": true,
+              "labelText": "SFP+ 1–6"
+            }
+          },
+          {
+            "id": "sfp-plus-2",
+            "kind": "port",
+            "portId": "sfp-plus-2",
+            "x": 234,
+            "y": 23,
+            "w": 88,
+            "h": 11,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 6,
+              "cols": 6,
+              "rows": 1,
+              "pitchMM": 14.8,
+              "labelText": "SFP+ 7–12"
+            }
+          },
+          {
+            "id": "sfp28-1",
+            "kind": "port",
+            "portId": "sfp28-1",
+            "x": 308,
+            "y": 23,
+            "w": 15,
+            "h": 11,
+            "props": {
+              "subtype": "sfp28",
+              "withOptic": true,
+              "labelText": "25G-1"
+            }
+          },
+          {
+            "id": "sfp28-2",
+            "kind": "port",
+            "portId": "sfp28-2",
+            "x": 326,
+            "y": 23,
+            "w": 15,
+            "h": 11,
+            "props": {
+              "subtype": "sfp28",
+              "withOptic": true,
+              "labelText": "25G-2"
+            }
+          },
+          {
+            "id": "front-vent",
+            "kind": "vent",
+            "x": 368,
+            "y": 23,
+            "w": 34,
+            "h": 24,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 5,
+              "rows": 3
+            }
+          },
+          {
+            "id": "front-sn-tab",
+            "kind": "stickerArea",
+            "x": 412,
+            "y": 23,
+            "w": 32,
+            "h": 16,
+            "props": {
+              "labelText": "CCR2004"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 443,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "psu-1",
+            "kind": "psu-bay",
+            "x": 64,
+            "y": 22.2,
+            "w": 74,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 · AC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 165,
+            "y": 22.2,
+            "w": 36,
+            "h": 36,
+            "props": {
+              "diameterMM": 34,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 215,
+            "y": 22.2,
+            "w": 36,
+            "h": 36,
+            "props": {
+              "diameterMM": 34,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "gnd-rear",
+            "kind": "groundStud",
+            "x": 274,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "psu-2",
+            "kind": "psu-bay",
+            "x": 374,
+            "y": 22.2,
+            "w": 74,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 2 · AC"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 443,
+        "heightMM": 224,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "top-tl",
+            "kind": "screw",
+            "x": 14,
+            "y": 14
+          },
+          {
+            "id": "top-tr",
+            "kind": "screw",
+            "x": 429,
+            "y": 14
+          },
+          {
+            "id": "top-bl",
+            "kind": "screw",
+            "x": 14,
+            "y": 210
+          },
+          {
+            "id": "top-br",
+            "kind": "screw",
+            "x": 429,
+            "y": 210
+          },
+          {
+            "id": "top-scr-mc",
+            "kind": "screw",
+            "x": 221.5,
+            "y": 12
+          },
+          {
+            "id": "top-scr-bc",
+            "kind": "screw",
+            "x": 221.5,
+            "y": 212
+          },
+          {
+            "id": "top-model",
+            "kind": "label",
+            "x": 221.5,
+            "y": 112,
+            "props": {
+              "labelText": "CCR2004-1G-12S+2XS",
+              "subLabel": "1U CLOUD CORE ROUTER · DUAL PSU",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 443,
+        "heightMM": 224,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "bot-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "bot-2",
+            "kind": "foot",
+            "x": 417,
+            "y": 24,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "bot-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 200,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "bot-4",
+            "kind": "foot",
+            "x": 417,
+            "y": 200,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "id": "bot-sticker",
+            "kind": "stickerArea",
+            "x": 221.5,
+            "y": 112,
+            "w": 72,
+            "h": 34,
+            "props": {
+              "labelText": "CCR2004-1G-12S+2XS"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 224,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vent-l",
+            "kind": "vent",
+            "x": 112,
+            "y": 22.225,
+            "w": 138,
+            "h": 24,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 14,
+              "rows": 3
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 14,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 210,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 14,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 210,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 224,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "vent-r",
+            "kind": "vent",
+            "x": 112,
+            "y": 22.225,
+            "w": 138,
+            "h": 24,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 14,
+              "rows": 3
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 14,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 210,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 14,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 210,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mikrotik-ccr2116-12g-4s+",
+    "brand": "mikrotik",
+    "model": "CCR2116-12G-4S+",
+    "name": "MikroTik CCR2116-12G-4S+",
+    "category": "router",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 443,
+      "height": 44.45,
+      "depth": 199,
+      "rackUnits": 1
+    },
+    "weightKg": 2.3,
+    "powerInput": "Dual Redundant AC 100–240V",
+    "powerW": 60,
+    "typicalIspRole": "High-Throughput BGP Core & Large-Scale PPPoE/Queueing BRAS",
+    "datasheetNote": "16-core ARM64 2 GHz CPU, 16 GB RAM, 12×1G RJ45 + 1×1G mgmt, 4×10G SFP+ cages.",
+    "whatIsIt": "16-core 1U Cloud Core Router engineered for heavy BGP routing tables and thousands of concurrent PPPoE/queue sessions in Bangladeshi ISP NOCs.",
+    "useCases": [
+      "Primary ISP BNG / PPPoE server handling 3,000–6,000+ subscribers with simple queues",
+      "Full-table BGP border router connected to IIG/NIX upstreams"
+    ],
+    "commonFaults": [
+      "CPU-to-switch-chip bottleneck if VLAN bridging is forced off the Marvel switch chip.",
+      "Overheating in uncooled POP cabinets if side intake vents are blocked."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ether1",
+        "label": "ether1–ether12 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -29.6,
+          0,
+          99.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Twelve 1G RJ45 ports connected via Marvell Prestera switch chip + 1 dedicated CPU gigabit port (ether13)."
+      },
+      {
+        "id": "ether13",
+        "label": "ether13 · Mgmt/CPU 1G",
+        "type": "mgmt",
+        "position": [
+          -15.6,
+          0,
+          99.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Direct-to-CPU Gigabit Ethernet management port."
+      },
+      {
+        "id": "console",
+        "label": "CONSOLE · RJ45 Serial",
+        "type": "console",
+        "position": [
+          -1.6,
+          0,
+          99.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "115200 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "RS-232 serial console port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfpplus1",
+        "label": "sfp-sfpplus1 (10G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          12.8,
+          0,
+          99.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "4× 10G SFP+ cages connected directly to the switch chip / CPU."
+      },
+      {
+        "id": "sfpplus2",
+        "label": "sfp-sfpplus2 (10G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          27.6,
+          0,
+          99.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sfpplus3",
+        "label": "sfp-sfpplus3 (10G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          42.4,
+          0,
+          99.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sfpplus4",
+        "label": "sfp-sfpplus4 (10G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          57.2,
+          0,
+          99.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR / FAULT",
+        "color": "green",
+        "position": [
+          -197.5,
+          8.2,
+          99.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Power and fault status indicator"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 443,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 453,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "ether1",
+            "kind": "port",
+            "portId": "ether1",
+            "x": 191.9,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "ETHER1"
+            }
+          },
+          {
+            "id": "ether13",
+            "kind": "port",
+            "portId": "ether13",
+            "x": 205.9,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "ETHER13"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 219.9,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "CONSOLE"
+            }
+          },
+          {
+            "id": "sfpplus1",
+            "kind": "port",
+            "portId": "sfpplus1",
+            "x": 234.3,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFPPLUS1"
+            }
+          },
+          {
+            "id": "sfpplus2",
+            "kind": "port",
+            "portId": "sfpplus2",
+            "x": 249.1,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFPPLUS2"
+            }
+          },
+          {
+            "id": "sfpplus3",
+            "kind": "port",
+            "portId": "sfpplus3",
+            "x": 263.9,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFPPLUS3"
+            }
+          },
+          {
+            "id": "sfpplus4",
+            "kind": "port",
+            "portId": "sfpplus4",
+            "x": 278.7,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFPPLUS4"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 443,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-fan-1",
+            "kind": "fan",
+            "x": 186.1,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-fan-2",
+            "kind": "fan",
+            "x": 239.2,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-gnd",
+            "kind": "groundStud",
+            "x": 301.2,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-psu-2",
+            "kind": "psu-bay",
+            "x": 381,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 2 AC"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 443,
+        "heightMM": 199,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 431,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 187
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 431,
+            "y": 187
+          },
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-top-model",
+            "kind": "label",
+            "x": 221.5,
+            "y": 99.5,
+            "props": {
+              "labelText": "CCR2116-12G-4S+",
+              "subLabel": "ROUTER",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 443,
+        "heightMM": 199,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 417,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 175,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 417,
+            "y": 175,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-bot-stk",
+            "kind": "stickerArea",
+            "x": 221.5,
+            "y": 99.5,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "CCR2116-12G-4S+"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 199,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-l-vent",
+            "kind": "vent",
+            "x": 99.5,
+            "y": 22.2,
+            "w": 123.4,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 12,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 187,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 187,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 199,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-ccr2116-12g-4s+-r-vent",
+            "kind": "vent",
+            "x": 99.5,
+            "y": 22.2,
+            "w": 123.4,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 12,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 187,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 187,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mikrotik-crs326-24g-2s+",
+    "brand": "mikrotik",
+    "model": "CRS326-24G-2S+RM",
+    "name": "MikroTik CRS326-24G-2S+",
+    "category": "switch",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 443,
+      "height": 44.45,
+      "depth": 144,
+      "rackUnits": 1
+    },
+    "weightKg": 1.3,
+    "powerInput": "24V DC Jack or Passive PoE-in (10–30V)",
+    "powerW": 24,
+    "typicalIspRole": "Fanless 24×1G + 2×10G L2/L3 Distribution Switch",
+    "datasheetNote": "24×1G RJ45, 2×10G SFP+, fanless silent cooling, RouterOS/SwOS dual-boot.",
+    "whatIsIt": "Fanless 1U managed Layer-2/Layer-3 switch with 24 Gigabit copper ports and two 10G SFP+ uplinks.",
+    "useCases": [
+      "POP distribution switch linking OLT management, RADIUS/DNS servers, and copper uplinks",
+      "VLAN aggregation switch for office/ISP NOC racks"
+    ],
+    "commonFaults": [
+      "Running L3 routing without enabling L3 Hardware Offload caps throughput at the 800 MHz CPU (~300 Mbps).",
+      "Using non-passive 48V PoE into ether1 (supports passive PoE-in 10–30V)."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ether1-24",
+        "label": "ether1–ether24 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -0.8,
+          0,
+          72
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "poe": "passive-24v",
+        "notes": "24× 1G copper ports; ether1 accepts passive PoE-in."
+      },
+      {
+        "id": "dc-in",
+        "label": "DC 10–30V Input (Rear)",
+        "type": "DC",
+        "position": [
+          0,
+          -0.9,
+          -72
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "DC"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "notes": "Rear DC barrel jack for 24V 1.2A adapter."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfpplus1",
+        "label": "sfp-sfpplus1 (10G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          90.6,
+          0,
+          72
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr"
+      },
+      {
+        "id": "sfpplus2",
+        "label": "sfp-sfpplus2 (10G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          105.4,
+          0,
+          72
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR / USR",
+        "color": "green",
+        "position": [
+          -197.5,
+          8.2,
+          72
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Power rail & user status LED"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 443,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 453,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "mikrotik-crs326-24g-2s+-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "ether1-24",
+            "kind": "port",
+            "portId": "ether1-24",
+            "x": 220.7,
+            "y": 22.2,
+            "w": 154.6,
+            "h": 27,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 24,
+              "cols": 12,
+              "rows": 2,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "ETHER1-24"
+            }
+          },
+          {
+            "id": "sfpplus1",
+            "kind": "port",
+            "portId": "sfpplus1",
+            "x": 312.1,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFPPLUS1"
+            }
+          },
+          {
+            "id": "sfpplus2",
+            "kind": "port",
+            "portId": "sfpplus2",
+            "x": 326.9,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFPPLUS2"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 443,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "dc-in",
+            "kind": "port",
+            "portId": "dc-in",
+            "x": 221.5,
+            "y": 23.1,
+            "w": 270.5,
+            "h": 13,
+            "props": {
+              "subtype": "dc-barrel",
+              "portCount": 21,
+              "cols": 21,
+              "rows": 1,
+              "pitchMM": 14,
+              "labelText": "DC-IN"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 443,
+        "heightMM": 144,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 431,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 132
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 431,
+            "y": 132
+          },
+          {
+            "id": "mikrotik-crs326-24g-2s+-top-model",
+            "kind": "label",
+            "x": 221.5,
+            "y": 72,
+            "props": {
+              "labelText": "CRS326-24G-2S+RM",
+              "subLabel": "SWITCH",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 443,
+        "heightMM": 144,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 23,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 417,
+            "y": 23,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 121,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 417,
+            "y": 121,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "mikrotik-crs326-24g-2s+-bot-stk",
+            "kind": "stickerArea",
+            "x": 221.5,
+            "y": 72,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "CRS326-24G-2S+RM"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 144,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-crs326-24g-2s+-l-vent",
+            "kind": "vent",
+            "x": 72,
+            "y": 22.2,
+            "w": 89.3,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 9,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 132,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 132,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 144,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-crs326-24g-2s+-r-vent",
+            "kind": "vent",
+            "x": 72,
+            "y": 22.2,
+            "w": 89.3,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 9,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 132,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 132,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mikrotik-hex-rb750gr3",
+    "brand": "mikrotik",
+    "model": "RB750Gr3 (hEX)",
+    "name": "MikroTik hEX (RB750Gr3)",
+    "category": "router",
+    "formFactor": "desktop",
+    "dimensionsMM": {
+      "width": 113,
+      "height": 28,
+      "depth": 89
+    },
+    "weightKg": 0.13,
+    "powerInput": "8–30V DC Jack or Passive PoE-in",
+    "powerW": 5,
+    "typicalIspRole": "Budget Business CPE Router / Small Branch PPPoE & VPN Gateway",
+    "datasheetNote": "Dual-core 880 MHz MT7621A, 256 MB RAM, 5×1G RJ45, USB, microSD.",
+    "whatIsIt": "Compact 5-port Gigabit wired router widely deployed as a reliable PPPoE/IPsec CPE for SMEs and micro-POPs.",
+    "useCases": [
+      "Corporate broadband CPE behind an ONU in bridge mode",
+      "Small sub-POP dual-WAN failover router"
+    ],
+    "commonFaults": [
+      "Passive PoE-in on ether1 expects 8–30V, not 48V 802.3af/at switches.",
+      "Saturated CPU above ~400 Mbps if hardware IPsec/FastTrack is disabled."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ether1",
+        "label": "ether1 · WAN / PoE-In",
+        "type": "RJ45",
+        "position": [
+          -25.5,
+          0,
+          44.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "poe": "passive-24v",
+        "notes": "Default WAN port accepting passive 8–30V PoE-in."
+      },
+      {
+        "id": "ether2-5",
+        "label": "ether2–ether5 · 1G LAN",
+        "type": "RJ45",
+        "position": [
+          5.1,
+          0,
+          44.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "4× Gigabit LAN switch ports."
+      },
+      {
+        "id": "usb1",
+        "label": "USB 2.0 Type-A",
+        "type": "USB",
+        "position": [
+          36,
+          0,
+          44.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "480M"
+        ],
+        "medium": "usb",
+        "polish": "N/A",
+        "notes": "USB port for LTE modem backup or storage."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR / USR",
+        "color": "blue",
+        "position": [
+          -42.9,
+          4.5,
+          44.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "DC power & user LED"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 113,
+        "heightMM": 28,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 13.6,
+            "y": 9.5,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 2,
+              "pitchMM": 4.5,
+              "ledColor": "blue",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "mikrotik-hex-rb750gr3-rst",
+            "kind": "button",
+            "x": 13.6,
+            "y": 20.2,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "ether1",
+            "kind": "port",
+            "portId": "ether1",
+            "x": 31,
+            "y": 14,
+            "w": 11.3,
+            "h": 12.6,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 11.75,
+              "withOptic": false,
+              "labelText": "ETHER1"
+            }
+          },
+          {
+            "id": "ether2-5",
+            "kind": "port",
+            "portId": "ether2-5",
+            "x": 61.6,
+            "y": 14,
+            "w": 45,
+            "h": 12.6,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 11.75,
+              "withOptic": false,
+              "labelText": "ETHER2-5"
+            }
+          },
+          {
+            "id": "usb1",
+            "kind": "port",
+            "portId": "usb1",
+            "x": 92.5,
+            "y": 14,
+            "w": 11.9,
+            "h": 12.6,
+            "props": {
+              "subtype": "usbA",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 12.42,
+              "withOptic": false,
+              "labelText": "USB1"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 113,
+        "heightMM": 28,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-hex-rb750gr3-rear-dc",
+            "kind": "port",
+            "x": 28.3,
+            "y": 14.6,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "DC IN"
+            }
+          },
+          {
+            "id": "mikrotik-hex-rb750gr3-rear-lbl",
+            "kind": "label",
+            "x": 72.3,
+            "y": 14.6,
+            "props": {
+              "labelText": "RB750Gr3 (hEX)",
+              "fontSizeMM": 2.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 113,
+        "heightMM": 89,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 101,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 77
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 101,
+            "y": 77
+          },
+          {
+            "id": "mikrotik-hex-rb750gr3-top-model",
+            "kind": "label",
+            "x": 56.5,
+            "y": 44.5,
+            "props": {
+              "labelText": "RB750Gr3 (hEX)",
+              "subLabel": "ROUTER",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 113,
+        "heightMM": 89,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 18.1,
+            "y": 14.2,
+            "w": 9.040000000000001,
+            "h": 9.040000000000001
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 94.9,
+            "y": 14.2,
+            "w": 9.040000000000001,
+            "h": 9.040000000000001
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 18.1,
+            "y": 74.8,
+            "w": 9.040000000000001,
+            "h": 9.040000000000001
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 94.9,
+            "y": 74.8,
+            "w": 9.040000000000001,
+            "h": 9.040000000000001
+          },
+          {
+            "id": "mikrotik-hex-rb750gr3-bot-stk",
+            "kind": "stickerArea",
+            "x": 56.5,
+            "y": 44.5,
+            "w": 61,
+            "h": 32,
+            "props": {
+              "labelText": "RB750Gr3 (hEX)"
+            }
+          },
+          {
+            "id": "mikrotik-hex-rb750gr3-kh1",
+            "kind": "wallBracket",
+            "x": 28.3,
+            "y": 19.6,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "mikrotik-hex-rb750gr3-kh2",
+            "kind": "wallBracket",
+            "x": 84.8,
+            "y": 19.6,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 89,
+        "heightMM": 28,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-hex-rb750gr3-l-vent",
+            "kind": "vent",
+            "x": 44.5,
+            "y": 14,
+            "w": 55.2,
+            "h": 15.7,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 6,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 89,
+        "heightMM": 28,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-hex-rb750gr3-r-vent",
+            "kind": "vent",
+            "x": 44.5,
+            "y": 14,
+            "w": 55.2,
+            "h": 15.7,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 6,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mikrotik-hap-ax2",
+    "brand": "mikrotik",
+    "model": "C52iG-5HaxD2HaxD-TC (hAP ax2)",
+    "name": "MikroTik hAP ax2",
+    "category": "access-point",
+    "formFactor": "desktop",
+    "dimensionsMM": {
+      "width": 120,
+      "height": 151,
+      "depth": 37
+    },
+    "weightKg": 0.35,
+    "powerInput": "12–28V DC or Passive PoE-in/out",
+    "powerW": 12,
+    "typicalIspRole": "Wi-Fi 6 Dual-Band Subscriber Router & CAPsMAN AP",
+    "datasheetNote": "Quad-core ARM 864 MHz, 1 GB RAM, 5×1G RJ45, AX1800 Wi-Fi 6.",
+    "whatIsIt": "Tower-style Wi-Fi 6 router/access point with 5 Gigabit Ethernet ports and PoE-in on ether1 / PoE-out on ether5.",
+    "useCases": [
+      "Premium home/office dual-band Wi-Fi 6 CPE behind a bridge ONU",
+      "Managed CAPsMAN office Wi-Fi deployment"
+    ],
+    "commonFaults": [
+      "Selecting wrong regulatory country code causes 5 GHz DFS channels to stay disabled."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ether1",
+        "label": "ether1 · 1G PoE-In",
+        "type": "RJ45",
+        "position": [
+          0,
+          39.5,
+          -18.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "poe": "passive-24v",
+        "notes": "WAN / PoE-in port."
+      },
+      {
+        "id": "ether2-5",
+        "label": "ether2–ether5 · 1G LAN",
+        "type": "RJ45",
+        "position": [
+          0,
+          -4.5,
+          -18.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "4× 1G LAN ports; ether5 provides passive PoE-out."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-usr",
+        "label": "PWR / Wi-Fi LED",
+        "color": "blue",
+        "position": [
+          0,
+          39.5,
+          18.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "System power and Wi-Fi activity indicator"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    },
+    "faces": {
+      "front": {
+        "widthMM": 120,
+        "heightMM": 151,
+        "material": {
+          "finish": "darkAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "led-usr",
+            "kind": "led",
+            "portId": "led-usr",
+            "x": 60,
+            "y": 36,
+            "w": 8,
+            "h": 4,
+            "props": {
+              "ledColor": "blue",
+              "ledRole": "wlan",
+              "labelText": "PWR / Wi-Fi"
+            }
+          },
+          {
+            "id": "hap-lbl",
+            "kind": "label",
+            "x": 60,
+            "y": 60,
+            "props": {
+              "labelText": "hAP ax2",
+              "subLabel": "AX1800 Wi-Fi 6",
+              "fontSizeMM": 3.4
+            }
+          },
+          {
+            "id": "hap-vent-f",
+            "kind": "vent",
+            "x": 60,
+            "y": 112,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 10,
+              "rows": 2
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 120,
+        "heightMM": 151,
+        "material": {
+          "finish": "darkAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "ether1",
+            "kind": "port",
+            "portId": "ether1",
+            "x": 60,
+            "y": 36,
+            "w": 13,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "ether1 PoE"
+            }
+          },
+          {
+            "id": "ether2-5",
+            "kind": "port",
+            "portId": "ether2-5",
+            "x": 60,
+            "y": 80,
+            "w": 14,
+            "h": 58,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 4,
+              "cols": 1,
+              "rows": 4,
+              "pitchMM": 14.2,
+              "labelText": "ether2–5"
+            }
+          },
+          {
+            "id": "hap-dc",
+            "kind": "port",
+            "x": 34,
+            "y": 126,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "DC"
+            }
+          },
+          {
+            "id": "hap-rst",
+            "kind": "button",
+            "x": 84,
+            "y": 126,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RES"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 120,
+        "heightMM": 37,
+        "material": {
+          "finish": "darkAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "hap-vent-t",
+            "kind": "vent",
+            "x": 60,
+            "y": 18.5,
+            "w": 78,
+            "h": 18,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 12,
+              "rows": 2
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 120,
+        "heightMM": 37,
+        "material": {
+          "finish": "darkAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "hap-f1",
+            "kind": "foot",
+            "x": 20,
+            "y": 10,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "hap-f2",
+            "kind": "foot",
+            "x": 100,
+            "y": 10,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "hap-f3",
+            "kind": "foot",
+            "x": 20,
+            "y": 27,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "hap-f4",
+            "kind": "foot",
+            "x": 100,
+            "y": 27,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "hap-stk",
+            "kind": "stickerArea",
+            "x": 60,
+            "y": 18.5,
+            "w": 44,
+            "h": 20,
+            "props": {
+              "labelText": "hAP ax2"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 37,
+        "heightMM": 151,
+        "material": {
+          "finish": "darkAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "hap-vent-l",
+            "kind": "vent",
+            "x": 18.5,
+            "y": 75.5,
+            "w": 16,
+            "h": 90,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 2,
+              "rows": 8
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 37,
+        "heightMM": 151,
+        "material": {
+          "finish": "darkAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "hap-vent-r",
+            "kind": "vent",
+            "x": 18.5,
+            "y": 75.5,
+            "w": 16,
+            "h": 90,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 2,
+              "rows": 8
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mikrotik-rb5009",
+    "brand": "mikrotik",
+    "model": "RB5009UG+S+IN",
+    "name": "MikroTik RB5009UG+S+IN",
+    "category": "router",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 220,
+      "height": 22,
+      "depth": 125
+    },
+    "weightKg": 0.65,
+    "powerInput": "24–57V DC Jack, 2-pin Terminal, or 802.3af/at PoE-in",
+    "powerW": 14,
+    "typicalIspRole": "High-Power Compact Sub-POP Router / GPON SFP-Stick Gateway",
+    "datasheetNote": "Quad-core ARMv8 1.4 GHz, 1 GB RAM, 1×2.5G RJ45, 7×1G RJ45, 1×10G SFP+, heavy heatsink base.",
+    "whatIsIt": "Fanless heavy-heatsink compact router featuring a 10G SFP+ cage (also ideal for 2.5G GPON ONU sticks), a 2.5G RJ45 port, and 7×1G ports.",
+    "useCases": [
+      "Compact rural sub-POP router powered over 48V solar/battery terminal block",
+      "Power-user gateway with direct GPON ONU SFP stick inside the SFP+ cage"
+    ],
+    "commonFaults": [
+      "Running a hot GPON ONU stick in SFP+ without checking transceiver DDM temperature."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ether1-2.5g",
+        "label": "ether1 · 2.5G RJ45 PoE-In",
+        "type": "RJ45",
+        "position": [
+          -49.8,
+          0,
+          62.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "poe": "at",
+        "notes": "2.5GBASE-T port supporting 802.3af/at PoE-in."
+      },
+      {
+        "id": "ether2-8",
+        "label": "ether2–ether8 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          13.2,
+          0,
+          62.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Seven 1G copper ports."
+      },
+      {
+        "id": "usb3",
+        "label": "USB 3.0 Type-A",
+        "type": "USB",
+        "position": [
+          69.6,
+          0,
+          62.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "5G"
+        ],
+        "medium": "usb",
+        "polish": "N/A",
+        "notes": "USB 3.0 storage / modem interface."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfpplus1",
+        "label": "sfp-sfpplus1 (10G / 2.5G)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+",
+          "GPON-ONU-STICK"
+        ],
+        "position": [
+          84.4,
+          0,
+          62.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "Supports 1G/2.5G/10G links including GPON ONU SFP sticks."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR / USR",
+        "color": "green",
+        "position": [
+          -86,
+          3.5,
+          62.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "System power & activity"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 220,
+        "heightMM": 22,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 24,
+            "y": 7.5,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 2,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "mikrotik-rb5009-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 15.8,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "ether1-2.5g",
+            "kind": "port",
+            "portId": "ether1-2.5g",
+            "x": 60.2,
+            "y": 11,
+            "w": 25.8,
+            "h": 9.9,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 2,
+              "cols": 2,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "ETHER1-2.5G"
+            }
+          },
+          {
+            "id": "ether2-8",
+            "kind": "port",
+            "portId": "ether2-8",
+            "x": 123.2,
+            "y": 11,
+            "w": 90.2,
+            "h": 9.9,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 7,
+              "cols": 7,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "ETHER2-8"
+            }
+          },
+          {
+            "id": "usb3",
+            "kind": "port",
+            "portId": "usb3",
+            "x": 179.6,
+            "y": 11,
+            "w": 13.6,
+            "h": 9.9,
+            "props": {
+              "subtype": "usbA",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "USB3"
+            }
+          },
+          {
+            "id": "sfpplus1",
+            "kind": "port",
+            "portId": "sfpplus1",
+            "x": 194.4,
+            "y": 11,
+            "w": 13.6,
+            "h": 9.9,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFPPLUS1"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 220,
+        "heightMM": 22,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-rb5009-rear-dc",
+            "kind": "port",
+            "x": 55,
+            "y": 11.4,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "DC IN"
+            }
+          },
+          {
+            "id": "mikrotik-rb5009-rear-lbl",
+            "kind": "label",
+            "x": 140.8,
+            "y": 11.4,
+            "props": {
+              "labelText": "RB5009UG+S+IN",
+              "fontSizeMM": 2.4
+            }
+          },
+          {
+            "id": "mikrotik-rb5009-rear-term",
+            "kind": "port",
+            "x": 99,
+            "y": 11.4,
+            "w": 16,
+            "h": 9,
+            "props": {
+              "subtype": "dc-terminal",
+              "labelText": "24-57V"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 220,
+        "heightMM": 125,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 208,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 113
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 208,
+            "y": 113
+          },
+          {
+            "id": "mikrotik-rb5009-top-model",
+            "kind": "label",
+            "x": 110,
+            "y": 62.5,
+            "props": {
+              "labelText": "RB5009UG+S+IN",
+              "subLabel": "ROUTER",
+              "fontSizeMM": 3.9599999999999995
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 220,
+        "heightMM": 125,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 20,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 194,
+            "y": 20,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 105,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 194,
+            "y": 105,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "mikrotik-rb5009-bot-stk",
+            "kind": "stickerArea",
+            "x": 110,
+            "y": 62.5,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "RB5009UG+S+IN"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 125,
+        "heightMM": 22,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-rb5009-l-vent",
+            "kind": "vent",
+            "x": 62.5,
+            "y": 11,
+            "w": 77.5,
+            "h": 12.3,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 8,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 125,
+        "heightMM": 22,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mikrotik-rb5009-r-vent",
+            "kind": "vent",
+            "x": 62.5,
+            "y": 11,
+            "w": 77.5,
+            "h": 12.3,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 8,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+]

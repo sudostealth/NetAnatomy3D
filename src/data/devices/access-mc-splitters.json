@@ -1,0 +1,3685 @@
+[
+  {
+    "id": "tp-link-omada-eap610",
+    "brand": "tp-link",
+    "model": "EAP610",
+    "name": "TP-Link Omada EAP610 Wi-Fi 6 AP",
+    "category": "access-point",
+    "formFactor": "wall",
+    "dimensionsMM": {
+      "width": 160,
+      "height": 33.6,
+      "depth": 160
+    },
+    "weightKg": 0.42,
+    "powerInput": "802.3at PoE+ or 12V DC",
+    "powerW": 12.8,
+    "typicalIspRole": "Managed AX1800 Ceiling/Wall Wi-Fi 6 Access Point",
+    "datasheetNote": "1×1G RJ45 (802.3at PoE+), AX1800 Wi-Fi 6, Omada SDN controller.",
+    "whatIsIt": "Ceiling/wall-mounted Wi-Fi 6 enterprise access point powered over a single Cat6 cable via IEEE 802.3at PoE+.",
+    "useCases": [
+      "Managed office, campus, and café hotspot Wi-Fi behind ISP fiber"
+    ],
+    "commonFaults": [
+      "Powering with 24V passive PoE instead of 802.3at 48V active PoE fails to boot."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "eth-poe",
+        "label": "ETH (PoE+) · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -14,
+          -16.8,
+          -32
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "poe": "at",
+        "notes": "802.3at PoE+ uplink port."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-sys",
+        "label": "SYS Ring LED",
+        "color": "blue",
+        "position": [
+          0,
+          16.8,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "Solid blue = provisioned & broadcasting"
+      }
+    ],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 22
+    },
+    "faces": {
+      "front": {
+        "widthMM": 160,
+        "heightMM": 33.6,
+        "intentionallyEmpty": true,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": []
+      },
+      "rear": {
+        "widthMM": 160,
+        "heightMM": 33.6,
+        "intentionallyEmpty": true,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 160,
+        "heightMM": 33.6,
+        "intentionallyEmpty": true,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 160,
+        "heightMM": 33.6,
+        "intentionallyEmpty": true,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 160,
+        "heightMM": 160,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": [
+          {
+            "id": "led-sys",
+            "kind": "led",
+            "portId": "led-sys",
+            "x": 80,
+            "y": 80,
+            "w": 6,
+            "h": 6,
+            "props": {
+              "ledColor": "blue",
+              "ledRole": "sys",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "eap-lbl",
+            "kind": "label",
+            "x": 80,
+            "y": 108.80000000000001,
+            "props": {
+              "labelText": "EAP610 · Wi-Fi 6",
+              "fontSizeMM": 3
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 160,
+        "heightMM": 160,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": [
+          {
+            "id": "eap-ring",
+            "kind": "wallBracket",
+            "x": 80,
+            "y": 80,
+            "w": 96,
+            "h": 96,
+            "props": {
+              "isCeilingRing": true,
+              "diameterMM": 96
+            }
+          },
+          {
+            "id": "eap-vent",
+            "kind": "vent",
+            "x": 80,
+            "y": 42,
+            "w": 58,
+            "h": 14,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 8,
+              "rows": 2
+            }
+          },
+          {
+            "id": "eth-poe",
+            "kind": "port",
+            "portId": "eth-poe",
+            "x": 66,
+            "y": 112,
+            "w": 14,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "ETH PoE+"
+            }
+          },
+          {
+            "id": "eap-dc",
+            "kind": "port",
+            "x": 92,
+            "y": 112,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "eap-rst",
+            "kind": "button",
+            "x": 110,
+            "y": 112,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "eap-stk",
+            "kind": "stickerArea",
+            "x": 80,
+            "y": 74,
+            "w": 44,
+            "h": 20,
+            "props": {
+              "labelText": "EAP610"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tp-link-tl-sg108",
+    "brand": "tp-link",
+    "model": "TL-SG108",
+    "name": "TP-Link TL-SG108 8-Port Gigabit Switch",
+    "category": "switch",
+    "formFactor": "desktop",
+    "dimensionsMM": {
+      "width": 158,
+      "height": 25,
+      "depth": 101
+    },
+    "weightKg": 0.35,
+    "powerInput": "9V DC 0.6A",
+    "powerW": 3.7,
+    "typicalIspRole": "Unmanaged 8-Port Metal Desktop Gigabit Switch",
+    "datasheetNote": "8×1G RJ45 auto-MDI/MDIX, steel chassis, fanless.",
+    "whatIsIt": "Compact 8-port unmanaged metal Gigabit switch widely used in SOHO and small subscriber distribution closets.",
+    "useCases": [
+      "Expanding subscriber LAN ports behind an ONU/router"
+    ],
+    "commonFaults": [
+      "Looping two switch ports together without STP freezes the entire subscriber LAN segment."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ports-1-8",
+        "label": "Ports 1–8 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          10.4,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "8× unmanaged Gigabit copper ports."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "Power & Link LEDs",
+        "color": "green",
+        "position": [
+          -60,
+          4,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Green = 1000M link"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 158,
+        "heightMM": 25,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 19,
+            "y": 8.5,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 2,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "tp-link-tl-sg108-rst",
+            "kind": "button",
+            "x": 19,
+            "y": 18,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "ports-1-8",
+            "kind": "port",
+            "portId": "ports-1-8",
+            "x": 89.4,
+            "y": 12.5,
+            "w": 100.5,
+            "h": 11.3,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 8,
+              "cols": 8,
+              "rows": 1,
+              "pitchMM": 13.11,
+              "withOptic": false,
+              "labelText": "PORTS-1-8"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 158,
+        "heightMM": 25,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "tp-link-tl-sg108-rear-dc",
+            "kind": "port",
+            "x": 39.5,
+            "y": 13,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "DC IN"
+            }
+          },
+          {
+            "id": "tp-link-tl-sg108-rear-lbl",
+            "kind": "label",
+            "x": 101.1,
+            "y": 13,
+            "props": {
+              "labelText": "TL-SG108",
+              "fontSizeMM": 2.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 158,
+        "heightMM": 101,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 146,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 89
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 146,
+            "y": 89
+          },
+          {
+            "id": "tp-link-tl-sg108-top-model",
+            "kind": "label",
+            "x": 79,
+            "y": 50.5,
+            "props": {
+              "labelText": "TL-SG108",
+              "subLabel": "SWITCH",
+              "fontSizeMM": 2.844
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 158,
+        "heightMM": 101,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 25.3,
+            "y": 16.2,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 132.7,
+            "y": 16.2,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 25.3,
+            "y": 84.8,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 132.7,
+            "y": 84.8,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "tp-link-tl-sg108-bot-stk",
+            "kind": "stickerArea",
+            "x": 79,
+            "y": 50.5,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "TL-SG108"
+            }
+          },
+          {
+            "id": "tp-link-tl-sg108-kh1",
+            "kind": "wallBracket",
+            "x": 39.5,
+            "y": 22.2,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          },
+          {
+            "id": "tp-link-tl-sg108-kh2",
+            "kind": "wallBracket",
+            "x": 118.5,
+            "y": 22.2,
+            "w": 10,
+            "h": 14,
+            "props": {
+              "isKeyhole": true
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 101,
+        "heightMM": 25,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "tp-link-tl-sg108-l-vent",
+            "kind": "vent",
+            "x": 50.5,
+            "y": 12.5,
+            "w": 62.6,
+            "h": 14,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 6,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 101,
+        "heightMM": 25,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "tp-link-tl-sg108-r-vent",
+            "kind": "vent",
+            "x": 50.5,
+            "y": 12.5,
+            "w": 62.6,
+            "h": 14,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 6,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ubiquiti-unifi-u6-pro",
+    "brand": "ubiquiti",
+    "model": "U6-Pro",
+    "name": "Ubiquiti UniFi U6 Pro Wi-Fi 6 AP",
+    "category": "access-point",
+    "formFactor": "wall",
+    "dimensionsMM": {
+      "width": 197,
+      "height": 35,
+      "depth": 197
+    },
+    "weightKg": 0.46,
+    "powerInput": "802.3at PoE+",
+    "powerW": 13,
+    "typicalIspRole": "High-Density AX5400 Enterprise Wi-Fi 6 AP",
+    "datasheetNote": "1×1G RJ45 (802.3at PoE+), 4×4 MIMO 5 GHz, IP54 indoor/outdoor eave rated.",
+    "whatIsIt": "Enterprise ceiling access point managed by UniFi Network Controller over PoE+.",
+    "useCases": [
+      "High-client-density corporate floors, hotels, and universities"
+    ],
+    "commonFaults": [
+      "Under-budget 802.3af injector causes AP reboots under heavy 5 GHz transmit load."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "eth0",
+        "label": "Main · 1G RJ45 PoE+",
+        "type": "RJ45",
+        "position": [
+          0,
+          -17.5,
+          -23.5
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "poe": "at",
+        "notes": "Requires 802.3at PoE+."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-ring",
+        "label": "UniFi Status Ring",
+        "color": "blue",
+        "position": [
+          0,
+          17.5,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "meaning": "Solid blue = adopted & online"
+      }
+    ],
+    "shape": {
+      "type": "disc",
+      "domeHeightMM": 12
+    },
+    "faces": {
+      "front": {
+        "widthMM": 197,
+        "heightMM": 35,
+        "intentionallyEmpty": true,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": []
+      },
+      "rear": {
+        "widthMM": 197,
+        "heightMM": 35,
+        "intentionallyEmpty": true,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 197,
+        "heightMM": 35,
+        "intentionallyEmpty": true,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 197,
+        "heightMM": 35,
+        "intentionallyEmpty": true,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 197,
+        "heightMM": 197,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": [
+          {
+            "id": "led-ring",
+            "kind": "led",
+            "portId": "led-ring",
+            "x": 98.5,
+            "y": 98.5,
+            "w": 40,
+            "h": 40,
+            "props": {
+              "isRing": true,
+              "diameterMM": 40,
+              "ledColor": "cyan",
+              "ledRole": "sys",
+              "labelText": "STATUS RING"
+            }
+          },
+          {
+            "id": "u6-top-lbl",
+            "kind": "label",
+            "x": 98.5,
+            "y": 133.96,
+            "props": {
+              "labelText": "U6-PRO",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 197,
+        "heightMM": 197,
+        "material": {
+          "finish": "whitePolycarbonate"
+        },
+        "elements": [
+          {
+            "id": "u6-mount",
+            "kind": "wallBracket",
+            "x": 98.5,
+            "y": 98.5,
+            "w": 112,
+            "h": 112,
+            "props": {
+              "isCeilingRing": true,
+              "diameterMM": 112
+            }
+          },
+          {
+            "id": "u6-vent",
+            "kind": "vent",
+            "x": 98.5,
+            "y": 66,
+            "w": 68,
+            "h": 14,
+            "props": {
+              "ventPattern": "circles",
+              "cols": 8,
+              "rows": 2
+            }
+          },
+          {
+            "id": "u6-stk",
+            "kind": "stickerArea",
+            "x": 98.5,
+            "y": 92,
+            "w": 46,
+            "h": 20,
+            "props": {
+              "labelText": "U6-PRO"
+            }
+          },
+          {
+            "id": "eth0",
+            "kind": "port",
+            "portId": "eth0",
+            "x": 98.5,
+            "y": 122,
+            "w": 14,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "MAIN PoE+"
+            }
+          },
+          {
+            "id": "u6-rst",
+            "kind": "button",
+            "x": 74,
+            "y": 122,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ubiquiti-uisp-router-pro",
+    "brand": "ubiquiti",
+    "model": "UISP-R-Pro",
+    "name": "Ubiquiti UISP Router Pro",
+    "category": "router",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442.4,
+      "height": 43.7,
+      "depth": 200,
+      "rackUnits": 1
+    },
+    "weightKg": 2.9,
+    "powerInput": "AC 100–240V",
+    "powerW": 30,
+    "typicalIspRole": "WISP / Rural Wireless Tower Aggregation Router",
+    "datasheetNote": "9×1G RJ45, 4×10G SFP+, UISP management.",
+    "whatIsIt": "1U ISP router tailored for WISP tower sites combining nine Gigabit copper ports with four 10G SFP+ backhaul cages.",
+    "useCases": [
+      "Rural tower wireless PtP/PtMP aggregation feeding fiber backhaul"
+    ],
+    "commonFaults": [
+      "Mismatched SFP+ DAC auto-negotiation on 1G vs 10G links."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "eth1-9",
+        "label": "Port 1–9 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -15.6,
+          0,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Nine Gigabit copper interfaces."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfpplus-1-4",
+        "label": "SFP+ 10–13 (4×10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          77,
+          0,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-sys",
+        "label": "System Status",
+        "color": "blue",
+        "position": [
+          -197.2,
+          7.9,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "UISP adoption & power LED"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442.4,
+        "heightMM": 43.7,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 21.85,
+            "w": 20,
+            "h": 41.7
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452.4,
+            "y": 21.85,
+            "w": 20,
+            "h": 41.7
+          },
+          {
+            "id": "led-sys",
+            "kind": "led",
+            "portId": "led-sys",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "blue",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "ubiquiti-uisp-router-pro-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 31.5,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "eth1-9",
+            "kind": "port",
+            "portId": "eth1-9",
+            "x": 205.6,
+            "y": 21.9,
+            "w": 115.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 9,
+              "cols": 9,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "ETH1-9"
+            }
+          },
+          {
+            "id": "sfpplus-1-4",
+            "kind": "port",
+            "portId": "sfpplus-1-4",
+            "x": 298.2,
+            "y": 21.9,
+            "w": 54.5,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFPPLUS-1-4"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442.4,
+        "heightMM": 43.7,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "ubiquiti-uisp-router-pro-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 21.9,
+            "w": 72,
+            "h": 31.5,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "ubiquiti-uisp-router-pro-fan-1",
+            "kind": "fan",
+            "x": 185.8,
+            "y": 21.9,
+            "w": 34.086000000000006,
+            "h": 34.086000000000006,
+            "props": {
+              "diameterMM": 34.086000000000006,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "ubiquiti-uisp-router-pro-fan-2",
+            "kind": "fan",
+            "x": 238.9,
+            "y": 21.9,
+            "w": 34.086000000000006,
+            "h": 34.086000000000006,
+            "props": {
+              "diameterMM": 34.086000000000006,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "ubiquiti-uisp-router-pro-gnd",
+            "kind": "groundStud",
+            "x": 300.8,
+            "y": 21.9,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "ubiquiti-uisp-router-pro-rear-vent",
+            "kind": "vent",
+            "x": 378.4,
+            "y": 21.9,
+            "w": 76,
+            "h": 27.1,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 8,
+              "rows": 3
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442.4,
+        "heightMM": 200,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 430.4,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 188
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 430.4,
+            "y": 188
+          },
+          {
+            "id": "ubiquiti-uisp-router-pro-top-model",
+            "kind": "label",
+            "x": 221.2,
+            "y": 100,
+            "props": {
+              "labelText": "UISP-R-Pro",
+              "subLabel": "ROUTER",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442.4,
+        "heightMM": 200,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 416.4,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 176,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 416.4,
+            "y": 176,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "ubiquiti-uisp-router-pro-bot-stk",
+            "kind": "stickerArea",
+            "x": 221.2,
+            "y": 100,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "UISP-R-Pro"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 200,
+        "heightMM": 43.7,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "ubiquiti-uisp-router-pro-l-vent",
+            "kind": "vent",
+            "x": 100,
+            "y": 21.9,
+            "w": 124,
+            "h": 24.5,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 12,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 188,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 35.7
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 188,
+            "y": 35.7
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 200,
+        "heightMM": 43.7,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "ubiquiti-uisp-router-pro-r-vent",
+            "kind": "vent",
+            "x": 100,
+            "y": 21.9,
+            "w": 124,
+            "h": 24.5,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 12,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 188,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 35.7
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 188,
+            "y": 35.7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mc-1000-sc-sm-bidi-a",
+    "brand": "tp-link",
+    "model": "MC220L-BiDi-A (1310/1550)",
+    "name": "1G SC-SM BiDi Media Converter (Side A · Tx 1310 / Rx 1550)",
+    "category": "media-converter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 94.5,
+      "height": 27,
+      "depth": 73
+    },
+    "weightKg": 0.18,
+    "powerInput": "9V DC 0.6A",
+    "powerW": 3.5,
+    "typicalIspRole": "Single-Fiber P2P Dedicated Link Media Converter (POP Side A)",
+    "datasheetNote": "1×1G SC/UPC Single-Mode BiDi (Tx 1310 nm / Rx 1550 nm, 20 km), 1×10/100/1000M RJ45.",
+    "whatIsIt": "Single-strand optical-to-copper Gigabit media converter transmitting at 1310 nm and receiving at 1550 nm.",
+    "useCases": [
+      "Point-to-point corporate fiber link over 1 single-mode core paired with Side B (1550/1310)"
+    ],
+    "commonFaults": [
+      "Installing two Side-A (1310/1550) converters at both ends yields zero optical link!",
+      "Mismatching SC/APC green cord into SC/UPC blue port."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "fx",
+        "label": "FX · SC/UPC (Tx 1310 / Rx 1550)",
+        "type": "SC/UPC",
+        "position": [
+          -3.6,
+          0,
+          36.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "wavelengthNm": [
+          1310,
+          1550
+        ],
+        "notes": "Single-fiber BiDi Side A: Tx 1310 nm / Rx 1550 nm."
+      },
+      {
+        "id": "tx",
+        "label": "TP · 10/100/1000M RJ45",
+        "type": "RJ45",
+        "position": [
+          10.8,
+          0,
+          36.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Gigabit copper handoff."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-fx",
+        "label": "PWR / FX-Link / TP-Link",
+        "color": "green",
+        "position": [
+          -36,
+          4.3,
+          36.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "FX-Link solid = optical partner synchronized"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 94.5,
+        "heightMM": 27,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "led-fx",
+            "kind": "led",
+            "portId": "led-fx",
+            "x": 11.3,
+            "y": 9.2,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 2,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-a-rst",
+            "kind": "button",
+            "x": 11.3,
+            "y": 19.4,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "fx",
+            "kind": "port",
+            "portId": "fx",
+            "x": 43.6,
+            "y": 13.5,
+            "w": 13.6,
+            "h": 12.2,
+            "props": {
+              "subtype": "scUpc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "FX"
+            }
+          },
+          {
+            "id": "tx",
+            "kind": "port",
+            "portId": "tx",
+            "x": 58,
+            "y": 13.5,
+            "w": 12.9,
+            "h": 12.2,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "TX"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 94.5,
+        "heightMM": 27,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mc-1000-sc-sm-bidi-a-rear-dc",
+            "kind": "port",
+            "x": 23.6,
+            "y": 14,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "DC IN"
+            }
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-a-rear-lbl",
+            "kind": "label",
+            "x": 60.5,
+            "y": 14,
+            "props": {
+              "labelText": "MC220L-BiDi-A (1",
+              "fontSizeMM": 2.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 94.5,
+        "heightMM": 73,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 82.5,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 61
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 82.5,
+            "y": 61
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-a-top-model",
+            "kind": "label",
+            "x": 47.3,
+            "y": 36.5,
+            "props": {
+              "labelText": "MC220L-BiDi-A (1310/1550)",
+              "subLabel": "MEDIA-CONVERTER",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 94.5,
+        "heightMM": 73,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 15.1,
+            "y": 11.7,
+            "w": 7.5600000000000005,
+            "h": 7.5600000000000005
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 79.4,
+            "y": 11.7,
+            "w": 7.5600000000000005,
+            "h": 7.5600000000000005
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 15.1,
+            "y": 61.3,
+            "w": 7.5600000000000005,
+            "h": 7.5600000000000005
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 79.4,
+            "y": 61.3,
+            "w": 7.5600000000000005,
+            "h": 7.5600000000000005
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-a-bot-stk",
+            "kind": "stickerArea",
+            "x": 47.3,
+            "y": 36.5,
+            "w": 51,
+            "h": 30.7,
+            "props": {
+              "labelText": "MC220L-BiDi-A (1310/1550)"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 73,
+        "heightMM": 27,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mc-1000-sc-sm-bidi-a-l-vent",
+            "kind": "vent",
+            "x": 36.5,
+            "y": 13.5,
+            "w": 45.3,
+            "h": 15.1,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 73,
+        "heightMM": 27,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mc-1000-sc-sm-bidi-a-r-vent",
+            "kind": "vent",
+            "x": 36.5,
+            "y": 13.5,
+            "w": 45.3,
+            "h": 15.1,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mc-1000-sc-sm-bidi-b",
+    "brand": "tp-link",
+    "model": "MC220L-BiDi-B (1550/1310)",
+    "name": "1G SC-SM BiDi Media Converter (Side B · Tx 1550 / Rx 1310)",
+    "category": "media-converter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 94.5,
+      "height": 27,
+      "depth": 73
+    },
+    "weightKg": 0.18,
+    "powerInput": "9V DC 0.6A",
+    "powerW": 3.5,
+    "typicalIspRole": "Single-Fiber P2P Dedicated Link Media Converter (Remote Side B)",
+    "datasheetNote": "1×1G SC/UPC Single-Mode BiDi (Tx 1550 nm / Rx 1310 nm, 20 km), 1×10/100/1000M RJ45.",
+    "whatIsIt": "Partner Side-B single-strand Gigabit media converter transmitting at 1550 nm and receiving at 1310 nm.",
+    "useCases": [
+      "Remote customer premises end paired with Side A (1310/1550) at the POP"
+    ],
+    "commonFaults": [
+      "Cannot link with another Side-B converter; must pair with Side A (1310/1550)."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "fx",
+        "label": "FX · SC/UPC (Tx 1550 / Rx 1310)",
+        "type": "SC/UPC",
+        "position": [
+          -3.6,
+          0,
+          36.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "wavelengthNm": [
+          1550,
+          1310
+        ],
+        "notes": "Single-fiber BiDi Side B: Tx 1550 nm / Rx 1310 nm."
+      },
+      {
+        "id": "tx",
+        "label": "TP · 10/100/1000M RJ45",
+        "type": "RJ45",
+        "position": [
+          10.8,
+          0,
+          36.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Gigabit copper handoff."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-fx",
+        "label": "PWR / FX-Link / TP-Link",
+        "color": "green",
+        "position": [
+          -36,
+          4.3,
+          36.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "FX-Link solid = optical partner synchronized"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 94.5,
+        "heightMM": 27,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "led-fx",
+            "kind": "led",
+            "portId": "led-fx",
+            "x": 11.3,
+            "y": 9.2,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 2,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-rst",
+            "kind": "button",
+            "x": 11.3,
+            "y": 19.4,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "fx",
+            "kind": "port",
+            "portId": "fx",
+            "x": 43.6,
+            "y": 13.5,
+            "w": 13.6,
+            "h": 12.2,
+            "props": {
+              "subtype": "scUpc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "FX"
+            }
+          },
+          {
+            "id": "tx",
+            "kind": "port",
+            "portId": "tx",
+            "x": 58,
+            "y": 13.5,
+            "w": 12.9,
+            "h": 12.2,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "TX"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 94.5,
+        "heightMM": 27,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mc-1000-sc-sm-bidi-b-rear-dc",
+            "kind": "port",
+            "x": 23.6,
+            "y": 14,
+            "w": 9,
+            "h": 9,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "DC IN"
+            }
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-rear-lbl",
+            "kind": "label",
+            "x": 60.5,
+            "y": 14,
+            "props": {
+              "labelText": "MC220L-BiDi-B (1",
+              "fontSizeMM": 2.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 94.5,
+        "heightMM": 73,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 82.5,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 61
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 82.5,
+            "y": 61
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-top-model",
+            "kind": "label",
+            "x": 47.3,
+            "y": 36.5,
+            "props": {
+              "labelText": "MC220L-BiDi-B (1550/1310)",
+              "subLabel": "MEDIA-CONVERTER",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 94.5,
+        "heightMM": 73,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 15.1,
+            "y": 11.7,
+            "w": 7.5600000000000005,
+            "h": 7.5600000000000005
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 79.4,
+            "y": 11.7,
+            "w": 7.5600000000000005,
+            "h": 7.5600000000000005
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 15.1,
+            "y": 61.3,
+            "w": 7.5600000000000005,
+            "h": 7.5600000000000005
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 79.4,
+            "y": 61.3,
+            "w": 7.5600000000000005,
+            "h": 7.5600000000000005
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-bot-stk",
+            "kind": "stickerArea",
+            "x": 47.3,
+            "y": 36.5,
+            "w": 51,
+            "h": 30.7,
+            "props": {
+              "labelText": "MC220L-BiDi-B (1550/1310)"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 73,
+        "heightMM": 27,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mc-1000-sc-sm-bidi-b-l-vent",
+            "kind": "vent",
+            "x": 36.5,
+            "y": 13.5,
+            "w": 45.3,
+            "h": 15.1,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 73,
+        "heightMM": 27,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "mc-1000-sc-sm-bidi-b-r-vent",
+            "kind": "vent",
+            "x": 36.5,
+            "y": 13.5,
+            "w": 45.3,
+            "h": 15.1,
+            "props": {
+              "ventPattern": "slots",
+              "cols": 5,
+              "rows": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "splitter-plc-1x2",
+    "brand": "corning",
+    "model": "PLC-1x2-SC-APC",
+    "name": "Optical PLC Splitter 1:2 (~3.5 dB)",
+    "category": "splitter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 100,
+      "height": 18,
+      "depth": 80
+    },
+    "weightKg": 0.08,
+    "powerInput": "Passive (0W)",
+    "powerW": 0,
+    "typicalIspRole": "Equal 50/50 Primary Distribution Splitter (~3.5 dB Insertion Loss)",
+    "datasheetNote": "1260–1650 nm broadband PLC waveguide, typical insertion loss 3.5 dB (max ~4.0 dB), SC/APC.",
+    "whatIsIt": "Planar Lightwave Circuit (PLC) passive optical splitter dividing one input fiber equally into 2 outputs with ~3.5 dB loss per leg.",
+    "useCases": [
+      "First-stage trunk split inside an FDH cabinet feeding two 1:16 or 1:32 secondary splitters"
+    ],
+    "commonFaults": [
+      "Forgetting to include splitter loss when estimating total PON link budget."
+    ],
+    "ports": [
+      {
+        "id": "in",
+        "label": "IN · SC/APC Trunk",
+        "type": "SC/APC",
+        "position": [
+          -29.6,
+          0,
+          40
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "notes": "Common trunk optical input."
+      },
+      {
+        "id": "out1-2",
+        "label": "OUT 1–2 · SC/APC (~3.5 dB loss)",
+        "type": "SC/APC",
+        "position": [
+          22,
+          0,
+          40
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "insertionLossDb": 3.5,
+        "notes": "2 equal optical outputs (~3.5 dB typical attenuation)."
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 3
+    },
+    "faces": {
+      "front": {
+        "widthMM": 100,
+        "heightMM": 18,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "in",
+            "kind": "port",
+            "portId": "in",
+            "x": 20.4,
+            "y": 9,
+            "w": 11,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "IN"
+            }
+          },
+          {
+            "id": "out1-2",
+            "kind": "port",
+            "portId": "out1-2",
+            "x": 72,
+            "y": 9,
+            "w": 22,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "cols": 2,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "OUT1-2"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 100,
+        "heightMM": 18,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r-tl",
+            "kind": "screw",
+            "x": 8,
+            "y": 4.5
+          },
+          {
+            "id": "sp-r-tr",
+            "kind": "screw",
+            "x": 92,
+            "y": 4.5
+          },
+          {
+            "id": "sp-r-bl",
+            "kind": "screw",
+            "x": 8,
+            "y": 13.5
+          },
+          {
+            "id": "sp-r-br",
+            "kind": "screw",
+            "x": 92,
+            "y": 13.5
+          },
+          {
+            "id": "sp-r-lbl",
+            "kind": "label",
+            "x": 50,
+            "y": 9,
+            "props": {
+              "labelText": "PLC-1x2-SC-APC",
+              "fontSizeMM": 3.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 100,
+        "heightMM": 80,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-t-lbl",
+            "kind": "label",
+            "x": 50,
+            "y": 40,
+            "props": {
+              "labelText": "Optical PLC Splitter 1:2 (",
+              "subLabel": "1260–1650 nm PLC PASSIVE",
+              "fontSizeMM": 4.2
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 100,
+        "heightMM": 80,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-b-stk",
+            "kind": "stickerArea",
+            "x": 50,
+            "y": 40,
+            "w": 54,
+            "h": 26,
+            "props": {
+              "labelText": "PLC-1x2-SC-APC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 80,
+        "heightMM": 18,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-l-lbl",
+            "kind": "label",
+            "x": 40,
+            "y": 9,
+            "props": {
+              "labelText": "SMF G.657A",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 80,
+        "heightMM": 18,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r2-lbl",
+            "kind": "label",
+            "x": 40,
+            "y": 9,
+            "props": {
+              "labelText": "SC/APC",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "splitter-plc-1x4",
+    "brand": "corning",
+    "model": "PLC-1x4-SC-APC",
+    "name": "Optical PLC Splitter 1:4 (~7.2 dB)",
+    "category": "splitter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 100,
+      "height": 18,
+      "depth": 80
+    },
+    "weightKg": 0.09,
+    "powerInput": "Passive (0W)",
+    "powerW": 0,
+    "typicalIspRole": "4-Way Primary/Distribution FTTH Splitter (~7.2 dB Loss)",
+    "datasheetNote": "1260–1650 nm broadband PLC waveguide, typical insertion loss 7.2 dB, SC/APC.",
+    "whatIsIt": "Passive 1:4 PLC splitter evenly dividing optical power across 4 distribution legs.",
+    "useCases": [
+      "Primary pole/cabinet split feeding 4× 1:8 or 4× 1:16 NAP boxes"
+    ],
+    "commonFaults": [
+      "Uncapped unused splitter ports collecting dust and moisture inside outdoor TJ boxes."
+    ],
+    "ports": [
+      {
+        "id": "in",
+        "label": "IN · SC/APC Trunk",
+        "type": "SC/APC",
+        "position": [
+          -29.6,
+          0,
+          40
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "notes": "Trunk input."
+      },
+      {
+        "id": "out1-4",
+        "label": "OUT 1–4 · SC/APC (~7.2 dB loss)",
+        "type": "SC/APC",
+        "position": [
+          22,
+          0,
+          40
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "insertionLossDb": 7.2,
+        "notes": "4 equal outputs (~7.2 dB attenuation)."
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 3
+    },
+    "faces": {
+      "front": {
+        "widthMM": 100,
+        "heightMM": 18,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "in",
+            "kind": "port",
+            "portId": "in",
+            "x": 20.4,
+            "y": 9,
+            "w": 11,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "IN"
+            }
+          },
+          {
+            "id": "out1-4",
+            "kind": "port",
+            "portId": "out1-4",
+            "x": 72,
+            "y": 9,
+            "w": 44,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": true,
+              "labelText": "OUT1-4"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 100,
+        "heightMM": 18,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r-tl",
+            "kind": "screw",
+            "x": 8,
+            "y": 4.5
+          },
+          {
+            "id": "sp-r-tr",
+            "kind": "screw",
+            "x": 92,
+            "y": 4.5
+          },
+          {
+            "id": "sp-r-bl",
+            "kind": "screw",
+            "x": 8,
+            "y": 13.5
+          },
+          {
+            "id": "sp-r-br",
+            "kind": "screw",
+            "x": 92,
+            "y": 13.5
+          },
+          {
+            "id": "sp-r-lbl",
+            "kind": "label",
+            "x": 50,
+            "y": 9,
+            "props": {
+              "labelText": "PLC-1x4-SC-APC",
+              "fontSizeMM": 3.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 100,
+        "heightMM": 80,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-t-lbl",
+            "kind": "label",
+            "x": 50,
+            "y": 40,
+            "props": {
+              "labelText": "Optical PLC Splitter 1:4 (",
+              "subLabel": "1260–1650 nm PLC PASSIVE",
+              "fontSizeMM": 4.2
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 100,
+        "heightMM": 80,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-b-stk",
+            "kind": "stickerArea",
+            "x": 50,
+            "y": 40,
+            "w": 54,
+            "h": 26,
+            "props": {
+              "labelText": "PLC-1x4-SC-APC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 80,
+        "heightMM": 18,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-l-lbl",
+            "kind": "label",
+            "x": 40,
+            "y": 9,
+            "props": {
+              "labelText": "SMF G.657A",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 80,
+        "heightMM": 18,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r2-lbl",
+            "kind": "label",
+            "x": 40,
+            "y": 9,
+            "props": {
+              "labelText": "SC/APC",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "splitter-plc-1x8",
+    "brand": "furukawa",
+    "model": "PLC-1x8-SC-APC",
+    "name": "Optical PLC Splitter 1:8 (~10.5 dB)",
+    "category": "splitter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 120,
+      "height": 22,
+      "depth": 90
+    },
+    "weightKg": 0.14,
+    "powerInput": "Passive (0W)",
+    "powerW": 0,
+    "typicalIspRole": "8-Way NAP/TJ Box FTTH Drop Splitter (~10.5 dB Loss)",
+    "datasheetNote": "1260–1650 nm PLC waveguide, typical insertion loss 10.5 dB, SC/APC.",
+    "whatIsIt": "Most common last-mile NAP/TJ-box splitter in cascaded FTTH builds (e.g., 1:4 × 1:8 = 1:32, or 1:8 × 1:8 = 1:64).",
+    "useCases": [
+      "Pole-mounted 8-port Fiber Access Terminal (FAT/NAP) serving 8 homes"
+    ],
+    "commonFaults": [
+      "Mixing green SC/APC pigtails with blue SC/UPC adapters inside the TJ box."
+    ],
+    "ports": [
+      {
+        "id": "in",
+        "label": "IN · SC/APC Trunk",
+        "type": "SC/APC",
+        "position": [
+          -37.4,
+          0,
+          45
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "notes": "Trunk optical input."
+      },
+      {
+        "id": "out1-8",
+        "label": "OUT 1–8 · SC/APC (~10.5 dB loss)",
+        "type": "SC/APC",
+        "position": [
+          27.8,
+          0,
+          45
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "insertionLossDb": 10.5,
+        "notes": "8 equal outputs (~10.5 dB attenuation)."
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 3
+    },
+    "faces": {
+      "front": {
+        "widthMM": 120,
+        "heightMM": 22,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "in",
+            "kind": "port",
+            "portId": "in",
+            "x": 22.6,
+            "y": 11,
+            "w": 11,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "IN"
+            }
+          },
+          {
+            "id": "out1-8",
+            "kind": "port",
+            "portId": "out1-8",
+            "x": 87.8,
+            "y": 11,
+            "w": 88,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 8,
+              "cols": 8,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": true,
+              "labelText": "OUT1-8"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 120,
+        "heightMM": 22,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r-tl",
+            "kind": "screw",
+            "x": 8,
+            "y": 5.5
+          },
+          {
+            "id": "sp-r-tr",
+            "kind": "screw",
+            "x": 112,
+            "y": 5.5
+          },
+          {
+            "id": "sp-r-bl",
+            "kind": "screw",
+            "x": 8,
+            "y": 16.5
+          },
+          {
+            "id": "sp-r-br",
+            "kind": "screw",
+            "x": 112,
+            "y": 16.5
+          },
+          {
+            "id": "sp-r-lbl",
+            "kind": "label",
+            "x": 60,
+            "y": 11,
+            "props": {
+              "labelText": "PLC-1x8-SC-APC",
+              "fontSizeMM": 3.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 120,
+        "heightMM": 90,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-t-lbl",
+            "kind": "label",
+            "x": 60,
+            "y": 45,
+            "props": {
+              "labelText": "Optical PLC Splitter 1:8 (",
+              "subLabel": "1260–1650 nm PLC PASSIVE",
+              "fontSizeMM": 4.2
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 120,
+        "heightMM": 90,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-b-stk",
+            "kind": "stickerArea",
+            "x": 60,
+            "y": 45,
+            "w": 54,
+            "h": 26,
+            "props": {
+              "labelText": "PLC-1x8-SC-APC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 90,
+        "heightMM": 22,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-l-lbl",
+            "kind": "label",
+            "x": 45,
+            "y": 11,
+            "props": {
+              "labelText": "SMF G.657A",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 90,
+        "heightMM": 22,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r2-lbl",
+            "kind": "label",
+            "x": 45,
+            "y": 11,
+            "props": {
+              "labelText": "SC/APC",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "splitter-plc-1x16",
+    "brand": "furukawa",
+    "model": "PLC-1x16-SC-APC",
+    "name": "Optical PLC Splitter 1:16 (~13.7 dB)",
+    "category": "splitter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 160,
+      "height": 26,
+      "depth": 110
+    },
+    "weightKg": 0.22,
+    "powerInput": "Passive (0W)",
+    "powerW": 0,
+    "typicalIspRole": "16-Way Apartment/Building Distribution Splitter (~13.7 dB Loss)",
+    "datasheetNote": "1260–1650 nm PLC waveguide, typical insertion loss 13.7 dB, SC/APC.",
+    "whatIsIt": "16-output passive optical PLC splitter frequently installed in multi-story apartment riser boxes or paired after a 1:4 primary split.",
+    "useCases": [
+      "Cascaded 1:4 -> 1:16 (1:64 total) FTTH architecture"
+    ],
+    "commonFaults": [
+      "Exceeding 28 dB Class B+ budget if cascaded after 1:8 (10.5 + 13.7 = 24.2 dB splitter loss alone)."
+    ],
+    "ports": [
+      {
+        "id": "in",
+        "label": "IN · SC/APC Trunk",
+        "type": "SC/APC",
+        "position": [
+          -53,
+          0,
+          55
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "notes": "Trunk optical input."
+      },
+      {
+        "id": "out1-16",
+        "label": "OUT 1–16 · SC/APC (~13.7 dB loss)",
+        "type": "SC/APC",
+        "position": [
+          39.4,
+          0,
+          55
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "insertionLossDb": 13.7,
+        "notes": "16 equal outputs (~13.7 dB attenuation)."
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 3
+    },
+    "faces": {
+      "front": {
+        "widthMM": 160,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "in",
+            "kind": "port",
+            "portId": "in",
+            "x": 27,
+            "y": 13,
+            "w": 11,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "IN"
+            }
+          },
+          {
+            "id": "out1-16",
+            "kind": "port",
+            "portId": "out1-16",
+            "x": 119.4,
+            "y": 13,
+            "w": 88,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 8,
+              "cols": 8,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": true,
+              "labelText": "OUT1-16"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 160,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r-tl",
+            "kind": "screw",
+            "x": 8,
+            "y": 6
+          },
+          {
+            "id": "sp-r-tr",
+            "kind": "screw",
+            "x": 152,
+            "y": 6
+          },
+          {
+            "id": "sp-r-bl",
+            "kind": "screw",
+            "x": 8,
+            "y": 20
+          },
+          {
+            "id": "sp-r-br",
+            "kind": "screw",
+            "x": 152,
+            "y": 20
+          },
+          {
+            "id": "sp-r-lbl",
+            "kind": "label",
+            "x": 80,
+            "y": 13,
+            "props": {
+              "labelText": "PLC-1x16-SC-APC",
+              "fontSizeMM": 3.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 160,
+        "heightMM": 110,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-t-lbl",
+            "kind": "label",
+            "x": 80,
+            "y": 55,
+            "props": {
+              "labelText": "Optical PLC Splitter 1:16 ",
+              "subLabel": "1260–1650 nm PLC PASSIVE",
+              "fontSizeMM": 4.2
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 160,
+        "heightMM": 110,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-b-stk",
+            "kind": "stickerArea",
+            "x": 80,
+            "y": 55,
+            "w": 54,
+            "h": 26,
+            "props": {
+              "labelText": "PLC-1x16-SC-APC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 110,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-l-lbl",
+            "kind": "label",
+            "x": 55,
+            "y": 13,
+            "props": {
+              "labelText": "SMF G.657A",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 110,
+        "heightMM": 26,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r2-lbl",
+            "kind": "label",
+            "x": 55,
+            "y": 13,
+            "props": {
+              "labelText": "SC/APC",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "splitter-plc-1x32",
+    "brand": "corning",
+    "model": "PLC-1x32-SC-APC",
+    "name": "Optical PLC Splitter 1:32 (~17.1 dB)",
+    "category": "splitter",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 44.45,
+      "depth": 160,
+      "rackUnits": 1
+    },
+    "weightKg": 1.8,
+    "powerInput": "Passive (0W)",
+    "powerW": 0,
+    "typicalIspRole": "1U Rackmount 32-Way Centralized FTTH Splitter (~17.1 dB Loss)",
+    "datasheetNote": "1260–1650 nm PLC waveguide in 1U rack cassette, typical insertion loss 17.1 dB, SC/APC.",
+    "whatIsIt": "1U rack-mountable 1:32 PLC splitter for centralized PON distribution in ODF cabinets.",
+    "useCases": [
+      "Centralized single-stage 1:32 split from OLT POP to 32 dedicated feeder fibers"
+    ],
+    "commonFaults": [
+      "Tight patch cord routing across 32 front adapters introducing macro-bend attenuation."
+    ],
+    "ports": [
+      {
+        "id": "in",
+        "label": "IN · SC/APC Trunk",
+        "type": "SC/APC",
+        "position": [
+          -153.7,
+          0,
+          80
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "notes": "Trunk optical input."
+      },
+      {
+        "id": "out1-32",
+        "label": "OUT 1–32 · SC/APC (~17.1 dB loss)",
+        "type": "SC/APC",
+        "position": [
+          114.3,
+          0,
+          80
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "insertionLossDb": 17.1,
+        "notes": "32 equal outputs (~17.1 dB attenuation)."
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 3
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "in",
+            "kind": "port",
+            "portId": "in",
+            "x": 67.3,
+            "y": 22.2,
+            "w": 11,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "IN"
+            }
+          },
+          {
+            "id": "out1-32",
+            "kind": "port",
+            "portId": "out1-32",
+            "x": 335.3,
+            "y": 22.2,
+            "w": 88,
+            "h": 19,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 16,
+              "cols": 8,
+              "rows": 2,
+              "pitchMM": 10.6,
+              "dustCap": true,
+              "labelText": "OUT1-32"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r-tl",
+            "kind": "screw",
+            "x": 8,
+            "y": 6
+          },
+          {
+            "id": "sp-r-tr",
+            "kind": "screw",
+            "x": 434,
+            "y": 6
+          },
+          {
+            "id": "sp-r-bl",
+            "kind": "screw",
+            "x": 8,
+            "y": 38.5
+          },
+          {
+            "id": "sp-r-br",
+            "kind": "screw",
+            "x": 434,
+            "y": 38.5
+          },
+          {
+            "id": "sp-r-lbl",
+            "kind": "label",
+            "x": 221,
+            "y": 22.225,
+            "props": {
+              "labelText": "PLC-1x32-SC-APC",
+              "fontSizeMM": 3.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 160,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-t-lbl",
+            "kind": "label",
+            "x": 221,
+            "y": 80,
+            "props": {
+              "labelText": "Optical PLC Splitter 1:32 ",
+              "subLabel": "1260–1650 nm PLC PASSIVE",
+              "fontSizeMM": 4.2
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 160,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-b-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 80,
+            "w": 54,
+            "h": 26,
+            "props": {
+              "labelText": "PLC-1x32-SC-APC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 160,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-l-lbl",
+            "kind": "label",
+            "x": 80,
+            "y": 22.225,
+            "props": {
+              "labelText": "SMF G.657A",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 160,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r2-lbl",
+            "kind": "label",
+            "x": 80,
+            "y": 22.225,
+            "props": {
+              "labelText": "SC/APC",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "splitter-plc-1x64",
+    "brand": "corning",
+    "model": "PLC-1x64-SC-APC",
+    "name": "Optical PLC Splitter 1:64 (~20.5 dB)",
+    "category": "splitter",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 44.45,
+      "depth": 200,
+      "rackUnits": 1
+    },
+    "weightKg": 2.2,
+    "powerInput": "Passive (0W)",
+    "powerW": 0,
+    "typicalIspRole": "High-Density 1:64 Centralized GPON/EPON Splitter (~20.5 dB Loss)",
+    "datasheetNote": "1260–1650 nm PLC waveguide in 1U cassette, typical insertion loss 20.5 dB, SC/APC.",
+    "whatIsIt": "64-way passive optical splitter enabling full 1:64 PON fan-out from a single OLT PON port.",
+    "useCases": [
+      "Dense apartment/commercial FTTH hub using Class C+ (+3 to +7 dBm) OLT optics"
+    ],
+    "commonFaults": [
+      "Requires Class C+ or PX20+ optics on long (>10 km) runs because 20.5 dB splitter + 5 km fiber + connectors leaves tight margin."
+    ],
+    "ports": [
+      {
+        "id": "in",
+        "label": "IN · SC/APC Trunk",
+        "type": "SC/APC",
+        "position": [
+          -153.7,
+          0,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "notes": "Trunk optical input."
+      },
+      {
+        "id": "out1-64",
+        "label": "OUT 1–64 · SC/APC (~20.5 dB loss)",
+        "type": "SC/APC",
+        "position": [
+          114.3,
+          0,
+          100
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1260–1650nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "insertionLossDb": 20.5,
+        "notes": "64 equal outputs (~20.5 dB attenuation)."
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 3
+    },
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 452,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "in",
+            "kind": "port",
+            "portId": "in",
+            "x": 67.3,
+            "y": 22.2,
+            "w": 11,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "IN"
+            }
+          },
+          {
+            "id": "out1-64",
+            "kind": "port",
+            "portId": "out1-64",
+            "x": 335.3,
+            "y": 22.2,
+            "w": 176,
+            "h": 19,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 32,
+              "cols": 16,
+              "rows": 2,
+              "pitchMM": 10.6,
+              "dustCap": true,
+              "labelText": "OUT1-64"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r-tl",
+            "kind": "screw",
+            "x": 8,
+            "y": 6
+          },
+          {
+            "id": "sp-r-tr",
+            "kind": "screw",
+            "x": 434,
+            "y": 6
+          },
+          {
+            "id": "sp-r-bl",
+            "kind": "screw",
+            "x": 8,
+            "y": 38.5
+          },
+          {
+            "id": "sp-r-br",
+            "kind": "screw",
+            "x": 434,
+            "y": 38.5
+          },
+          {
+            "id": "sp-r-lbl",
+            "kind": "label",
+            "x": 221,
+            "y": 22.225,
+            "props": {
+              "labelText": "PLC-1x64-SC-APC",
+              "fontSizeMM": 3.4
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 200,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-t-lbl",
+            "kind": "label",
+            "x": 221,
+            "y": 100,
+            "props": {
+              "labelText": "Optical PLC Splitter 1:64 ",
+              "subLabel": "1260–1650 nm PLC PASSIVE",
+              "fontSizeMM": 4.2
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 200,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-b-stk",
+            "kind": "stickerArea",
+            "x": 221,
+            "y": 100,
+            "w": 54,
+            "h": 26,
+            "props": {
+              "labelText": "PLC-1x64-SC-APC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 200,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-l-lbl",
+            "kind": "label",
+            "x": 100,
+            "y": 22.225,
+            "props": {
+              "labelText": "SMF G.657A",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 200,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r2-lbl",
+            "kind": "label",
+            "x": 100,
+            "y": 22.225,
+            "props": {
+              "labelText": "SC/APC",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "splitter-fbt-1x2-asymmetric",
+    "brand": "furukawa",
+    "model": "FBT-1x2-Ratios",
+    "name": "FBT 1:2 Optical Coupler (50/50, 20/80, 10/90)",
+    "category": "splitter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 75,
+      "height": 14,
+      "depth": 50
+    },
+    "weightKg": 0.05,
+    "powerInput": "Passive (0W)",
+    "powerW": 0,
+    "typicalIspRole": "Asymmetric Unbalanced Tap Coupler for Daisy-Chained Road FTTH",
+    "datasheetNote": "Fused Biconical Taper (FBT) 1:2 coupler supporting 50/50 (~3.4/3.4 dB), 20/80 (~7.4/1.3 dB), and 10/90 (~10.5/0.8 dB) split ratios.",
+    "whatIsIt": "Fused Biconical Taper (FBT) passive optical coupler capable of unequal power taps (e.g. 10/90, 20/80, 30/70, 50/50) along linear road routes.",
+    "useCases": [
+      "Tapping 10% or 20% optical power into a local village/street TJ box while passing 80–90% down the highway trunk"
+    ],
+    "commonFaults": [
+      "Installing the 10% tap leg toward the downstream trunk instead of the 90% pass-through leg drops the entire rest of the route!"
+    ],
+    "ports": [
+      {
+        "id": "in",
+        "label": "IN · Common Trunk (SC/APC)",
+        "type": "SC/APC",
+        "position": [
+          -17,
+          0,
+          25
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1310/1490/1550nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "notes": "Common trunk input."
+      },
+      {
+        "id": "tap",
+        "label": "TAP Leg (10% / 20% / 50%)",
+        "type": "SC/APC",
+        "position": [
+          0,
+          0,
+          25
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1310/1490/1550nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "insertionLossDb": 10.5,
+        "notes": "Drop tap (~10.5 dB for 10%, ~7.4 dB for 20%, ~3.4 dB for 50%)."
+      },
+      {
+        "id": "through",
+        "label": "THROUGH Leg (90% / 80% / 50%)",
+        "type": "SC/APC",
+        "position": [
+          17,
+          0,
+          25
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive 1310/1490/1550nm"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "insertionLossDb": 0.8,
+        "notes": "Main trunk pass-through (~0.8 dB for 90%, ~1.3 dB for 80%, ~3.4 dB for 50%)."
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 3
+    },
+    "faces": {
+      "front": {
+        "widthMM": 75,
+        "heightMM": 14,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "in",
+            "kind": "port",
+            "portId": "in",
+            "x": 20.5,
+            "y": 7,
+            "w": 11,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "IN"
+            }
+          },
+          {
+            "id": "tap",
+            "kind": "port",
+            "portId": "tap",
+            "x": 37.5,
+            "y": 7,
+            "w": 11,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "TAP"
+            }
+          },
+          {
+            "id": "through",
+            "kind": "port",
+            "portId": "through",
+            "x": 54.5,
+            "y": 7,
+            "w": 11,
+            "h": 9.5,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 10.6,
+              "dustCap": false,
+              "labelText": "THROUGH"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 75,
+        "heightMM": 14,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r-tl",
+            "kind": "screw",
+            "x": 8,
+            "y": 3.5
+          },
+          {
+            "id": "sp-r-tr",
+            "kind": "screw",
+            "x": 67,
+            "y": 3.5
+          },
+          {
+            "id": "sp-r-bl",
+            "kind": "screw",
+            "x": 8,
+            "y": 10.5
+          },
+          {
+            "id": "sp-r-br",
+            "kind": "screw",
+            "x": 67,
+            "y": 10.5
+          },
+          {
+            "id": "sp-r-lbl",
+            "kind": "label",
+            "x": 37.5,
+            "y": 7,
+            "props": {
+              "labelText": "FBT-1x2-Ratios",
+              "fontSizeMM": 3.36
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 75,
+        "heightMM": 50,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-t-lbl",
+            "kind": "label",
+            "x": 37.5,
+            "y": 25,
+            "props": {
+              "labelText": "FBT 1:2 Optical Coupler (5",
+              "subLabel": "1260–1650 nm PLC PASSIVE",
+              "fontSizeMM": 4
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 75,
+        "heightMM": 50,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-b-stk",
+            "kind": "stickerArea",
+            "x": 37.5,
+            "y": 25,
+            "w": 48.75,
+            "h": 22.5,
+            "props": {
+              "labelText": "FBT-1x2-Ratios"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 50,
+        "heightMM": 14,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-l-lbl",
+            "kind": "label",
+            "x": 25,
+            "y": 7,
+            "props": {
+              "labelText": "SMF G.657A",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 50,
+        "heightMM": 14,
+        "material": {
+          "finish": "whiteAbsMatte"
+        },
+        "elements": [
+          {
+            "id": "sp-r2-lbl",
+            "kind": "label",
+            "x": 25,
+            "y": 7,
+            "props": {
+              "labelText": "SC/APC",
+              "fontSizeMM": 2.6
+            }
+          }
+        ]
+      }
+    }
+  }
+]

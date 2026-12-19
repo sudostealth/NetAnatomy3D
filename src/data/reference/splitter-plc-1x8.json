@@ -1,0 +1,146 @@
+{
+  "deviceId": "splitter-plc-1x8",
+  "brand": "furukawa",
+  "model": "PLC-1x8-SC-APC",
+  "name": "Optical PLC Splitter 1:8 (~10.5 dB)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 120,
+    "height": 22,
+    "depth": 90
+  },
+  "verified": false,
+  "confidence": "low",
+  "sources": [
+    {
+      "title": "Standard PLC Optical Splitter ABS/LGX Reference",
+      "url": "https://www.ppc-online.com/product/lgx-plc-splitters/",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic OEM passive 1x8 PLC splitter (~10.5 dB loss). Mechanical dimensions depend on OEM.",
+  "faces": {
+    "front": {
+      "widthMM": 120,
+      "heightMM": 22,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "in",
+          "kind": "port",
+          "label": "IN",
+          "position": {
+            "x": 22.6,
+            "y": 11,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 9.5
+          },
+          "shape": "rect",
+          "color": "Green (#15803d)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"in\"; Interface subtype: scApc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "out1-8",
+          "kind": "port",
+          "label": "OUT1-8",
+          "position": {
+            "x": 87.8,
+            "y": 11,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 88,
+            "heightMM": 9.5
+          },
+          "shape": "rect",
+          "color": "Green (#15803d)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"out1-8\"; Bank of 8 grouped interfaces; Interface subtype: scApc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "PLC-1x8-SC-APC",
+          "position": {
+            "x": 14.4,
+            "y": 15.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 120,
+      "heightMM": 22,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the rear face. No port or LED counts invented; please supply a rear photo or mechanical datasheet.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 90,
+      "heightMM": 22,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 90,
+      "heightMM": 22,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 120,
+      "heightMM": 90,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 120,
+      "heightMM": 90,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

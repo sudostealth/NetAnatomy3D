@@ -1,0 +1,140 @@
+{
+  "id": "fiber-cross-section",
+  "title": "Optical Fiber Layers & TIR Light",
+  "subtitle": "9/125 µm SMF vs 50/62.5 µm MMF · 250 µm coating · 900 µm buffer · Aramid",
+  "category": "optical",
+  "scaleMm": 96,
+  "cameraDistanceFactor": 1.5,
+  "defaultProps": {
+    "variant": "smf-9",
+    "explode": 0.4,
+    "lightPathActive": true,
+    "lightMode": "smf-bidi"
+  },
+  "whatIsIt": "Concentric optical waveguide consisting of a high-index doped silica core surrounded by 125 µm lower-index silica cladding (enforcing Total Internal Reflection), sealed inside 250 µm acrylate coating, 900 µm buffer, Kevlar aramid yarn, and a color-coded outer jacket.",
+  "whereUsedInIsp": "Every FTTH OLT-to-ONU PON trunk, metro DWDM ring, and ODF patch cord.",
+  "howToIdentify": [
+    "Yellow jacket = Single-mode OS2 (9/125 µm, G.652D / G.657A2) for 1310/1490/1550 nm.",
+    "Aqua jacket = Multi-mode OM3/OM4 (50/125 µm) for 850 nm short-reach transceivers.",
+    "Orange jacket = Legacy OM1/OM2 (62.5/125 or 50/125 µm)."
+  ],
+  "specs": [
+    { "label": "SMF Core / Cladding", "value": "9 µm / 125 µm (G.652D / G.657A2)" },
+    { "label": "MMF Core / Cladding", "value": "50 µm (OM3/OM4) or 62.5 µm (OM1) / 125 µm" },
+    { "label": "Primary Coating", "value": "250 µm UV-cured acrylate" },
+    { "label": "Tight Buffer", "value": "900 µm elastomer (pigtails & patch cords)" },
+    { "label": "BiDi PON Wavelengths", "value": "1310 nm Tx (up) / 1490 nm & 1550 nm Rx (down)" },
+    { "label": "Visualization Scale", "value": "Radial diameters scaled proportionally for clarity" }
+  ],
+  "commonFaults": [
+    "Mating 9 µm SMF cable to a 50 µm MMF transceiver causing massive modal loss and link flaps.",
+    "Nicking the 125 µm glass cladding with dull three-hole strippers prior to fusion splicing.",
+    "Cleaving at > 1.5° face angle causing > 0.2 dB splice attenuation."
+  ],
+  "explodeSequence": [
+    { "key": "jacket", "label": "1. Outer Jacket (2.0/3.0 mm)", "order": 1 },
+    { "key": "aramid", "label": "2. Aramid Kevlar Yarn", "order": 2 },
+    { "key": "buffer", "label": "3. 900 µm Tight Buffer", "order": 3 },
+    { "key": "coating", "label": "4. 250 µm Acrylate Coating", "order": 4 },
+    { "key": "cladding", "label": "5. 125 µm Silica Cladding & 9/50 µm Core", "order": 5 }
+  ],
+  "snapPoints": [
+    { "id": "snap-core-tip", "label": "Core Tip (Z +51 mm)", "position": [0, 0, 51] },
+    { "id": "snap-jacket-back", "label": "Jacket Rear (Z -39 mm)", "position": [0, 0, -39] },
+    { "id": "snap-clad-top", "label": "Cladding Top Edge", "position": [0, 5.0, 26] },
+    { "id": "snap-clad-bot", "label": "Cladding Bottom Edge", "position": [0, -5.0, 26] }
+  ],
+  "walkthroughType": "fusion-splice",
+  "sectionCutDefaults": {
+    "axis": "y",
+    "rangeMm": [-18, 18],
+    "defaultOffsetMm": 0
+  },
+  "hotspots": [
+    {
+      "id": "fiber-core",
+      "partKey": "core",
+      "label": "Optical Silica Core & TIR Light",
+      "kind": "port",
+      "position": [0, 2.8, 40],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 28,
+      "dimensionLabelMm": "9 µm SMF vs 50 µm MMF core",
+      "whatIsIt": "Germanium-doped silica glass core carrying light pulses via Total Internal Reflection at the core-cladding boundary.",
+      "whereUsedInIsp": "Guides 1310/1490/1550 nm BiDi PON or 850 nm MMF laser beams.",
+      "specs": {
+        "SMF": "9 µm · 0.35 dB/km @ 1310nm",
+        "MMF": "50 µm · Modal dispersion"
+      },
+      "commonFaults": [
+        "Dust grain (5 µm) covering over half of a 9 µm SMF core",
+        "SMF/MMF patch cord mismatch"
+      ]
+    },
+    {
+      "id": "fiber-cladding",
+      "partKey": "cladding",
+      "label": "125 µm Cladding & 250 µm Coating",
+      "kind": "slot",
+      "position": [0, 6.2, 22],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 32,
+      "dimensionLabelMm": "125 µm glass · 250 µm coating",
+      "whatIsIt": "Universal 125 µm outer glass cladding (lower refractive index than core) wrapped in 250 µm UV acrylate.",
+      "whereUsedInIsp": "Stripped and cleaved cleanly inside fusion splicers and mechanical ferrules.",
+      "specs": {
+        "Cladding OD": "125 µm",
+        "Coating OD": "250 µm",
+        "Buffer OD": "900 µm"
+      },
+      "commonFaults": [
+        "Stripper micro-fracture snapping fiber inside splice tray",
+        "Dirty cleave blade leaving > 1.5° lip"
+      ]
+    },
+    {
+      "id": "fiber-aramid",
+      "partKey": "aramid",
+      "label": "Aramid Strength Yarn & Jacket",
+      "kind": "port",
+      "position": [0, 16, -24],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 40,
+      "dimensionLabelMm": "2.0–3.0 mm jacket + Kevlar",
+      "whatIsIt": "Kevlar/aramid fibers crimp onto connector boots so tensile pull forces bypass the delicate 125 µm glass fiber.",
+      "whereUsedInIsp": "Patch cords, ODF trunks, and pole-to-pole FTTH drop assemblies.",
+      "specs": {
+        "Yellow": "OS2 Single-Mode",
+        "Aqua": "OM3/OM4 Multi-Mode",
+        "Orange": "OM1/OM2 Legacy"
+      },
+      "commonFaults": [
+        "Pulling patch cords by the boot without strain relief"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "fiber-cs-q1",
+      "question": "Why does Total Internal Reflection keep light trapped inside the fiber core?",
+      "options": [
+        "The core glass has a slightly higher refractive index than the surrounding 125 µm cladding",
+        "The 900 µm tight buffer acts as a silver mirror",
+        "Aramid Kevlar yarn reflects photons back into the core"
+      ],
+      "correctIndex": 0,
+      "explanation": "Light moving from a higher-index core (n1 ≈ 1.468) toward a lower-index cladding (n2 ≈ 1.462) above the critical angle reflects 100% back into the core."
+    },
+    {
+      "id": "fiber-cs-q2",
+      "question": "In single-fiber BiDi GPON/EPON, which wavelengths travel simultaneously in opposite directions on one 9 µm core?",
+      "options": [
+        "1310 nm upstream (ONU -> OLT) and 1490 nm downstream (OLT -> ONU)",
+        "850 nm upstream and 850 nm downstream",
+        "1550 nm upstream only"
+      ],
+      "correctIndex": 0,
+      "explanation": "GPON/EPON uses WDM couplers inside the BOSA/OLT SFP so 1310 nm bursts go upstream while 1490 nm data (and optional 1550 nm CATV) goes downstream."
+    }
+  ]
+}

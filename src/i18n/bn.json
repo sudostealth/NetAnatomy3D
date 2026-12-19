@@ -1,0 +1,35 @@
+{
+  "brand": "NetAnatomy 3D",
+  "nav": {
+    "home": "সারসংক্ষেপ",
+    "catalog": "ক্যাটালগ",
+    "inspector": "৩ডি ল্যাব",
+    "labs": "ল্যাব",
+    "connect": "সংযোগ",
+    "learn": "শিখুন",
+    "compare": "তুলনা",
+    "partsLab": "পার্টস ল্যাব",
+    "exploreHardware": "হার্ডওয়্যার দেখুন"
+  },
+  "actions": {
+    "openLab": "৩ডি ল্যাব খুলুন",
+    "resetCamera": "ভিউ রিসেট",
+    "screenshot": "স্ক্রিনশট",
+    "lowQuality": "লো কোয়ালিটি",
+    "highQuality": "হাই কোয়ালিটি",
+    "fallbackTest": "ফলব্যাক বক্স"
+  },
+  "landing": {
+    "eyebrow": "ISP · FTTH · ৩ডি হার্ডওয়্যার ল্যাব",
+    "h1": "হাতে-কলমে নেটওয়ার্ক হার্ডওয়্যার বুঝুন।",
+    "sub": "আসল ৩ডি স্কেলে রাউটার, OLT, অপটিক ও কেবল ঘুরে দেখুন। জানুন কোনটার সাথে কোনটা যুক্ত হয় এবং কেন লিংক ডাউন হয়।",
+    "ctaPrimary": "হার্ডওয়্যার দেখুন",
+    "ctaSecondary": "পার্টস ল্যাব খুলুন",
+    "ctaTertiary": "ফাইবার লিংক বানান"
+  },
+  "footer": {
+    "mission": "ISP ও NOC ইঞ্জিনিয়ারদের জন্য ইন্টারেক্টিভ ৩ডি নেটওয়ার্ক হার্ডওয়্যার ও FTTH ট্রেনিং প্ল্যাটফর্ম।",
+    "tagline": "ISP এবং NOC ইঞ্জিনিয়ারদের জন্য নির্মিত",
+    "disclaimer": "Specs for educational use. Brand names belong to their owners; no affiliation."
+  }
+}

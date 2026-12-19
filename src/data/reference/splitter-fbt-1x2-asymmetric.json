@@ -1,0 +1,167 @@
+{
+  "deviceId": "splitter-fbt-1x2-asymmetric",
+  "brand": "furukawa",
+  "model": "FBT-1x2-Ratios",
+  "name": "FBT 1:2 Optical Coupler (50/50, 20/80, 10/90)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 75,
+    "height": 14,
+    "depth": 50
+  },
+  "verified": false,
+  "confidence": "low",
+  "sources": [
+    {
+      "title": "Standard FBT Asymmetric Optical Coupler Reference",
+      "url": "https://www.ppc-online.com/product-search/optical-splitters",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic OEM FBT asymmetric tap coupler (e.g. 50/50, 20/80, 10/90). Package depends on splice tube vs ABS box.",
+  "faces": {
+    "front": {
+      "widthMM": 75,
+      "heightMM": 14,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "in",
+          "kind": "port",
+          "label": "IN",
+          "position": {
+            "x": 20.5,
+            "y": 7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 9.5
+          },
+          "shape": "rect",
+          "color": "Green (#15803d)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"in\"; Interface subtype: scApc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "tap",
+          "kind": "port",
+          "label": "TAP",
+          "position": {
+            "x": 37.5,
+            "y": 7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 9.5
+          },
+          "shape": "rect",
+          "color": "Green (#15803d)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"tap\"; Interface subtype: scApc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "through",
+          "kind": "port",
+          "label": "THROUGH",
+          "position": {
+            "x": 54.5,
+            "y": 7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 9.5
+          },
+          "shape": "rect",
+          "color": "Green (#15803d)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"through\"; Interface subtype: scApc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "FBT-1x2-Ratios",
+          "position": {
+            "x": 9,
+            "y": 7.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 75,
+      "heightMM": 14,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the rear face. No port or LED counts invented; please supply a rear photo or mechanical datasheet.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 50,
+      "heightMM": 14,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 50,
+      "heightMM": 14,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 75,
+      "heightMM": 50,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 75,
+      "heightMM": 50,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "deviceId": "huawei-s5720-28p-li-ac",
+  "brand": "huawei",
+  "model": "S5720-28P-LI-AC",
+  "name": "Huawei S5720-28P-LI-AC Switch",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 442,
+    "height": 43.6,
+    "depth": 224.8,
+    "rackUnits": 1
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Huawei CloudEngine S5720-28P-LI-AC Datasheet & Hardware Description",
+      "url": "https://support.huawei.com/enterprise/en/switches/s5700-pid-6691579",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Official specs confirm 442.0 x 224.8 x 43.6 mm (catalog depth listed 220 mm; delta 4.8 mm), 24x 10/100/1000BASE-T RJ45, 4x 1G SFP, 1x Console, 1x USB, PNP button, SYS/STAT LEDs, fanless/AC PSU rear.",
+  "faces": {
+    "front": {
+      "widthMM": 442,
+      "heightMM": 43.6,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": -10,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 41.6
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ear-right",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": 452,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 41.6
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "led-sys",
+          "kind": "led",
+          "label": "PWR SYS",
+          "position": {
+            "x": 24,
+            "y": 29.6,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-sys\"; Bank of 3 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "huawei-s5720-28p-li-ac-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 24,
+            "y": 12.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ge-1-24",
+          "kind": "port",
+          "label": "GE-1-24",
+          "position": {
+            "x": 198.4,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 154.6,
+            "heightMM": 27
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ge-1-24\"; Bank of 24 grouped interfaces; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "con",
+          "kind": "console",
+          "label": "CON",
+          "position": {
+            "x": 289.4,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12.9,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Cyan/Blue accent shield (#0284c7)",
+          "material": "Shielded RJ45 8P8C RS-232 port",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"con\"; Interface subtype: console-rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "sfp-1-4",
+          "kind": "sfp-cage",
+          "label": "SFP-1-4",
+          "position": {
+            "x": 326,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 54.5,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfp-1-4\"; Bank of 4 grouped interfaces; Interface subtype: sfp. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "S5720-28P-LI-AC",
+          "position": {
+            "x": 28,
+            "y": 37.1,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        },
+        {
+          "id": "s5720-usb",
+          "kind": "usb",
+          "label": "USB",
+          "position": {
+            "x": 52,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 7
+          },
+          "shape": "rect",
+          "color": "Silver shell / Black core",
+          "material": "USB 2.0 Type-A receptacle",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Official Huawei S5720-28P-LI-AC datasheet confirms 1x front USB port."
+        },
+        {
+          "id": "s5720-pnp-btn",
+          "kind": "button",
+          "label": "PNP",
+          "position": {
+            "x": 40,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black",
+          "material": "Recessed ABS push button",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Official Huawei S5720-28P-LI-AC datasheet confirms 1x PNP (Plug-and-Play) button."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 442,
+      "heightMM": 43.6,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "huawei-s5720-28p-li-ac-psu-1",
+          "kind": "psu",
+          "label": "PSU 1 AC",
+          "position": {
+            "x": 62,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 72,
+            "heightMM": 31.4
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "PSU module: ac-iec. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "huawei-s5720-28p-li-ac-fan-1",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 185.6,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 34.01,
+            "heightMM": 34.01
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "huawei-s5720-28p-li-ac-fan-2",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 238.7,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 34.01,
+            "heightMM": 34.01
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "huawei-s5720-28p-li-ac-gnd",
+          "kind": "ground-lug",
+          "label": "GND",
+          "position": {
+            "x": 300.6,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Brass / Zinc silver (#d4af37)",
+          "material": "M4/M5 threaded copper-alloy stud + serrated washer",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "ground-lug physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "huawei-s5720-28p-li-ac-rear-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 378,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 76,
+            "heightMM": 27
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: honeycomb. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 224.8,
+      "heightMM": 43.6,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 224.8,
+      "heightMM": 43.6,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 442,
+      "heightMM": 224.8,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 442,
+      "heightMM": 224.8,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

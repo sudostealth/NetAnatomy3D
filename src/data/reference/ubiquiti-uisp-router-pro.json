@@ -1,0 +1,337 @@
+{
+  "deviceId": "ubiquiti-uisp-router-pro",
+  "brand": "ubiquiti",
+  "model": "UISP-R-Pro",
+  "name": "Ubiquiti UISP Router Pro",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 442.4,
+    "height": 43.7,
+    "depth": 200,
+    "rackUnits": 1
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Ubiquiti UISP Router Pro Tech Specs",
+      "url": "https://store.ui.com/us/en/products/uisp-r-pro",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "product-page"
+    }
+  ],
+  "notes": "Confirmed 442.4 x 200 x 43.7 mm, 9x 1G RJ45 (8 LAN + 1 WAN), 4x 10G SFP+, 1.3\" LCM touchscreen, AC + Power TransPort DC rear inputs.",
+  "faces": {
+    "front": {
+      "widthMM": 442.4,
+      "heightMM": 43.7,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": -10,
+            "y": 21.85,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 41.7
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ear-right",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": 452.4,
+            "y": 21.85,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 41.7
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "led-sys",
+          "kind": "led",
+          "label": "PWR SYS",
+          "position": {
+            "x": 24,
+            "y": 29.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent blue",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-sys\"; Bank of 3 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ubiquiti-uisp-router-pro-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 24,
+            "y": 12.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "eth1-9",
+          "kind": "port",
+          "label": "ETH1-9",
+          "position": {
+            "x": 205.6,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 115.9,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth1-9\"; Bank of 9 grouped interfaces; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "sfpplus-1-4",
+          "kind": "sfp-cage",
+          "label": "SFPPLUS-1-4",
+          "position": {
+            "x": 298.2,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 54.5,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfpplus-1-4\"; Bank of 4 grouped interfaces; Interface subtype: sfpPlus. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "UISP-R-Pro",
+          "position": {
+            "x": 28,
+            "y": 37.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 442.4,
+      "heightMM": 43.7,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ubiquiti-uisp-router-pro-psu-1",
+          "kind": "psu",
+          "label": "PSU 1 AC",
+          "position": {
+            "x": 62,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 72,
+            "heightMM": 31.5
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "PSU module: ac-iec. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ubiquiti-uisp-router-pro-fan-1",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 185.8,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 34.09,
+            "heightMM": 34.09
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ubiquiti-uisp-router-pro-fan-2",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 238.9,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 34.09,
+            "heightMM": 34.09
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ubiquiti-uisp-router-pro-gnd",
+          "kind": "ground-lug",
+          "label": "GND",
+          "position": {
+            "x": 300.8,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Brass / Zinc silver (#d4af37)",
+          "material": "M4/M5 threaded copper-alloy stud + serrated washer",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "ground-lug physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ubiquiti-uisp-router-pro-rear-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 378.4,
+            "y": 21.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 76,
+            "heightMM": 27.1
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: honeycomb. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 200,
+      "heightMM": 43.7,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 200,
+      "heightMM": 43.7,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 442.4,
+      "heightMM": 200,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 442.4,
+      "heightMM": 200,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

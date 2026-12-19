@@ -1,0 +1,119 @@
+[
+  {
+    "id": "rj45",
+    "name": "RJ45 (8P8C Modular Copper)",
+    "medium": "copper",
+    "polish": "N/A",
+    "housingColor": "Clear / Shielded Metallic",
+    "whatIsIt": "8-position 8-contact modular copper plug (11.68 mm receptacle width) terminating 4-pair UTP/STP Ethernet cable.",
+    "whereUsedInIsp": "LAN ports, PoE injectors, router management interfaces, and subscriber CPE uplinks.",
+    "commonFaults": [
+      "Wrong T568A/B pin order or loose crimp causing half-duplex or 100M fallback.",
+      "Broken retention clip leading to intermittent port disconnects."
+    ]
+  },
+  {
+    "id": "sc-upc",
+    "name": "SC/UPC (Subscriber Connector · Flat Polish)",
+    "medium": "smf",
+    "ferruleDiameterMm": 2.5,
+    "polish": "UPC",
+    "housingColor": "Blue",
+    "typicalInsertionLossDb": 0.25,
+    "returnLossDb": 50,
+    "whatIsIt": "Push-pull snap-in single-mode optical connector with a 2.50 mm zirconia ferrule and Ultra Physical Contact (flat) polish.",
+    "whereUsedInIsp": "Common on OLT GPON/EPON SFP modules (blue/black adapter) and dual-fiber or single-fiber media converters.",
+    "commonFaults": [
+      "Mated accidentally with green SC/APC ferrule, scratching the angled glass surface."
+    ]
+  },
+  {
+    "id": "sc-apc",
+    "name": "SC/APC (Subscriber Connector · 8° Angled Polish)",
+    "medium": "smf",
+    "ferruleDiameterMm": 2.5,
+    "polish": "APC",
+    "housingColor": "Green",
+    "typicalInsertionLossDb": 0.25,
+    "returnLossDb": 65,
+    "whatIsIt": "Green snap-in optical connector with a 2.50 mm ferrule polished at an 8-degree angle so reflected light scatters into the cladding instead of back toward the laser.",
+    "whereUsedInIsp": "Standard FTTH subscriber ONU PON port, PLC optical splitters, and RF-overlay CATV links.",
+    "commonFaults": [
+      "Field-installed mechanical fast-connector losing grip in hot summer temperatures on rooftops."
+    ]
+  },
+  {
+    "id": "lc-upc",
+    "name": "LC/UPC (Lucent Connector · Flat Polish)",
+    "medium": "smf",
+    "ferruleDiameterMm": 1.25,
+    "polish": "UPC",
+    "housingColor": "Blue (SMF) / Aqua (MMF)",
+    "typicalInsertionLossDb": 0.2,
+    "returnLossDb": 50,
+    "whatIsIt": "High-density miniature latch connector with a 1.25 mm zirconia ferrule and 6.25 mm duplex spacing.",
+    "whereUsedInIsp": "Standard interface on SFP, SFP+, SFP28, and duplex QSFP+ optical transceivers.",
+    "commonFaults": [
+      "Dust inside tight 1.25 mm sleeve requiring a dedicated 1.25 mm one-click cleaner."
+    ]
+  },
+  {
+    "id": "lc-apc",
+    "name": "LC/APC (Lucent Connector · 8° Angled Polish)",
+    "medium": "smf",
+    "ferruleDiameterMm": 1.25,
+    "polish": "APC",
+    "housingColor": "Green",
+    "typicalInsertionLossDb": 0.25,
+    "returnLossDb": 65,
+    "whatIsIt": "Compact 1.25 mm ferrule LC connector with an 8° angled end-face for high return loss in dense ODF panels.",
+    "whereUsedInIsp": "High-density carrier ODF patch panels, DWDM MUX/DEMUX trays, and carrier optical splitters.",
+    "commonFaults": [
+      "Mistakenly plugged into blue LC/UPC SFP ports causing 4+ dB loss."
+    ]
+  },
+  {
+    "id": "fc-upc",
+    "name": "FC/UPC (Ferrule Connector · Threaded)",
+    "medium": "smf",
+    "ferruleDiameterMm": 2.5,
+    "polish": "UPC",
+    "housingColor": "Nickel / Blue Boot",
+    "typicalInsertionLossDb": 0.25,
+    "returnLossDb": 50,
+    "whatIsIt": "Vibration-resistant screw-threaded 2.50 mm ferrule optical connector.",
+    "whereUsedInIsp": "OTDR test ports, optical power meters, and legacy SDH/DWDM transmission racks.",
+    "commonFaults": [
+      "Under-tightened or cross-threaded coupling nut causing variable attenuation during OTDR traces."
+    ]
+  },
+  {
+    "id": "st-upc",
+    "name": "ST (Straight Tip · Bayonet)",
+    "medium": "mmf",
+    "ferruleDiameterMm": 2.5,
+    "polish": "UPC",
+    "housingColor": "Nickel / Twist-Lock",
+    "typicalInsertionLossDb": 0.3,
+    "returnLossDb": 40,
+    "whatIsIt": "Legacy spring-loaded bayonet twist-lock optical connector with a 2.50 mm ferrule.",
+    "whereUsedInIsp": "Older campus multi-mode fiber backbones and industrial Ethernet media converters.",
+    "commonFaults": [
+      "Keyway alignment pin bent during forced twist insertion."
+    ]
+  },
+  {
+    "id": "mpo-12",
+    "name": "MPO/MTP-12 (Multi-Fiber Push On)",
+    "medium": "mmf",
+    "polish": "UPC",
+    "housingColor": "Aqua / Magenta / Yellow",
+    "typicalInsertionLossDb": 0.5,
+    "returnLossDb": 25,
+    "whatIsIt": "Multi-fiber rectangular ferrule array carrying 12 (or 24) parallel optical fibers in a single connector.",
+    "whereUsedInIsp": "40GBASE-SR4 and 100GBASE-SR4 QSFP+/QSFP28 core switch uplinks and spine-leaf data centers.",
+    "commonFaults": [
+      "Key-up vs key-down (Type A / B / C) polarity mismatch and male-to-male guide-pin collision."
+    ]
+  }
+]

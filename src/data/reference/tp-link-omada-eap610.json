@@ -1,0 +1,277 @@
+{
+  "deviceId": "tp-link-omada-eap610",
+  "brand": "tp-link",
+  "model": "EAP610",
+  "name": "TP-Link Omada EAP610 Wi-Fi 6 AP",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 160,
+    "height": 33.6,
+    "depth": 160
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "TP-Link Omada EAP610 AX1800 Ceiling Mount Wi-Fi 6 AP Datasheet",
+      "url": "https://www.omadanetworks.com/en/business-networking/omada-wifi-ceiling-mount/eap610/",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Official slim hardware rev measures 160 x 160 x 33.6 mm (v1 was 243 x 243 x 64 mm). Top has center status LED & logo area; bottom houses 1x 1G RJ45 (802.3at PoE+ / 48V passive), DC jack (v1/rev dependent), Reset button, and ceiling/wall bracket bay.",
+  "faces": {
+    "front": {
+      "widthMM": 160,
+      "heightMM": 33.6,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Verified smooth perimeter / featureless enclosure face from official hardware specs.",
+      "elements": []
+    },
+    "rear": {
+      "widthMM": 160,
+      "heightMM": 33.6,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Verified smooth perimeter / featureless enclosure face from official hardware specs.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 160,
+      "heightMM": 33.6,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Verified smooth perimeter / featureless enclosure face from official hardware specs.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 160,
+      "heightMM": 33.6,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Verified smooth perimeter / featureless enclosure face from official hardware specs.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 160,
+      "heightMM": 160,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "led-sys",
+          "kind": "led",
+          "label": "SYS",
+          "position": {
+            "x": 80,
+            "y": 80,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 6,
+            "heightMM": 6
+          },
+          "shape": "rect",
+          "color": "Translucent blue",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-sys\". Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "eap-lbl",
+          "kind": "label",
+          "label": "EAP610 · Wi-Fi 6",
+          "position": {
+            "x": 80,
+            "y": 51.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark slate ink (#0f172a)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-top",
+          "kind": "logo-area",
+          "label": "EAP610",
+          "position": {
+            "x": 80,
+            "y": 115.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 160,
+      "heightMM": 160,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "eap-ring",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 80,
+            "y": 80,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 96,
+            "heightMM": 96
+          },
+          "shape": "slot",
+          "color": "Chassis finish / Dark keyhole",
+          "material": "Stamped keyhole slot / bayonet mount",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "mounting-hole physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "eap-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 80,
+            "y": 118,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 58,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "eth-poe",
+          "kind": "port",
+          "label": "ETH PoE+",
+          "position": {
+            "x": 66,
+            "y": 48,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 14
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth-poe\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "eap-dc",
+          "kind": "dc-jack",
+          "label": "12V",
+          "position": {
+            "x": 92,
+            "y": 48,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Black (#0f172a)",
+          "material": "5.5/2.1 mm barrel jack",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Interface subtype: dc-barrel. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "eap-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 110,
+            "y": 48,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "eap-stk",
+          "kind": "sticker",
+          "label": "EAP610",
+          "position": {
+            "x": 80,
+            "y": 86,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 44,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Off-white (#e8edf2) + Black ink",
+          "material": "Matte polyester barcode / MAC label",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "sticker physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    }
+  }
+}

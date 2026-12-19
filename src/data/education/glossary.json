@@ -1,0 +1,233 @@
+[
+  {
+    "id": "olt",
+    "term": "OLT",
+    "fullName": "Optical Line Terminal",
+    "category": "ftth",
+    "definition": "The active fiber aggregation chassis at the ISP POP that converts Ethernet uplinks into downstream TDM PON optical signals (1490 nm) and schedules upstream bursts from subscriber ONUs (1310 nm).",
+    "ispContext": "Core access shelf in Bangladesh FTTH POPs (e.g., VSOL V1600D4, BDCOM P3310C, Huawei MA5608T, ZTE C320)."
+  },
+  {
+    "id": "onu",
+    "term": "ONU",
+    "aliases": ["ONT", "ONU/ONT"],
+    "fullName": "Optical Network Unit / Terminal",
+    "category": "ftth",
+    "definition": "Subscriber-side optical modem terminating the passive FTTH drop fiber and handing off Gigabit Ethernet LAN, Wi-Fi, or voice.",
+    "ispContext": "SFUs bridge directly into a customer router; HGUs include built-in PPPoE routing and Wi-Fi."
+  },
+  {
+    "id": "odn",
+    "term": "ODN",
+    "fullName": "Optical Distribution Network",
+    "category": "ftth",
+    "definition": "The passive outside-plant fiber path between an OLT PON port and subscriber ONUs, composed of feeder cables, ODF patch panels, fusion splices, PLC splitters, and drop cables.",
+    "ispContext": "Total ODN loss must remain within the transceiver class budget (28 dB for Class B+, 32 dB for Class C+)."
+  },
+  {
+    "id": "los",
+    "term": "LOS",
+    "fullName": "Loss of Signal",
+    "category": "optical",
+    "definition": "Hardware optical alarm triggered when received light falls below the photodiode sensitivity threshold (typically < -28 to -30 dBm on GPON/EPON).",
+    "ispContext": "Indicated by a blinking or solid red LOS LED on the subscriber ONU; caused by fiber breaks, unplugged patch cords, macro-bends, or bad splices."
+  },
+  {
+    "id": "dbm",
+    "term": "dBm",
+    "fullName": "Decibel-Milliwatts",
+    "category": "optical",
+    "definition": "Logarithmic unit expressing absolute optical power relative to 1 milliwatt (0 dBm = 1 mW; -10 dBm = 0.1 mW; -20 dBm = 0.01 mW).",
+    "ispContext": "Healthy FTTH GPON ONU Rx power typically sits between -15 dBm and -25 dBm; values above -8 dBm risk receiver overload."
+  },
+  {
+    "id": "bidi",
+    "term": "BiDi",
+    "fullName": "Bi-Directional WDM Transceiver",
+    "category": "optical",
+    "definition": "Single-fiber optic using wavelength-division multiplexing to transmit and receive on different wavelengths over a single strand of OS2 fiber.",
+    "ispContext": "Requires paired opposite wavelengths: a 1310T/1550R optic at the POP must face a 1550T/1310R optic at the remote end."
+  },
+  {
+    "id": "apc",
+    "term": "APC",
+    "aliases": ["SC/APC", "LC/APC"],
+    "fullName": "Angled Physical Contact (8° Polish)",
+    "category": "optical",
+    "definition": "Green optical ferrule polished at an 8-degree angle so reflected light bounces into the cladding instead of back toward the laser source, achieving >= 60 dB return loss.",
+    "ispContext": "Mandatory on GPON splitters and most FTTH ONUs; never mate directly with blue UPC connectors."
+  },
+  {
+    "id": "upc",
+    "term": "UPC",
+    "aliases": ["SC/UPC", "LC/UPC"],
+    "fullName": "Ultra Physical Contact (0° Polish)",
+    "category": "optical",
+    "definition": "Blue optical ferrule with a convex 0-degree end-face delivering >= 50 dB return loss for point-to-point Ethernet optics and OLT SFP cages.",
+    "ispContext": "Standard on 1G/10G LC duplex SFP/SFP+ transceivers and blue SC/UPC media converters."
+  },
+  {
+    "id": "ddm",
+    "term": "DDM",
+    "aliases": ["DOM"],
+    "fullName": "Digital Diagnostics Monitoring (SFF-8472)",
+    "category": "optical",
+    "definition": "Real-time I2C EEPROM telemetry inside SFP/SFP+/QSFP+ modules reporting temperature, 3.3V supply, laser bias current (mA), Tx dBm, and Rx dBm.",
+    "ispContext": "Checked via MikroTik '/interface ethernet monitor' or Cisco 'show interfaces transceiver detail' to diagnose failing fiber before total outage."
+  },
+  {
+    "id": "vlan",
+    "term": "VLAN",
+    "fullName": "Virtual Local Area Network (IEEE 802.1Q)",
+    "category": "switching",
+    "definition": "Layer-2 broadcast domain segmentation achieved by inserting a 4-byte 802.1Q tag (VLAN ID 1–4094) inside Ethernet frames.",
+    "ispContext": "ISPs separate management VLANs, PPPoE subscriber service VLANs per PON port, and corporate DIA VLANs across trunks."
+  },
+  {
+    "id": "eoip",
+    "term": "EoIP",
+    "fullName": "Ethernet over IP (MikroTik Tunnel)",
+    "category": "isp",
+    "definition": "Proprietary MikroTik Layer-2 GRE-based tunneling protocol (IP protocol 47) that bridges Ethernet broadcast domains across routed IP networks.",
+    "ispContext": "Used cautiously to extend Layer-2 corporate branches or legacy PPPoE concentrators over L3 links when MPLS/VPLS is unavailable; lowers path MTU."
+  },
+  {
+    "id": "iig",
+    "term": "IIG",
+    "fullName": "International Internet Gateway",
+    "category": "isp",
+    "definition": "Licensed upstream gateway connecting domestic ISPs to submarine cables and terrestrial international transit peers (SEA-ME-WE 4/5, ITCs).",
+    "ispContext": "Delivers international BGP IP transit and peering caches (GGC, FNA, Akamai) to ISP core routers via 10G/40G/100G links."
+  },
+  {
+    "id": "nttn",
+    "term": "NTTN",
+    "fullName": "Nationwide Telecommunication Transmission Network",
+    "category": "isp",
+    "definition": "Licensed metro and long-haul dark-fiber / DWDM / MPLS transport operators carrying traffic between IIGs and regional ISP POPs.",
+    "ispContext": "In Bangladesh, Fiber@Home and Summit Communications haul ISP trunks between Dhaka exchanges and district POPs."
+  },
+  {
+    "id": "pop",
+    "term": "POP",
+    "fullName": "Point of Presence",
+    "category": "isp",
+    "definition": "Regional ISP distribution room housing core/BRAS routers, aggregation switches, OLTs, rectifier -48V DC batteries, and ODF fiber patch racks.",
+    "ispContext": "Serves hundreds to thousands of FTTH ONUs and corporate links within a neighborhood radius."
+  },
+  {
+    "id": "cpe",
+    "term": "CPE",
+    "fullName": "Customer Premises Equipment",
+    "category": "isp",
+    "definition": "Subscriber-side networking gear installed at home or office—typically an ONU, dual-band Wi-Fi router, or business MikroTik hEX/RB5009.",
+    "ispContext": "Terminates PPPoE or static IP WAN handoff and serves local Wi-Fi and LAN devices."
+  },
+  {
+    "id": "gpon",
+    "term": "GPON",
+    "fullName": "Gigabit Passive Optical Network (ITU-T G.984)",
+    "category": "ftth",
+    "definition": "Point-to-multipoint fiber access architecture delivering 2.488 Gbps downstream (1490 nm) and 1.244 Gbps upstream (1310 nm) shared across up to 128 ONUs.",
+    "ispContext": "Dominant FTTH standard in modern metro ISP rollouts; uses OMCI provisioning between OLT and ONU."
+  },
+  {
+    "id": "epon",
+    "term": "EPON",
+    "fullName": "Ethernet Passive Optical Network (IEEE 802.3ah)",
+    "category": "ftth",
+    "definition": "Symmetric 1.25 Gbps downstream / 1.25 Gbps upstream passive optical network transmitting native Ethernet frames with MPCP/OAM control.",
+    "ispContext": "Widely deployed in Bangladesh district and legacy FTTH POPs (BDCOM P3310C, VSOL V1600D4, C-Data FD1104S)."
+  },
+  {
+    "id": "plc",
+    "term": "PLC",
+    "fullName": "Planar Lightwave Circuit Splitter",
+    "category": "ftth",
+    "definition": "Passive silica waveguide chip that divides input optical power uniformly across 2, 4, 8, 16, 32, or 64 output fibers across 1260–1650 nm.",
+    "ispContext": "Each doubling of split ratio adds roughly +3.2 to +3.5 dB attenuation (1:8 ≈ 10.5 dB, 1:16 ≈ 13.7 dB)."
+  },
+  {
+    "id": "sfp",
+    "term": "SFP",
+    "aliases": ["SFP+", "SFP28", "QSFP+"],
+    "fullName": "Small Form-factor Pluggable",
+    "category": "optical",
+    "definition": "Hot-swappable modular transceiver standard: SFP (1G/1.25G), SFP+ (10G), SFP28 (25G), and QSFP+ (40G 4-lane) fitting standardized EMI cages.",
+    "ispContext": "Lets one router or switch adapt between copper RJ45, MMF 850 nm, SMF 1310/1550 nm, DAC twinax, or PON optics."
+  },
+  {
+    "id": "dac",
+    "term": "DAC",
+    "fullName": "Direct Attach Copper (Twinax)",
+    "category": "copper",
+    "definition": "Factory-terminated twinaxial copper cable with permanently attached SFP+ or QSFP+ connectors for short 1–7 m intra-rack interconnects.",
+    "ispContext": "Lowest-cost, lowest-latency way to link a MikroTik CCR core router to an aggregation switch or OLT inside the same POP rack."
+  },
+  {
+    "id": "poe",
+    "term": "PoE",
+    "fullName": "Power over Ethernet (IEEE 802.3af/at/bt)",
+    "category": "copper",
+    "definition": "Delivers 48V–57V DC power alongside Ethernet data over twisted pairs: 802.3af (15.4W), 802.3at PoE+ (30W), 802.3bt (60–90W).",
+    "ispContext": "Note that MikroTik passive 24V PoE is non-standard and will NOT power 802.3af/at enterprise APs like UniFi U6-Pro or Omada EAP610."
+  },
+  {
+    "id": "smf",
+    "term": "SMF",
+    "aliases": ["OS2"],
+    "fullName": "Single-Mode Fiber (9/125 µm)",
+    "category": "optical",
+    "definition": "Optical glass fiber with a narrow 9 µm core carrying a single axial light mode at 1310/1490/1550 nm for long-distance (2–80+ km) links.",
+    "ispContext": "Identified by yellow indoor patch jackets or black outdoor FTTH drop cables; standard for all ISP outside plant."
+  },
+  {
+    "id": "mmf",
+    "term": "MMF",
+    "aliases": ["OM3", "OM4"],
+    "fullName": "Multi-Mode Fiber (50/125 µm)",
+    "category": "optical",
+    "definition": "Optical fiber with a wider 50 µm or 62.5 µm core driven by 850 nm VCSEL optics for short rack/building runs up to 300–550 m.",
+    "ispContext": "Identified by aqua (OM3/OM4) or orange (OM1/OM2) jackets; incompatible with single-mode 1310 nm OLT/ISP trunks."
+  },
+  {
+    "id": "otdr",
+    "term": "OTDR",
+    "fullName": "Optical Time-Domain Reflectometer",
+    "category": "optical",
+    "definition": "Diagnostic fiber instrument that injects test laser pulses and measures backscattered Rayleigh reflections to pinpoint exact distance (in meters) to breaks, splices, or macro-bends.",
+    "ispContext": "Essential NOC field tool for locating overhead FTTH cable cuts along municipal poles."
+  },
+  {
+    "id": "rogue-onu",
+    "term": "Rogue ONU",
+    "fullName": "Continuous-Wave Transmitting ONU",
+    "category": "ftth",
+    "definition": "Faulty subscriber ONU whose 1310 nm laser stays stuck ON outside its assigned TDMA burst timeslot, jamming upstream light for every sibling ONU on that PON tree.",
+    "ispContext": "Causes dozens of healthy customers on the same 1:32/1:64 splitter to flap simultaneously until isolated."
+  },
+  {
+    "id": "t568b",
+    "term": "T568B",
+    "fullName": "TIA/EIA-568B RJ45 Pinout",
+    "category": "copper",
+    "definition": "Standard 8P8C color sequence (Orange-White, Orange, Green-White, Blue, Blue-White, Green, Brown-White, Brown) ensuring differential pair alignment.",
+    "ispContext": "Gigabit 1000BASE-T requires all 4 pairs; if pins 4-5 or 7-8 fail continuity, links silently drop to 100 Mbps Fast Ethernet."
+  },
+  {
+    "id": "pppoe",
+    "term": "PPPoE",
+    "fullName": "Point-to-Point Protocol over Ethernet",
+    "category": "isp",
+    "definition": "Session-layer encapsulation used by ISPs over Ethernet/PON to authenticate residential subscribers via RADIUS, assign dynamic/static IPs, and enforce bandwidth queues.",
+    "ispContext": "Terminated on POP MikroTik CCR BRAS servers facing subscriber ONUs and home Wi-Fi routers."
+  },
+  {
+    "id": "return-loss",
+    "term": "Return Loss",
+    "fullName": "Optical Back-Reflection Ratio (ORL)",
+    "category": "optical",
+    "definition": "Decibel ratio of incident optical power to light reflected back toward the transmitter; higher dB is better (UPC >= 50 dB, APC >= 60 dB).",
+    "ispContext": "Mating APC to UPC creates an angled air gap that drops return loss drastically and degrades analog/PON laser stability."
+  }
+]

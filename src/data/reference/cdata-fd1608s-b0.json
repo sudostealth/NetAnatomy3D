@@ -1,0 +1,358 @@
+{
+  "deviceId": "cdata-fd1608s-b0",
+  "brand": "c-data",
+  "model": "FD1608S-B0",
+  "name": "C-Data FD1608S-B0 8-Port GPON OLT",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 440,
+    "height": 44,
+    "depth": 274,
+    "rackUnits": 1
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "C-Data FD1608S-B0 8-Port GPON OLT Datasheet",
+      "url": "https://www.cdatatec.com/product/fd1608s-b0/",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "440 x 274 x 44 mm (1U), 8x GPON SFP, 4x GE RJ45 + 4x GE SFP + 2x 10G SFP+, MGMT, CONSOLE, USB, dual PSU/BBU.",
+  "faces": {
+    "front": {
+      "widthMM": 440,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": -9.95,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ear-right",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": 449.95,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "led-sys",
+          "kind": "led",
+          "label": "PWR SYS",
+          "position": {
+            "x": 23.89,
+            "y": 30.14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-sys\"; Bank of 3 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "cdata-fd1608s-b0-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 23.89,
+            "y": 12.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mgmt",
+          "kind": "port",
+          "label": "MGMT",
+          "position": {
+            "x": 160.27,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12.9,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"mgmt\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "pon-1-8",
+          "kind": "sfp-cage",
+          "label": "PON-1-8",
+          "position": {
+            "x": 226.17,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 108.9,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"pon-1-8\"; Bank of 8 grouped interfaces; Interface subtype: pon-sc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "xge-1-2",
+          "kind": "sfp-cage",
+          "label": "XGE-1-2",
+          "position": {
+            "x": 299.84,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 27.2,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"xge-1-2\"; Bank of 2 grouped interfaces; Interface subtype: sfpPlus. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "FD1608S-B0",
+          "position": {
+            "x": 28,
+            "y": 37.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 440,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "cdata-fd1608s-b0-psu-1",
+          "kind": "psu",
+          "label": "PSU 1 AC",
+          "position": {
+            "x": 61.72,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 72,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "PSU module: ac-iec. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "cdata-fd1608s-b0-fan-1",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 184.76,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 34.67,
+            "heightMM": 34.67
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "cdata-fd1608s-b0-fan-2",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 237.62,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 34.67,
+            "heightMM": 34.67
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "cdata-fd1608s-b0-gnd",
+          "kind": "ground-lug",
+          "label": "GND",
+          "position": {
+            "x": 299.24,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Brass / Zinc silver (#d4af37)",
+          "material": "M4/M5 threaded copper-alloy stud + serrated washer",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "ground-lug physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "cdata-fd1608s-b0-psu-2",
+          "kind": "psu",
+          "label": "PSU 2 AC",
+          "position": {
+            "x": 378.28,
+            "y": 22.02,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 72,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "PSU module: ac-iec. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 274,
+      "heightMM": 44,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 274,
+      "heightMM": 44,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 440,
+      "heightMM": 274,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 440,
+      "heightMM": 274,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

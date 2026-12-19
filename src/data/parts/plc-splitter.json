@@ -1,0 +1,136 @@
+{
+  "id": "plc-splitter",
+  "title": "PLC Optical Splitter (1:2 to 1:64)",
+  "subtitle": "Planar silica waveguide chip · Passive dB power division · ABS box & mini steel tube",
+  "category": "passive",
+  "scaleMm": 122,
+  "cameraDistanceFactor": 1.5,
+  "defaultProps": {
+    "variant": "abs-box",
+    "splitRatio": "1:8",
+    "explode": 0.45,
+    "lightPathActive": true
+  },
+  "whatIsIt": "A 100% passive optical device using a photolithographic silica Planar Lightwave Circuit (PLC) chip to split one feeder PON trunk equally across 2 to 64 subscriber branches across 1260–1650 nm.",
+  "whereUsedInIsp": "Optical Distribution Network (ODN) pole FDBs, building riser TJ boxes, and ODF rack split cassettes between OLT PON ports and ONUs.",
+  "howToIdentify": [
+    "ABS cassette boxes (~100 × 80 × 10-18 mm) hold rugged 2.0/3.0 mm pigtails for junction enclosures.",
+    "Mini steel tubes (~55 × 12 × 7.5 mm) hold slim 0.9 mm pigtails inside compact splice closures.",
+    "Verify ratio and expected insertion loss: 1:2 (~3.5 dB), 1:4 (~7.2 dB), 1:8 (~10.5 dB), 1:16 (~13.7 dB), 1:32 (~17.1 dB), 1:64 (~20.5 dB)."
+  ],
+  "specs": [
+    { "label": "1:2 Insertion Loss", "value": "~3.5 dB" },
+    { "label": "1:4 Insertion Loss", "value": "~7.2 dB" },
+    { "label": "1:8 Insertion Loss", "value": "~10.5 dB" },
+    { "label": "1:16 Insertion Loss", "value": "~13.7 dB" },
+    { "label": "1:32 Insertion Loss", "value": "~17.1 dB" },
+    { "label": "1:64 Insertion Loss", "value": "~20.5 dB" },
+    { "label": "Operating Band", "value": "1260–1650 nm broadband (flat across 1310/1490/1550 nm)" }
+  ],
+  "commonFaults": [
+    "Excessive cascade (e.g., 1:8 into 1:16 = 24.2 dB before fiber & splices) pushing customer ONUs past -28 dBm LOS.",
+    "One defective 'rogue ONU' transmitting continuous light upstream, blinding all sibling ports on the same PLC chip.",
+    "Water ingress inside pole FDB boxes freezing or corroding steel-tube pigtails."
+  ],
+  "explodeSequence": [
+    { "key": "lid", "label": "1. Protective Top Lid", "order": 1 },
+    { "key": "chip", "label": "2. Planar Silica Waveguide Chip", "order": 2 },
+    { "key": "pigtails", "label": "3. Input & Fan-Out Pigtails", "order": 3 },
+    { "key": "housing", "label": "4. ABS Cassette / Steel Tube Base", "order": 4 }
+  ],
+  "snapPoints": [
+    { "id": "snap-plc-in", "label": "Input Feeder Entry", "position": [-50, 0, 0] },
+    { "id": "snap-plc-out", "label": "Output Fan-Out Edge", "position": [50, 0, 0] },
+    { "id": "snap-chip-left", "label": "Waveguide Chip Left", "position": [-15, 0, 0] },
+    { "id": "snap-chip-right", "label": "Waveguide Chip Right", "position": [7, 0, 0] }
+  ],
+  "walkthroughType": "fusion-splice",
+  "sectionCutDefaults": {
+    "axis": "y",
+    "rangeMm": [-12, 12],
+    "defaultOffsetMm": 2
+  },
+  "hotspots": [
+    {
+      "id": "plc-chip",
+      "partKey": "chip",
+      "label": "Planar Silica Waveguide Chip",
+      "kind": "slot",
+      "position": [-4, 4.5, 0],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 36,
+      "dimensionLabelMm": "1260–1650 nm Y-branch quartz",
+      "whatIsIt": "Quartz substrate etched with microscopic Y-branch channels that divide optical power uniformly without external power.",
+      "whereUsedInIsp": "Core of every FTTH passive split point.",
+      "specs": {
+        "1:8 Loss": "~10.5 dB",
+        "1:32 Loss": "~17.1 dB",
+        "Uniformity": "<= 1.5 dB"
+      },
+      "commonFaults": [
+        "Cascading beyond 28 dB GPON Class B+ optical budget",
+        "Rogue ONU blinding sibling outputs via the shared upstream splitter"
+      ]
+    },
+    {
+      "id": "plc-input",
+      "partKey": "input",
+      "label": "Common Feeder Trunk Input",
+      "kind": "port",
+      "position": [-52, 1, 0],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 38,
+      "dimensionLabelMm": "1490 nm down / 1310 nm burst up",
+      "whatIsIt": "Single incoming optical fiber carrying combined downstream TDM traffic and returning TDMA bursts from all subscribers.",
+      "whereUsedInIsp": "Spliced to distribution trunk coming from OLT PON port.",
+      "specs": {
+        "Band": "1260–1650 nm"
+      },
+      "commonFaults": [
+        "Single trunk break takes all 8–64 ONUs offline simultaneously"
+      ]
+    },
+    {
+      "id": "plc-outputs",
+      "partKey": "pigtails",
+      "label": "Distributed Fan-Out Outputs",
+      "kind": "port",
+      "position": [52, 0, 12],
+      "normal": [0, 1, 0],
+      "zoomDistanceMm": 45,
+      "dimensionLabelMm": "2 to 64 equal branches",
+      "whatIsIt": "Evenly divided branch fibers terminating in SC/APC plugs or spliced to FTTH customer drop cables.",
+      "whereUsedInIsp": "Pole FDB boxes and building basement risers.",
+      "specs": {
+        "Directivity": ">= 55 dB"
+      },
+      "commonFaults": [
+        "Unsealed unused drop outputs accumulating dust"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "plc-q1",
+      "question": "If an OLT SFP launches at +4 dBm and feeds a 1:8 splitter (~10.5 dB) followed by a 1:4 splitter (~7.2 dB) plus 2.3 dB of fiber/splice loss, what is the ONU Rx power?",
+      "options": [
+        "-16.0 dBm (well inside GPON -8 to -28 dBm range)",
+        "-34.0 dBm (complete LOS)",
+        "+4.0 dBm (too hot)"
+      ],
+      "correctIndex": 0,
+      "explanation": "+4 - 10.5 - 7.2 - 2.3 = -16.0 dBm, leaving healthy 12 dB margin above the -28 dBm Class B+ receiver sensitivity floor."
+    },
+    {
+      "id": "plc-q2",
+      "question": "Why does a PLC splitter require no electrical power on utility poles?",
+      "options": [
+        "Its etched silica Y-junction waveguide physically divides photons passively across output arms",
+        "It harvests energy from Ethernet PoE pairs",
+        "It uses an internal lithium battery"
+      ],
+      "correctIndex": 0,
+      "explanation": "Passive Optical Networks (PON) rely purely on passive silica waveguide splitting, eliminating powered field switches."
+    }
+  ]
+}

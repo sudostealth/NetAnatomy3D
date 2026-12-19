@@ -1,0 +1,2258 @@
+[
+  {
+    "id": "cisco-catalyst-2960x-24ts-l",
+    "brand": "cisco",
+    "model": "WS-C2960X-24TS-L",
+    "name": "Cisco Catalyst 2960X-24TS-L",
+    "category": "switch",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 445,
+      "height": 44.45,
+      "depth": 279,
+      "rackUnits": 1
+    },
+    "weightKg": 3.7,
+    "powerInput": "AC 100–240V",
+    "powerW": 35,
+    "typicalIspRole": "Enterprise Access Switch / NOC Management Aggregation",
+    "datasheetNote": "24×1G RJ45 + 4×1G SFP uplinks, LAN Base IOS, FlexStack-Plus optional.",
+    "whatIsIt": "Fixed-configuration 1U enterprise Layer-2/lite-L3 Gigabit switch with 24 RJ45 ports and 4 dedicated 1G SFP uplink cages.",
+    "useCases": [
+      "Corporate enterprise campus access layer",
+      "Reliable OOB management switch in carrier NOCs"
+    ],
+    "commonFaults": [
+      "Third-party generic SFPs blocked without 'service unsupported-transceiver' + 'no errdisable detect cause gbic-invalid'.",
+      "Trying to insert a 10G SFP+ transceiver into the 1G-only SFP slots."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "gi1-24",
+        "label": "Gi1/0/1–24 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -22.6,
+          0,
+          139.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "poe": "none",
+        "notes": "24× non-PoE Gigabit Ethernet access ports."
+      },
+      {
+        "id": "console",
+        "label": "RJ45 & Mini-USB Console",
+        "type": "console",
+        "position": [
+          68.4,
+          0,
+          139.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "Standard Cisco serial CLI console."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp1",
+        "label": "Gi1/0/25 (1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          82.8,
+          0,
+          139.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-1g-lx"
+      },
+      {
+        "id": "sfp2",
+        "label": "Gi1/0/26 (1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          97.6,
+          0,
+          139.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sfp3",
+        "label": "Gi1/0/27 (1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          112.4,
+          0,
+          139.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sfp4",
+        "label": "Gi1/0/28 (1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          127.2,
+          0,
+          139.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-syst",
+        "label": "SYST / STAT / SPEED",
+        "color": "green",
+        "position": [
+          -198.5,
+          8.2,
+          139.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "System POST & port mode status"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 445,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 455,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-syst",
+            "kind": "led",
+            "portId": "led-syst",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "gi1-24",
+            "kind": "port",
+            "portId": "gi1-24",
+            "x": 199.9,
+            "y": 22.2,
+            "w": 154.6,
+            "h": 27,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 24,
+              "cols": 12,
+              "rows": 2,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "GI1-24"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 290.9,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "CONSOLE"
+            }
+          },
+          {
+            "id": "sfp1",
+            "kind": "port",
+            "portId": "sfp1",
+            "x": 305.3,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFP1"
+            }
+          },
+          {
+            "id": "sfp2",
+            "kind": "port",
+            "portId": "sfp2",
+            "x": 320.1,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFP2"
+            }
+          },
+          {
+            "id": "sfp3",
+            "kind": "port",
+            "portId": "sfp3",
+            "x": 334.9,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFP3"
+            }
+          },
+          {
+            "id": "sfp4",
+            "kind": "port",
+            "portId": "sfp4",
+            "x": 349.7,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFP4"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 445,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-fan-1",
+            "kind": "fan",
+            "x": 186.9,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-fan-2",
+            "kind": "fan",
+            "x": 240.3,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-gnd",
+            "kind": "groundStud",
+            "x": 302.6,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-rear-vent",
+            "kind": "vent",
+            "x": 381,
+            "y": 22.2,
+            "w": 76,
+            "h": 27.6,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 8,
+              "rows": 3
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 445,
+        "heightMM": 279,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 433,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 267
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 433,
+            "y": 267
+          },
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-top-model",
+            "kind": "label",
+            "x": 222.5,
+            "y": 139.5,
+            "props": {
+              "labelText": "WS-C2960X-24TS-L",
+              "subLabel": "SWITCH",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 445,
+        "heightMM": 279,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 419,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 255,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 419,
+            "y": 255,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-bot-stk",
+            "kind": "stickerArea",
+            "x": 222.5,
+            "y": 139.5,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "WS-C2960X-24TS-L"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 279,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-l-vent",
+            "kind": "vent",
+            "x": 139.5,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 267,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 267,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 279,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cisco-catalyst-2960x-24ts-l-r-vent",
+            "kind": "vent",
+            "x": 139.5,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 267,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 267,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cisco-isr-4331",
+    "brand": "cisco",
+    "model": "ISR4331/K9",
+    "name": "Cisco ISR 4331",
+    "category": "router",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 438.15,
+      "height": 44.45,
+      "depth": 438.15,
+      "rackUnits": 1
+    },
+    "weightKg": 8.4,
+    "powerInput": "AC 100–240V",
+    "powerW": 100,
+    "typicalIspRole": "Enterprise WAN / Bank MPLS Branch Router",
+    "datasheetNote": "3× onboard GE ports (2 combo RJ45/SFP + 1 RJ45), 2× NIM slots, 1× SM-X slot, license-throttled 100–300 Mbps.",
+    "whatIsIt": "1U Integrated Services Router widely used in Bangladeshi banks, telco offices, and enterprise MPLS WAN branches.",
+    "useCases": [
+      "Dedicated corporate DIA/MPLS WAN termination with IPsec/DMVPN",
+      "Voice/UC gateway via NIM modules"
+    ],
+    "commonFaults": [
+      "Throughput capped at 100 Mbps if HSEC/Performance license is not activated.",
+      "Using combo RJ45 and SFP on the same Gi0/0/0 interface simultaneously."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "gi0-0-0",
+        "label": "Gi0/0/0 · Combo RJ45",
+        "type": "RJ45",
+        "position": [
+          -21.8,
+          0,
+          219.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Combo copper/SFP WAN port (mutually exclusive with SFP0)."
+      },
+      {
+        "id": "gi0-0-1",
+        "label": "Gi0/0/1 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -7.8,
+          0,
+          219.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Copper GE interface."
+      },
+      {
+        "id": "mgmt",
+        "label": "GE0 · Management",
+        "type": "mgmt",
+        "position": [
+          6.2,
+          0,
+          219.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Dedicated out-of-band management interface."
+      },
+      {
+        "id": "console",
+        "label": "CON · RJ45 Console",
+        "type": "console",
+        "position": [
+          20.2,
+          0,
+          219.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "Serial console port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp0",
+        "label": "Gi0/0/0 · Combo SFP",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          34.6,
+          0,
+          219.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-1g-lx"
+      },
+      {
+        "id": "sfp1",
+        "label": "Gi0/0/2 · Combo SFP",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          49.4,
+          0,
+          219.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-stat",
+        "label": "PWR / STAT",
+        "color": "green",
+        "position": [
+          -195.1,
+          8.2,
+          219.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "System & power status"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 438.15,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 448.15,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-stat",
+            "kind": "led",
+            "portId": "led-stat",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "cisco-isr-4331-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "gi0-0-0",
+            "kind": "port",
+            "portId": "gi0-0-0",
+            "x": 197.3,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "GI0-0-0"
+            }
+          },
+          {
+            "id": "gi0-0-1",
+            "kind": "port",
+            "portId": "gi0-0-1",
+            "x": 211.3,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "GI0-0-1"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 225.3,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 239.3,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "CONSOLE"
+            }
+          },
+          {
+            "id": "sfp0",
+            "kind": "port",
+            "portId": "sfp0",
+            "x": 253.7,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFP0"
+            }
+          },
+          {
+            "id": "sfp1",
+            "kind": "port",
+            "portId": "sfp1",
+            "x": 268.5,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "SFP1"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 438.15,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cisco-isr-4331-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "cisco-isr-4331-fan-1",
+            "kind": "fan",
+            "x": 184,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cisco-isr-4331-fan-2",
+            "kind": "fan",
+            "x": 236.6,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cisco-isr-4331-gnd",
+            "kind": "groundStud",
+            "x": 297.9,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "cisco-isr-4331-psu-2",
+            "kind": "psu-bay",
+            "x": 376.1,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 2 AC"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 438.15,
+        "heightMM": 438.15,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 426.1,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 426.1
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 426.1,
+            "y": 426.1
+          },
+          {
+            "id": "cisco-isr-4331-top-model",
+            "kind": "label",
+            "x": 219.1,
+            "y": 219.1,
+            "props": {
+              "labelText": "ISR4331/K9",
+              "subLabel": "ROUTER",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 438.15,
+        "heightMM": 438.15,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 412.1,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 414.1,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 412.1,
+            "y": 414.1,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "cisco-isr-4331-bot-stk",
+            "kind": "stickerArea",
+            "x": 219.1,
+            "y": 219.1,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "ISR4331/K9"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 438.15,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cisco-isr-4331-l-vent",
+            "kind": "vent",
+            "x": 219.1,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 426.1,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 426.1,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 438.15,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cisco-isr-4331-r-vent",
+            "kind": "vent",
+            "x": 219.1,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 426.1,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 426.1,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cisco-asr-1001-x",
+    "brand": "cisco",
+    "model": "ASR1001-X",
+    "name": "Cisco ASR 1001-X",
+    "category": "router",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 439.4,
+      "height": 44.45,
+      "depth": 461.5,
+      "rackUnits": 1
+    },
+    "weightKg": 11.3,
+    "powerInput": "Dual Redundant AC/DC",
+    "powerW": 250,
+    "typicalIspRole": "Carrier IIG / NIX BGP Border & CGNAT Router",
+    "datasheetNote": "2×10G SFP+, 6×1G SFP, 1×SPA bay, 2.5–20 Gbps throughput license.",
+    "whatIsIt": "Carrier-grade 1U Aggregation Services Router built with hardware QFP forwarding ASICs for multi-gigabit BGP and NAT.",
+    "useCases": [
+      "IIG upstream BGP peering router",
+      "Enterprise carrier-grade CGNAT gateway"
+    ],
+    "commonFaults": [
+      "Wrong Cisco IOS-XE Smart Licensing tier limiting forwarding bandwidth.",
+      "Using non-Cisco SFP+ modules without transceiver override."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt",
+        "label": "Mgmt0 · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          -52.2,
+          0,
+          230.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Dedicated OOB management port."
+      },
+      {
+        "id": "console",
+        "label": "CONSOLE · RJ45",
+        "type": "console",
+        "position": [
+          -38.2,
+          0,
+          230.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "Console port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "te0-0-0",
+        "label": "Te0/0/0 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          -23.8,
+          0,
+          230.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr"
+      },
+      {
+        "id": "te0-0-1",
+        "label": "Te0/0/1 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          -9,
+          0,
+          230.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "gi0-0-0",
+        "label": "Gi0/0/0–5 (6×1G SFP)",
+        "acceptedModuleTypes": [
+          "SFP"
+        ],
+        "position": [
+          42.8,
+          0,
+          230.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-1g-lx"
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR / STAT",
+        "color": "green",
+        "position": [
+          -195.7,
+          8.2,
+          230.8
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Redundant PSU & RP health"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 439.4,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 449.4,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "cisco-asr-1001-x-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 167.5,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 181.5,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "CONSOLE"
+            }
+          },
+          {
+            "id": "te0-0-0",
+            "kind": "port",
+            "portId": "te0-0-0",
+            "x": 195.9,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "TE0-0-0"
+            }
+          },
+          {
+            "id": "te0-0-1",
+            "kind": "port",
+            "portId": "te0-0-1",
+            "x": 210.7,
+            "y": 22.2,
+            "w": 13.6,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "TE0-0-1"
+            }
+          },
+          {
+            "id": "gi0-0-0",
+            "kind": "port",
+            "portId": "gi0-0-0",
+            "x": 262.5,
+            "y": 22.2,
+            "w": 81.7,
+            "h": 13,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 6,
+              "cols": 6,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "GI0-0-0"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 439.4,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cisco-asr-1001-x-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "cisco-asr-1001-x-fan-1",
+            "kind": "fan",
+            "x": 184.5,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cisco-asr-1001-x-fan-2",
+            "kind": "fan",
+            "x": 237.3,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "cisco-asr-1001-x-gnd",
+            "kind": "groundStud",
+            "x": 298.8,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "cisco-asr-1001-x-psu-2",
+            "kind": "psu-bay",
+            "x": 377.4,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 2 AC"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 439.4,
+        "heightMM": 461.5,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 427.4,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 449.5
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 427.4,
+            "y": 449.5
+          },
+          {
+            "id": "cisco-asr-1001-x-top-model",
+            "kind": "label",
+            "x": 219.7,
+            "y": 230.8,
+            "props": {
+              "labelText": "ASR1001-X",
+              "subLabel": "ROUTER",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 439.4,
+        "heightMM": 461.5,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 413.4,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 437.5,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 413.4,
+            "y": 437.5,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "cisco-asr-1001-x-bot-stk",
+            "kind": "stickerArea",
+            "x": 219.7,
+            "y": 230.8,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "ASR1001-X"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 461.5,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cisco-asr-1001-x-l-vent",
+            "kind": "vent",
+            "x": 230.8,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 449.5,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 449.5,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 461.5,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "cisco-asr-1001-x-r-vent",
+            "kind": "vent",
+            "x": 230.8,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 449.5,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 449.5,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "juniper-mx204",
+    "brand": "juniper",
+    "model": "MX204",
+    "name": "Juniper MX204 Universal Routing Platform",
+    "category": "router",
+    "formFactor": "1U",
+    "dimensionsMM": {
+      "width": 444.5,
+      "height": 44.45,
+      "depth": 475,
+      "rackUnits": 1
+    },
+    "weightKg": 10.5,
+    "powerInput": "Dual Redundant AC/DC",
+    "powerW": 270,
+    "typicalIspRole": "High-Density 100G/10G IIG & NTTN Core BGP Router",
+    "datasheetNote": "4×QSFP28 (100G/40G) + 8×SFP+ (10G), Junos Trio ASIC 400 Gbps throughput.",
+    "whatIsIt": "Ultra-dense 1U carrier router powered by Junos Trio silicon delivering 400 Gbps full-duplex routing for Tier-1 IIGs and NTTNs.",
+    "useCases": [
+      "IIG international transit & IXP peering edge",
+      "NTTN metro ring MPLS P/PE core node"
+    ],
+    "commonFaults": [
+      "PIC port mode (40G vs 4×10G vs 100G) mismatch on QSFP28 bays.",
+      "Front-to-back vs back-to-front airflow fan tray mismatch."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "fxp0",
+        "label": "MGMT (fxp0) · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          -93.2,
+          0,
+          237.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Junos management interface."
+      },
+      {
+        "id": "con",
+        "label": "CON · RJ45 Console",
+        "type": "console",
+        "position": [
+          -79.2,
+          0,
+          237.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "notes": "Serial console port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "xe-0-1-0",
+        "label": "xe-0/1/0–7 (8×10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          -12.9,
+          0,
+          237.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr"
+      },
+      {
+        "id": "et-0-0-0",
+        "label": "et-0/0/0–3 (4×QSFP+/QSFP28)",
+        "acceptedModuleTypes": [
+          "QSFP+"
+        ],
+        "position": [
+          87.3,
+          0,
+          237.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-alarm",
+        "label": "OK / MAJ / MIN",
+        "color": "green",
+        "position": [
+          -198.3,
+          8.2,
+          237.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Junos chassis alarm LEDs"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.5
+    },
+    "faces": {
+      "front": {
+        "widthMM": 444.5,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized"
+        },
+        "elements": [
+          {
+            "id": "ear-left",
+            "kind": "rackEar",
+            "x": -10,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "ear-right",
+            "kind": "rackEar",
+            "x": 454.5,
+            "y": 22.23,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "led-alarm",
+            "kind": "led",
+            "portId": "led-alarm",
+            "x": 24,
+            "y": 14,
+            "w": 12,
+            "h": 4,
+            "props": {
+              "portCount": 3,
+              "pitchMM": 4.5,
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR SYS"
+            }
+          },
+          {
+            "id": "juniper-mx204-rst",
+            "kind": "button",
+            "x": 24,
+            "y": 32,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          },
+          {
+            "id": "fxp0",
+            "kind": "port",
+            "portId": "fxp0",
+            "x": 129.1,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "FXP0"
+            }
+          },
+          {
+            "id": "con",
+            "kind": "port",
+            "portId": "con",
+            "x": 143.1,
+            "y": 22.2,
+            "w": 12.9,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "pitchMM": 13.44,
+              "withOptic": false,
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "xe-0-1-0",
+            "kind": "port",
+            "portId": "xe-0-1-0",
+            "x": 209.3,
+            "y": 22.2,
+            "w": 108.9,
+            "h": 13,
+            "props": {
+              "subtype": "sfpPlus",
+              "portCount": 8,
+              "cols": 8,
+              "rows": 1,
+              "pitchMM": 14.21,
+              "withOptic": false,
+              "labelText": "XE-0-1-0"
+            }
+          },
+          {
+            "id": "et-0-0-0",
+            "kind": "port",
+            "portId": "et-0-0-0",
+            "x": 309.5,
+            "y": 22.2,
+            "w": 75.4,
+            "h": 13,
+            "props": {
+              "subtype": "qsfpPlus",
+              "portCount": 4,
+              "cols": 4,
+              "rows": 1,
+              "pitchMM": 19.68,
+              "withOptic": false,
+              "labelText": "ET-0-0-0"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 444.5,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "juniper-mx204-psu-1",
+            "kind": "psu-bay",
+            "x": 62,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "juniper-mx204-fan-1",
+            "kind": "fan",
+            "x": 186.7,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "juniper-mx204-fan-2",
+            "kind": "fan",
+            "x": 240,
+            "y": 22.2,
+            "w": 34.67100000000001,
+            "h": 34.67100000000001,
+            "props": {
+              "diameterMM": 34.67100000000001,
+              "bladeCount": 7
+            }
+          },
+          {
+            "id": "juniper-mx204-gnd",
+            "kind": "groundStud",
+            "x": 302.3,
+            "y": 22.2,
+            "w": 8,
+            "h": 8,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "juniper-mx204-psu-2",
+            "kind": "psu-bay",
+            "x": 382.5,
+            "y": 22.2,
+            "w": 72,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 2 AC"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 444.5,
+        "heightMM": 475,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "t-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "id": "t-tr",
+            "kind": "screw",
+            "x": 432.5,
+            "y": 12
+          },
+          {
+            "id": "t-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 463
+          },
+          {
+            "id": "t-br",
+            "kind": "screw",
+            "x": 432.5,
+            "y": 463
+          },
+          {
+            "id": "juniper-mx204-top-model",
+            "kind": "label",
+            "x": 222.3,
+            "y": 237.5,
+            "props": {
+              "labelText": "MX204",
+              "subLabel": "ROUTER",
+              "fontSizeMM": 5
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 444.5,
+        "heightMM": 475,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "b-1",
+            "kind": "foot",
+            "x": 26,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-2",
+            "kind": "foot",
+            "x": 418.5,
+            "y": 24,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-3",
+            "kind": "foot",
+            "x": 26,
+            "y": 451,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "b-4",
+            "kind": "foot",
+            "x": 418.5,
+            "y": 451,
+            "w": 11,
+            "h": 11
+          },
+          {
+            "id": "juniper-mx204-bot-stk",
+            "kind": "stickerArea",
+            "x": 222.3,
+            "y": 237.5,
+            "w": 68,
+            "h": 32,
+            "props": {
+              "labelText": "MX204"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 475,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "juniper-mx204-l-vent",
+            "kind": "vent",
+            "x": 237.5,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "l-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "l-tr",
+            "kind": "screw",
+            "x": 463,
+            "y": 8
+          },
+          {
+            "id": "l-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "l-br",
+            "kind": "screw",
+            "x": 463,
+            "y": 36.5
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 475,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat"
+        },
+        "elements": [
+          {
+            "id": "juniper-mx204-r-vent",
+            "kind": "vent",
+            "x": 237.5,
+            "y": 22.2,
+            "w": 160,
+            "h": 24.9,
+            "props": {
+              "ventPattern": "honeycomb",
+              "cols": 16,
+              "rows": 2
+            }
+          },
+          {
+            "id": "r-tl",
+            "kind": "screw",
+            "x": 12,
+            "y": 8
+          },
+          {
+            "id": "r-tr",
+            "kind": "screw",
+            "x": 463,
+            "y": 8
+          },
+          {
+            "id": "r-bl",
+            "kind": "screw",
+            "x": 12,
+            "y": 36.5
+          },
+          {
+            "id": "r-br",
+            "kind": "screw",
+            "x": 463,
+            "y": 36.5
+          }
+        ]
+      }
+    }
+  }
+]

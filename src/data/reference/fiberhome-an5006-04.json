@@ -1,0 +1,84 @@
+{
+  "deviceId": "fiberhome-an5006-04",
+  "brand": "fiberhome",
+  "model": "AN5006-04",
+  "name": "Fiberhome AN5006-04 EPON OLT / MDU",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 442,
+    "height": 44.45,
+    "depth": 240,
+    "rackUnits": 1
+  },
+  "verified": false,
+  "confidence": "low",
+  "sources": [
+    {
+      "title": "NetAnatomy Catalog Entry (Unverified 1U Variant Note)",
+      "url": "https://support.huawei.com/enterprise/en/",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "catalog-spec",
+      "notes": "Commercial FiberHome AN5006-04A is a ~250x180x80 mm desktop ONU/MDU; catalog models a 1U 4-port EPON node."
+    }
+  ],
+  "notes": "UNVERIFIED CHASSIS: Catalog specifies a 1U 442x44.45x240 mm EPON node while FiberHome AN5006-04A datasheets describe a desktop 4xFE+2xPOTS MDU/ONU. Do not rely on face coordinates until confirmed.",
+  "faces": {
+    "front": {
+      "widthMM": 442,
+      "heightMM": 44.45,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the front face. No port or LED counts invented; please supply a front photo or mechanical datasheet.",
+      "elements": []
+    },
+    "rear": {
+      "widthMM": 442,
+      "heightMM": 44.45,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the rear face. No port or LED counts invented; please supply a rear photo or mechanical datasheet.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 240,
+      "heightMM": 44.45,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 240,
+      "heightMM": 44.45,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 442,
+      "heightMM": 240,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 442,
+      "heightMM": 240,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

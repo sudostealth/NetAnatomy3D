@@ -1,0 +1,84 @@
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { Navbar } from './ui/Navbar';
+import { LandingPage } from './ui/LandingPage';
+import { NetworkBackdrop } from './ui/NetworkBackdrop';
+import { Footer } from './ui/Footer';
+import { ResourcesPage } from './ui/ResourcesPage';
+import { CatalogPage } from './features/catalog/CatalogPage';
+import { DeviceInspectorPage } from './features/device/DeviceInspectorPage';
+import { ConnectPage } from './features/connect/ConnectPage';
+import { LearnPage } from './features/learn/LearnPage';
+import { ComparePage } from './features/compare/ComparePage';
+import { LabPage } from './features/lab/LabPage';
+import { DevicesGalleryPage } from './features/gallery/DevicesGalleryPage';
+import { ErrorBoundary } from './ui/ErrorBoundary';
+import { PageTransition } from './ui/Feedback';
+import { StyleguidePage } from './ui/StyleguidePage';
+
+function AppShell() {
+  const location = useLocation();
+
+  const isFullViewport3D =
+    location.pathname.startsWith('/device/') ||
+    location.pathname === '/lab' ||
+    location.pathname === '/connect';
+
+  return (
+    <div className="relative flex min-h-screen flex-col bg-[#0B0F17] text-slate-100">
+      {!isFullViewport3D && <NetworkBackdrop />}
+      <Navbar />
+
+      <div className="relative z-10 flex-1">
+        <AnimatePresence mode="wait">
+          <PageTransition transitionKey={location.pathname}>
+            <Routes location={location}>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/catalog" element={<CatalogPage />} />
+              <Route path="/devices-gallery" element={<DevicesGalleryPage />} />
+              <Route path="/device/:id" element={<DeviceInspectorPage />} />
+              <Route path="/lab" element={<LabPage />} />
+              <Route path="/connect" element={<ConnectPage />} />
+              <Route path="/learn" element={<LearnPage />} />
+              <Route path="/compare" element={<ComparePage />} />
+              <Route path="/resources" element={<ResourcesPage />} />
+              <Route path="/styleguide" element={<StyleguidePage />} />
+            </Routes>
+          </PageTransition>
+        </AnimatePresence>
+      </div>
+
+      {!isFullViewport3D && <Footer />}
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary
+      fallback={(err, reset) => (
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B0F17] p-6 text-center text-slate-100">
+          <h1 className="text-xl font-semibold text-[#22D3EE]">
+            NetAnatomy 3D Viewport Recovery
+          </h1>
+          <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-slate-400">
+            {err.message || 'An unexpected rendering error occurred.'}
+          </p>
+          <button
+            type="button"
+            onClick={reset}
+            className="mt-5 rounded-[12px] bg-[#22D3EE] px-5 py-2.5 text-sm font-semibold text-[#0B0F17] transition-colors duration-[250ms] ease-out hover:bg-[#38DFFA] cursor-pointer"
+          >
+            Reload Application
+          </button>
+        </div>
+      )}
+    >
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <AppShell />
+        </BrowserRouter>
+      </MotionConfig>
+    </ErrorBoundary>
+  );
+}

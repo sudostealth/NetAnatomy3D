@@ -1,0 +1,295 @@
+{
+  "deviceId": "vsol-v2801q",
+  "brand": "vsol",
+  "model": "V2801Q",
+  "name": "VSOL V2801Q XPON Bridge ONU",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 82,
+    "height": 25,
+    "depth": 82
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "V-SOL V2801Q 2.5GbE XPON ONT Datasheet",
+      "url": "https://www.vsolcn.com/product/1-port-2-5ge-xpon-onu-v2801q",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "product-page"
+    }
+  ],
+  "notes": "82 x 82 x 25 mm compact bridge ONU, 1x SC/UPC XPON, 1x 2.5GbE RJ45, SYS/LINK-ACT/REG LEDs, recessed reset.",
+  "faces": {
+    "front": {
+      "widthMM": 82,
+      "heightMM": 25,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "vsol-v2801q-front-lbl",
+          "kind": "label",
+          "label": "V2801Q",
+          "position": {
+            "x": 41,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark slate ink (#0f172a)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "vsol-v2801q-front-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 41,
+            "y": 5.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 45.1,
+            "heightMM": 5
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "V2801Q",
+          "position": {
+            "x": 9.84,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 82,
+      "heightMM": 25,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "pon",
+          "kind": "port",
+          "label": "PON",
+          "position": {
+            "x": 34,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12.9,
+            "heightMM": 12.5
+          },
+          "shape": "rect",
+          "color": "Green (#15803d)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"pon\"; Interface subtype: scApc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "lan1",
+          "kind": "port",
+          "label": "LAN1",
+          "position": {
+            "x": 48,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12.9,
+            "heightMM": 12.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lan1\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "vsol-v2801q-dc-rear",
+          "kind": "dc-jack",
+          "label": "12V",
+          "position": {
+            "x": 72,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Black (#0f172a)",
+          "material": "5.5/2.1 mm barrel jack",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Interface subtype: dc-barrel. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "vsol-v2801q-rst-rear",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 10,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 82,
+      "heightMM": 25,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 82,
+      "heightMM": 25,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 82,
+      "heightMM": 82,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "led-pon",
+          "kind": "led",
+          "label": "PWR / PON / LOS",
+          "position": {
+            "x": 41,
+            "y": 67.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 53.3,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pon\"; Bank of 4 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "vsol-v2801q-top-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 41,
+            "y": 26.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 55.8,
+            "heightMM": 24.6
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "vsol-v2801q-top-model",
+          "kind": "label",
+          "label": "V2801Q",
+          "position": {
+            "x": 41,
+            "y": 45.1,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark slate ink (#0f172a)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 82,
+      "heightMM": 82,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

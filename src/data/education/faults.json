@@ -1,0 +1,304 @@
+[
+  {
+    "id": "fault-onu-los",
+    "title": "Customer ONU shows LOS",
+    "symptom": "Red blinking LOS LED on subscriber EchoLife ONU; PPPoE session down",
+    "ticketContext": "Ticket #NOC-4108 (Dhanmondi Sector 4): Customer reports sudden disconnection. Neighbor ONUs on the same pole 1:8 FDB box remain online at -19.2 dBm.",
+    "sceneMode": "onu-los",
+    "inspectableParts": [
+      {
+        "id": "olt-pon-port",
+        "label": "POP OLT PON Port (PON-0/1)",
+        "position": [-95, 16, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "OLT Optical Tx: +3.2 dBm · Sibling ONUs online (-19 dBm)",
+        "status": "ok",
+        "observation": "OLT Class B+ PON transceiver is transmitting +3.2 dBm cleanly, and 7 sibling subscribers on the same PON port have normal Rx power.",
+        "cliCommand": "show gpon onu-optical-transceiver-diagnosis interface gpon 0/1"
+      },
+      {
+        "id": "fdb-splitter",
+        "label": "Pole FDB PLC 1:8 Splitter",
+        "position": [-20, 12, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "Splitter Input: -8.1 dBm · Port #4 Output: -18.8 dBm",
+        "status": "ok",
+        "observation": "Optical power meter at FDB splitter output #4 reads -18.8 dBm (healthy). Feeder cable and splitter are intact.",
+        "cliCommand": "Field Optical Power Meter @ 1490 nm: -18.8 dBm"
+      },
+      {
+        "id": "drop-bend-zone",
+        "label": "Indoor Drop Cord Behind Sofa (Tight 12 mm Bend)",
+        "position": [36, 10, 14],
+        "normal": [0, 1, 0],
+        "readingLabel": "Macro-bend Radius: 12 mm (< 30 mm G.652D limit) · Loss > 16 dB",
+        "status": "fault",
+        "observation": "Customer pushed furniture against the yellow G.652D indoor patch cord, crimping it to a 12 mm radius. Light leaks out of the core into the cladding.",
+        "cliCommand": "VFL Red Laser Pen glows brightly right at the 12 mm kink!"
+      },
+      {
+        "id": "onu-pon-jack",
+        "label": "Subscriber ONU SC/APC Port",
+        "position": [92, 12, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "ONU Rx Power: -36.4 dBm (LOS < -28 dBm)",
+        "status": "fault",
+        "observation": "ONU photodiode receives -36.4 dBm (below sensitivity floor), triggering the red LOS alarm LED.",
+        "cliCommand": "display ont optical-info 0 4"
+      }
+    ],
+    "choices": [
+      {
+        "id": "c1",
+        "label": "OLT PON transceiver laser failed at the POP",
+        "isCorrect": false,
+        "feedback": "Notice from the OLT reading that +3.2 dBm Tx is active and 7 neighbor ONUs on the same PON port remain online."
+      },
+      {
+        "id": "c2",
+        "label": "Severe macro-bend (< 30 mm radius) on the subscriber's indoor drop patch cord dropping Rx below -28 dBm",
+        "isCorrect": true,
+        "feedback": "Correct! Power at the pole splitter was -18.8 dBm, while the 12 mm furniture kink added >17 dB bend loss, plunging ONU Rx to -36.4 dBm (LOS)."
+      },
+      {
+        "id": "c3",
+        "label": "Rogue ONU jamming the upstream 1310 nm wavelength",
+        "isCorrect": false,
+        "feedback": "A rogue ONU blinds all sibling ONUs on the splitter simultaneously; here all neighbor ONUs are still online."
+      },
+      {
+        "id": "c4",
+        "label": "Wrong PPPoE password configured on the CPE router",
+        "isCorrect": false,
+        "feedback": "PPPoE authentication runs at Layer 2/3 over an already-synced optical link—it never triggers a physical red LOS alarm."
+      }
+    ],
+    "rootCauseExplanation": "Standard G.652D fiber suffers exponential macro-bending attenuation at 1490 nm whenever bent tighter than its 30 mm minimum bend radius. Because the splitter output measured -18.8 dBm and the ONU saw -36.4 dBm, the entire 17.6 dB fault sits inside the short subscriber drop segment.",
+    "nocResolution": [
+      "Re-route the indoor patch cord out from behind heavy furniture and relax slack loops above 30 mm bend radius.",
+      "Replace crushed G.652D cord with bend-insensitive G.657A2 FTTH drop cable (7.5 mm rated) inside a wall rosette.",
+      "Verify ONU Rx returns to around -19.5 dBm and LOS LED turns solid green PON."
+    ],
+    "badgeId": "badge-fault-los",
+    "badgeTitle": "Optical LOS Detective"
+  },
+  {
+    "id": "fault-link-100m",
+    "title": "Link up but speed 100M",
+    "symptom": "Subscriber Gigabit router connects to ISP LAN handoff, but speedtest caps at 94 Mbps",
+    "ticketContext": "Ticket #NOC-4192 (Uttara Sector 11): Corporate client upgraded to a 300 Mbps DIA plan on a MikroTik RB5009, but ether1 shows '100Mbps-full' in Winbox.",
+    "sceneMode": "link-100m",
+    "inspectableParts": [
+      {
+        "id": "router-sfp-port",
+        "label": "MikroTik RB5009 ether1 RJ45 Cage",
+        "position": [-85, 16, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "Auto-Neg: 100Mbps-full · Cable-Test: pair-c & pair-d open",
+        "status": "warn",
+        "observation": "Interface advertises 1G/2.5G, but RouterOS TDR cable-test reports pairs 3 (blue 4-5) and 4 (brown 7-8) open at ~18 meters.",
+        "cliCommand": "/interface ethernet cable-test ether1 once"
+      },
+      {
+        "id": "utp-cat6-run",
+        "label": "18m Cat6 UTP Run (4 Twisted Pairs)",
+        "position": [-12, 12, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "Pairs 1-2 & 3-6 Continuous · Pair 4-5 & 7-8 Open at Wall Jack",
+        "status": "fault",
+        "observation": "Pins 1-2 (Orange) and 3-6 (Green) pass cleanly, keeping 100BASE-TX alive. Blue (4-5) and Brown (7-8) are nicked inside the field-crimped plug.",
+        "cliCommand": "Wiremap Tester: 1-2 OK | 3-6 OK | 4-5 OPEN | 7-8 OPEN"
+      },
+      {
+        "id": "rj45-bad-crimp",
+        "label": "Field-Crimped 8P8C RJ45 Plug",
+        "position": [68, 12, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "Gold Contacts 4,5,7,8 Unseated · Strain Boot Missing",
+        "status": "fault",
+        "observation": "Closer inspection of the clear RJ45 plug reveals copper blades 4, 5, 7, and 8 did not pierce the 23 AWG Cat6 jacket due to partial crimp pressure.",
+        "cliCommand": "Visual Check: Uncrimped outer blades on 8P8C connector"
+      }
+    ],
+    "choices": [
+      {
+        "id": "c1",
+        "label": "MikroTik RB5009 only supports 100 Mbps Fast Ethernet on ether1",
+        "isCorrect": false,
+        "feedback": "RB5009 ether1 is a 2.5GBASE-T multi-gigabit copper port capable of 2500 Mbps."
+      },
+      {
+        "id": "c2",
+        "label": "Open continuity on twisted pairs 4-5 and 7-8 inside the bad RJ45 crimp forces 1000BASE-T fallback to 100M",
+        "isCorrect": true,
+        "feedback": "Correct! 100BASE-TX only needs 2 pairs (1-2 and 3-6), whereas 1000BASE-T requires all 4 pairs; any break on 4-5 or 7-8 drops the link silently to 100 Mbps."
+      },
+      {
+        "id": "c3",
+        "label": "802.1Q VLAN overhead consumes 90% of the Gigabit bandwidth",
+        "isCorrect": false,
+        "feedback": "A 4-byte 802.1Q tag reduces Ethernet throughput by < 0.3%, never down to 100 Mbps."
+      },
+      {
+        "id": "c4",
+        "label": "T568B requires a crossover cable for router-to-switch Gigabit links",
+        "isCorrect": false,
+        "feedback": "All Gigabit ports implement mandatory Auto-MDI/MDI-X and work seamlessly with straight-through T568B."
+      }
+    ],
+    "rootCauseExplanation": "Gigabit Ethernet (1000BASE-T) transmits bidirectionally over all 4 twisted pairs (all 8 pins). When a poorly crimped RJ45 plug leaves pairs 4-5 or 7-8 disconnected while pins 1-2 and 3-6 remain intact, Ethernet auto-negotiation (IEEE 802.3u/ab) cleanly downshifts to 100BASE-TX so the link still comes UP—masking the wiring fault.",
+    "nocResolution": [
+      "Cut back the damaged 8P8C plug and re-terminate using Cat6-rated RJ45 pass-through or keystone jack to T568B.",
+      "Verify all 8 conductors pass wiremap continuity and confirm '/interface ethernet monitor ether1' reads rate=1Gbps or 2.5Gbps.",
+      "Never manually force speed=1G over a broken 2-pair cable—the link will drop completely."
+    ],
+    "badgeId": "badge-fault-100m",
+    "badgeTitle": "Gigabit Wiring Specialist"
+  },
+  {
+    "id": "fault-apc-upc",
+    "title": "APC/UPC mixed, high loss",
+    "symptom": "OLT link barely registers intermittently with -27.5 dBm Rx and high optical CRC errors",
+    "ticketContext": "Ticket #NOC-4251 (Banani Road 11): Technician extended a 1:8 GPON FDB port only 150 meters away, yet ONU Rx dropped to -27.5 dBm instead of the expected -18 dBm.",
+    "sceneMode": "apc-upc-mix",
+    "inspectableParts": [
+      {
+        "id": "sc-apc-coupler",
+        "label": "Green SC/APC Bulkhead Adapter",
+        "position": [-38, 12, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "Left Side: Green SC/APC (8°) · Right Side: Mismatched Blue Plug",
+        "status": "fault",
+        "observation": "Inside the green SC/APC adapter sleeve, a technician plugged a blue flat-polished SC/UPC patch cord against the green 8° APC feeder ferrule.",
+        "cliCommand": "Visual Audit: Green SC/APC adapter housing mated to Blue SC/UPC boot"
+      },
+      {
+        "id": "ferrule-airgap",
+        "label": "Mating Ferrule Interface (8° vs 0°)",
+        "position": [0, 10, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "Insertion Loss Spike: +4.8 dB · Return Loss Degraded to 16 dB",
+        "status": "fault",
+        "observation": "Because one ceramic end-face is slanted 8° and the other is flat 0°, only one edge touches—leaving an air wedge at the 9 µm core that reflects light back and scatters signal.",
+        "cliCommand": "OTDR Event: High reflective spike (-16 dB) + 4.8 dB step loss at 150 m"
+      },
+      {
+        "id": "onu-receiver",
+        "label": "ONU Optical Rx Port",
+        "position": [66, 12, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "Rx Power: -27.5 dBm · BIP8 Optical Errors Climbing",
+        "status": "warn",
+        "observation": "Low optical margin plus severe back-reflection causes frequent BIP8 frame errors and sporadic ONU re-ranging.",
+        "cliCommand": "show gpon onu detail-info | include BIP"
+      }
+    ],
+    "choices": [
+      {
+        "id": "c1",
+        "label": "Single-mode OS2 fiber cannot carry GPON wavelengths past 100 meters",
+        "isCorrect": false,
+        "feedback": "Single-mode OS2 fiber carries GPON 1310/1490 nm up to 20 km at just ~0.25–0.35 dB/km."
+      },
+      {
+        "id": "c2",
+        "label": "Mating an 8° Green SC/APC connector to a 0° Blue SC/UPC plug created an air gap causing high loss and back-reflection",
+        "isCorrect": true,
+        "feedback": "Correct! Even though both plugs share a 2.50 mm SC body and snap together mechanically, their 8° vs 0° end-faces leave a destructive air wedge."
+      },
+      {
+        "id": "c3",
+        "label": "The ONU lacks an 802.3at PoE injector",
+        "isCorrect": false,
+        "feedback": "ONUs are powered by 12V DC adapters and do not draw PoE from the optical fiber."
+      },
+      {
+        "id": "c4",
+        "label": "The 1:8 PLC splitter needs a firmware upgrade",
+        "isCorrect": false,
+        "feedback": "PLC splitters are 100% passive quartz glass chips with zero electronics or firmware."
+      }
+    ],
+    "rootCauseExplanation": "SC/APC and SC/UPC share identical mechanical outer latch dimensions, so a blue UPC plug physically clicks into a green APC coupler. Inside, however, the 8° tilted APC core cannot touch the flat 0° UPC core—creating an air gap that adds 3–5+ dB loss, collapses return loss (< 20 dB), and often chips the ceramic rims.",
+    "nocResolution": [
+      "Disconnect both plugs immediately and inspect end-faces under a fiber scope for ceramic edge chips.",
+      "Clean both sleeves with a 2.5 mm one-click cleaner and replace the patch cord with an SC/APC-to-SC/APC green cord (or use a hybrid APC-to-UPC jumper only when bridging to a UPC port).",
+      "Confirm ONU Rx recovers by ~4–5 dB and BIP8 errors reset to zero."
+    ],
+    "badgeId": "badge-fault-apc-upc",
+    "badgeTitle": "Ferrule & Return-Loss Auditor"
+  },
+  {
+    "id": "fault-sfp-mikrotik",
+    "title": "SFP not recognized in MikroTik",
+    "symptom": "sfp-sfpplus1 stays 'no-link' with missing DDM telemetry on MikroTik CCR2004",
+    "ticketContext": "Ticket #NOC-4319 (Motijheel POP): Engineer inserted a module into sfp-sfpplus1 on a CCR2004-1G-12S+2XS to feed a 1G remote switch, but the interface stays down.",
+    "sceneMode": "sfp-mikrotik",
+    "inspectableParts": [
+      {
+        "id": "ccr-cage-slot",
+        "label": "CCR2004 SFP+ Cage (sfp-sfpplus1)",
+        "position": [-64, 14, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "Port Mode: 10G Auto-Neg ON · Link: Down · EEPROM: Read OK",
+        "status": "warn",
+        "observation": "MikroTik RouterOS reads the inserted module's vendor EEPROM, yet stays no-link because auto-negotiation is enabled for 10G against a fixed 1G SFP partner.",
+        "cliCommand": "/interface ethernet monitor sfp-sfpplus1 once"
+      },
+      {
+        "id": "sfp-module-body",
+        "label": "Inserted 1.25G SFP Module (Blue Bail)",
+        "position": [8, 12, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "Rate: 1.25 Gbps SFP · EEPROM Vendor: Generic · Rx: -14.2 dBm",
+        "status": "fault",
+        "observation": "DDM shows healthy -14.2 dBm optical light arriving from the remote switch, proving the fiber is fine! However, the 1G optic sits in a 10G SFP+ cage defaulted to 10G-baseCR/auto-negotiation.",
+        "cliCommand": "/interface ethernet set sfp-sfpplus1 auto-negotiation=no speed=1G-baseX"
+      },
+      {
+        "id": "sfp-edge-pins",
+        "label": "20-Pin Gold Host Connector & Latch",
+        "position": [68, 12, 0],
+        "normal": [0, 1, 0],
+        "readingLabel": "3.3V Supply: 3.29V · Temp: 41°C · SerDes Clock Mismatch",
+        "status": "ok",
+        "observation": "Gold edge pins are fully seated with normal 3.29V voltage and I2C telemetry; the module is not dead—only speed/auto-neg needs manual 1G lock.",
+        "cliCommand": "eeprom-vendor-name: OEM | nominal-bitrate: 1300Mbps"
+      }
+    ],
+    "choices": [
+      {
+        "id": "c1",
+        "label": "A 1.25G SFP optic inside a 10G SFP+ cage requires disabling auto-negotiation and forcing speed=1G-baseX (or matching 10G SFP+ on both ends)",
+        "isCorrect": true,
+        "feedback": "Correct! DDM already shows -14.2 dBm Rx power and 3.29V supply—meaning the optic is seated and fiber is good. On MikroTik CCR2004/CRS3xx SFP+ cages, 1G SFPs frequently need auto-negotiation=no speed=1G-baseX."
+      },
+      {
+        "id": "c2",
+        "label": "MikroTik RouterOS blocks all third-party optics with an encrypted vendor whitelist",
+        "isCorrect": false,
+        "feedback": "Unlike Cisco IOS or HP/Aruba, MikroTik RouterOS does not vendor-lock standard MSA SFP/SFP+ transceivers."
+      },
+      {
+        "id": "c3",
+        "label": "The optical fiber is cut because Rx power is -14.2 dBm",
+        "isCorrect": false,
+        "feedback": "-14.2 dBm is an ideal strong optical Rx signal; a cut fiber would show < -35 dBm or no signal."
+      },
+      {
+        "id": "c4",
+        "label": "QSFP+ 40G DAC cables must be used inside SFP+ cages",
+        "isCorrect": false,
+        "feedback": "QSFP+ is physically wider (18.35 mm) and will not fit inside an SFP+ cage (13.7 mm)."
+      }
+    ],
+    "rootCauseExplanation": "Many engineers panic when a 1G SFP module plugged into a 10G SFP+ cage stays down despite healthy DDM Rx light (-14.2 dBm). On 10G SFP+ SerDes ports (including MikroTik CCR2004 and CRS3xx series), clause-37 1000BASE-X auto-negotiation mismatches with fixed 1G remote switches or media converters require setting auto-negotiation=no and speed=1G-baseX.",
+    "nocResolution": [
+      "Confirm the module is physically clicked home and verify DDM Rx power via '/interface ethernet monitor sfp-sfpplus1'.",
+      "Run '/interface ethernet set sfp-sfpplus1 auto-negotiation=no speed=1G-baseX' (and match partner port auto-neg setting).",
+      "For long-term reliability, standardize 10G SFP+ optics on both ends of CCR2004 SFP+ cages."
+    ],
+    "badgeId": "badge-fault-sfp-mikrotik",
+    "badgeTitle": "SFP & RouterOS Debugger"
+  }
+]

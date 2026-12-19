@@ -1,0 +1,654 @@
+{
+  "deviceId": "huawei-ma5608t",
+  "brand": "huawei",
+  "model": "SmartAX MA5608T",
+  "name": "Huawei SmartAX MA5608T OLT",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 442,
+    "height": 88.1,
+    "depth": 244.5,
+    "rackUnits": 2
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Huawei SmartAX MA5608T Product Documentation",
+      "url": "https://support.huawei.com/enterprise/en/access-network/smartax-ma5608t-pid-8962451",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "installation-manual"
+    }
+  ],
+  "notes": "Official mechanical spec confirms 442 x 244.5 x 88.1 mm (482.6 mm with 19\" IEC ears; 2U). Front bays: left hot-swap fan tray, 2 service slots (GPFD 16-port GPON), 2 control/uplink slots (MCUD1), 1 power slot (MPWC -48V DC / MPWD AC).",
+  "faces": {
+    "front": {
+      "widthMM": 442,
+      "heightMM": 88.1,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": -10,
+            "y": 44.05,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 86.9
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ear-right",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": 452,
+            "y": 44.05,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 86.9
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rack-ear physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "fan-tray-front",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 28,
+            "y": 44.05,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 68
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: honeycomb. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "led-fan",
+          "kind": "led",
+          "label": "FAN",
+          "position": {
+            "x": 28,
+            "y": 76.21,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Bank of 2 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "slot-mcud1",
+          "kind": "sfp-cage",
+          "label": "MCUD1 · CTRL / 10G",
+          "position": {
+            "x": 236,
+            "y": 64.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 356,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Dark anodized faceplate + Blue/Green optical cages",
+          "material": "Aluminium front panel + Stainless cages",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Board/card code: MCUD1. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "led-run",
+          "kind": "led",
+          "label": "RUN/ALM",
+          "position": {
+            "x": 78,
+            "y": 68.28,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-run\"; Bank of 2 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "con",
+          "kind": "console",
+          "label": "CON",
+          "position": {
+            "x": 108,
+            "y": 63.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Cyan/Blue accent shield (#0284c7)",
+          "material": "Shielded RJ45 8P8C RS-232 port",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"con\"; Interface subtype: console-rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "eth-mgmt",
+          "kind": "port",
+          "label": "ETH",
+          "position": {
+            "x": 126,
+            "y": 63.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth-mgmt\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "uplink-0",
+          "kind": "sfp-cage",
+          "label": "10GE UPLINK",
+          "position": {
+            "x": 332,
+            "y": 63.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 60,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"uplink-0\"; Bank of 4 grouped interfaces; Interface subtype: sfpPlus. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "slot-gpfd",
+          "kind": "sfp-cage",
+          "label": "GPFD · 16×GPON",
+          "position": {
+            "x": 192,
+            "y": 24.68,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 266,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Dark anodized faceplate + Blue/Green optical cages",
+          "material": "Aluminium front panel + Stainless cages",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Board/card code: GPFD. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "pon-0-0",
+          "kind": "sfp-cage",
+          "label": "PON 0–15",
+          "position": {
+            "x": 196,
+            "y": 23.68,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 218,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"pon-0-0\"; Bank of 16 grouped interfaces; Interface subtype: pon-sc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "slot-mpwc",
+          "kind": "psu",
+          "label": "MPWC -48V",
+          "position": {
+            "x": 374,
+            "y": 24.68,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 86,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "PSU module: dc-48v. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "SmartAX MA5608T",
+          "position": {
+            "x": 28,
+            "y": 81.6,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 442,
+      "heightMM": 88.1,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ma-r-tl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 78.19,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-r-tr",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 430,
+            "y": 78.19,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-r-bl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 9.91,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-r-br",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 430,
+            "y": 9.91,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-r-gnd",
+          "kind": "ground-lug",
+          "label": "ESD GND",
+          "position": {
+            "x": 38,
+            "y": 44.05,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Brass / Zinc silver (#d4af37)",
+          "material": "M4/M5 threaded copper-alloy stud + serrated washer",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "ground-lug physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-r-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 221,
+            "y": 44.05,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 240,
+            "heightMM": 52
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-r-lbl",
+          "kind": "label",
+          "label": "MA5608T 2U",
+          "position": {
+            "x": 385,
+            "y": 44.05,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark slate ink (#0f172a)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 244.5,
+      "heightMM": 88.1,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ma-l-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 122.25,
+            "y": 44.05,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 170,
+            "heightMM": 64
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: honeycomb. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-l-tl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 78.19,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-l-tr",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 232.5,
+            "y": 78.19,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-l-bl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 9.91,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-l-br",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 232.5,
+            "y": 9.91,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 244.5,
+      "heightMM": 88.1,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "ma-rside-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 108.25,
+            "y": 44.05,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 140,
+            "heightMM": 64
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: honeycomb. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ma-rside-gnd",
+          "kind": "ground-lug",
+          "label": "GND",
+          "position": {
+            "x": 218.5,
+            "y": 44.05,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Brass / Zinc silver (#d4af37)",
+          "material": "M4/M5 threaded copper-alloy stud + serrated washer",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "ground-lug physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 442,
+      "heightMM": 244.5,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the top face. No port or LED counts invented; please supply a top photo or mechanical datasheet.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 442,
+      "heightMM": 244.5,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

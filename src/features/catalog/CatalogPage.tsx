@@ -1,0 +1,899 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { motion } from 'framer-motion';
+import { ArrowRight, Check, Search, SlidersHorizontal, X } from 'lucide-react';
+import {
+  getBrands,
+  getCables,
+  getConnectors,
+  getDeviceMaxSpeedGbps,
+  getDevices,
+  getModules,
+} from '../../data/loader';
+import type { DeviceCategory, DeviceData } from '../../data/schemas';
+import { useAppStore } from '../../store/useAppStore';
+import {
+  getCachedDeviceThumbnail,
+  requestDeviceThumbnail,
+} from '../../three/thumbnailRenderer';
+import { GlossaryText } from '../../ui/GlossaryTerm';
+import {
+  Badge,
+  Button,
+  Card,
+  Drawer,
+  EmptyState,
+  Pill,
+  Skeleton,
+  calmTransition,
+} from '../../ui/primitives';
+
+type CatalogSection = 'devices' | 'modules' | 'cables' | 'connectors';
+
+const CATEGORIES: Array<{ id: 'all' | DeviceCategory; label: string }> = [
+  { id: 'all', label: 'All' },
+  { id: 'router', label: 'Routers' },
+  { id: 'switch', label: 'Switches' },
+  { id: 'olt', label: 'OLTs' },
+  { id: 'onu', label: 'ONUs / ONTs' },
+  { id: 'media-converter', label: 'Media Converters' },
+  { id: 'access-point', label: 'Access Points' },
+  { id: 'splitter', label: 'Splitters' },
+  { id: 'calibration', label: 'Calibration' },
+];
+
+function DeviceThumbnail({ device }: { device: DeviceData }) {
+  const [src, setSrc] = useState<string | undefined>(() =>
+    getCachedDeviceThumbnail(device.id),
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    const cached = getCachedDeviceThumbnail(device.id);
+    if (cached) {
+      setSrc(cached);
+      return;
+    }
+    requestDeviceThumbnail(device).then((url) => {
+      if (!cancelled) {
+        setSrc(url);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [device]);
+
+  return (
+    <div className="relative h-48 w-full overflow-hidden rounded-[12px] bg-[#090D16]">
+      {src ? (
+        <img
+          src={src}
+          alt={`${device.name} 3D preview`}
+          className="h-full w-full object-cover transition-transform duration-[320ms] ease-out group-hover:scale-[1.04]"
+        />
+      ) : (
+        <Skeleton className="h-full w-full" rounded="control" />
+      )}
+
+      {/* Soft bottom scrim for hover "Open in 3D" cue */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0B0F17]/90 via-[#0B0F17]/40 to-transparent opacity-0 transition-opacity duration-[240ms] ease-out group-hover:opacity-100"
+      />
+      <span className="pointer-events-none absolute right-3 bottom-3 inline-flex translate-y-1.5 items-center gap-1.5 rounded-full bg-[#22D3EE] px-3 py-1 text-xs font-semibold text-[#0B0F17] opacity-0 shadow-[0_6px_18px_-6px_rgba(34,211,238,0.65)] transition-[opacity,transform] duration-[240ms] ease-out group-hover:translate-y-0 group-hover:opacity-100">
+        Open in 3D
+        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+      </span>
+
+      <span className="pointer-events-none absolute top-2.5 right-2.5 rounded-full bg-[#111827]/85 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
+        {device.formFactor}
+      </span>
+    </div>
+  );
+}
+
+function DeviceCardSkeleton() {
+  return (
+    <Card className="p-5 space-y-4">
+      <Skeleton className="h-48 w-full" rounded="control" />
+      <div className="space-y-2">
+        <Skeleton className="h-3.5 w-24" rounded="pill" />
+        <Skeleton className="h-6 w-3/4" rounded="control" />
+        <Skeleton className="h-4 w-full" rounded="control" />
+      </div>
+    </Card>
+  );
+}
+
+function deviceSupportsPortType(device: DeviceData, portFilter: string): boolean {
+  if (portFilter === 'all') return true;
+  if (device.ports.some((p) => p.type === portFilter)) return true;
+  if (
+    device.slots.some(
+      (s) =>
+        s.acceptedModuleTypes.includes(portFilter) ||
+        (portFilter === 'PON' && s.acceptedModuleTypes.some((m) => m.includes('PON'))),
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function deviceSupportsPonType(device: DeviceData, ponFilter: string): boolean {
+  if (ponFilter === 'all') return true;
+  if (device.ports.some((p) => p.ponType === ponFilter)) return true;
+  if (
+    device.slots.some((s) =>
+      s.acceptedModuleTypes.some((m) => m.toUpperCase().includes(ponFilter)),
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
+const SPEED_LABELS: Record<string, string> = {
+  '1': '1G+',
+  '2.5': '2.5G+',
+  '10': '10G+',
+  '25': '25G+',
+  '40': '40G+',
+};
+
+export function CatalogPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const brands = getBrands();
+  const devices = getDevices();
+  const modules = getModules();
+  const cables = getCables();
+  const connectors = getConnectors();
+
+  const compareIds = useAppStore((s) => s.compareIds);
+  const toggleCompareId = useAppStore((s) => s.toggleCompareId);
+  const clearCompareIds = useAppStore((s) => s.clearCompareIds);
+
+  const brandParam = searchParams.get('brand');
+  const [section, setSection] = useState<CatalogSection>('devices');
+  const [selectedBrand, setSelectedBrand] = useState<string>(
+    brandParam && brands.some((b) => b.id === brandParam) ? brandParam : 'all',
+  );
+  const [selectedCategory, setSelectedCategory] = useState<'all' | DeviceCategory>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [speedFilter, setSpeedFilter] = useState<string>('all');
+  const [portFilter, setPortFilter] = useState<string>('all');
+  const [ponFilter, setPonFilter] = useState<string>('all');
+  const [compareOnly, setCompareOnly] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [gridLoading, setGridLoading] = useState(true);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setGridLoading(false), 120);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  useEffect(() => {
+    if (brandParam && brands.some((b) => b.id === brandParam)) {
+      setSelectedBrand(brandParam);
+      setSection('devices');
+    } else if (brandParam === null) {
+      setSelectedBrand('all');
+    }
+  }, [brandParam, brands]);
+
+  const handleSelectBrand = (brandId: string) => {
+    setSelectedBrand(brandId);
+    const nextParams = new URLSearchParams(searchParams);
+    if (brandId === 'all') {
+      nextParams.delete('brand');
+    } else {
+      nextParams.set('brand', brandId);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const brandNameMap = useMemo(() => new Map(brands.map((b) => [b.id, b.name])), [brands]);
+
+  const brandDeviceCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const d of devices) {
+      counts.set(d.brand, (counts.get(d.brand) ?? 0) + 1);
+    }
+    return counts;
+  }, [devices]);
+
+  const filteredDevices = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return devices.filter((dev) => {
+      if (selectedBrand !== 'all' && dev.brand !== selectedBrand) return false;
+      if (selectedCategory !== 'all' && dev.category !== selectedCategory) return false;
+      if (!deviceSupportsPortType(dev, portFilter)) return false;
+      if (!deviceSupportsPonType(dev, ponFilter)) return false;
+      if (compareOnly && !compareIds.includes(dev.id)) return false;
+
+      if (speedFilter !== 'all') {
+        const targetGbps = Number(speedFilter);
+        if (getDeviceMaxSpeedGbps(dev) < targetGbps) return false;
+      }
+
+      if (q) {
+        const hay =
+          `${dev.name} ${dev.model} ${dev.brand} ${dev.typicalIspRole} ${dev.datasheetNote}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [
+    compareIds,
+    compareOnly,
+    devices,
+    ponFilter,
+    portFilter,
+    searchQuery,
+    selectedBrand,
+    selectedCategory,
+    speedFilter,
+  ]);
+
+  const filteredModules = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return modules;
+    return modules.filter((m) =>
+      `${m.name} ${m.type} ${m.speed} ${m.connector} ${m.whatIsIt}`.toLowerCase().includes(q),
+    );
+  }, [modules, searchQuery]);
+
+  const filteredCables = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return cables;
+    return cables.filter((c) =>
+      `${c.name} ${c.fiberStandard} ${c.connectorA} ${c.connectorB} ${c.whatIsIt}`
+        .toLowerCase()
+        .includes(q),
+    );
+  }, [cables, searchQuery]);
+
+  const filteredConnectors = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return connectors;
+    return connectors.filter((c) =>
+      `${c.name} ${c.medium} ${c.polish} ${c.housingColor} ${c.whatIsIt}`
+        .toLowerCase()
+        .includes(q),
+    );
+  }, [connectors, searchQuery]);
+
+  const compareDevices = useMemo(
+    () =>
+      compareIds
+        .map((id) => devices.find((d) => d.id === id))
+        .filter((d): d is DeviceData => Boolean(d)),
+    [compareIds, devices],
+  );
+
+  const resetAllFilters = () => {
+    handleSelectBrand('all');
+    setSelectedCategory('all');
+    setSearchQuery('');
+    setSpeedFilter('all');
+    setPortFilter('all');
+    setPonFilter('all');
+    setCompareOnly(false);
+  };
+
+  // Removable active filter chips (shown inline below category row)
+  const activeFilterChips = useMemo(() => {
+    const chips: Array<{ id: string; label: string; onRemove: () => void }> = [];
+    if (selectedBrand !== 'all') {
+      chips.push({
+        id: 'brand',
+        label: `Brand: ${brandNameMap.get(selectedBrand) ?? selectedBrand}`,
+        onRemove: () => handleSelectBrand('all'),
+      });
+    }
+    if (selectedCategory !== 'all') {
+      const catLabel = CATEGORIES.find((c) => c.id === selectedCategory)?.label ?? selectedCategory;
+      chips.push({
+        id: 'category',
+        label: catLabel,
+        onRemove: () => setSelectedCategory('all'),
+      });
+    }
+    if (speedFilter !== 'all') {
+      chips.push({
+        id: 'speed',
+        label: `Min ${SPEED_LABELS[speedFilter] ?? `${speedFilter}G+`}`,
+        onRemove: () => setSpeedFilter('all'),
+      });
+    }
+    if (portFilter !== 'all') {
+      chips.push({
+        id: 'port',
+        label: `Port: ${portFilter}`,
+        onRemove: () => setPortFilter('all'),
+      });
+    }
+    if (ponFilter !== 'all') {
+      chips.push({
+        id: 'pon',
+        label: `PON: ${ponFilter}`,
+        onRemove: () => setPonFilter('all'),
+      });
+    }
+    if (compareOnly) {
+      chips.push({
+        id: 'compare',
+        label: 'In Compare only',
+        onRemove: () => setCompareOnly(false),
+      });
+    }
+    return chips;
+  }, [brandNameMap, compareOnly, ponFilter, portFilter, selectedBrand, selectedCategory, speedFilter]);
+
+  const drawerFilterCount =
+    (speedFilter !== 'all' ? 1 : 0) +
+    (portFilter !== 'all' ? 1 : 0) +
+    (ponFilter !== 'all' ? 1 : 0) +
+    (compareOnly ? 1 : 0);
+
+  const segmentItems: Array<{ id: CatalogSection; label: string; count: number }> = [
+    { id: 'devices', label: 'Devices', count: devices.length },
+    { id: 'modules', label: 'Optics', count: modules.length },
+    { id: 'cables', label: 'Cables', count: cables.length },
+    { id: 'connectors', label: 'Connectors', count: connectors.length },
+  ];
+
+  return (
+    <main className="relative z-10 mx-auto max-w-[1440px] space-y-8 px-5 py-10 md:py-14 pb-28 sm:px-6">
+      {/* Top: Title + one-line description + secondary gallery link */}
+      <header className="space-y-7">
+        <div className="flex flex-col items-center text-center gap-3">
+          <div className="w-full flex items-center justify-end">
+            <Link
+              to="/devices-gallery"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors hover:text-[#22D3EE]"
+            >
+              6-Face Blueprint Gallery
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <h1 className="text-[34px] sm:text-[42px] leading-[1.1] font-bold tracking-tight text-slate-100">
+            Network Hardware Catalog
+          </h1>
+          <p className="max-w-[65ch] text-balance text-base leading-[1.6] text-slate-400">
+            Browse {devices.length} ISP/FTTH devices, optics, cables, and connectors in true millimeter 3D.
+          </p>
+
+          {/* Centered big search input with icon */}
+          <div className="mt-2 flex w-full max-w-2xl items-center gap-2.5">
+            <div className="relative flex-1">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search model, brand, ISP role, or port..."
+                aria-label="Search hardware catalog"
+                className="h-13 w-full rounded-full border border-white/[0.1] bg-[#111827]/80 pr-10 pl-12 text-base text-slate-100 placeholder:text-slate-500 shadow-[var(--shadow-calm)] backdrop-blur-[12px] transition-colors focus:border-[#22D3EE] focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-white/[0.06] hover:text-slate-100 cursor-pointer"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            {section === 'devices' && (
+              <button
+                type="button"
+                data-testid="catalog-filters-btn"
+                onClick={() => setFiltersOpen(true)}
+                className={`inline-flex h-13 shrink-0 items-center gap-2 rounded-full border px-4 sm:px-5 text-sm font-medium transition-colors cursor-pointer ${
+                  drawerFilterCount > 0
+                    ? 'border-[#22D3EE]/50 bg-[#22D3EE]/12 text-[#22D3EE]'
+                    : 'border-white/[0.1] bg-[#111827]/80 text-slate-200 hover:bg-[#172033]'
+                }`}
+              >
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Filters</span>
+                {drawerFilterCount > 0 && (
+                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#22D3EE] px-1.5 font-mono text-[11px] font-semibold text-[#0B0F17] tabular-nums">
+                    {drawerFilterCount}
+                  </span>
+                )}
+              </button>
+            )}
+          </div>
+
+          {/* Animated segmented control: Devices / Optics / Cables / Connectors */}
+          <div
+            role="tablist"
+            aria-label="Catalog resource type"
+            className="mt-2 inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/[0.06] bg-[#111827]/80 p-1 backdrop-blur-[12px]"
+          >
+            {segmentItems.map((item) => {
+              const active = section === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSection(item.id)}
+                  className={`relative inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    active ? 'text-[#0B0F17]' : 'text-slate-400 hover:text-slate-100'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="catalog-segmented-pill"
+                      transition={calmTransition}
+                      className="absolute inset-0 rounded-full bg-[#22D3EE]"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                  <span
+                    className={`relative z-10 hidden sm:inline font-mono text-[11px] tabular-nums ${
+                      active ? 'text-[#0B0F17]/75' : 'text-slate-500'
+                    }`}
+                  >
+                    {item.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </header>
+
+      {section === 'devices' && (
+        <div className="space-y-6">
+          {/* Brand horizontal scrollable text pills (logo-free, with count) */}
+          <div className="space-y-3">
+            <div
+              className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]"
+              role="group"
+              aria-label="Filter by brand"
+            >
+              <button
+                type="button"
+                aria-pressed={selectedBrand === 'all'}
+                onClick={() => handleSelectBrand('all')}
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  selectedBrand === 'all'
+                    ? 'border-[#22D3EE]/50 bg-[#22D3EE]/14 text-[#22D3EE]'
+                    : 'border-white/[0.06] bg-[#111827]/65 text-slate-300 hover:bg-[#172033] hover:text-slate-100'
+                }`}
+              >
+                <span>All Brands</span>
+                <span className="font-mono text-[11px] opacity-75 tabular-nums">
+                  {devices.length}
+                </span>
+              </button>
+
+              {brands.map((brand) => {
+                const count = brandDeviceCounts.get(brand.id) ?? 0;
+                if (count === 0) return null;
+                const active = selectedBrand === brand.id;
+                return (
+                  <button
+                    key={brand.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleSelectBrand(active ? 'all' : brand.id)}
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[#22D3EE]/50 bg-[#22D3EE]/14 text-[#22D3EE]'
+                        : 'border-white/[0.06] bg-[#111827]/65 text-slate-300 hover:bg-[#172033] hover:text-slate-100'
+                    }`}
+                  >
+                    <span>{brand.name}</span>
+                    <span className="font-mono text-[11px] opacity-70 tabular-nums">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* ONE row of category pills */}
+            <div
+              className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]"
+              role="group"
+              aria-label="Device category filter"
+            >
+              {CATEGORIES.map((cat) => (
+                <Pill
+                  key={cat.id}
+                  active={selectedCategory === cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                >
+                  <span className="whitespace-nowrap">{cat.label}</span>
+                </Pill>
+              ))}
+            </div>
+
+            {/* Active filters shown as removable chips */}
+            {activeFilterChips.length > 0 && (
+              <div
+                className="flex flex-wrap items-center gap-2 pt-1"
+                data-testid="active-filter-chips"
+              >
+                {activeFilterChips.map((chip) => (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={chip.onRemove}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3 py-1 text-xs font-medium text-[#A5F3FC] hover:bg-[#22D3EE]/20 cursor-pointer"
+                  >
+                    <span>{chip.label}</span>
+                    <X className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={resetAllFilters}
+                  className="text-xs text-slate-400 hover:text-slate-100 ml-1 cursor-pointer"
+                >
+                  Clear all
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Device Grid (3 / 2 / 1 columns) with loading skeletons */}
+          {gridLoading ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <DeviceCardSkeleton key={idx} />
+              ))}
+            </div>
+          ) : filteredDevices.length === 0 ? (
+            <EmptyState
+              icon={<Search className="h-5 w-5" aria-hidden="true" />}
+              title="No hardware matches these filters"
+              description="Try removing a brand, speed, port, or PON filter to browse all modeled devices."
+              action={
+                <Button variant="primary" onClick={resetAllFilters}>
+                  Reset Filters
+                </Button>
+              }
+            />
+          ) : (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredDevices.map((device) => {
+                const isCompared = compareIds.includes(device.id);
+                return (
+                  <Card
+                    key={device.id}
+                    interactive
+                    className="group relative flex flex-col justify-between p-5 transition-[transform,box-shadow,background-color] duration-[240ms] ease-out hover:-translate-y-1 hover:bg-[#172033]/75"
+                  >
+                    <Link
+                      to={`/device/${device.id}`}
+                      className="block space-y-3.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22D3EE] rounded-[12px]"
+                    >
+                      <DeviceThumbnail device={device} />
+
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
+                          <span className="truncate">
+                            {brandNameMap.get(device.brand) ?? device.brand}
+                          </span>
+                          <span className="font-mono text-slate-400 tabular-nums shrink-0">
+                            {device.ports.length} ports
+                          </span>
+                        </div>
+                        <h3 className="text-[19px] leading-[1.25] font-semibold text-slate-100 group-hover:text-white">
+                          {device.model}
+                        </h3>
+                        <p className="text-sm leading-[1.5] text-slate-400 line-clamp-1">
+                          {device.typicalIspRole}
+                        </p>
+                      </div>
+                    </Link>
+
+                    <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
+                      <Link
+                        to={`/device/${device.id}`}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#22D3EE] hover:text-[#38DFFA]"
+                      >
+                        Open in 3D
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => toggleCompareId(device.id)}
+                        aria-pressed={isCompared}
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                          isCompared
+                            ? 'bg-[#34D399]/14 text-[#34D399]'
+                            : 'text-slate-400 hover:bg-white/[0.05] hover:text-slate-100'
+                        }`}
+                      >
+                        {isCompared && <Check className="h-3 w-3" aria-hidden="true" />}
+                        {isCompared ? 'Compared' : 'Compare'}
+                      </button>
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {section === 'modules' && (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredModules.map((mod) => (
+            <Card key={mod.id} className="space-y-4 p-6">
+              <div className="flex items-center justify-between text-xs text-slate-400">
+                <span>{mod.type}</span>
+                <span className="font-mono text-[#22D3EE] tabular-nums">{mod.speed}</span>
+              </div>
+              <h3 className="text-[20px] leading-[1.3] font-semibold text-slate-100">{mod.name}</h3>
+              <p className="text-sm leading-[1.6] text-slate-400">
+                <GlossaryText text={mod.whatIsIt} />
+              </p>
+              <dl className="grid grid-cols-2 gap-3 border-t border-white/[0.06] pt-4 text-xs">
+                <div>
+                  <dt className="text-slate-400">Wavelength Tx/Rx</dt>
+                  <dd className="mt-0.5 font-mono text-slate-100 tabular-nums">
+                    {String(mod.wavelengthTx ?? '—')} / {String(mod.wavelengthRx ?? '—')} nm
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-slate-400">Connector / Reach</dt>
+                  <dd className="mt-0.5 font-mono text-slate-100 tabular-nums">
+                    {mod.connector} · {mod.reachKm} km
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-slate-400">Tx / Rx Sens.</dt>
+                  <dd className="mt-0.5 font-mono text-slate-100 tabular-nums">
+                    {mod.txPowerDbm ? `${mod.txPowerDbm[0]}..${mod.txPowerDbm[1]} dBm` : '—'} /{' '}
+                    {mod.rxSensitivityDbm !== undefined ? `${mod.rxSensitivityDbm} dBm` : '—'}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-slate-400">BiDi / PON Class</dt>
+                  <dd className="mt-0.5 font-mono text-slate-100">
+                    {mod.bidi ? 'Single-Fiber BiDi' : 'Duplex'} · {mod.ponClass ?? 'N/A'}
+                  </dd>
+                </div>
+              </dl>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {section === 'cables' && (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredCables.map((cable) => (
+            <Card key={cable.id} className="space-y-4 p-6">
+              <div className="flex items-center justify-between text-xs text-slate-400">
+                <span>{cable.fiberStandard}</span>
+                <span className="font-mono text-[#22D3EE]">{cable.jacketColor}</span>
+              </div>
+              <h3 className="text-[20px] leading-[1.3] font-semibold text-slate-100">
+                {cable.name}
+              </h3>
+              <p className="text-sm leading-[1.6] text-slate-400">
+                <GlossaryText text={cable.whatIsIt} />
+              </p>
+              <dl className="grid grid-cols-2 gap-3 border-t border-white/[0.06] pt-4 text-xs">
+                <div>
+                  <dt className="text-slate-400">Ends</dt>
+                  <dd className="mt-0.5 font-mono text-slate-100">
+                    {cable.connectorA} ↔ {cable.connectorB}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-slate-400">Max Speed / Reach</dt>
+                  <dd className="mt-0.5 font-mono text-slate-100 tabular-nums">
+                    {cable.maxSpeedGbps}G · {cable.maxReachM} m
+                  </dd>
+                </div>
+              </dl>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {section === 'connectors' && (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredConnectors.map((conn) => (
+            <Card key={conn.id} className="space-y-4 p-6">
+              <div className="flex items-center justify-between text-xs text-slate-400">
+                <span>{conn.medium}</span>
+                <span className="font-mono text-[#22D3EE]">{conn.housingColor}</span>
+              </div>
+              <h3 className="text-[20px] leading-[1.3] font-semibold text-slate-100">
+                {conn.name}
+              </h3>
+              <p className="text-sm leading-[1.6] text-slate-400">
+                <GlossaryText text={conn.whatIsIt} />
+              </p>
+              <dl className="space-y-1.5 border-t border-white/[0.06] pt-4 text-xs">
+                <div className="flex justify-between">
+                  <dt className="text-slate-400">Polish</dt>
+                  <dd className="font-mono text-slate-100">{conn.polish}</dd>
+                </div>
+                {conn.ferruleDiameterMm && (
+                  <div className="flex justify-between">
+                    <dt className="text-slate-400">Ferrule</dt>
+                    <dd className="font-mono text-slate-100 tabular-nums">
+                      {conn.ferruleDiameterMm} mm
+                    </dd>
+                  </div>
+                )}
+                {conn.returnLossDb && (
+                  <div className="flex justify-between">
+                    <dt className="text-slate-400">Return Loss</dt>
+                    <dd className="font-mono text-slate-100 tabular-nums">
+                      &gt; {conn.returnLossDb} dB
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* Right Filters Drawer */}
+      <Drawer
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        title="Advanced Filters"
+        subtitle="Narrow hardware by minimum speed, interface type, PON standard, or compare list."
+        footer={
+          <div className="flex items-center justify-between gap-3">
+            <Button variant="quiet" size="sm" onClick={resetAllFilters}>
+              Reset all
+            </Button>
+            <Button variant="primary" size="sm" onClick={() => setFiltersOpen(false)}>
+              Show {filteredDevices.length} devices
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-6">
+          <label className="block space-y-2">
+            <span className="text-sm font-medium text-slate-200">Minimum Link Speed</span>
+            <select
+              value={speedFilter}
+              onChange={(e) => setSpeedFilter(e.target.value)}
+              className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#22D3EE] focus:outline-none"
+            >
+              <option value="all">Any Speed</option>
+              <option value="1">1 Gbps+</option>
+              <option value="2.5">2.5 Gbps+</option>
+              <option value="10">10 Gbps+</option>
+              <option value="25">25 Gbps+</option>
+              <option value="40">40 Gbps+</option>
+            </select>
+          </label>
+
+          <label className="block space-y-2">
+            <span className="text-sm font-medium text-slate-200">Port / Transceiver Cage</span>
+            <select
+              value={portFilter}
+              onChange={(e) => setPortFilter(e.target.value)}
+              className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#22D3EE] focus:outline-none"
+            >
+              <option value="all">All Port Types</option>
+              <option value="RJ45">RJ45 Copper</option>
+              <option value="SFP">SFP (1G)</option>
+              <option value="SFP+">SFP+ (10G)</option>
+              <option value="SFP28">SFP28 (25G)</option>
+              <option value="QSFP+">QSFP+ / QSFP28</option>
+              <option value="SC/APC">SC/APC Fiber</option>
+              <option value="SC/UPC">SC/UPC Fiber</option>
+              <option value="PON">PON OLT Slots</option>
+            </select>
+          </label>
+
+          <label className="block space-y-2">
+            <span className="text-sm font-medium text-slate-200">PON Standard</span>
+            <select
+              value={ponFilter}
+              onChange={(e) => setPonFilter(e.target.value)}
+              className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#22D3EE] focus:outline-none"
+            >
+              <option value="all">Any PON</option>
+              <option value="GPON">GPON</option>
+              <option value="EPON">EPON</option>
+              <option value="XGS-PON">XGS-PON</option>
+              <option value="XPON">XPON (Dual)</option>
+            </select>
+          </label>
+
+          <div className="space-y-3 border-t border-white/[0.06] pt-5">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-slate-200">Compare selection</span>
+              <Badge tone={compareIds.length > 0 ? 'cyan' : 'neutral'}>
+                {compareIds.length}/3 selected
+              </Badge>
+            </div>
+            <label className="flex items-center justify-between gap-3 rounded-[12px] bg-[#0B0F17] px-4 py-3 text-sm text-slate-200 cursor-pointer">
+              <span>Show only compared devices</span>
+              <input
+                type="checkbox"
+                checked={compareOnly}
+                onChange={(e) => setCompareOnly(e.target.checked)}
+                className="h-4 w-4 accent-[#22D3EE]"
+              />
+            </label>
+            {compareDevices.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {compareDevices.map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => toggleCompareId(d.id)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#172033] px-3 py-1 font-mono text-xs text-slate-200 hover:text-white cursor-pointer"
+                  >
+                    <span>{d.model}</span>
+                    <X className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            )}
+            <Button to="/compare" variant="ghost" size="sm" className="w-full justify-center">
+              Open Comparison Table
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+      </Drawer>
+
+      {/* Floating Comparison Bar */}
+      {compareDevices.length > 0 && (
+        <div className="fixed inset-x-0 bottom-5 z-30 mx-auto max-w-3xl px-4">
+          <Card
+            variant="raised"
+            bordered
+            className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5"
+          >
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-200">
+              <span className="font-semibold text-[#22D3EE]">
+                Compare ({compareDevices.length}/3):
+              </span>
+              {compareDevices.map((d) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  onClick={() => toggleCompareId(d.id)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#111827] px-3 py-1 font-mono text-xs text-slate-200 hover:text-white cursor-pointer"
+                >
+                  <span>{d.model}</span>
+                  <X className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Button variant="quiet" size="sm" onClick={clearCompareIds}>
+                Clear
+              </Button>
+              <Button to="/compare" variant="primary" size="sm">
+                Compare Table
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            </div>
+          </Card>
+        </div>
+      )}
+    </main>
+  );
+}

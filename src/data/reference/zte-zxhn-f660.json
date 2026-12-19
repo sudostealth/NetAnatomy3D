@@ -1,0 +1,529 @@
+{
+  "deviceId": "zte-zxhn-f660",
+  "brand": "zte",
+  "model": "ZXHN F660",
+  "name": "ZTE ZXHN F660 GPON ONT",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 185,
+    "height": 32,
+    "depth": 110
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "ZTE ZXHN F660 GPON ONT User Manual",
+      "url": "https://www.zte.com.cn/global/product_index/smart_home_en/home_network/zxhn_f660.html",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "quick-guide"
+    }
+  ],
+  "notes": "Revisions span 185 x 110 x 32 mm to 220 x 160 x 44 mm. 1x SC GPON, 4x LAN, 1-2x POTS RJ11, 1x USB, 12V DC, On/Off/Reset/Wi-Fi/WPS buttons, 9+ LEDs.",
+  "faces": {
+    "front": {
+      "widthMM": 185,
+      "heightMM": 32,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "zte-zxhn-f660-front-lbl",
+          "kind": "label",
+          "label": "ZXHN F660",
+          "position": {
+            "x": 92.5,
+            "y": 18.54,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark slate ink (#0f172a)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-front-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 92.5,
+            "y": 7.06,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 92.4,
+            "heightMM": 5
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "ZXHN F660",
+          "position": {
+            "x": 22.2,
+            "y": 25.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 185,
+      "heightMM": 32,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "pon",
+          "kind": "port",
+          "label": "PON",
+          "position": {
+            "x": 61.67,
+            "y": 15.34,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12.9,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Green (#15803d)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"pon\"; Interface subtype: scApc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "lan1-4",
+          "kind": "port",
+          "label": "LAN1-4",
+          "position": {
+            "x": 100.21,
+            "y": 15.34,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 51.5,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lan1-4\"; Bank of 4 grouped interfaces; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-dc-rear",
+          "kind": "dc-jack",
+          "label": "12V",
+          "position": {
+            "x": 162.76,
+            "y": 15.34,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Black (#0f172a)",
+          "material": "5.5/2.1 mm barrel jack",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Interface subtype: dc-barrel. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-rst-rear",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 11.01,
+            "y": 15.34,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-ant-l",
+          "kind": "antenna",
+          "label": "",
+          "position": {
+            "x": 11.01,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "White or Matte black",
+          "material": "ABS dipole paddle / articulated hinge",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "antenna physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-ant-r",
+          "kind": "antenna",
+          "label": "",
+          "position": {
+            "x": 173.99,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "White or Matte black",
+          "material": "ABS dipole paddle / articulated hinge",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "antenna physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 110,
+      "heightMM": 32,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "zte-zxhn-f660-l-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 55,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 71.3,
+            "heightMM": 19
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 110,
+      "heightMM": 32,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "zte-zxhn-f660-r-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 55,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 71.3,
+            "heightMM": 19
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 185,
+      "heightMM": 110,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "led-pon",
+          "kind": "led",
+          "label": "Power / PON / LOS",
+          "position": {
+            "x": 92.5,
+            "y": 90.87,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 56,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pon\"; Bank of 4 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-top-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 92.5,
+            "y": 35.2,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 110,
+            "heightMM": 34
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Vent pattern: slots. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-top-model",
+          "kind": "label",
+          "label": "ZXHN F660",
+          "position": {
+            "x": 92.5,
+            "y": 60.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark slate ink (#0f172a)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 185,
+      "heightMM": 110,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "b-1",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 28.63,
+            "y": 92.4,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 11
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Elastomer bench foot pad (corners). Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "b-2",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 156.37,
+            "y": 92.4,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 11
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Elastomer bench foot pad (corners). Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "b-3",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 28.63,
+            "y": 17.6,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 11
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Elastomer bench foot pad (corners). Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "b-4",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 156.37,
+            "y": 17.6,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 11
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Elastomer bench foot pad (corners). Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-bot-stk",
+          "kind": "sticker",
+          "label": "ZXHN F660",
+          "position": {
+            "x": 92.5,
+            "y": 55,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 68,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Off-white (#e8edf2) + Black ink",
+          "material": "Matte polyester barcode / MAC label",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "sticker physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-kh1",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 46.25,
+            "y": 85.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Chassis finish / Dark keyhole",
+          "material": "Stamped keyhole slot / bayonet mount",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "mounting-hole physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "zte-zxhn-f660-kh2",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 138.75,
+            "y": 85.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Chassis finish / Dark keyhole",
+          "material": "Stamped keyhole slot / bayonet mount",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "mounting-hole physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    }
+  }
+}

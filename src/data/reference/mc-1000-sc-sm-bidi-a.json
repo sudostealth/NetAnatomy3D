@@ -1,0 +1,337 @@
+{
+  "deviceId": "mc-1000-sc-sm-bidi-a",
+  "brand": "tp-link",
+  "model": "MC220L-BiDi-A (1310/1550)",
+  "name": "1G SC-SM BiDi Media Converter (Side A · Tx 1310 / Rx 1550)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 94.5,
+    "height": 27,
+    "depth": 73
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "TP-Link MC220L Media Converter Specs (Reference Form Factor)",
+      "url": "https://www.tp-link.com/en/business-networking/accessory/mc220l/",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "product-page"
+    }
+  ],
+  "notes": "94.5 x 73 x 27 mm steel media converter class (SC Simplex BiDi Tx1310/Rx1550 + 1G RJ45 + 6-LED matrix + DC jack).",
+  "faces": {
+    "front": {
+      "widthMM": 94.5,
+      "heightMM": 27,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "led-fx",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 11.3,
+            "y": 17.8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-fx\"; Bank of 2 grouped interfaces. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mc-1000-sc-sm-bidi-a-rst",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 11.3,
+            "y": 7.6,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte black or grey",
+          "material": "ABS tactile actuator / rocker switch",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "reset physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "fx",
+          "kind": "port",
+          "label": "FX",
+          "position": {
+            "x": 43.6,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13.6,
+            "heightMM": 12.2
+          },
+          "shape": "rect",
+          "color": "Blue (#1d4ed8)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"fx\"; Interface subtype: scUpc. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "tx",
+          "kind": "port",
+          "label": "TX",
+          "position": {
+            "x": 58,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12.9,
+            "heightMM": 12.2
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"tx\"; Interface subtype: rj45. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "ref-logo-front",
+          "kind": "logo-area",
+          "label": "MC220L-BiDi-A (1310/1550)",
+          "position": {
+            "x": 11.34,
+            "y": 20.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Chassis silkscreen accent",
+          "material": "Silkscreen ink zone",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Reserved brand/model silkscreen badge area. Do NOT render trademarked vendor artwork or photo textures without copyright approval."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 94.5,
+      "heightMM": 27,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "mc-1000-sc-sm-bidi-a-rear-dc",
+          "kind": "dc-jack",
+          "label": "DC IN",
+          "position": {
+            "x": 23.6,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Black (#0f172a)",
+          "material": "5.5/2.1 mm barrel jack",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Interface subtype: dc-barrel. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mc-1000-sc-sm-bidi-a-rear-lbl",
+          "kind": "label",
+          "label": "MC220L-BiDi-A (1",
+          "position": {
+            "x": 60.5,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "White silkscreen ink (#e2e8f0)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 73,
+      "heightMM": 27,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the left face. No port or LED counts invented; please supply a left photo or mechanical datasheet.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 73,
+      "heightMM": 27,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the right face. No port or LED counts invented; please supply a right photo or mechanical datasheet.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 94.5,
+      "heightMM": 73,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/slot/LED inventory and order derived from official product page/datasheet/QSG; millimeter (x, y) coordinates and minor fastener/vent pitch lack manufacturer CAD DXF and need orthogonal photo verification.",
+      "elements": [
+        {
+          "id": "t-tl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "t-tr",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 82.5,
+            "y": 61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "t-bl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "t-br",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 82.5,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        },
+        {
+          "id": "mc-1000-sc-sm-bidi-a-top-model",
+          "kind": "label",
+          "label": "MC220L-BiDi-A (1310/1550)",
+          "position": {
+            "x": 47.3,
+            "y": 36.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "White silkscreen ink (#e2e8f0)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label physical hardware element. Coordinate center estimated proportionally from elevation diagram (no CAD table)."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 94.5,
+      "heightMM": 73,
+      "coverageStatus": "missing",
+      "verified": false,
+      "confidence": "low",
+      "notes": "MISSING: No official manufacturer diagram or orthogonal photo retrieved for the bottom face. No port or LED counts invented; please supply a bottom photo or mechanical datasheet.",
+      "elements": []
+    }
+  }
+}

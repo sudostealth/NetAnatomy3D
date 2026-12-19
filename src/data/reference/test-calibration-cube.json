@@ -1,0 +1,741 @@
+{
+  "deviceId": "test-calibration-cube",
+  "brand": "netanatomy-lab",
+  "model": "NA-CAL-01",
+  "name": "Reference Port Calibration Unit",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 120,
+    "height": 44.45,
+    "depth": 100,
+    "rackUnits": 1
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "NetAnatomy Internal 3D Reference Fixture Specification",
+      "url": "https://mikrotik.com/",
+      "retrievedAt": "2026-12-15",
+      "sourceType": "catalog-spec",
+      "notes": "Internal NetAnatomy calibration unit; exact local millimeter reference."
+    }
+  ],
+  "notes": "Internal calibration fixture with verified known 120 x 44.45 x 100 mm bounds.",
+  "faces": {
+    "front": {
+      "widthMM": 120,
+      "heightMM": 44.45,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Verified face dimensions and complete element layout.",
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": -10,
+            "y": 22.22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rack-ear physical hardware element."
+        },
+        {
+          "id": "ear-right",
+          "kind": "rack-ear",
+          "label": "",
+          "position": {
+            "x": 130,
+            "y": 22.22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Charcoal / Dark anodized (#1e293b)",
+          "material": "2 mm stamped cold-rolled steel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rack-ear physical hardware element."
+        },
+        {
+          "id": "led-pon-los",
+          "kind": "led",
+          "label": "PWR SYS",
+          "position": {
+            "x": 14.4,
+            "y": 30.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 4
+          },
+          "shape": "rect",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-pon-los\"; Bank of 3 grouped interfaces."
+        },
+        {
+          "id": "port-rj45-1",
+          "kind": "port",
+          "label": "PORT-RJ45-1",
+          "position": {
+            "x": 51.4,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12.9,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + Black interior + Gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"port-rj45-1\"; Interface subtype: rj45."
+        },
+        {
+          "id": "port-sc-apc",
+          "kind": "port",
+          "label": "PORT-SC-APC",
+          "position": {
+            "x": 65.8,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13.6,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Green (#15803d)",
+          "material": "Molded ABS coupler housing + ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"port-sc-apc\"; Interface subtype: scApc."
+        },
+        {
+          "id": "port-sfp-1",
+          "kind": "sfp-cage",
+          "label": "PORT-SFP-1",
+          "position": {
+            "x": 80.6,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13.6,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Brushed silver (#cbd5e1)",
+          "material": "Stamped nickel-plated steel EMI cage",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"port-sfp-1\"; Interface subtype: sfpPlus."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 120,
+      "heightMM": 44.45,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Verified face dimensions and complete element layout.",
+      "elements": [
+        {
+          "id": "test-calibration-cube-psu-1",
+          "kind": "psu",
+          "label": "PSU 1 AC",
+          "position": {
+            "x": 62,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 72,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Matte black (#0f172a) / Brushed steel bay",
+          "material": "Steel modular PSU housing + IEC C14 / DC block",
+          "verified": true,
+          "confidence": "high",
+          "notes": "PSU module: ac-iec."
+        },
+        {
+          "id": "test-calibration-cube-fan-1",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 50.4,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 34.67,
+            "heightMM": 34.67
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": true,
+          "confidence": "high",
+          "notes": "fan physical hardware element."
+        },
+        {
+          "id": "test-calibration-cube-fan-2",
+          "kind": "fan",
+          "label": "",
+          "position": {
+            "x": 64.8,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 34.67,
+            "heightMM": 34.67
+          },
+          "shape": "round",
+          "color": "Matte black (#1e293b)",
+          "material": "PBT impeller + stamped steel finger guard",
+          "verified": true,
+          "confidence": "high",
+          "notes": "fan physical hardware element."
+        },
+        {
+          "id": "test-calibration-cube-gnd",
+          "kind": "ground-lug",
+          "label": "GND",
+          "position": {
+            "x": 81.6,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Brass / Zinc silver (#d4af37)",
+          "material": "M4/M5 threaded copper-alloy stud + serrated washer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "ground-lug physical hardware element."
+        },
+        {
+          "id": "test-calibration-cube-rear-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 56,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 76,
+            "heightMM": 27.6
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Vent pattern: honeycomb."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 100,
+      "heightMM": 44.45,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Verified face dimensions and complete element layout.",
+      "elements": [
+        {
+          "id": "test-calibration-cube-l-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 50,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 62,
+            "heightMM": 24.9
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Vent pattern: honeycomb."
+        },
+        {
+          "id": "l-tl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 36.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "l-tr",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 88,
+            "y": 36.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "l-bl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 7.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "l-br",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 88,
+            "y": 7.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 100,
+      "heightMM": 44.45,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Verified face dimensions and complete element layout.",
+      "elements": [
+        {
+          "id": "test-calibration-cube-r-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 50,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 62,
+            "heightMM": 24.9
+          },
+          "shape": "slot",
+          "color": "Dark interior (#090d14)",
+          "material": "Stamped chassis cutout",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Vent pattern: honeycomb."
+        },
+        {
+          "id": "r-tl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 36.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "r-tr",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 88,
+            "y": 36.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "r-bl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 7.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "r-br",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 88,
+            "y": 7.95,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 120,
+      "heightMM": 100,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Verified face dimensions and complete element layout.",
+      "elements": [
+        {
+          "id": "t-tl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 88,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "t-tr",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 108,
+            "y": 88,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "t-bl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "t-br",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 108,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Zinc/Nickel silver (#94a3b8)",
+          "material": "Phillips steel chassis fastener",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screw physical hardware element."
+        },
+        {
+          "id": "test-calibration-cube-top-model",
+          "kind": "label",
+          "label": "NA-CAL-01",
+          "position": {
+            "x": 60,
+            "y": 50,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "White silkscreen ink (#e2e8f0)",
+          "material": "Pad-printed / laser-etched silkscreen",
+          "verified": true,
+          "confidence": "high",
+          "notes": "label physical hardware element."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 120,
+      "heightMM": 100,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Verified face dimensions and complete element layout.",
+      "elements": [
+        {
+          "id": "b-1",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 19.2,
+            "y": 84,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.6,
+            "heightMM": 9.6
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Elastomer bench foot pad (corners)."
+        },
+        {
+          "id": "b-2",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 100.8,
+            "y": 84,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.6,
+            "heightMM": 9.6
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Elastomer bench foot pad (corners)."
+        },
+        {
+          "id": "b-3",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 19.2,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.6,
+            "heightMM": 9.6
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Elastomer bench foot pad (corners)."
+        },
+        {
+          "id": "b-4",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 100.8,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.6,
+            "heightMM": 9.6
+          },
+          "shape": "round",
+          "color": "Matte black (#0f172a)",
+          "material": "Elastomer bench foot pad",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Elastomer bench foot pad (corners)."
+        },
+        {
+          "id": "test-calibration-cube-bot-stk",
+          "kind": "sticker",
+          "label": "NA-CAL-01",
+          "position": {
+            "x": 60,
+            "y": 50,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 64.8,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Off-white (#e8edf2) + Black ink",
+          "material": "Matte polyester barcode / MAC label",
+          "verified": true,
+          "confidence": "high",
+          "notes": "sticker physical hardware element."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "id": "test-calibration-cube",
+  "brand": "netanatomy-lab",
+  "model": "NA-CAL-01",
+  "name": "Reference Port Calibration Unit",
+  "category": "calibration",
+  "formFactor": "1U",
+  "dimensionsMM": {
+    "width": 120,
+    "height": 44.45,
+    "depth": 100,
+    "rackUnits": 1
+  },
+  "weightKg": 0.48,
+  "powerInput": "12V DC 1.5A",
+  "powerW": 5,
+  "builder": "test-calibration-cube",
+  "typicalIspRole": "Benchtop physical-layer calibration fixture showing copper, SC/APC, and SFP+ MSA port geometry at 1:1 scale.",
+  "datasheetNote": "Reference geometry derived from EIA-310 (1U = 44.45 mm), TIA-568 (RJ45 = 11.68 mm), and SFF-8431 MSA specifications.",
+  "whatIsIt": "A precision 1U-height (44.45 mm) benchtop reference fixture combining copper RJ45, simplex FTTH SC/APC, and MSA SFP+ LC Duplex optical interfaces at true physical scale.",
+  "useCases": [
+    "NOC technician onboarding for connector and polish identification",
+    "Side-by-side comparison of 2.5 mm SC vs 1.25 mm LC ceramic ferrules"
+  ],
+  "commonFaults": [
+    "Mixing green SC/APC (8° angled polish) with blue SC/UPC (flat polish), causing 3–5 dB insertion loss and high back-reflection.",
+    "Inserting an uncleaned patch cord ferrule contaminated with dust or skin oil, triggering ONU LOS alarms.",
+    "Using a 1310 nm transceiver on one end and 1490 nm on the other without matching BiDi wavelengths."
+  ],
+  "ports": [
+    {
+      "id": "port-rj45-1",
+      "label": "GE1 · RJ45 1000BASE-T",
+      "type": "RJ45",
+      "position": [
+        -8.6,
+        0,
+        50
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "speed": [
+        "10M",
+        "100M",
+        "1G"
+      ],
+      "medium": "copper",
+      "polish": "N/A",
+      "poe": "none",
+      "notes": "Standard 8P8C modular jack (11.68 mm opening) with gold-plated phosphor bronze pins.",
+      "whatIsIt": "Standard 8P8C modular copper Ethernet jack (11.68 mm wide) with gold-plated contact pins.",
+      "whereUsedInIsp": "Uplink from subscriber ONU LAN1 to home Wi-Fi router or OOB management port.",
+      "commonFaults": [
+        "Split-pair crimp causing 1 Gbps negotiation to drop to 100 Mbps.",
+        "Corroded pins in humid rooftop distribution boxes."
+      ]
+    },
+    {
+      "id": "port-sc-apc",
+      "label": "PON1 · SC/APC Optical Port",
+      "type": "SC/APC",
+      "position": [
+        5.8,
+        0,
+        50
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "speed": [
+        "1.25G",
+        "2.5G"
+      ],
+      "medium": "smf",
+      "polish": "APC",
+      "ponType": "GPON",
+      "wavelengthNm": [
+        1310,
+        1490
+      ],
+      "notes": "Green 8° angled simplex SC/APC receptacle with 2.50 mm zirconia ceramic alignment sleeve.",
+      "whatIsIt": "Single-mode SC/APC optical receptacle with an 8-degree angled ferrule end-face for >60 dB return loss.",
+      "whereUsedInIsp": "Subscriber-side optical input on GPON/EPON ONUs and distribution splitter outputs.",
+      "commonFaults": [
+        "Plugging a blue SC/UPC patch cord into a green SC/APC port.",
+        "Sharp drop-cable macro-bend (<15 mm radius) causing >3 dB loss."
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "port-sfp-1",
+      "label": "SFP+1 · 10G MSA Cage",
+      "acceptedModuleTypes": [
+        "SFP",
+        "SFP+"
+      ],
+      "position": [
+        20.6,
+        0,
+        50
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "defaultModuleId": "sfp-plus-10g-lr",
+      "notes": "SFF-8431 MSA cage populated with 10GBASE-LR LC/UPC duplex transceiver (6.25 mm pitch)."
+    }
+  ],
+  "leds": [
+    {
+      "id": "led-pon-los",
+      "label": "PWR / PON / LOS Status Array",
+      "color": "green",
+      "position": [
+        -45.6,
+        8.2,
+        50
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "meaning": "Solid green PWR = 12V OK; Solid green PON = registered (O5)",
+      "faultMeaning": "Blinking red LOS = optical fiber break or Rx below -28 dBm"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What happens if you connect a blue SC/UPC patch cord into a green SC/APC ONU optical port?",
+      "options": [
+        "Nothing, both are single-mode SC connectors",
+        "An air gap forms between flat and 8° angled ferrules, causing high attenuation and possible ferrule damage",
+        "It automatically switches the ONU to EPON mode"
+      ],
+      "correctIndex": 1,
+      "explanation": "SC/APC has an 8° angled end-face while SC/UPC is flat. Mating them leaves an air gap that causes 3–5+ dB loss, severe reflections, and chipped ceramic ferrules."
+    },
+    {
+      "id": "q2",
+      "question": "What is the standard optical ferrule diameter of an LC connector compared to an SC connector?",
+      "options": [
+        "LC is 1.25 mm; SC is 2.50 mm",
+        "LC is 2.50 mm; SC is 1.25 mm",
+        "Both use 2.50 mm ceramic ferrules"
+      ],
+      "correctIndex": 0,
+      "explanation": "LC uses a compact 1.25 mm zirconia ferrule with 6.25 mm duplex pitch, half the 2.50 mm ferrule diameter of SC connectors."
+    },
+    {
+      "id": "q3",
+      "question": "What is the exact height of 1 rack unit (1U) on standard 19-inch ISP rack hardware?",
+      "options": [
+        "40.00 mm",
+        "44.45 mm",
+        "48.26 mm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Per EIA-310, 1U equals 1.75 inches, which is exactly 44.45 mm."
+    }
+  ],
+  "shape": {
+    "type": "box",
+    "cornerRadiusMM": 1.5
+  },
+  "faces": {
+    "front": {
+      "widthMM": 120,
+      "heightMM": 44.45,
+      "material": {
+        "finish": "blackAnodized"
+      },
+      "elements": [
+        {
+          "id": "ear-left",
+          "kind": "rackEar",
+          "x": -10,
+          "y": 22.23,
+          "w": 20,
+          "h": 42.45
+        },
+        {
+          "id": "ear-right",
+          "kind": "rackEar",
+          "x": 130,
+          "y": 22.23,
+          "w": 20,
+          "h": 42.45
+        },
+        {
+          "id": "led-pon-los",
+          "kind": "led",
+          "portId": "led-pon-los",
+          "x": 14.4,
+          "y": 14,
+          "w": 12,
+          "h": 4,
+          "props": {
+            "portCount": 3,
+            "pitchMM": 4.5,
+            "ledColor": "green",
+            "ledRole": "pwr",
+            "labelText": "PWR SYS"
+          }
+        },
+        {
+          "id": "port-rj45-1",
+          "kind": "port",
+          "portId": "port-rj45-1",
+          "x": 51.4,
+          "y": 22.2,
+          "w": 12.9,
+          "h": 13,
+          "props": {
+            "subtype": "rj45",
+            "portCount": 1,
+            "cols": 1,
+            "rows": 1,
+            "pitchMM": 13.44,
+            "withOptic": false,
+            "labelText": "PORT-RJ45-1"
+          }
+        },
+        {
+          "id": "port-sc-apc",
+          "kind": "port",
+          "portId": "port-sc-apc",
+          "x": 65.8,
+          "y": 22.2,
+          "w": 13.6,
+          "h": 13,
+          "props": {
+            "subtype": "scApc",
+            "portCount": 1,
+            "cols": 1,
+            "rows": 1,
+            "pitchMM": 14.21,
+            "withOptic": false,
+            "labelText": "PORT-SC-APC"
+          }
+        },
+        {
+          "id": "port-sfp-1",
+          "kind": "port",
+          "portId": "port-sfp-1",
+          "x": 80.6,
+          "y": 22.2,
+          "w": 13.6,
+          "h": 13,
+          "props": {
+            "subtype": "sfpPlus",
+            "portCount": 1,
+            "cols": 1,
+            "rows": 1,
+            "pitchMM": 14.21,
+            "withOptic": false,
+            "labelText": "PORT-SFP-1"
+          }
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 120,
+      "heightMM": 44.45,
+      "material": {
+        "finish": "slatePowderCoat"
+      },
+      "elements": [
+        {
+          "id": "test-calibration-cube-psu-1",
+          "kind": "psu-bay",
+          "x": 62,
+          "y": 22.2,
+          "w": 72,
+          "h": 32,
+          "props": {
+            "psuType": "ac-iec",
+            "labelText": "PSU 1 AC"
+          }
+        },
+        {
+          "id": "test-calibration-cube-fan-1",
+          "kind": "fan",
+          "x": 50.4,
+          "y": 22.2,
+          "w": 34.67100000000001,
+          "h": 34.67100000000001,
+          "props": {
+            "diameterMM": 34.67100000000001,
+            "bladeCount": 7
+          }
+        },
+        {
+          "id": "test-calibration-cube-fan-2",
+          "kind": "fan",
+          "x": 64.8,
+          "y": 22.2,
+          "w": 34.67100000000001,
+          "h": 34.67100000000001,
+          "props": {
+            "diameterMM": 34.67100000000001,
+            "bladeCount": 7
+          }
+        },
+        {
+          "id": "test-calibration-cube-gnd",
+          "kind": "groundStud",
+          "x": 81.6,
+          "y": 22.2,
+          "w": 8,
+          "h": 8,
+          "props": {
+            "labelText": "GND"
+          }
+        },
+        {
+          "id": "test-calibration-cube-rear-vent",
+          "kind": "vent",
+          "x": 56,
+          "y": 22.2,
+          "w": 76,
+          "h": 27.6,
+          "props": {
+            "ventPattern": "honeycomb",
+            "cols": 8,
+            "rows": 3
+          }
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 120,
+      "heightMM": 100,
+      "material": {
+        "finish": "slatePowderCoat"
+      },
+      "elements": [
+        {
+          "id": "t-tl",
+          "kind": "screw",
+          "x": 12,
+          "y": 12
+        },
+        {
+          "id": "t-tr",
+          "kind": "screw",
+          "x": 108,
+          "y": 12
+        },
+        {
+          "id": "t-bl",
+          "kind": "screw",
+          "x": 12,
+          "y": 88
+        },
+        {
+          "id": "t-br",
+          "kind": "screw",
+          "x": 108,
+          "y": 88
+        },
+        {
+          "id": "test-calibration-cube-top-model",
+          "kind": "label",
+          "x": 60,
+          "y": 50,
+          "props": {
+            "labelText": "NA-CAL-01",
+            "subLabel": "CALIBRATION",
+            "fontSizeMM": 2.6
+          }
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 120,
+      "heightMM": 100,
+      "material": {
+        "finish": "slatePowderCoat"
+      },
+      "elements": [
+        {
+          "id": "b-1",
+          "kind": "foot",
+          "x": 19.2,
+          "y": 16,
+          "w": 9.6,
+          "h": 9.6
+        },
+        {
+          "id": "b-2",
+          "kind": "foot",
+          "x": 100.8,
+          "y": 16,
+          "w": 9.6,
+          "h": 9.6
+        },
+        {
+          "id": "b-3",
+          "kind": "foot",
+          "x": 19.2,
+          "y": 84,
+          "w": 9.6,
+          "h": 9.6
+        },
+        {
+          "id": "b-4",
+          "kind": "foot",
+          "x": 100.8,
+          "y": 84,
+          "w": 9.6,
+          "h": 9.6
+        },
+        {
+          "id": "test-calibration-cube-bot-stk",
+          "kind": "stickerArea",
+          "x": 60,
+          "y": 50,
+          "w": 64.8,
+          "h": 32,
+          "props": {
+            "labelText": "NA-CAL-01"
+          }
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 100,
+      "heightMM": 44.45,
+      "material": {
+        "finish": "slatePowderCoat"
+      },
+      "elements": [
+        {
+          "id": "test-calibration-cube-l-vent",
+          "kind": "vent",
+          "x": 50,
+          "y": 22.2,
+          "w": 62,
+          "h": 24.9,
+          "props": {
+            "ventPattern": "honeycomb",
+            "cols": 6,
+            "rows": 2
+          }
+        },
+        {
+          "id": "l-tl",
+          "kind": "screw",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "id": "l-tr",
+          "kind": "screw",
+          "x": 88,
+          "y": 8
+        },
+        {
+          "id": "l-bl",
+          "kind": "screw",
+          "x": 12,
+          "y": 36.5
+        },
+        {
+          "id": "l-br",
+          "kind": "screw",
+          "x": 88,
+          "y": 36.5
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 100,
+      "heightMM": 44.45,
+      "material": {
+        "finish": "slatePowderCoat"
+      },
+      "elements": [
+        {
+          "id": "test-calibration-cube-r-vent",
+          "kind": "vent",
+          "x": 50,
+          "y": 22.2,
+          "w": 62,
+          "h": 24.9,
+          "props": {
+            "ventPattern": "honeycomb",
+            "cols": 6,
+            "rows": 2
+          }
+        },
+        {
+          "id": "r-tl",
+          "kind": "screw",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "id": "r-tr",
+          "kind": "screw",
+          "x": 88,
+          "y": 8
+        },
+        {
+          "id": "r-bl",
+          "kind": "screw",
+          "x": 12,
+          "y": 36.5
+        },
+        {
+          "id": "r-br",
+          "kind": "screw",
+          "x": 88,
+          "y": 36.5
+        }
+      ]
+    }
+  }
+}
