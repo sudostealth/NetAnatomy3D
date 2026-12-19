@@ -25,7 +25,7 @@ export function ScrollFiberProgress() {
     <div
       aria-hidden="true"
       data-testid="scroll-fiber-progress"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-visible bg-white/[0.04]"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-white/[0.04]"
     >
       {/* Drawn optical strand */}
       <motion.div

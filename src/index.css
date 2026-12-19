@@ -135,9 +135,56 @@
   background: linear-gradient(
     90deg,
     rgba(17, 24, 39, 0.85) 0%,
-    rgba(23, 32, 51, 0.92) 50%,
+    rgba(23, 32, 51, 0.95) 50%,
     rgba(17, 24, 39, 0.85) 100%
   );
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-wave {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fiber-edge-pulse {
+  0% {
+    transform: translateX(-18%) translateZ(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(118%) translateZ(0);
+    opacity: 0;
+  }
+}
+
+@keyframes avatar-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer-fiber-pulse {
+  animation: fiber-edge-pulse 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.avatar-ring-spin {
+  animation: avatar-ring-spin 12s linear infinite;
+  will-change: transform;
 }
 
 .led-dot-blink {
@@ -155,7 +202,10 @@
   }
 
   .ambient-blob-a,
-  .ambient-blob-b {
+  .ambient-blob-b,
+  .footer-fiber-pulse,
+  .avatar-ring-spin,
+  .skeleton-shimmer {
     animation: none;
     transform: none;
   }

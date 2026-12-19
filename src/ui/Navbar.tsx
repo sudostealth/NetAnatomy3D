@@ -17,6 +17,7 @@ import { Kbd } from './primitives';
 import { CommandPalette } from './CommandPalette';
 import { CALM_EASE, DURATION, calmTransition, scaleIn } from './motion';
 import { ScrollFiberProgress } from '../features/home/anim/ScrollFiberProgress';
+import { GitHubStarButton } from './GitHubStarButton';
 
 export function Navbar() {
   const { t, i18n } = useTranslation();
@@ -323,6 +324,8 @@ export function Navbar() {
               </AnimatePresence>
             </div>
 
+            <GitHubStarButton desktopOnly testId="header-github-star" />
+
             <Link
               to="/catalog"
               className="hidden sm:inline-flex items-center rounded-[12px] bg-[#22D3EE] px-3.5 py-2 text-xs font-semibold text-[#0B0F17] transition-[background-color,box-shadow,transform] duration-[220ms] ease-out hover:bg-[#38DFFA] hover:shadow-[0_0_20px_-4px_rgba(34,211,238,0.42)] active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
@@ -455,7 +458,8 @@ export function Navbar() {
                 </div>
               </div>
 
-              <div className="border-t border-white/[0.06] p-4">
+              <div className="space-y-2.5 border-t border-white/[0.06] p-4">
+                <GitHubStarButton fullWidth testId="mobile-drawer-github-star" />
                 <Link
                   to="/catalog"
                   className="flex w-full items-center justify-center gap-2 rounded-[12px] bg-[#22D3EE] py-3.5 text-sm font-semibold text-[#0B0F17]"
