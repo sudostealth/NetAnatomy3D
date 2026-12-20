@@ -3,11 +3,11 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { useNavigate } from 'react-router';
-import { motion } from 'framer-motion';
+import { animate, ANIME_EASES } from '../anim';
 import { useAppStore } from '../store/useAppStore';
 import { detectSoftwareWebGL, isWebGLAvailable, prefersReducedMotion } from './glSupport';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
-import { CALM_EASE } from '../ui/motion';
+import { useLocale } from '../lib/i18nFormat';
 import { setGlobalCursorMode, triggerPing } from '../features/home/anim/homeAnimBus';
 
 interface TopologyNodeMeta {
@@ -121,14 +121,38 @@ function FiberLink({
     };
   }, [tubeGeom]);
 
-  useFrame(({ clock }) => {
+  const pulseProxyRef = useRef({ t: phase % 1, rt: (phase + 0.5) % 1 });
+
+  useEffect(() => {
     if (reducedMotion) return;
-    const t = (clock.getElapsedTime() * speed + phase) % 1;
+    const dur = Math.max(1800, 1000 / Math.max(0.08, speed));
+    const p = pulseProxyRef.current;
+    const a1 = animate(p, {
+      t: [phase % 1, (phase % 1) + 1],
+      duration: dur,
+      loop: true,
+      ease: 'linear',
+    });
+    const a2 = animate(p, {
+      rt: [(phase + 0.5) % 1, (phase + 0.5) % 1 - 1],
+      duration: dur * 1.18,
+      loop: true,
+      ease: 'linear',
+    });
+    return () => {
+      a1.revert();
+      a2.revert();
+    };
+  }, [phase, reducedMotion, speed]);
+
+  useFrame(() => {
+    if (reducedMotion) return;
+    const t = ((pulseProxyRef.current.t % 1) + 1) % 1;
     if (pulseRef.current) {
       curve.getPointAt(t, pulseRef.current.position);
     }
     if (reversePulseRef.current) {
-      const rt = (1 - ((clock.getElapsedTime() * (speed * 0.85) + phase + 0.5) % 1) + 1) % 1;
+      const rt = ((pulseProxyRef.current.rt % 1) + 1) % 1;
       curve.getPointAt(rt, reversePulseRef.current.position);
     }
   });
@@ -577,6 +601,7 @@ function HeroSceneContent({
 }
 
 export function HeroTopology3D() {
+  const { t, isBn, n } = useLocale('home');
   const navigate = useNavigate();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const pointerNormRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -669,22 +694,31 @@ export function HeroTopology3D() {
         </button>
       </div>
       <p className="text-center font-mono text-[11px] text-slate-400">
-        Interactive FTTH schematic mode (click any node to open full hardware specs)
+        {isBn
+          ? 'ইন্টারঅ্যাক্টিভ FTTH স্কিম্যাটিক মোড (স্পেক দেখতে যেকোনো নোডে ক্লিক করুন)'
+          : 'Interactive FTTH schematic mode (click any node to open full hardware specs)'}
       </p>
     </div>
   );
 
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || staticEffects) return;
+    const anim = animate(el, {
+      opacity: [0.45, 1],
+      scale: [0.985, 1],
+      duration: 580,
+      ease: ANIME_EASES.outExpo,
+    });
+    return () => {
+      anim.revert();
+    };
+  }, [staticEffects]);
+
   return (
-    <motion.div
+    <div
       ref={stageRef}
       data-testid="hero-3d-stage"
-      initial={
-        staticEffects
-          ? false
-          : { opacity: 0.4, scale: 0.98, clipPath: 'inset(8% 8% 8% 8% round 20px)' }
-      }
-      animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 20px)' }}
-      transition={{ duration: 0.55, ease: CALM_EASE }}
       onPointerMove={(e) => {
         if (!stageRef.current) return;
         const rect = stageRef.current.getBoundingClientRect();
@@ -782,7 +816,7 @@ export function HeroTopology3D() {
         {/* Whisper-quiet corner hint that fades away on interaction */}
         {!hoveredNodeId && !userInteracted && (
           <div className="pointer-events-none absolute right-4 bottom-3.5 text-xs text-slate-500">
-            Drag to orbit · Hover to inspect
+            {t('orbitHint')}
           </div>
         )}
 
@@ -798,7 +832,7 @@ export function HeroTopology3D() {
                 {TOPOLOGY_NODES[hoveredNodeId].role}
               </span>
               <span className="text-[#34D399] tabular-nums">
-                {TOPOLOGY_NODES[hoveredNodeId].rxMetric}
+                {n(TOPOLOGY_NODES[hoveredNodeId].rxMetric)}
               </span>
             </div>
             <div className="mt-1 text-sm font-semibold text-slate-100">
@@ -808,11 +842,11 @@ export function HeroTopology3D() {
               {TOPOLOGY_NODES[hoveredNodeId].detail}
             </div>
             <div className="mt-1.5 text-[11px] font-medium text-[#22D3EE]">
-              Click to open 3D Inspector →
+              {isBn ? '3D ইন্সপেক্টর খুলতে ক্লিক করুন →' : 'Click to open 3D Inspector →'}
             </div>
           </div>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }

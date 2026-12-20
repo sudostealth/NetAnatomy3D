@@ -30,7 +30,11 @@ export function toBanglaDigits(input: string): string {
  * Formats counts compactly (e.g. 128 -> "128", 1234 -> "1.2k")
  * and localizes digits to Bangla when `language === 'bn'`.
  */
-export function formatGitHubCount(value: number | null | undefined, language: string = 'en'): string {
+export function formatGitHubCount(
+  value: number | null | undefined,
+  language: string = 'en',
+  useBanglaDigits: boolean = true,
+): string {
   if (value === null || value === undefined || !Number.isFinite(value)) {
     return '';
   }
@@ -46,7 +50,7 @@ export function formatGitHubCount(value: number | null | undefined, language: st
     formatted = String(safe);
   }
 
-  return language === 'bn' ? toBanglaDigits(formatted) : formatted;
+  return language === 'bn' && useBanglaDigits ? toBanglaDigits(formatted) : formatted;
 }
 
 function readCache(): CachedGitHubStats | null {

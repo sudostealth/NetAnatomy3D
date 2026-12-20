@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { AnimatePresence, motion } from 'framer-motion';
+import { animate, createDrawable, ANIME_DURATIONS, ANIME_EASES, stagger, useMotionReduced } from '../../anim';
 import {
   ArrowRight,
   Award,
@@ -17,12 +17,18 @@ import {
   getGlossaryEntries,
   getLessons,
 } from '../../data/loader';
+import {
+  localizeFaultScenario,
+  localizeGlossaryEntry,
+  localizeLesson,
+} from '../../data/i18n';
 import type { LessonData } from '../../data/schemas';
+import { useLocale } from '../../lib/i18nFormat';
 import { useAppStore } from '../../store/useAppStore';
 import { useLearnStore } from '../../store/useLearnStore';
 import type { LabBuilderProps } from '../../three/builders/parts/types';
 import { GlossaryText } from '../../ui/GlossaryTerm';
-import { Accordion, Badge, Button, Card, calmTransition } from '../../ui/primitives';
+import { Accordion, Badge, Button, Card } from '../../ui/primitives';
 import { ISP_CHAIN_HOPS } from './IspChain3DScene';
 import { LearnViewport3D } from './LearnViewport3D';
 import { FaultLabView } from './FaultLabView';
@@ -79,26 +85,71 @@ const CONFETTI_PARTICLES = Array.from({ length: 14 }, (_, i) => {
 });
 
 function SubtleConfetti({ active }: { active: boolean }) {
-  if (!active) return null;
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const reduced = useMotionReduced();
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!active || !wrap || reduced) return;
+    const dots = wrap.querySelectorAll('.confetti-dot');
+    const anims = Array.from(dots).map((dot, i) => {
+      const p = CONFETTI_PARTICLES[i];
+      return animate(dot, {
+        opacity: [1, 0],
+        translateX: [0, p.x],
+        translateY: [0, p.y],
+        scale: [0.95, 0.45],
+        rotate: [0, p.rot],
+        duration: 850,
+        ease: ANIME_EASES.outExpo,
+      });
+    });
+    return () => {
+      anims.forEach((a) => a.revert());
+    };
+  }, [active, reduced]);
+
+  if (!active || reduced) return null;
   return (
-    <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible">
+    <span ref={wrapRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible">
       {CONFETTI_PARTICLES.map((p) => (
-        <motion.span
+        <span
           key={p.id}
-          initial={{ opacity: 1, x: 0, y: 0, scale: 0.9, rotate: 0 }}
-          animate={{ opacity: 0, x: p.x, y: p.y, scale: 0.5, rotate: p.rot }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           style={{ backgroundColor: p.color }}
-          className="absolute top-1/2 left-1/2 h-1.5 w-1.5 rounded-[2px]"
+          className="confetti-dot absolute top-1/2 left-1/2 h-1.5 w-1.5 rounded-[2px]"
         />
       ))}
     </span>
   );
 }
 
+function DrawnCheckmark() {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const reduced = useMotionReduced();
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || reduced) return;
+    const path = svg.querySelector('path');
+    if (!path) return;
+    const anim = animate(createDrawable(path), {
+      draw: ['0 0', '0 1'],
+      duration: 380,
+      ease: ANIME_EASES.outExpo,
+    });
+    return () => {
+      anim.revert();
+    };
+  }, [reduced]);
+  return (
+    <svg ref={svgRef} viewBox="0 0 16 16" className="inline-block h-4 w-4 text-[#34D399] mr-1.5 align-middle" fill="none" aria-hidden="true">
+      <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 // Keep chunked paragraph body tight (first 2 sentences visible, remainder in "Read more")
 function splitIntoChunk(text: string): { short: string; extra: string | null } {
-  const sentences = text.match(/[^.!?]+[.!?]+(?:\s|$)/g);
+  const sentences = text.match(/[^.!?।]+[.!?।]+(?:\s|$)/g);
   if (!sentences || sentences.length <= 2) {
     return { short: text, extra: null };
   }
@@ -108,10 +159,23 @@ function splitIntoChunk(text: string): { short: string; extra: string | null } {
 }
 
 export function LearnPage() {
+  const { t, language, n } = useLocale('learn');
   const [searchParams, setSearchParams] = useSearchParams();
-  const lessons = useMemo(() => getLessons(), []);
-  const faults = useMemo(() => getFaultScenarios(), []);
-  const glossaryEntries = useMemo(() => getGlossaryEntries(), []);
+  const rawLessons = useMemo(() => getLessons(), []);
+  const rawFaults = useMemo(() => getFaultScenarios(), []);
+  const rawGlossaryEntries = useMemo(() => getGlossaryEntries(), []);
+  const lessons = useMemo(
+    () => rawLessons.map((l) => localizeLesson(l, language)),
+    [rawLessons, language],
+  );
+  const faults = useMemo(
+    () => rawFaults.map((f) => localizeFaultScenario(f, language)),
+    [rawFaults, language],
+  );
+  const glossaryEntries = useMemo(
+    () => rawGlossaryEntries.map((g) => localizeGlossaryEntry(g, language)),
+    [rawGlossaryEntries, language],
+  );
 
   const initialTabParam = searchParams.get('tab');
   const [sectionTab, setSectionTab] = useState<LearnSectionTab>(
@@ -137,6 +201,14 @@ export function LearnPage() {
   const [confettiBurst, setConfettiBurst] = useState(false);
   const celebratedRef = useRef<Set<string>>(new Set());
   const progressRef = useRef<HTMLDivElement>(null);
+  const progressFillRef = useRef<HTMLDivElement>(null);
+  const progressPopoverRef = useRef<HTMLDivElement>(null);
+  const secTabsRef = useRef<HTMLDivElement>(null);
+  const secPillRef = useRef<HTMLSpanElement>(null);
+  const stagePanelRef = useRef<HTMLDivElement>(null);
+  const quizCardRef = useRef<HTMLDivElement>(null);
+  const quizFeedbackRef = useRef<HTMLParagraphElement>(null);
+  const reducedMotion = useMotionReduced();
 
   const [partProps, setPartProps] = useState<LabBuilderProps>(() =>
     buildDefaultPartProps(activeLesson),
@@ -231,10 +303,10 @@ export function LearnPage() {
 
   const allBadges = useMemo(
     () => [
-      ...lessons.map((l) => ({ id: l.badgeId, title: l.badgeTitle, group: 'Lesson' })),
-      ...faults.map((f) => ({ id: f.badgeId, title: f.badgeTitle, group: 'Fault' })),
+      ...lessons.map((l) => ({ id: l.badgeId, title: l.badgeTitle, group: t('progressExtra.groupLesson') })),
+      ...faults.map((f) => ({ id: f.badgeId, title: f.badgeTitle, group: t('progressExtra.groupFault') })),
     ],
-    [faults, lessons],
+    [faults, lessons, t],
   );
 
   const activeSplitRatio = (partProps.splitRatio ?? '1:16') as keyof typeof SPLITTER_LOSS_DB;
@@ -247,10 +319,115 @@ export function LearnPage() {
   const chosenForCurrent = currentQuestion ? activeAnswers[currentQuestion.id] : undefined;
 
   const sectionItems: Array<{ id: LearnSectionTab; label: string }> = [
-    { id: 'lessons', label: 'Path' },
-    { id: 'faults', label: 'Faults' },
-    { id: 'glossary', label: 'Glossary' },
+    { id: 'lessons', label: t('tabsShort.lessons') },
+    { id: 'faults', label: t('tabsShort.faults') },
+    { id: 'glossary', label: t('tabsShort.glossary') },
   ];
+
+  // Progress bar fill animation
+  useEffect(() => {
+    const fill = progressFillRef.current;
+    if (!fill) return;
+    if (reducedMotion) {
+      fill.style.width = `${progressPct}%`;
+      return;
+    }
+    animate(fill, {
+      width: `${progressPct}%`,
+      duration: 460,
+      ease: ANIME_EASES.outExpo,
+    });
+  }, [progressPct, reducedMotion]);
+
+  // Progress popover reveal
+  useEffect(() => {
+    if (progressOpen && progressPopoverRef.current && !reducedMotion) {
+      animate(progressPopoverRef.current, {
+        opacity: [0, 1],
+        translateY: [6, 0],
+        scale: [0.98, 1],
+        duration: 220,
+        ease: ANIME_EASES.outExpo,
+      });
+    }
+  }, [progressOpen, reducedMotion]);
+
+  // Section segmented pill slide
+  useEffect(() => {
+    const list = secTabsRef.current;
+    const pill = secPillRef.current;
+    if (!list || !pill) return;
+    const activeBtn = list.querySelector<HTMLButtonElement>('[aria-selected="true"]');
+    if (!activeBtn) return;
+    const x = activeBtn.offsetLeft;
+    const w = activeBtn.offsetWidth;
+    if (reducedMotion) {
+      pill.style.width = `${w}px`;
+      pill.style.transform = `translateX(${x}px)`;
+      return;
+    }
+    animate(pill, {
+      translateX: x,
+      width: w,
+      duration: 280,
+      ease: ANIME_EASES.springSnap,
+    });
+  }, [sectionTab, reducedMotion]);
+
+  // Stage switch fade + slight slide
+  useEffect(() => {
+    if (stagePanelRef.current && !reducedMotion) {
+      animate(stagePanelRef.current, {
+        opacity: [0, 1],
+        translateY: [10, 0],
+        duration: ANIME_DURATIONS.fast + 40,
+        ease: ANIME_EASES.outExpo,
+      });
+    }
+  }, [activeLesson.id, stage, reducedMotion]);
+
+  // Quiz question enter
+  useEffect(() => {
+    if (stage === 'quiz' && quizCardRef.current && !reducedMotion) {
+      animate(quizCardRef.current, {
+        opacity: [0, 1],
+        translateX: [12, 0],
+        duration: 240,
+        ease: ANIME_EASES.outExpo,
+      });
+      const opts = quizCardRef.current.querySelectorAll('.quiz-opt-btn');
+      if (opts.length > 0) {
+        animate(opts, {
+          opacity: [0, 1],
+          translateY: [6, 0],
+          delay: stagger(35, { start: 40 }),
+          duration: 240,
+          ease: ANIME_EASES.outExpo,
+        });
+      }
+    }
+  }, [stage, currentQuestion?.id, reducedMotion]);
+
+  // Quiz feedback reveal / soft shake on wrong answer
+  useEffect(() => {
+    if (chosenForCurrent === undefined || !currentQuestion || reducedMotion) return;
+    const isRight = chosenForCurrent === currentQuestion.correctIndex;
+    if (quizFeedbackRef.current) {
+      animate(quizFeedbackRef.current, {
+        opacity: [0, 1],
+        translateY: [6, 0],
+        duration: 220,
+        ease: ANIME_EASES.outExpo,
+      });
+    }
+    if (!isRight && quizCardRef.current) {
+      animate(quizCardRef.current, {
+        translateX: [-6, 6, -4, 4, 0],
+        duration: 340,
+        ease: ANIME_EASES.outQuad,
+      });
+    }
+  }, [chosenForCurrent, currentQuestion, reducedMotion]);
 
   return (
     <main className="relative z-10 mx-auto max-w-[1440px] px-5 py-10 md:py-12 space-y-8 sm:px-6">
@@ -258,10 +435,10 @@ export function LearnPage() {
       <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between border-b border-white/[0.06] pb-6">
         <div className="space-y-1.5">
           <h1 className="text-[30px] sm:text-[36px] leading-[1.12] font-bold tracking-tight text-slate-100">
-            Learn Academy
+            {t('title')}
           </h1>
           <p className="max-w-[60ch] text-sm sm:text-base leading-[1.6] text-slate-400">
-            Six guided 3D lessons from connectors to full FTTH links, plus live fault tickets.
+            {t('subtitleShort')}
           </p>
         </div>
 
@@ -269,15 +446,14 @@ export function LearnPage() {
         <div className="flex items-center gap-4 shrink-0">
           <div className="w-44 space-y-1.5">
             <div className="flex items-center justify-between text-xs text-slate-400 tabular-nums">
-              <span>{completedLessons.length} of {lessons.length} lessons</span>
-              <span className="font-mono text-[#22D3EE]">{progressPct}%</span>
+              <span>{t('progressExtra.lessonsProgress', { done: n(completedLessons.length), total: n(lessons.length) })}</span>
+              <span className="font-mono text-[#22D3EE]">{n(progressPct)}%</span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-              <motion.div
+              <div
+                ref={progressFillRef}
+                style={{ width: `${progressPct}%` }}
                 className="h-full rounded-full bg-[#22D3EE]"
-                initial={false}
-                animate={{ width: `${progressPct}%` }}
-                transition={calmTransition}
               />
             </div>
           </div>
@@ -288,82 +464,77 @@ export function LearnPage() {
               aria-expanded={progressOpen}
               data-testid="learn-progress-btn"
               onClick={() => setProgressOpen((o) => !o)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-[#111827] px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-[#172033] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-[#111827] px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-[#172033] cursor-pointer whitespace-nowrap"
             >
               <Award className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
-              <span>Progress</span>
+              <span>{t('progressExtra.buttonLabel')}</span>
             </button>
 
-            <AnimatePresence>
-              {progressOpen && (
-                <motion.div
-                  role="dialog"
-                  aria-label="Academy progress and badges"
-                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute right-0 top-full z-40 mt-2 w-80 rounded-[16px] border border-white/[0.1] bg-[#111827] p-4 shadow-[var(--shadow-calm)] space-y-4"
-                >
-                  <div className="grid grid-cols-2 gap-2.5 text-xs">
-                    <div className="rounded-[10px] bg-[#0B0F17] px-3 py-2">
-                      <div className="text-slate-400">Faults solved</div>
-                      <div className="mt-0.5 font-mono text-sm font-semibold text-slate-100 tabular-nums">
-                        {solvedFaults.length} / {faults.length}
-                      </div>
-                    </div>
-                    <div className="rounded-[10px] bg-[#0B0F17] px-3 py-2">
-                      <div className="text-slate-400">Badges</div>
-                      <div className="mt-0.5 font-mono text-sm font-semibold text-[#22D3EE] tabular-nums">
-                        {earnedBadges.length} / {allBadges.length}
-                      </div>
+            {progressOpen && (
+              <div
+                ref={progressPopoverRef}
+                role="dialog"
+                aria-label={t('progressExtra.ariaLabel')}
+                className="absolute right-0 top-full z-40 mt-2 w-80 rounded-[16px] border border-white/[0.1] bg-[#111827] p-4 shadow-[var(--shadow-calm)] space-y-4"
+              >
+                <div className="grid grid-cols-2 gap-2.5 text-xs">
+                  <div className="rounded-[10px] bg-[#0B0F17] px-3 py-2">
+                    <div className="text-slate-400">{t('progressExtra.faultsSolved')}</div>
+                    <div className="mt-0.5 font-mono text-sm font-semibold text-slate-100 tabular-nums">
+                      {n(solvedFaults.length)} / {n(faults.length)}
                     </div>
                   </div>
+                  <div className="rounded-[10px] bg-[#0B0F17] px-3 py-2">
+                    <div className="text-slate-400">{t('progressExtra.badges')}</div>
+                    <div className="mt-0.5 font-mono text-sm font-semibold text-[#22D3EE] tabular-nums">
+                      {n(earnedBadges.length)} / {n(allBadges.length)}
+                    </div>
+                  </div>
+                </div>
 
-                  <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
-                    {allBadges.map((b) => {
-                      const unlocked = earnedBadges.includes(b.id);
-                      return (
-                        <div
-                          key={b.id}
-                          className={`flex items-center gap-2 rounded-[10px] px-2.5 py-2 text-xs ${
-                            unlocked
-                              ? 'bg-[#34D399]/10 text-slate-100'
-                              : 'bg-[#0B0F17]/60 text-slate-500'
+                <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
+                  {allBadges.map((b) => {
+                    const unlocked = earnedBadges.includes(b.id);
+                    return (
+                      <div
+                        key={b.id}
+                        className={`flex items-center gap-2 rounded-[10px] px-2.5 py-2 text-xs ${
+                          unlocked
+                            ? 'bg-[#34D399]/10 text-slate-100'
+                            : 'bg-[#0B0F17]/60 text-slate-500'
+                        }`}
+                      >
+                        <Award
+                          className={`h-3.5 w-3.5 shrink-0 ${
+                            unlocked ? 'text-[#34D399]' : 'text-slate-600'
                           }`}
-                        >
-                          <Award
-                            className={`h-3.5 w-3.5 shrink-0 ${
-                              unlocked ? 'text-[#34D399]' : 'text-slate-600'
-                            }`}
-                          />
-                          <span className="truncate font-medium">{b.title}</span>
-                          <span className="ml-auto font-mono text-[10px] opacity-75">
-                            {unlocked ? '✓' : b.group}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
+                        />
+                        <span className="truncate font-medium">{b.title}</span>
+                        <span className="ml-auto font-mono text-[10px] opacity-75">
+                          {unlocked ? '✓' : b.group}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
 
-                  {(earnedBadges.length > 0 ||
-                    Object.keys(lessonQuizAnswers).length > 0 ||
-                    solvedFaults.length > 0) && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        resetProgress();
-                        setProgressOpen(false);
-                      }}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-[10px] border border-white/[0.06] bg-[#0B0F17] py-1.5 text-xs text-slate-400 hover:text-[#F87171] cursor-pointer"
-                    >
-                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                      Reset saved progress
-                    </button>
-                  )}
-                </motion.div>
-              )}
-            </AnimatePresence>
+                {(earnedBadges.length > 0 ||
+                  Object.keys(lessonQuizAnswers).length > 0 ||
+                  solvedFaults.length > 0) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      resetProgress();
+                      setProgressOpen(false);
+                    }}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-[10px] border border-white/[0.06] bg-[#0B0F17] py-1.5 text-xs text-slate-400 hover:text-[#F87171] cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                    {t('progressExtra.resetSaved')}
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -371,10 +542,16 @@ export function LearnPage() {
       {/* ONE Animated Segmented Control: Path / Faults / Glossary */}
       <div className="flex items-center justify-between gap-4">
         <div
+          ref={secTabsRef}
           role="tablist"
-          aria-label="Learn sections"
-          className="inline-flex items-center gap-1 rounded-full border border-white/[0.06] bg-[#111827]/85 p-1"
+          aria-label={t('title')}
+          className="relative inline-flex items-center gap-1 rounded-full border border-white/[0.06] bg-[#111827]/85 p-1"
         >
+          <span
+            ref={secPillRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-[#22D3EE]"
+          />
           {sectionItems.map((item) => {
             const active = sectionTab === item.id;
             return (
@@ -384,17 +561,10 @@ export function LearnPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => switchSectionTab(item.id)}
-                className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   active ? 'text-[#0B0F17]' : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="learn-section-pill"
-                    transition={calmTransition}
-                    className="absolute inset-0 rounded-full bg-[#22D3EE]"
-                  />
-                )}
                 <span className="relative z-10">{item.label}</span>
               </button>
             );
@@ -433,7 +603,7 @@ export function LearnPage() {
                               : 'bg-[#111827] text-slate-400 ring-1 ring-white/15'
                         }`}
                       >
-                        {done ? <Check className="h-3 w-3" aria-hidden="true" /> : idx + 1}
+                        {done ? <Check className="h-3 w-3" aria-hidden="true" /> : n(idx + 1)}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div
@@ -444,7 +614,8 @@ export function LearnPage() {
                           {lesson.title}
                         </div>
                         <div className="mt-0.5 font-mono text-[11px] text-slate-500 tabular-nums">
-                          {lesson.durationMin} min{done ? ' · Done' : ''}
+                          {t('lesson.duration', { min: n(lesson.durationMin) })}
+                          {done ? t('lesson.doneSuffix') : ''}
                         </div>
                       </div>
                     </button>
@@ -476,13 +647,13 @@ export function LearnPage() {
               </div>
 
               {/* Compact Interactive Step Switcher under scene */}
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-1.5" role="group" aria-label="Lesson step">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t('lesson.stepLearn')}>
                   {(
                     [
-                      { id: 'learn', label: '1. Learn' },
-                      { id: 'try', label: '2. Try it' },
-                      { id: 'quiz', label: '3. Quiz' },
+                      { id: 'learn', label: t('lesson.stepLearn') },
+                      { id: 'try', label: t('lesson.stepTry') },
+                      { id: 'quiz', label: t('lesson.stepQuiz') },
                     ] as const
                   ).map((step) => {
                     const active = stage === step.id;
@@ -492,7 +663,7 @@ export function LearnPage() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => setStage(step.id)}
-                        className={`rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
+                        className={`rounded-full px-3 py-1 font-medium transition-colors whitespace-nowrap cursor-pointer ${
                           active
                             ? 'bg-[#22D3EE]/16 text-[#67E8F9] ring-1 ring-[#22D3EE]/40'
                             : 'bg-[#111827] text-slate-400 hover:text-slate-100'
@@ -506,27 +677,22 @@ export function LearnPage() {
                 {isLessonComplete && (
                   <span className="inline-flex items-center gap-1 font-medium text-[#34D399]">
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    Completed
+                    {t('lesson.completed')}
                   </span>
                 )}
               </div>
             </div>
 
             {/* Right Reading / Activity Column */}
-            <div className="xl:col-span-6">
-              <AnimatePresence mode="wait">
-                {stage === 'learn' && (
-                  <motion.div
-                    key={`${activeLesson.id}-learn`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={calmTransition}
-                    className="space-y-6"
-                  >
+            <div ref={stagePanelRef} className="xl:col-span-6">
+              {stage === 'learn' && (
+                <div
+                  key={`${activeLesson.id}-learn`}
+                  className="space-y-6"
+                >
                     <div className="space-y-2 border-b border-white/[0.06] pb-4">
                       <div className="font-mono text-xs text-[#22D3EE] tabular-nums">
-                        Lesson {activeLessonIdx + 1} · {activeLesson.durationMin} min
+                        {t('lesson.lessonOf', { num: n(activeLessonIdx + 1), min: n(activeLesson.durationMin) })}
                       </div>
                       <h2 className="text-2xl font-semibold tracking-tight text-slate-100">
                         {activeLesson.title}
@@ -549,14 +715,14 @@ export function LearnPage() {
                               <GlossaryText text={short} />
                             </p>
                             {extra && (
-                              <Accordion title="Read more" defaultOpen={false}>
+                              <Accordion title={t('lesson.readMore')} defaultOpen={false}>
                                 <p className="text-sm leading-[1.65] text-slate-300">
                                   <GlossaryText text={extra} />
                                 </p>
                               </Accordion>
                             )}
                             <div className="rounded-[12px] border-l-2 border-[#22D3EE] bg-[#111827]/85 px-4 py-3 text-xs leading-[1.6] text-[#CFFAFE]">
-                              <span className="font-semibold text-[#67E8F9]">Field rule: </span>
+                              <span className="font-semibold text-[#67E8F9]">{t('lesson.fieldRule')}: </span>
                               <GlossaryText text={sec.keyRule} />
                             </div>
                           </section>
@@ -566,27 +732,23 @@ export function LearnPage() {
 
                     <div className="flex justify-end pt-2">
                       <Button variant="primary" size="sm" onClick={() => setStage('try')}>
-                        Continue to Try it
+                        {t('lesson.continueToTry')}
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Button>
                     </div>
-                  </motion.div>
-                )}
+                </div>
+              )}
 
-                {stage === 'try' && (
-                  <motion.div
-                    key={`${activeLesson.id}-try`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={calmTransition}
-                    className="space-y-5"
-                  >
+              {stage === 'try' && (
+                <div
+                  key={`${activeLesson.id}-try`}
+                  className="space-y-5"
+                >
                     <Card className="p-6 space-y-4">
                       <div className="flex items-center justify-between gap-2">
-                        <h2 className="text-lg font-semibold text-slate-100">Try it in 3D</h2>
+                        <h2 className="text-lg font-semibold text-slate-100">{t('lesson.tryIt')}</h2>
                         <Badge tone={isTryItDone ? 'green' : 'neutral'}>
-                          {isTryItDone ? 'Done' : 'Interactive'}
+                          {isTryItDone ? t('lesson.done') : t('lesson.interactive')}
                         </Badge>
                       </div>
                       <p className="text-sm leading-[1.6] text-slate-300">
@@ -609,7 +771,7 @@ export function LearnPage() {
                                   : 'border-white/[0.08] bg-[#0B0F17] text-slate-300'
                               }`}
                             >
-                              {v} ({v === 'SC' ? '2.5 mm' : '1.25 mm'})
+                              {v} ({n(v === 'SC' ? '2.5' : '1.25')} mm)
                             </button>
                           ))}
                           {(['APC', 'UPC'] as const).map((pol) => (
@@ -626,7 +788,7 @@ export function LearnPage() {
                                   : 'border-white/[0.08] bg-[#0B0F17] text-slate-300'
                               }`}
                             >
-                              {pol === 'APC' ? 'APC 8° (Green)' : 'UPC 0° (Blue)'}
+                              {pol === 'APC' ? t('lesson.apcLabel') : t('lesson.upcLabel')}
                             </button>
                           ))}
                           <button
@@ -641,7 +803,7 @@ export function LearnPage() {
                                 : 'border-white/[0.08] bg-[#0B0F17] text-slate-300'
                             }`}
                           >
-                            Duplex: {partProps.duplex ? 'On' : 'Off'}
+                            {t('lesson.duplex')}: {partProps.duplex ? t('lesson.on') : t('lesson.off')}
                           </button>
                         </div>
                       )}
@@ -660,7 +822,7 @@ export function LearnPage() {
                                 : 'border-[#FBBF24]/50 bg-[#FBBF24]/15 text-[#FDE68A]'
                             }`}
                           >
-                            {partProps.inserted ? 'Seated · Eject' : 'Ejected · Insert'}
+                            {partProps.inserted ? t('lesson.seatedEject') : t('lesson.ejectedInsert')}
                           </button>
                           {(
                             [
@@ -693,7 +855,7 @@ export function LearnPage() {
                         <div className="space-y-3 text-xs">
                           <div className="flex items-center gap-3">
                             <label htmlFor="learn-explode" className="text-slate-300 whitespace-nowrap">
-                              Explode {Math.round(explodeAmount * 100)}%
+                              {t('lesson.explodePct', { pct: n(Math.round(explodeAmount * 100)) })}
                             </label>
                             <input
                               id="learn-explode"
@@ -723,19 +885,19 @@ export function LearnPage() {
                               }`}
                             >
                               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                              {xrayMode ? 'X-Ray On' : 'X-Ray'}
+                              {xrayMode ? t('lesson.xrayOn') : t('lesson.xray')}
                             </button>
                             {activeDevice && (
                               <Link
                                 to={`/device/${activeDevice.id}`}
                                 className="text-[#22D3EE] hover:underline"
                               >
-                                Open {activeDevice.model} →
+                                {t('lesson.openDevice', { model: activeDevice.model })}
                               </Link>
                             )}
                             {selectedHotspotId && (
                               <span className="font-mono text-[#34D399]">
-                                Selected: {selectedHotspotId}
+                                {t('lesson.selected')}: {selectedHotspotId}
                               </span>
                             )}
                           </div>
@@ -759,18 +921,18 @@ export function LearnPage() {
                                     : 'border-white/[0.08] bg-[#0B0F17] text-slate-300'
                                 }`}
                               >
-                                {ratio}
+                                {n(ratio)}
                               </button>
                             ))}
                           </div>
                           <div className="rounded-[12px] bg-[#0B0F17] px-3.5 py-2.5 font-mono text-xs tabular-nums flex flex-wrap justify-between gap-2">
-                            <span className="text-slate-300">Loss: {splitLoss} dB</span>
+                            <span className="text-slate-300">{t('lesson.lossLabel')}: {n(splitLoss)} dB</span>
                             <span
                               className={
                                 simRxDbm >= -26.5 ? 'text-[#34D399]' : 'text-[#FBBF24]'
                               }
                             >
-                              ONU Rx: {simRxDbm} dBm
+                              {t('lesson.onuRxLabel')}: {n(simRxDbm)} dBm
                             </span>
                           </div>
                         </div>
@@ -792,7 +954,7 @@ export function LearnPage() {
                                   : 'border-white/[0.08] bg-[#0B0F17] text-slate-300'
                               }`}
                             >
-                              A ↔ A (Mismatch)
+                              {t('lesson.mcMismatch')}
                             </button>
                             <button
                               type="button"
@@ -807,13 +969,11 @@ export function LearnPage() {
                                   : 'border-white/[0.08] bg-[#0B0F17] text-slate-300'
                               }`}
                             >
-                              A ↔ B (Linked)
+                              {t('lesson.mcLinked')}
                             </button>
                           </div>
                           <p className="font-mono text-slate-400">
-                            {mcPairedValid
-                              ? 'FX LINK: Up (opposite WDM wavelengths matched)'
-                              : 'FX LINK: LOS (identical Tx wavelengths collide)'}
+                            {mcPairedValid ? t('lesson.mcUpMsg') : t('lesson.mcLosMsg')}
                           </p>
                         </div>
                       )}
@@ -823,9 +983,9 @@ export function LearnPage() {
                           <div className="flex flex-wrap gap-2">
                             {(
                               [
-                                { id: 'none', label: 'Healthy' },
-                                { id: 'nttn-cut', label: 'NTTN Cut' },
-                                { id: 'odn-fault', label: 'ODN Cut' },
+                                { id: 'none', label: t('lesson.ispHealthy') },
+                                { id: 'nttn-cut', label: t('lesson.ispNttnCut') },
+                                { id: 'odn-fault', label: t('lesson.ispOdnCut') },
                               ] as const
                             ).map((sim) => (
                               <button
@@ -848,7 +1008,7 @@ export function LearnPage() {
                           <div className="rounded-[12px] bg-[#0B0F17] p-3 space-y-1">
                             <div className="flex items-center justify-between">
                               <span className="font-semibold text-slate-100">
-                                Hop 0{activeHop.order}: {activeHop.title}
+                                {t('lesson.hopLabel', { num: n(`0${activeHop.order}`) })}: {activeHop.title}
                               </span>
                               <span className="font-mono text-[#22D3EE]">{activeHop.code}</span>
                             </div>
@@ -857,35 +1017,31 @@ export function LearnPage() {
                         </div>
                       )}
 
-                      <p className="text-xs text-slate-500">Tip: {activeLesson.tryIt.hint}</p>
+                      <p className="text-xs text-slate-500">{t('lesson.tipLabel')}: {activeLesson.tryIt.hint}</p>
                     </Card>
 
                     <div className="flex items-center justify-between">
                       <Button variant="quiet" size="sm" onClick={() => setStage('learn')}>
                         <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                        Back
+                        {t('lesson.stepLearn')}
                       </Button>
                       <Button variant="primary" size="sm" onClick={() => setStage('quiz')}>
-                        Start Quiz
+                        {t('lesson.startQuiz')}
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Button>
                     </div>
-                  </motion.div>
-                )}
+                </div>
+              )}
 
-                {stage === 'quiz' && currentQuestion && (
-                  <motion.div
-                    key={`${activeLesson.id}-quiz`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={calmTransition}
-                    className="space-y-4"
-                  >
+              {stage === 'quiz' && currentQuestion && (
+                <div
+                  key={`${activeLesson.id}-quiz`}
+                  className="space-y-4"
+                >
                     <Card className="p-6 space-y-5">
                       <div className="flex items-center justify-between gap-2 text-xs">
                         <span className="font-mono text-slate-400 tabular-nums">
-                          Question {quizIndex + 1} of {activeLesson.quiz.length}
+                          {t('lesson.questionOf', { num: n(quizIndex + 1), total: n(activeLesson.quiz.length) })}
                         </span>
                         <div className="flex items-center gap-1.5">
                           {activeLesson.quiz.map((q, idx) => {
@@ -895,7 +1051,7 @@ export function LearnPage() {
                               <button
                                 key={q.id}
                                 type="button"
-                                aria-label={`Go to question ${idx + 1}`}
+                                aria-label={t('lesson.goToQuestion', { num: n(idx + 1) })}
                                 onClick={() => setQuizIndex(idx)}
                                 className={`h-2 rounded-full transition-all cursor-pointer ${
                                   idx === quizIndex
@@ -912,66 +1068,58 @@ export function LearnPage() {
                         </div>
                       </div>
 
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={currentQuestion.id}
-                          initial={{ opacity: 0, x: 14 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -14 }}
-                          transition={{ duration: 0.22 }}
-                          className="space-y-4"
-                        >
-                          <h2 className="text-base font-medium leading-relaxed text-slate-100">
-                            <GlossaryText text={currentQuestion.question} maxHighlights={3} />
-                          </h2>
+                      <div
+                        ref={quizCardRef}
+                        key={currentQuestion.id}
+                        className="space-y-4"
+                      >
+                        <h2 className="text-base font-medium leading-relaxed text-slate-100">
+                          <GlossaryText text={currentQuestion.question} maxHighlights={3} />
+                        </h2>
 
-                          <div className="space-y-2">
-                            {currentQuestion.options.map((opt, optIdx) => {
-                              const answered = chosenForCurrent !== undefined;
-                              const isSelected = chosenForCurrent === optIdx;
-                              const isRight = optIdx === currentQuestion.correctIndex;
-                              let style =
-                                'border-white/[0.08] bg-[#0B0F17]/75 text-slate-200 hover:bg-[#172033]';
-                              if (answered && isSelected && isRight) {
-                                style = 'border-[#34D399]/60 bg-[#34D399]/15 text-[#A7F3D0]';
-                              } else if (answered && isSelected && !isRight) {
-                                style = 'border-[#F87171]/60 bg-[#F87171]/15 text-[#FECACA]';
-                              } else if (answered && isRight) {
-                                style = 'border-[#34D399]/40 bg-[#34D399]/10 text-[#A7F3D0]';
-                              }
-                              return (
-                                <button
-                                  key={optIdx}
-                                  type="button"
-                                  onClick={() =>
-                                    answerLessonQuestion(activeLesson, currentQuestion.id, optIdx)
-                                  }
-                                  className={`block w-full rounded-[12px] border px-4 py-3 text-left text-sm leading-relaxed transition-colors cursor-pointer ${style}`}
-                                >
-                                  {opt}
-                                </button>
-                              );
-                            })}
-                          </div>
-
-                          <AnimatePresence>
-                            {chosenForCurrent !== undefined && (
-                              <motion.p
-                                initial={{ opacity: 0, y: 6 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.2 }}
-                                className={`rounded-[12px] border px-4 py-3 text-xs leading-relaxed ${
-                                  chosenForCurrent === currentQuestion.correctIndex
-                                    ? 'border-[#34D399]/35 bg-[#34D399]/10 text-[#A7F3D0]'
-                                    : 'border-[#FBBF24]/35 bg-[#FBBF24]/10 text-[#FDE68A]'
-                                }`}
+                        <div className="space-y-2">
+                          {currentQuestion.options.map((opt, optIdx) => {
+                            const answered = chosenForCurrent !== undefined;
+                            const isSelected = chosenForCurrent === optIdx;
+                            const isRight = optIdx === currentQuestion.correctIndex;
+                            let style =
+                              'border-white/[0.08] bg-[#0B0F17]/75 text-slate-200 hover:bg-[#172033]';
+                            if (answered && isSelected && isRight) {
+                              style = 'border-[#34D399]/60 bg-[#34D399]/15 text-[#A7F3D0]';
+                            } else if (answered && isSelected && !isRight) {
+                              style = 'border-[#F87171]/60 bg-[#F87171]/15 text-[#FECACA]';
+                            } else if (answered && isRight) {
+                              style = 'border-[#34D399]/40 bg-[#34D399]/10 text-[#A7F3D0]';
+                            }
+                            return (
+                              <button
+                                key={optIdx}
+                                type="button"
+                                onClick={() =>
+                                  answerLessonQuestion(activeLesson, currentQuestion.id, optIdx)
+                                }
+                                className={`quiz-opt-btn block w-full rounded-[12px] border px-4 py-3 text-left text-sm leading-relaxed transition-colors cursor-pointer ${style}`}
                               >
-                                <GlossaryText text={currentQuestion.explanation} maxHighlights={3} />
-                              </motion.p>
-                            )}
-                          </AnimatePresence>
-                        </motion.div>
-                      </AnimatePresence>
+                                {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {chosenForCurrent !== undefined && (
+                          <p
+                            ref={quizFeedbackRef}
+                            className={`rounded-[12px] border px-4 py-3 text-xs leading-relaxed ${
+                              chosenForCurrent === currentQuestion.correctIndex
+                                ? 'border-[#34D399]/35 bg-[#34D399]/10 text-[#A7F3D0]'
+                                : 'border-[#FBBF24]/35 bg-[#FBBF24]/10 text-[#FDE68A]'
+                            }`}
+                          >
+                            {chosenForCurrent === currentQuestion.correctIndex && <DrawnCheckmark />}
+                            <GlossaryText text={currentQuestion.explanation} maxHighlights={3} />
+                          </p>
+                        )}
+                      </div>
 
                       {/* Quiz navigation */}
                       <div className="flex items-center justify-between border-t border-white/[0.06] pt-4">
@@ -984,7 +1132,7 @@ export function LearnPage() {
                           }}
                         >
                           <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                          {quizIndex > 0 ? 'Previous' : 'Try it'}
+                          {quizIndex > 0 ? t('lesson.prevQuestion') : t('lesson.stepTry')}
                         </Button>
 
                         {quizIndex < activeLesson.quiz.length - 1 ? (
@@ -993,7 +1141,7 @@ export function LearnPage() {
                             size="sm"
                             onClick={() => setQuizIndex((i) => i + 1)}
                           >
-                            Next question
+                            {t('lesson.nextQuestion')}
                             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </Button>
                         ) : (
@@ -1005,7 +1153,7 @@ export function LearnPage() {
                                 size="sm"
                                 onClick={() => selectLesson(nextLesson.id)}
                               >
-                                Next lesson
+                                {t('lesson.nextLesson')}
                                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                               </Button>
                             ) : (
@@ -1014,7 +1162,7 @@ export function LearnPage() {
                                 size="sm"
                                 onClick={() => switchSectionTab('faults')}
                               >
-                                Try Fault Scenarios
+                                {t('lesson.tryFaultScenarios')}
                                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                               </Button>
                             )}
@@ -1022,9 +1170,8 @@ export function LearnPage() {
                         )}
                       </div>
                     </Card>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
             </div>
           </div>
         </div>

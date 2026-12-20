@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { animate, ANIME_DURATIONS, ANIME_EASES, useMotionReduced } from '../../anim';
 import {
   Award,
   CheckCircle2,
@@ -10,9 +10,10 @@ import {
   Wrench,
 } from 'lucide-react';
 import type { FaultInspectablePartData, FaultScenarioData } from '../../data/schemas';
+import { useLocale } from '../../lib/i18nFormat';
 import { useLearnStore } from '../../store/useLearnStore';
 import { GlossaryText } from '../../ui/GlossaryTerm';
-import { Badge, Card, calmTransition } from '../../ui/primitives';
+import { Badge, Card } from '../../ui/primitives';
 import { LearnViewport3D } from './LearnViewport3D';
 
 interface FaultLabViewProps {
@@ -20,9 +21,13 @@ interface FaultLabViewProps {
 }
 
 export function FaultLabView({ faults }: FaultLabViewProps) {
+  const { t, n } = useLocale('faults');
   const [scenarioIndex, setScenarioIndex] = useState(0);
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
   const [selectedChoiceByFault, setSelectedChoiceByFault] = useState<Record<string, string>>({});
+  const stageRef = useRef<HTMLDivElement>(null);
+  const explanationRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useMotionReduced();
 
   const inspectedFaultParts = useLearnStore((s) => s.inspectedFaultParts);
   const solvedFaults = useLearnStore((s) => s.solvedFaults);
@@ -43,7 +48,35 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
 
   useEffect(() => {
     setSelectedPartId(null);
-  }, [activeFault.id]);
+    if (stageRef.current && !reducedMotion) {
+      animate(stageRef.current, {
+        opacity: [0, 1],
+        translateY: [10, 0],
+        duration: ANIME_DURATIONS.fast + 60,
+        ease: ANIME_EASES.outExpo,
+      });
+    }
+  }, [activeFault.id, reducedMotion]);
+
+  useEffect(() => {
+    if ((chosenChoice || isSolved) && explanationRef.current && !reducedMotion) {
+      if (chosenChoice && !chosenChoice.isCorrect) {
+        animate(explanationRef.current, {
+          translateX: [-6, 6, -4, 4, 0],
+          opacity: [0.4, 1],
+          duration: 360,
+          ease: ANIME_EASES.outQuad,
+        });
+      } else {
+        animate(explanationRef.current, {
+          opacity: [0, 1],
+          translateY: [8, 0],
+          duration: ANIME_DURATIONS.fast,
+          ease: ANIME_EASES.outExpo,
+        });
+      }
+    }
+  }, [chosenChoice, isSolved, reducedMotion]);
 
   const handleInspectPart = (part: FaultInspectablePartData) => {
     setSelectedPartId(part.id);
@@ -65,9 +98,9 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs text-slate-400 tabular-nums">
-            Scenario {scenarioIndex + 1} of {faults.length}
+            {t('scenarioOf', { num: n(scenarioIndex + 1), total: n(faults.length) })}
           </span>
-          <div className="flex items-center gap-1.5" role="group" aria-label="Select fault scenario">
+          <div className="flex items-center gap-1.5" role="group" aria-label={t('selectScenarioAria')}>
             {faults.map((f, idx) => {
               const active = idx === scenarioIndex;
               const solved = solvedFaults.includes(f.id);
@@ -75,7 +108,7 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
                 <button
                   key={f.id}
                   type="button"
-                  aria-label={`Scenario ${idx + 1}: ${f.title}`}
+                  aria-label={`${n(idx + 1)}: ${f.title}`}
                   aria-pressed={active}
                   onClick={() => setScenarioIndex(idx)}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
@@ -96,33 +129,29 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
             type="button"
             disabled={scenarioIndex === 0}
             onClick={() => setScenarioIndex((i) => Math.max(0, i - 1))}
-            className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-300 disabled:opacity-40 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-300 disabled:opacity-40 hover:text-white cursor-pointer whitespace-nowrap"
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Prev
+            {t('prev')}
           </button>
           <button
             type="button"
             disabled={scenarioIndex >= faults.length - 1}
             onClick={() => setScenarioIndex((i) => Math.min(faults.length - 1, i + 1))}
-            className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-300 disabled:opacity-40 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-300 disabled:opacity-40 hover:text-white cursor-pointer whitespace-nowrap"
           >
-            Next
+            {t('next')}
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Single Story Card + Sticky 3D Probe Stage */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeFault.id}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={calmTransition}
-          className="grid gap-6 lg:grid-cols-12 items-start"
-        >
+      <div
+        ref={stageRef}
+        key={activeFault.id}
+        className="grid gap-6 lg:grid-cols-12 items-start"
+      >
           {/* Left: Sticky 3D Scene + Probe Buttons */}
           <div className="lg:col-span-7 lg:sticky lg:top-20 space-y-4">
             <div className="h-[420px] lg:h-[480px]">
@@ -134,7 +163,7 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
                   selectedPartId,
                   onInspectPart: handleInspectPart,
                 }}
-                hintBanner={`Inspect probes (${inspectedIds.length}/${activeFault.inspectableParts.length})`}
+                hintBanner={t('inspectBanner', { done: n(inspectedIds.length), total: n(activeFault.inspectableParts.length) })}
               />
             </div>
 
@@ -168,7 +197,7 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
             <Card className="p-6 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <Badge tone={isSolved ? 'green' : 'amber'}>
-                  {isSolved ? 'Solved' : 'NOC Ticket'}
+                  {isSolved ? t('solvedBadge') : t('ticketLabel')}
                 </Badge>
                 {isSolved && (
                   <span className="inline-flex items-center gap-1 text-xs text-[#34D399]">
@@ -200,10 +229,10 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
                       }
                     >
                       {activePart.status === 'fault'
-                        ? 'FAULT'
+                        ? t('statusFault')
                         : activePart.status === 'warn'
-                          ? 'WARN'
-                          : 'OK'}
+                          ? t('statusWarn')
+                          : t('statusOk')}
                     </Badge>
                   </div>
                   <div className="font-mono text-slate-200 tabular-nums">
@@ -221,7 +250,7 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
                 </div>
               ) : (
                 <p className="rounded-[12px] bg-[#0B0F17]/70 px-3.5 py-2.5 text-xs text-slate-400">
-                  Check at least {minRequiredInspections} probe points in the 3D scene to unlock your diagnosis.
+                  {t('probePrompt', { count: n(minRequiredInspections) })}
                 </p>
               )}
             </Card>
@@ -229,10 +258,10 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
             {/* 3-4 Diagnosis Choice Buttons */}
             <Card className="p-6 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-slate-100">What is the root cause?</h3>
+                <h3 className="text-sm font-semibold text-slate-100">{t('questionPrompt')}</h3>
                 {!readyToDiagnose && !isSolved && (
                   <span className="text-[11px] text-[#FBBF24] tabular-nums">
-                    {minRequiredInspections - inspectedIds.length} more probe(s)
+                    {t('moreProbes', { count: n(minRequiredInspections - inspectedIds.length) })}
                   </span>
                 )}
               </div>
@@ -271,57 +300,51 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
               </div>
 
               {/* Animated Explanation Reveal */}
-              <AnimatePresence mode="wait">
-                {(chosenChoice || isSolved) && (
-                  <motion.div
-                    key={chosenChoice?.id ?? 'solved'}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={calmTransition}
-                    className="space-y-3 pt-2"
-                  >
-                    {chosenChoice && (
-                      <div
-                        className={`rounded-[12px] border p-3 text-xs leading-relaxed ${
-                          chosenChoice.isCorrect
-                            ? 'border-[#34D399]/40 bg-[#34D399]/10 text-[#A7F3D0]'
-                            : 'border-[#F87171]/40 bg-[#F87171]/10 text-[#FECACA]'
-                        }`}
-                      >
-                        {chosenChoice.feedback}
-                      </div>
-                    )}
+              {(chosenChoice || isSolved) && (
+                <div
+                  ref={explanationRef}
+                  key={chosenChoice?.id ?? 'solved'}
+                  className="space-y-3 pt-2"
+                >
+                  {chosenChoice && (
+                    <div
+                      className={`rounded-[12px] border p-3 text-xs leading-relaxed ${
+                        chosenChoice.isCorrect
+                          ? 'border-[#34D399]/40 bg-[#34D399]/10 text-[#A7F3D0]'
+                          : 'border-[#F87171]/40 bg-[#F87171]/10 text-[#FECACA]'
+                      }`}
+                    >
+                      {chosenChoice.feedback}
+                    </div>
+                  )}
 
-                    {(chosenChoice?.isCorrect || isSolved) && (
-                      <div className="space-y-2.5 border-t border-white/[0.06] pt-3 text-xs">
-                        <div className="flex items-center gap-1.5 font-semibold text-[#34D399]">
-                          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                          <span>Root Cause &amp; Field Fix</span>
-                        </div>
-                        <p className="leading-relaxed text-slate-300">
-                          <GlossaryText text={activeFault.rootCauseExplanation} />
-                        </p>
-                        <div className="space-y-1">
-                          <div className="inline-flex items-center gap-1.5 font-medium text-[#67E8F9]">
-                            <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Resolution Steps</span>
-                          </div>
-                          <ul className="list-disc space-y-1 pl-4 text-slate-300">
-                            {activeFault.nocResolution.map((step, i) => (
-                              <li key={i}>{step}</li>
-                            ))}
-                          </ul>
-                        </div>
+                  {(chosenChoice?.isCorrect || isSolved) && (
+                    <div className="space-y-2.5 border-t border-white/[0.06] pt-3 text-xs">
+                      <div className="flex items-center gap-1.5 font-semibold text-[#34D399]">
+                        <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                        <span>{t('rootCauseAndFix')}</span>
                       </div>
-                    )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                      <p className="leading-relaxed text-slate-300">
+                        <GlossaryText text={activeFault.rootCauseExplanation} />
+                      </p>
+                      <div className="space-y-1">
+                        <div className="inline-flex items-center gap-1.5 font-medium text-[#67E8F9]">
+                          <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{t('resolutionSteps')}</span>
+                        </div>
+                        <ul className="list-disc space-y-1 pl-4 text-slate-300">
+                          {activeFault.nocResolution.map((step, i) => (
+                            <li key={i}>{step}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </Card>
           </div>
-        </motion.div>
-      </AnimatePresence>
+      </div>
     </div>
   );
 }

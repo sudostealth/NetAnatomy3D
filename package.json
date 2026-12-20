@@ -13,11 +13,14 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "validate:reference": "tsx scripts/validate-reference.ts",
     "check:devices": "tsx scripts/check-devices.ts",
-    "record:lab": "tsx scripts/record-lab-u4.ts"
+    "record:lab": "tsx scripts/record-lab-u4.ts",
+    "i18n:check": "tsx scripts/i18n-check.ts"
   },
   "dependencies": {
+    "@fontsource/hind-siliguri": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/noto-sans-bengali": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@fontsource/sora": "^5.3.1",
     "@google/genai": "^2.4.0",
@@ -28,6 +31,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "animejs": "^5.1.0",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "framer-motion": "^15.0.2",

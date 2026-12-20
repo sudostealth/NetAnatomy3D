@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
   Box,
   Camera,
   ChevronDown,
@@ -10,6 +14,7 @@ import {
   Eye,
   Layers,
   MoreHorizontal,
+  Move,
   RotateCcw,
   ShieldCheck,
   SlidersHorizontal,
@@ -32,7 +37,11 @@ import { getDeviceProvenance } from '../../engine/devicePhaseU3';
 import type { SourceSelection } from '../../engine/portCompatibilityScanner';
 import { Viewer, type ViewerHandle } from '../../three/Viewer';
 import { FACE_LABELS, FACE_NAMES } from '../../three/builders/chassis/faceCoordinates';
-import { useAppStore, type LedScenario } from '../../store/useAppStore';
+import { useAppStore, type LedScenario, type SectionCutAxisState } from '../../store/useAppStore';
+import { ALL_LED_SCENARIOS } from '../../three/led/scenarioMatrix';
+import type { LedSizeBoost } from '../../three/led/types';
+import { useLocale } from '../../lib/i18nFormat';
+import { localizeDeviceRole } from '../../data/i18n';
 import { PortCompatibilityDrawer } from '../connect/PortCompatibilityDrawer';
 import { PortDeepPanel } from './PortDeepPanel';
 import { ModuleDeepPanel } from './ModuleDeepPanel';
@@ -174,6 +183,7 @@ function buildFallbackQuiz(category: string): QuizQuestionData[] {
 }
 
 export function DeviceInspectorPage() {
+  const { t, isBn, n } = useLocale('device');
   const { id } = useParams();
   const navigate = useNavigate();
   const viewerRef = useRef<ViewerHandle>(null);
@@ -218,6 +228,16 @@ export function DeviceInspectorPage() {
   const compareIds = useAppStore((s) => s.compareIds);
   const cameraPreset = useAppStore((s) => s.cameraPreset);
   const setCameraPreset = useAppStore((s) => s.setCameraPreset);
+  const moveToolActive = useAppStore((s) => s.moveToolActive);
+  const setMoveToolActive = useAppStore((s) => s.setMoveToolActive);
+  const ledSizeBoost = useAppStore((s) => s.ledSizeBoost);
+  const setLedSizeBoost = useAppStore((s) => s.setLedSizeBoost);
+  const trafficLoad = useAppStore((s) => s.trafficLoad);
+  const setTrafficLoad = useAppStore((s) => s.setTrafficLoad);
+  const sectionCutAxis = useAppStore((s) => s.sectionCutAxis);
+  const setSectionCutAxis = useAppStore((s) => s.setSectionCutAxis);
+  const sectionCutOffsetMm = useAppStore((s) => s.sectionCutOffsetMm);
+  const setSectionCutOffsetMm = useAppStore((s) => s.setSectionCutOffsetMm);
 
   const [active2dFace, setActive2dFace] = useState<FaceName>('front');
   const [activeTab, setActiveTab] = useState<PrimaryTab>('overview');
@@ -433,18 +453,18 @@ export function DeviceInspectorPage() {
 
   const primaryTabs = useMemo(
     () => [
-      { id: 'overview' as const, label: 'Overview' },
-      { id: 'ports' as const, label: 'Ports' },
-      { id: 'modules' as const, label: 'Modules' },
-      { id: 'connect' as const, label: 'Connect' },
-      { id: 'learn' as const, label: 'Learn' },
-      { id: 'more' as const, label: 'More' },
+      { id: 'overview' as const, label: t('tabs.overview') },
+      { id: 'ports' as const, label: t('tabs.ports') },
+      { id: 'modules' as const, label: t('tabs.modules') },
+      { id: 'connect' as const, label: t('tabs.connect') },
+      { id: 'learn' as const, label: t('tabs.learn') },
+      { id: 'more' as const, label: t('tabs.more') },
     ],
-    [],
+    [t],
   );
 
   const currentViewLabel =
-    VIEW_OPTIONS.find((v) => v.id === cameraPreset)?.label ?? 'Iso';
+    cameraPreset === 'iso' ? t('viewer.iso') : t(`viewer.${cameraPreset}`);
 
   return (
     <div className="flex h-[calc(100vh-64px)] flex-col lg:flex-row overflow-hidden bg-[#0B0F17]">
@@ -464,14 +484,14 @@ export function DeviceInspectorPage() {
           <div className="pointer-events-auto absolute top-4 left-4 right-4 sm:right-auto sm:max-w-md z-20 rounded-[16px] border border-[#22D3EE]/40 bg-[#111827]/95 p-4 shadow-[var(--shadow-calm)] space-y-2.5">
             <div className="flex items-center justify-between gap-3">
               <span className="font-mono text-xs text-[#22D3EE] tabular-nums">
-                Tour · {tourStepIndex + 1} / {tourStops.length}
+                {t('tour.title')} · {n(t('tour.step', { current: tourStepIndex + 1, total: tourStops.length }))}
               </span>
               <button
                 type="button"
                 onClick={() => setTourActive(false)}
                 className="text-xs text-slate-400 hover:text-white cursor-pointer"
               >
-                Exit
+                {t('tour.exit')}
               </button>
             </div>
             <div className="text-sm font-semibold text-slate-100">{activeTourStop.title}</div>
@@ -486,7 +506,7 @@ export function DeviceInspectorPage() {
                 className="inline-flex items-center gap-1 rounded-[10px] border border-white/[0.08] bg-[#172033] px-3 py-1.5 text-xs text-slate-200 disabled:opacity-40 cursor-pointer"
               >
                 <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                Prev
+                {t('tour.prev')}
               </button>
               <button
                 type="button"
@@ -499,7 +519,7 @@ export function DeviceInspectorPage() {
                 }}
                 className="inline-flex items-center gap-1 rounded-[10px] bg-[#22D3EE] px-3.5 py-1.5 text-xs font-semibold text-[#0B0F17] hover:bg-[#38DFFA] cursor-pointer"
               >
-                {tourStepIndex + 1 >= tourStops.length ? 'Finish' : 'Next'}
+                {tourStepIndex + 1 >= tourStops.length ? t('tour.exit') : t('tour.next')}
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -562,7 +582,7 @@ export function DeviceInspectorPage() {
                             : 'text-slate-300 hover:bg-[#172033] hover:text-white'
                         }`}
                       >
-                        <span>{opt.label}</span>
+                        <span>{opt.id === 'bottom' ? (isBn ? 'নিচ' : 'Bottom') : t(`viewer.${opt.id}`)}</span>
                         {active && <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />}
                       </button>
                     );
@@ -590,20 +610,20 @@ export function DeviceInspectorPage() {
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Explode</span>
+                <span>{t('viewer.explode')}</span>
               </button>
 
               {explodeOpen && (
                 <div className="absolute bottom-full left-1/2 mb-2 w-48 -translate-x-1/2 rounded-[14px] border border-white/[0.1] bg-[#111827]/95 p-3 shadow-[var(--shadow-calm)] space-y-2">
                   <div className="flex items-center justify-between font-mono text-[11px] text-slate-300">
-                    <span>Explode</span>
+                    <span>{t('viewer.explode')}</span>
                     <span className="text-[#22D3EE] tabular-nums">
-                      {Math.round(explodeAmount * 100)}%
+                      {n(`${Math.round(explodeAmount * 100)}%`)}
                     </span>
                   </div>
                   <input
                     type="range"
-                    aria-label="Explode amount"
+                    aria-label={t('viewer.explode')}
                     min={0}
                     max={1}
                     step={0.05}
@@ -627,7 +647,7 @@ export function DeviceInspectorPage() {
               }`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">X-Ray</span>
+              <span className="hidden sm:inline">{t('viewer.xray')}</span>
             </button>
 
             {/* 4. Tour */}
@@ -649,7 +669,36 @@ export function DeviceInspectorPage() {
               }`}
             >
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Tour</span>
+              <span className="hidden sm:inline">{isBn ? 'ট্যুর' : 'Tour'}</span>
+            </button>
+
+            {/* 4b. Move (Pan mode for trackpad/touch users) */}
+            <button
+              type="button"
+              aria-pressed={moveToolActive}
+              data-testid="viewer-move-btn"
+              title={isBn ? 'ক্যানভাস সরান (প্যান মোড)' : 'Move / Pan canvas (left-drag)'}
+              onClick={() => setMoveToolActive(!moveToolActive)}
+              className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors cursor-pointer ${
+                moveToolActive
+                  ? 'bg-[#22D3EE] text-[#0B0F17] font-semibold'
+                  : 'text-slate-200 hover:bg-[#172033]'
+              }`}
+            >
+              <Move className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden md:inline">{isBn ? 'সরান' : 'Move'}</span>
+            </button>
+
+            {/* 4c. Quick Re-center */}
+            <button
+              type="button"
+              data-testid="viewer-recenter-btn"
+              title={isBn ? 'মাঝখানে আনুন (R)' : 'Re-center view (R)'}
+              aria-label={isBn ? 'মাঝখানে আনুন' : 'Re-center view'}
+              onClick={() => viewerRef.current?.resetCamera()}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-[#172033] hover:text-white cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
             <div className="h-4 w-px bg-white/[0.08]" aria-hidden="true" />
@@ -672,7 +721,7 @@ export function DeviceInspectorPage() {
                 }`}
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Tools</span>
+                <span>{isBn ? 'টুলস' : 'Tools'}</span>
               </button>
 
               {toolsMenuOpen && (
@@ -683,7 +732,7 @@ export function DeviceInspectorPage() {
                   {/* LED Simulator */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-slate-300">LED Simulator</span>
+                      <span className="font-medium text-slate-300">{t('ports.ledScenarioTitle')}</span>
                       <button
                         type="button"
                         onClick={() => setLedPowerOn(!ledPowerOn)}
@@ -697,19 +746,137 @@ export function DeviceInspectorPage() {
                       </button>
                     </div>
                     <select
-                      aria-label="LED simulator state"
+                      aria-label={t('ports.ledScenarioTitle')}
+                      data-testid="tools-led-select"
                       value={ledScenario}
                       onChange={(e) => setLedScenario(e.target.value as LedScenario)}
                       className="w-full rounded-[10px] border border-white/[0.08] bg-[#0B0F17] px-2.5 py-1.5 text-xs text-slate-100 focus:border-[#22D3EE] focus:outline-none"
                     >
-                      <option value="normal">Normal</option>
-                      <option value="link-down">Link Down</option>
-                      <option value="los">LOS Alarm</option>
-                      <option value="flapping">Link Flapping</option>
-                      <option value="rogue-onu">Rogue ONU</option>
-                      <option value="overheating">Overheating</option>
-                      <option value="psu-fail">PSU Fail</option>
+                      {ALL_LED_SCENARIOS.map((meta) => (
+                        <option key={meta.id} value={meta.id}>
+                          {isBn ? meta.labelBn : meta.labelEn}
+                        </option>
+                      ))}
                     </select>
+
+                    {/* LED Size Boost */}
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <span className="text-[11px] text-slate-400">
+                        {isBn ? 'LED আকার' : 'LED Boost'}
+                      </span>
+                      <div className="flex items-center gap-1">
+                        {([1, 1.5, 2] as LedSizeBoost[]).map((opt) => (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => setLedSizeBoost(opt)}
+                            className={`rounded px-1.5 py-0.5 font-mono text-[10.5px] cursor-pointer ${
+                              ledSizeBoost === opt
+                                ? 'bg-[#22D3EE] text-[#0B0F17] font-semibold'
+                                : 'bg-[#172033] text-slate-300'
+                            }`}
+                          >
+                            x{opt}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Traffic Load */}
+                    <div className="space-y-0.5">
+                      <div className="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>{isBn ? 'ট্রাফিক' : 'Traffic'}</span>
+                        <span className="font-mono text-[#22D3EE] tabular-nums">
+                          {Math.round(trafficLoad * 100)}%
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={0}
+                        max={1}
+                        step={0.05}
+                        value={trafficLoad}
+                        onChange={(e) => setTrafficLoad(Number(e.target.value))}
+                        className="w-full accent-[#22D3EE]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Section Cut Control */}
+                  <div className="space-y-1.5 border-t border-white/[0.06] pt-2.5">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-medium text-slate-300">
+                        {isBn ? 'সেকশন কাট' : 'Section Cut'}
+                      </span>
+                      <div className="flex gap-1">
+                        {(['off', 'x', 'y', 'z'] as SectionCutAxisState[]).map((ax) => (
+                          <button
+                            key={ax}
+                            type="button"
+                            onClick={() => setSectionCutAxis(ax)}
+                            className={`rounded px-1.5 py-0.5 font-mono text-[10px] uppercase cursor-pointer ${
+                              sectionCutAxis === ax
+                                ? 'bg-[#FBBF24] text-[#0B0F17] font-semibold'
+                                : 'bg-[#172033] text-slate-400'
+                            }`}
+                          >
+                            {ax}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    {sectionCutAxis !== 'off' && (
+                      <input
+                        type="range"
+                        min={-Math.max(effectiveDims.width, effectiveDims.depth) * 0.5}
+                        max={Math.max(effectiveDims.width, effectiveDims.depth) * 0.5}
+                        step={2}
+                        value={sectionCutOffsetMm}
+                        onChange={(e) => setSectionCutOffsetMm(Number(e.target.value))}
+                        className="w-full accent-[#FBBF24]"
+                      />
+                    )}
+                  </div>
+
+                  {/* Compact Pan D-Pad */}
+                  <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5">
+                    <span className="text-[11px] text-slate-400">
+                      {isBn ? 'প্যান (তীর কী)' : 'Pan (Arrows)'}
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label="Pan left"
+                        onClick={() => viewerRef.current?.nudgePan(-1, 0)}
+                        className="rounded bg-[#172033] p-1 text-slate-200 hover:bg-[#22D3EE] hover:text-[#0B0F17] cursor-pointer"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Pan up"
+                        onClick={() => viewerRef.current?.nudgePan(0, 1)}
+                        className="rounded bg-[#172033] p-1 text-slate-200 hover:bg-[#22D3EE] hover:text-[#0B0F17] cursor-pointer"
+                      >
+                        <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Pan down"
+                        onClick={() => viewerRef.current?.nudgePan(0, -1)}
+                        className="rounded bg-[#172033] p-1 text-slate-200 hover:bg-[#22D3EE] hover:text-[#0B0F17] cursor-pointer"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Pan right"
+                        onClick={() => viewerRef.current?.nudgePan(1, 0)}
+                        className="rounded bg-[#172033] p-1 text-slate-200 hover:bg-[#22D3EE] hover:text-[#0B0F17] cursor-pointer"
+                      >
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-1.5 border-t border-white/[0.06] pt-3">
@@ -722,7 +889,7 @@ export function DeviceInspectorPage() {
                           : 'border-white/[0.06] bg-[#172033] text-slate-300 hover:text-white'
                       }`}
                     >
-                      {forceFallbackBox ? 'Exit Box' : 'Box Mode'}
+                      {forceFallbackBox ? (isBn ? 'বক্স বন্ধ' : 'Exit Box') : (isBn ? 'বক্স মোড' : 'Box Mode')}
                     </button>
 
                     <button
@@ -734,7 +901,7 @@ export function DeviceInspectorPage() {
                           : 'border-white/[0.06] bg-[#172033] text-slate-300 hover:text-white'
                       }`}
                     >
-                      {qualityMode === 'low' ? 'Low Qual' : 'High Qual'}
+                      {qualityMode === 'low' ? (isBn ? 'লো কোয়ালিটি' : 'Low Qual') : (isBn ? 'হাই কোয়ালিটি' : 'High Qual')}
                     </button>
 
                     <button
@@ -746,7 +913,7 @@ export function DeviceInspectorPage() {
                       className="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-white/[0.06] bg-[#172033] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:text-white cursor-pointer"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                      Reset
+                      {t('viewer.reset')}
                     </button>
 
                     <button
@@ -758,7 +925,7 @@ export function DeviceInspectorPage() {
                       className="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-white/[0.06] bg-[#172033] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:text-white cursor-pointer"
                     >
                       <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                      Shot
+                      {t('viewer.photo')}
                     </button>
                   </div>
                 </div>
@@ -785,7 +952,7 @@ export function DeviceInspectorPage() {
                   deviceId={device.id}
                   deviceName={device.name}
                   activeTab={activeTab}
-                  triggerLabel="Report"
+                  triggerLabel={isBn ? 'রিপোর্ট' : 'Report'}
                   variant="link"
                 />
               </div>
@@ -794,10 +961,10 @@ export function DeviceInspectorPage() {
                 onClick={() => toggleCompareId(device.id)}
                 className="text-xs text-slate-300 hover:text-[#22D3EE] whitespace-nowrap cursor-pointer"
               >
-                {isCompared ? 'Compared ✓' : '+ Compare'}
+                {isCompared ? (isBn ? 'তুলনায় আছে ✓' : 'Compared ✓') : (isBn ? '+ তুলনা' : '+ Compare')}
               </button>
               <Link to="/catalog" className="text-[#22D3EE] hover:underline whitespace-nowrap">
-                Catalog
+                {t('backToCatalog')}
               </Link>
             </div>
           </div>
@@ -822,7 +989,9 @@ export function DeviceInspectorPage() {
                 ) : (
                   <span className="h-1.5 w-1.5 rounded-full bg-[#FBBF24]" aria-hidden="true" />
                 )}
-                {isFullyVerified ? 'Verified' : 'Partly verified'}
+                {isFullyVerified
+                  ? (isBn ? 'যাচাইকৃত' : 'Verified')
+                  : (isBn ? 'আংশিক যাচাইকৃত' : 'Partly verified')}
               </button>
 
               {statusOpen && (
@@ -832,11 +1001,15 @@ export function DeviceInspectorPage() {
                   className="absolute left-0 top-full z-30 mt-2 w-72 rounded-[14px] border border-white/[0.1] bg-[#0B0F17] p-3.5 text-xs shadow-[var(--shadow-calm)] space-y-1.5"
                 >
                   <div className="font-semibold text-slate-100">
-                    {isFullyVerified ? 'Datasheet verified' : 'Partial verification'}
+                    {isFullyVerified
+                      ? (isBn ? 'ডেটাশিট যাচাইকৃত' : 'Datasheet verified')
+                      : (isBn ? 'আংশিক যাচাইকৃত তথ্য' : 'Partial verification')}
                   </div>
                   <p className="leading-relaxed text-slate-400">
                     {deviceProvenance.note ??
-                      'Mechanical dimensions and primary port specs follow vendor documentation. Tiny amber dots indicate specific uncertain values.'}
+                      (isBn
+                        ? 'মাপ ও প্রধান পোর্টের স্পেক ভেন্ডর ডকুমেন্টেশন অনুসারে। হলুদ বিন্দু দিয়ে আনুমানিক মান বোঝানো হয়।'
+                        : 'Mechanical dimensions and primary port specs follow vendor documentation. Tiny amber dots indicate specific uncertain values.')}
                   </p>
                   {deviceProvenance.sourceUrl && (
                     <a
@@ -845,7 +1018,7 @@ export function DeviceInspectorPage() {
                       rel="noopener noreferrer"
                       className="inline-block pt-1 text-[#22D3EE] hover:underline"
                     >
-                      Open source reference →
+                      {isBn ? 'মূল সোর্স দেখুন →' : 'Open source reference →'}
                     </a>
                   )}
                 </div>
@@ -854,7 +1027,7 @@ export function DeviceInspectorPage() {
           </div>
 
           <p className="font-mono text-xs text-slate-400 tabular-nums">
-            {device.model} · {effectiveDims.width} × {effectiveDims.height} × {effectiveDims.depth} mm
+            {device.model} · {n(`${effectiveDims.width} × ${effectiveDims.height} × ${effectiveDims.depth}`)} mm
           </p>
         </div>
 
@@ -986,44 +1159,44 @@ export function DeviceInspectorPage() {
         {activeTab === 'overview' && (
           <div className="space-y-5">
             <div className="space-y-1.5">
-              <h2 className="text-sm font-semibold text-slate-200">What is it</h2>
+              <h2 className="text-sm font-semibold text-slate-200">{isBn ? 'এটি কী' : 'What is it'}</h2>
               <p className="text-sm leading-[1.6] text-slate-300">
                 <GlossaryText text={device.whatIsIt} />
               </p>
             </div>
 
             <div className="space-y-1.5">
-              <h2 className="text-sm font-semibold text-slate-200">Typical ISP role</h2>
+              <h2 className="text-sm font-semibold text-slate-200">{t('overview.role')}</h2>
               <p className="text-sm leading-[1.6] text-slate-300">
-                <GlossaryText text={device.typicalIspRole} />
+                <GlossaryText text={localizeDeviceRole(device.typicalIspRole, isBn ? 'bn' : 'en')} />
               </p>
             </div>
 
             {/* Key specs as a crisp 2-column grid (6 most important) */}
             <div className="space-y-2.5">
-              <h2 className="text-sm font-semibold text-slate-200">Key specifications</h2>
+              <h2 className="text-sm font-semibold text-slate-200">{isBn ? 'মূল স্পেসিফিকেশন' : 'Key specifications'}</h2>
               <dl className="grid grid-cols-2 gap-3 rounded-[14px] bg-[#0B0F17]/75 p-4 text-xs">
                 <div className="space-y-0.5">
-                  <dt className="text-slate-500">Form factor</dt>
+                  <dt className="text-slate-500">{t('overview.rackUnits')}</dt>
                   <dd className="font-mono text-slate-100">{device.formFactor}</dd>
                 </div>
                 <div className="space-y-0.5">
                   <dt className="text-slate-500 flex items-center gap-1.5">
-                    Dimensions
+                    {t('overview.dimensions')}
                     {device.unverified && (
                       <span
-                        title="Estimated mechanical dimensions — verify against vendor drawing"
+                        title={t('overview.sourceUnverified')}
                         className="h-1.5 w-1.5 rounded-full bg-[#FBBF24]"
                       />
                     )}
                   </dt>
                   <dd className="font-mono text-slate-100 tabular-nums">
-                    {effectiveDims.width} × {effectiveDims.height} × {effectiveDims.depth} mm
+                    {n(`${effectiveDims.width} × ${effectiveDims.height} × ${effectiveDims.depth}`)} mm
                   </dd>
                 </div>
                 <div className="space-y-0.5">
                   <dt className="text-slate-500 flex items-center gap-1.5">
-                    Weight
+                    {isBn ? 'ওজন' : 'Weight'}
                     {!device.weightKg && (
                       <span
                         title="Weight not documented in local datasheet"
@@ -1032,16 +1205,16 @@ export function DeviceInspectorPage() {
                     )}
                   </dt>
                   <dd className="font-mono text-slate-100 tabular-nums">
-                    {device.weightKg ? `${device.weightKg} kg` : '—'}
+                    {device.weightKg ? `${n(device.weightKg)} kg` : '—'}
                   </dd>
                 </div>
                 <div className="space-y-0.5">
-                  <dt className="text-slate-500">Power input</dt>
+                  <dt className="text-slate-500">{isBn ? 'পাওয়ার ইনপুট' : 'Power input'}</dt>
                   <dd className="font-mono text-slate-100">{device.powerInput}</dd>
                 </div>
                 <div className="space-y-0.5">
                   <dt className="text-slate-500 flex items-center gap-1.5">
-                    Max power
+                    {t('overview.power')}
                     {device.unverified && (
                       <span
                         title="Approximate power draw"
@@ -1049,12 +1222,12 @@ export function DeviceInspectorPage() {
                       />
                     )}
                   </dt>
-                  <dd className="font-mono text-slate-100 tabular-nums">{device.powerW} W</dd>
+                  <dd className="font-mono text-slate-100 tabular-nums">{n(device.powerW)} W</dd>
                 </div>
                 <div className="space-y-0.5">
-                  <dt className="text-slate-500">Ports &amp; slots</dt>
+                  <dt className="text-slate-500">{isBn ? 'পোর্ট ও স্লট' : 'Ports & slots'}</dt>
                   <dd className="font-mono text-slate-100 tabular-nums">
-                    {device.ports.length} ports · {device.slots.length} slots
+                    {n(device.ports.length)} {isBn ? 'পোর্ট' : 'ports'} · {n(device.slots.length)} {isBn ? 'স্লট' : 'slots'}
                   </dd>
                 </div>
               </dl>
@@ -1063,8 +1236,8 @@ export function DeviceInspectorPage() {
             {/* Collapsed Faceplate Map Accordion (default CLOSED) */}
             {(device.faces || reference) && (
               <Accordion
-                title="Faceplate map"
-                subtitle="6-face coverage & 2D blueprint"
+                title={isBn ? 'ফেসপ্লেট ম্যাপ' : 'Faceplate map'}
+                subtitle={isBn ? '৬-দিকের কভারেজ ও ২ডি ব্লুপ্রিন্ট' : '6-face coverage & 2D blueprint'}
                 defaultOpen={false}
               >
                 <div className="space-y-3">
@@ -1090,7 +1263,7 @@ export function DeviceInspectorPage() {
                           <div className="text-xs font-medium">{FACE_LABELS[face]}</div>
                           <div className="truncate font-mono text-[10px] text-slate-500">
                             {isMissing ? (
-                              <span>Reference photo needed</span>
+                              <span>{isBn ? 'রেফারেন্স ছবি প্রয়োজন' : 'Reference photo needed'}</span>
                             ) : (
                               summarizeFace(device.faces?.[face])
                             )}
@@ -1137,7 +1310,7 @@ export function DeviceInspectorPage() {
               </Accordion>
             )}
 
-            <Accordion title="Use cases" defaultOpen={false}>
+            <Accordion title={isBn ? 'ব্যবহারের ক্ষেত্র' : 'Use cases'} defaultOpen={false}>
               <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-slate-300">
                 {device.useCases.map((u, i) => (
                   <li key={i}>
@@ -1147,22 +1320,22 @@ export function DeviceInspectorPage() {
               </ul>
             </Accordion>
 
-            <Accordion title="Datasheet note" defaultOpen={false}>
+            <Accordion title={isBn ? 'ডেটাশিট নোট' : 'Datasheet note'} defaultOpen={false}>
               <p className="text-xs leading-relaxed text-slate-400">
                 <GlossaryText text={device.datasheetNote} />
               </p>
             </Accordion>
 
-            <Accordion title="All specs" defaultOpen={false}>
+            <Accordion title={isBn ? 'সব স্পেসিফিকেশন' : 'All specs'} defaultOpen={false}>
               <dl className="divide-y divide-white/[0.06] text-xs">
                 <div className="flex justify-between gap-4 py-2">
-                  <dt className="text-slate-400">Brand / Model</dt>
+                  <dt className="text-slate-400">{isBn ? 'ব্র্যান্ড / মডেল' : 'Brand / Model'}</dt>
                   <dd className="font-mono text-slate-100">
                     {brand?.name ?? device.brand} {device.model}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 py-2">
-                  <dt className="text-slate-400">Category</dt>
+                  <dt className="text-slate-400">{isBn ? 'ক্যাটাগরি' : 'Category'}</dt>
                   <dd className="font-mono text-slate-100 capitalize">{device.category}</dd>
                 </div>
                 <div className="flex justify-between gap-4 py-2">
@@ -1370,9 +1543,9 @@ export function DeviceInspectorPage() {
             >
               {(
                 [
-                  { id: 'internals', label: 'Internals' },
-                  { id: 'config', label: 'Config CLI' },
-                  { id: 'faults', label: 'Faults' },
+                  { id: 'internals', label: t('moreTabs.internals') },
+                  { id: 'config', label: t('moreTabs.config') },
+                  { id: 'faults', label: t('moreTabs.faults') },
                 ] as const
               ).map((sub) => {
                 const active = moreSubTab === sub.id;

@@ -1,7 +1,6 @@
-import { useState, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { calmTransition } from './motion';
+import { animate, ANIME_DURATIONS, ANIME_EASES, useMotionReduced } from '../anim';
 
 export interface AccordionProps {
   title: string;
@@ -26,6 +25,22 @@ export function Accordion({
 }: AccordionProps) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const isOpen = controlledOpen !== undefined ? controlledOpen : internalOpen;
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const reduced = useMotionReduced();
+
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (!el || !isOpen || reduced) return;
+    const anim = animate(el, {
+      opacity: [0, 1],
+      translateY: [-6, 0],
+      duration: ANIME_DURATIONS.fast,
+      ease: ANIME_EASES.outExpo,
+    });
+    return () => {
+      anim.revert();
+    };
+  }, [isOpen, reduced]);
 
   const handleToggle = () => {
     const next = !isOpen;
@@ -63,19 +78,11 @@ export function Accordion({
         />
       </button>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={calmTransition}
-            className="overflow-hidden"
-          >
-            <div className="border-t border-white/[0.06] px-5 py-4">{children}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {isOpen && (
+        <div ref={bodyRef} className="overflow-hidden border-t border-white/[0.06] px-5 py-4">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

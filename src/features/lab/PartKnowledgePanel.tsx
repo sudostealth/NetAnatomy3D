@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
 import type { LabHotspotExtended, LabPartDefinition } from '../../three/builders/parts/types';
 import { Accordion, Card, Tabs } from '../../ui/primitives';
+import { useLocale } from '../../lib/i18nFormat';
 
 export type LabKnowledgeTab = 'about' | 'specs' | 'parts' | 'quiz';
 
@@ -18,6 +19,7 @@ export function PartKnowledgePanel({
   onSelectHotspot,
   onHoverHotspot,
 }: PartKnowledgePanelProps) {
+  const { t, isBn, n } = useLocale('labs');
   const [tab, setTab] = useState<LabKnowledgeTab>('about');
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [showAllSpecs, setShowAllSpecs] = useState(false);
@@ -31,12 +33,12 @@ export function PartKnowledgePanel({
 
   const tabItems = useMemo(
     () => [
-      { id: 'about' as const, label: 'About' },
-      { id: 'specs' as const, label: 'Specs' },
-      { id: 'parts' as const, label: 'Parts' },
-      { id: 'quiz' as const, label: 'Quiz' },
+      { id: 'about' as const, label: t('partsLab.inspector.about') },
+      { id: 'specs' as const, label: t('partsLab.inspector.specs') },
+      { id: 'parts' as const, label: t('partsLab.inspector.parts') },
+      { id: 'quiz' as const, label: t('partsLab.inspector.quiz') },
     ],
-    [],
+    [t],
   );
 
   const visibleSpecs = showAllSpecs ? part.specs : part.specs.slice(0, 5);
@@ -96,18 +98,18 @@ export function PartKnowledgePanel({
 
       {/* TAB 1: ABOUT */}
       {tab === 'about' && (
-        <div role="tabpanel" aria-label="About" className="space-y-4 text-sm">
+        <div role="tabpanel" aria-label={t('partsLab.inspector.about')} className="space-y-4 text-sm">
           <div className="space-y-1.5">
-            <h3 className="text-sm font-semibold text-slate-100">What it is</h3>
+            <h3 className="text-sm font-semibold text-slate-100">{t('partsLab.inspector.whatIsIt')}</h3>
             <p className="text-sm leading-[1.6] text-slate-300">{part.whatIsIt}</p>
           </div>
 
           <div className="space-y-1.5">
-            <h3 className="text-sm font-semibold text-slate-100">Where used in ISP networks</h3>
+            <h3 className="text-sm font-semibold text-slate-100">{t('partsLab.inspector.whereUsed')}</h3>
             <p className="text-sm leading-[1.6] text-slate-300">{part.whereUsedInIsp}</p>
           </div>
 
-          <Accordion title="How to identify in the field" defaultOpen={false}>
+          <Accordion title={t('partsLab.inspector.howToIdentify')} defaultOpen={false}>
             <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-slate-300">
               {part.howToIdentify.map((line, i) => (
                 <li key={i}>{line}</li>
@@ -115,7 +117,7 @@ export function PartKnowledgePanel({
             </ul>
           </Accordion>
 
-          <Accordion title={`Common field faults (${part.commonFaults.length})`} defaultOpen={false}>
+          <Accordion title={`${t('partsLab.inspector.commonFaults')} (${n(part.commonFaults.length)})`} defaultOpen={false}>
             <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-slate-300">
               {part.commonFaults.map((line, i) => (
                 <li key={i}>{line}</li>
@@ -162,12 +164,12 @@ export function PartKnowledgePanel({
             >
               {showAllSpecs ? (
                 <>
-                  <span>Show fewer specs</span>
+                  <span>{t('partsLab.inspector.hideExtraSpecs')}</span>
                   <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
                 </>
               ) : (
                 <>
-                  <span>Show all specs (+{hiddenSpecCount})</span>
+                  <span>{t('partsLab.inspector.showAllSpecs')} (+{n(hiddenSpecCount)})</span>
                   <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </>
               )}
@@ -177,7 +179,7 @@ export function PartKnowledgePanel({
           {part.specs.some((s) => s.unverified) && (
             <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FBBF24]" aria-hidden="true" />
-              <span>Subtle dot marks approximate or unverified values.</span>
+              <span>{t('partsLab.inspector.unverified')}</span>
             </p>
           )}
         </div>
@@ -227,12 +229,12 @@ export function PartKnowledgePanel({
             })}
           </ul>
 
-          <Accordion title="Disassembly sequence" defaultOpen={false}>
+          <Accordion title={isBn ? 'খোলার ধাপসমূহ' : 'Disassembly sequence'} defaultOpen={false}>
             <ol className="space-y-1.5 font-mono text-xs text-slate-300">
               {part.explodeSequence.map((s) => (
                 <li key={s.key} className="flex items-center justify-between">
                   <span>{s.label}</span>
-                  <span className="text-slate-500">step {s.order}</span>
+                  <span className="text-slate-500">{isBn ? `ধাপ ${n(s.order)}` : `step ${s.order}`}</span>
                 </li>
               ))}
             </ol>

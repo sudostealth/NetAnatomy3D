@@ -1,6 +1,5 @@
-import { useId, useState, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
-import { pageTransition } from './motion';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { animate, ANIME_DURATIONS, ANIME_EASES, useMotionReduced } from '../anim';
 
 export interface TooltipProps {
   content: ReactNode;
@@ -95,16 +94,26 @@ export function PageTransition({
   transitionKey,
   className = 'h-full',
 }: PageTransitionProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useMotionReduced();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced) return;
+    const anim = animate(el, {
+      opacity: [0, 1],
+      translateY: [10, 0],
+      duration: ANIME_DURATIONS.fast + 60,
+      ease: ANIME_EASES.outExpo,
+    });
+    return () => {
+      anim.revert();
+    };
+  }, [transitionKey, reduced]);
+
   return (
-    <motion.div
-      key={transitionKey}
-      initial={pageTransition.initial}
-      animate={pageTransition.animate}
-      exit={pageTransition.exit}
-      transition={pageTransition.transition}
-      className={className}
-    >
+    <div ref={ref} key={transitionKey} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

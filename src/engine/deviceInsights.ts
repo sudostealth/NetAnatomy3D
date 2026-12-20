@@ -103,6 +103,66 @@ export const LED_SCENARIO_GUIDES: Record<LedScenario, LedScenarioGuide> = {
       'Re-seat hot-swap PSU latch or replace failed rectifier module without dropping live traffic on surviving rail.',
     ],
   },
+  booting: {
+    id: 'booting',
+    label: 'Booting',
+    summary: 'Power-on self-test (POST) and kernel startup sequence cascading across panel LEDs.',
+    visualPattern: 'Sequential wave: PWR blinks → SYS sweeps → Link LEDs flash → Solid ready',
+    nocActions: [
+      'Allow 45–120 seconds for RouterOS/VRP/OMCI initialization before diagnosing a link failure.',
+      'Attach serial console (9600/115200 8N1) if SYS remains stuck blinking past 3 minutes.',
+    ],
+  },
+  'link-flapping': {
+    id: 'link-flapping',
+    label: 'Link Flapping',
+    summary: 'Intermittent carrier drops caused by marginal optical budget, dirty ferrules, or failing RJ45 crimps.',
+    visualPattern: 'PWR solid green · PON/LINK rapidly toggling amber at 4 Hz',
+    nocActions: [
+      'Inspect interface flap log and DDM Rx power oscillation (`-26 dBm` to `-29 dBm` borderline sensitivity).',
+      'Clean LC/SC ceramic ferrules with One-Click cleaner and re-terminate oxidized RJ45 jacks.',
+    ],
+  },
+  '100m-negotiation': {
+    id: '100m-negotiation',
+    label: '100M Negotiation',
+    summary: 'Copper Ethernet link downgraded silently from 1 Gbps to 100 Mbps due to broken wire pair.',
+    visualPattern: 'LINK/LAN illuminates amber instead of green',
+    nocActions: [
+      'Run built-in copper TDR cable-test to spot open pins 4–5 (blue) or 7–8 (brown).',
+      'Re-crimp RJ45 plug to T568B and verify all 4 pairs negotiate 1000BASE-T.',
+    ],
+  },
+  'high-traffic': {
+    id: 'high-traffic',
+    label: 'High Traffic',
+    summary: 'Heavy sustained packet load driving fast activity flicker proportional to traffic slider.',
+    visualPattern: 'LINK/PON/ACT rapidly flickering proportional to throughput',
+    nocActions: [
+      'Check interface bps utilization, CPU/ASIC queues, and drop/FCS counters.',
+      'Verify optical DDM temperature and consider load balancing or uplink upgrade if saturated.',
+    ],
+  },
+  overheat: {
+    id: 'overheat',
+    label: 'Overheat',
+    summary: 'Chassis thermal sensor or SFP+ DDM transceiver exceeds safe threshold (>70 °C PCB / >75 °C optic).',
+    visualPattern: 'PWR green · SYS/ALM/FAULT fast-blinking red · fans running 100% RPM',
+    nocActions: [
+      'Check `/system health print` or `show env temp` for fan failure or clogged side intake vents.',
+      'Inspect SFP+ module DDM temperatures and swap seized fan trays immediately.',
+    ],
+  },
+  'firmware-upgrade': {
+    id: 'firmware-upgrade',
+    label: 'Firmware Upgrade',
+    summary: 'Flash storage write in progress — interrupting power can brick the bootloader.',
+    visualPattern: 'SYS/USR/PON double-flash amber/blue',
+    nocActions: [
+      'Keep AC/DC power uninterrupted until the automatic reboot completes.',
+      'Verify running firmware version and backup config once system returns online.',
+    ],
+  },
 };
 
 export function inferPortUse(

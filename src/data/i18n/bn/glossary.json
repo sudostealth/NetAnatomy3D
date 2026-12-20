@@ -1,0 +1,142 @@
+{
+  "olt": {
+    "fullName": "Optical Line Terminal (অপটিক্যাল লাইন টার্মিনাল)",
+    "definition": "ISP POP-এর মূল ফাইবার ডিভাইস। এটি Ethernet আপলিংককে ১৪৯০ nm ডাউনস্ট্রিম PON আলোতে রূপান্তর করে এবং গ্রাহকের ONU থেকে আসা ১৩১০ nm সিগন্যাল পরিচালনা করে।",
+    "ispContext": "বাংলাদেশের FTTH POP-এর প্রধান অ্যাক্সেস ডিভাইস (যেমন VSOL V1600D4, BDCOM P3310C, Huawei MA5608T, ZTE C320)।"
+  },
+  "onu": {
+    "fullName": "Optical Network Unit / Terminal (গ্রাহক প্রান্তের অপটিক্যাল মডেম)",
+    "definition": "গ্রাহকের বাসা বা অফিসে থাকা অপটিক্যাল মডেম। এটি ফাইবার ড্রপ কেবল শেষ করে গিগাবিট Ethernet LAN, Wi-Fi বা ভয়েস লাইন দেয়।",
+    "ispContext": "SFU সরাসরি গ্রাহকের রাউটারে ব্রিজ হয়; HGU-তে নিজস্ব PPPoE রাউটিং ও Wi-Fi থাকে।"
+  },
+  "odn": {
+    "fullName": "Optical Distribution Network (প্যাসিভ ফাইবার নেটওয়ার্ক)",
+    "definition": "OLT-র PON পোর্ট থেকে গ্রাহকের ONU পর্যন্ত প্যাসিভ ফাইবার পথ। এতে ফিডার কেবল, ODF, ফিউশন স্প্লাইস, PLC স্প্লিটার ও ড্রপ কেবল থাকে।",
+    "ispContext": "মোট ODN লস অবশ্যই মডিউল বাজেটের ভেতর থাকতে হবে (Class B+ এ ২৮ dB, Class C+ এ ৩২ dB)।"
+  },
+  "los": {
+    "fullName": "Loss of Signal (সিগন্যাল হারানো)",
+    "definition": "রিসিভ করা আলো ফটোডায়োডের সীমার নিচে (সাধারণত < -28 থেকে -30 dBm) নেমে গেলে যে হার্ডওয়্যার অ্যালার্ম জ্বলে।",
+    "ispContext": "ONU-তে লাল LOS LED জ্বলে বা ব্লিঙ্ক করে। ফাইবার কাটা, খোলা প্যাচ কর্ড, তীব্র বাঁক বা খারাপ স্প্লাইসে এটি হয়।"
+  },
+  "dbm": {
+    "fullName": "Decibel-Milliwatts (অপটিক্যাল পাওয়ার একক)",
+    "definition": "১ মিলিওয়াটের সাপেক্ষে অপটিক্যাল পাওয়ার মাপার লগারিদমিক একক (0 dBm = 1 mW; -10 dBm = 0.1 mW; -20 dBm = 0.01 mW)।",
+    "ispContext": "সুস্থ GPON ONU Rx পাওয়ার সাধারণত -15 থেকে -25 dBm; -8 dBm-এর উপরে গেলে রিসিভার ওভারলোড হতে পারে।"
+  },
+  "bidi": {
+    "fullName": "Bi-Directional WDM ট্রান্সসিভার",
+    "definition": "একটি মাত্র OS2 ফাইবার দিয়েই আলাদা তরঙ্গদৈর্ঘ্যে একই সাথে আলো পাঠানো ও গ্রহণ করার প্রযুক্তি।",
+    "ispContext": "বিপরীত জোড় বাধ্যতামূলক: POP-এ 1310T/1550R থাকলে অপর পাশে 1550T/1310R লাগাতে হবে।"
+  },
+  "apc": {
+    "fullName": "Angled Physical Contact (8° কোণাকৃতি পোলিশ)",
+    "definition": "সবুজ রঙের ফাইবার ফেরুল যা ৮° কোণে কাটা। এতে প্রতিফলিত আলো লেজারের দিকে না ফিরে ক্ল্যাডিংয়ে চলে যায় (>= 60 dB রিটার্ন লস)।",
+    "ispContext": "GPON স্প্লিটার ও বেশিরভাগ FTTH ONU-তে বাধ্যতামূলক। কখনোই নীল UPC কানেক্টরের সাথে সরাসরি লাগাবেন না।"
+  },
+  "upc": {
+    "fullName": "Ultra Physical Contact (0° সমতল পোলিশ)",
+    "definition": "নীল রঙের উত্তল ০° সমতল ফেরুল যা >= 50 dB রিটার্ন লস দেয়।",
+    "ispContext": "সাধারণ 1G/10G LC ডুপ্লেক্স SFP/SFP+ মডিউল ও নীল SC/UPC মিডিয়া কনভার্টারে ব্যবহৃত হয়।"
+  },
+  "ddm": {
+    "fullName": "Digital Diagnostics Monitoring (SFF-8472)",
+    "definition": "SFP/SFP+/QSFP+ মডিউলের ভেতর থাকা রিয়েল-টাইম তথ্য: তাপমাত্রা, ৩.৩V ভোল্টেজ, লেজার কারেন্ট, Tx dBm ও Rx dBm।",
+    "ispContext": "লিংক পুরো বন্ধ হওয়ার আগেই ফাইবারের দুর্বলতা ধরতে MikroTik বা Cisco CLI থেকে দেখা হয়।"
+  },
+  "vlan": {
+    "fullName": "Virtual Local Area Network (IEEE 802.1Q)",
+    "definition": "Ethernet ফ্রেমে ৪-বাইট 802.1Q ট্যাগ (১–৪০৯৪) যোগ করে লেয়ার-২ ব্রডকাস্ট ডোমেইন আলাদা করার পদ্ধতি।",
+    "ispContext": "ISP-রা ম্যানেজমেন্ট VLAN, প্রতিটি PON পোর্টের PPPoE VLAN ও কর্পোরেট DIA ট্রাফিক আলাদা রাখে।"
+  },
+  "eoip": {
+    "fullName": "Ethernet over IP (MikroTik টানেল)",
+    "definition": "রাউটেড IP নেটওয়ার্কের উপর দিয়ে লেয়ার-২ Ethernet ব্রিজ তৈরি করার MikroTik GRE টানেল প্রোটোকল।",
+    "ispContext": "MPLS/VPLS না থাকলে কর্পোরেট ব্রাঞ্চ বা PPPoE সংযোগ বাড়াতে সতর্কভাবে ব্যবহৃত হয়; এতে MTU কমে।"
+  },
+  "iig": {
+    "fullName": "International Internet Gateway",
+    "definition": "দেশের ISP-গুলোকে সাবমেরিন কেবল ও আন্তর্জাতিক ট্রানজিটের (SEA-ME-WE 4/5, ITC) সাথে যুক্ত করা লাইসেন্সপ্রাপ্ত গেটওয়ে।",
+    "ispContext": "১০G/৪০G/১০০G লিংকে ISP কোর রাউটারে BGP IP ট্রানজিট ও ক্যাশ (GGC, FNA, Akamai) সরবরাহ করে।"
+  },
+  "nttn": {
+    "fullName": "Nationwide Telecommunication Transmission Network",
+    "definition": "IIG থেকে আঞ্চলিক ISP POP পর্যন্ত ডার্ক-ফাইবার, DWDM বা MPLS ট্রান্সপোর্ট বহনকারী নেটওয়ার্ক অপারেটর।",
+    "ispContext": "বাংলাদেশে Fiber@Home ও Summit Communications ঢাকা থেকে জেলা POP পর্যন্ত ট্রাঙ্ক বহন করে।"
+  },
+  "pop": {
+    "fullName": "Point of Presence (আঞ্চলিক ডিস্ট্রিবিউশন কক্ষ)",
+    "definition": "যেখানে ISP-এর কোর রাউটার, সুইচ, OLT, -48V DC ব্যাটারি ও ODF ফাইবার র‍্যাক রাখা থাকে।",
+    "ispContext": "একটি এলাকার শত শত বা হাজারো FTTH গ্রাহক ও অফিস লিংক এখান থেকে চলে।"
+  },
+  "cpe": {
+    "fullName": "Customer Premises Equipment",
+    "definition": "গ্রাহকের বাসা বা অফিসে বসানো নেটওয়ার্ক যন্ত্র — যেমন ONU, ডুয়াল-ব্যান্ড Wi-Fi রাউটার বা MikroTik hEX/RB5009।",
+    "ispContext": "এটি PPPoE বা স্ট্যাটিক IP সংযোগ শেষ করে গ্রাহকের LAN ও Wi-Fi চালায়।"
+  },
+  "gpon": {
+    "fullName": "Gigabit Passive Optical Network (ITU-T G.984)",
+    "definition": "এক পোর্ট থেকে সর্বোচ্চ ১২৮টি ONU পর্যন্ত ১৪৯০ nm ডাউনস্ট্রিম ২.৪৮৮ Gbps ও ১৩১০ nm আপস্ট্রিম ১.২৪৪ Gbps গতির ফাইবার প্রযুক্তি।",
+    "ispContext": "আধুনিক মেট্রো ISP-তে সবচেয়ে জনপ্রিয় FTTH মান; OMCI দিয়ে ONU কনফিগার করা হয়।"
+  },
+  "epon": {
+    "fullName": "Ethernet Passive Optical Network (IEEE 802.3ah)",
+    "definition": "উভয় দিকে সমান ১.২৫ Gbps গতির প্যাসিভ অপটিক্যাল নেটওয়ার্ক, যা সরাসরি Ethernet ফ্রেম পাঠায়।",
+    "ispContext": "বাংলাদেশের জেলা পর্যায় ও পুরোনো FTTH POP-এ বহুল ব্যবহৃত (BDCOM P3310C, VSOL V1600D4)।"
+  },
+  "plc": {
+    "fullName": "Planar Lightwave Circuit স্প্লিটার",
+    "definition": "প্যাসিভ কোয়ার্টজ গ্লাস চিপ যা একটি ফাইবারের আলো সমানভাবে ২, ৪, ৮, ১৬, ৩২ বা ৬৪ ভাগে ভাগ করে।",
+    "ispContext": "ভাগ দ্বিগুণ হলে প্রায় +3.2 থেকে +3.5 dB লস বাড়ে (1:8 ≈ 10.5 dB, 1:16 ≈ 13.7 dB)।"
+  },
+  "sfp": {
+    "fullName": "Small Form-factor Pluggable ট্রান্সসিভার",
+    "definition": "হট-সোয়াপযোগ্য মডিউল: SFP (1G/1.25G), SFP+ (10G), SFP28 (25G) ও QSFP+ (40G)।",
+    "ispContext": "একই রাউটারে কপার RJ45, MMF 850 nm, SMF 1310/1550 nm, DAC বা PON অপটিক লাগানো যায়।"
+  },
+  "dac": {
+    "fullName": "Direct Attach Copper (Twinax কেবল)",
+    "definition": "স্থায়ীভাবে SFP+ বা QSFP+ কানেক্টর যুক্ত ছোট ১–৭ মিটারের কপার কেবল।",
+    "ispContext": "একই POP র‍্যাকে রাউটার থেকে সুইচ বা OLT সংযোগের সবচেয়ে সাশ্রয়ী ও কম ল্যাটেন্সির উপায়।"
+  },
+  "poe": {
+    "fullName": "Power over Ethernet (IEEE 802.3af/at/bt)",
+    "definition": "ডেটার পাশাপাশি Ethernet তারেই ৪৮–৫৭V DC বিদ্যুৎ পাঠায়: af (15.4W), at PoE+ (30W), bt (60–90W)।",
+    "ispContext": "মনে রাখবেন MikroTik-এর 24V প্যাসিভ PoE সাধারণ UniFi/Omada 802.3af/at AP চালাবে না।"
+  },
+  "smf": {
+    "fullName": "Single-Mode Fiber (9/125 µm)",
+    "definition": "সরু ৯ µm কোরের কাচের ফাইবার যা ১৩১০/১৪৯০/১৫৫০ nm তরঙ্গদৈর্ঘ্যে ২–৮০+ km পর্যন্ত সিগন্যাল বহন করে।",
+    "ispContext": "ইনডোর হলুদ প্যাচ কর্ড ও আউটডোর কালো FTTH ড্রপ কেবল সাধারণত SMF হয়।"
+  },
+  "mmf": {
+    "fullName": "Multi-Mode Fiber (50/125 µm)",
+    "definition": "চওড়া ৫০ µm কোরের ফাইবার যা ৮৫০ nm আলো দিয়ে ছোট ৩০০–৫৫০ মিটার দূরত্বের জন্য ব্যবহৃত হয়।",
+    "ispContext": "অ্যাকোয়া (OM3/OM4) বা কমলা (OM1/OM2) জ্যাকেটে চেনা যায়; ১৩১০ nm OLT ট্রাঙ্কে চলে না।"
+  },
+  "otdr": {
+    "fullName": "Optical Time-Domain Reflectometer",
+    "definition": "লেজার পালস পাঠিয়ে ফাইবারের কাটা জায়গা, স্প্লাইস বা বাঁকের ঠিক দূরত্ব (মিটারে) বের করার যন্ত্র।",
+    "ispContext": "রাস্তার পোল বরাবর ওভারহেড ফাইবার কাটা খুঁজতে NOC টিমের অপরিহার্য যন্ত্র।"
+  },
+  "rogue-onu": {
+    "fullName": "একটানা আলো পাঠানো ত্রুটিপূর্ণ ONU",
+    "definition": "নষ্ট ONU যার ১৩১০ nm লেজার নিজের টাইমস্লটের বাইরেও চালু থাকে এবং একই PON পোর্টের বাকি সবাইকে জ্যাম করে।",
+    "ispContext": "একই 1:32/1:64 স্প্লিটারের অসংখ্য সুস্থ গ্রাহক একসাথে ফ্ল্যাপ বা অফলাইন হয়ে যায়।"
+  },
+  "t568b": {
+    "fullName": "TIA/EIA-568B RJ45 পিনআউট",
+    "definition": "৮-পিনের মানসম্মত রঙের ক্রম: কমলা-সাদা, কমলা, সবুজ-সাদা, নীল, নীল-সাদা, সবুজ, বাদামি-সাদা, বাদামি।",
+    "ispContext": "1000BASE-T গিগাবিটে ৪ জোড়াই দরকার; ৪-৫ বা ৭-৮ পিন খুললে লিংক ১০০ Mbps-এ নেমে যায়।"
+  },
+  "pppoe": {
+    "fullName": "Point-to-Point Protocol over Ethernet",
+    "definition": "Ethernet/PON-এর উপর দিয়ে RADIUS যাচাই, IP বরাদ্দ ও ব্যান্ডউইথ সীমা নির্ধারণের প্রোটোকল।",
+    "ispContext": "POP-এর MikroTik CCR BRAS সার্ভারে গ্রাহকদের PPPoE সেশন শেষ হয়।"
+  },
+  "return-loss": {
+    "fullName": "Optical Return Loss (ORL)",
+    "definition": "পাঠানো আলোর তুলনায় কতটুকু আলো প্রতিফলিত হয়ে উৎসে ফিরে আসছে তার dB অনুপাত; বেশি মান ভালো (UPC ≥ 50 dB, APC ≥ 60 dB)।",
+    "ispContext": "APC ও UPC একসাথে লাগালে রিটার্ন লস হঠাৎ কমে গিয়ে PON লেজার অস্থির হয়ে পড়ে।"
+  }
+}

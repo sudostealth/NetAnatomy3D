@@ -17,11 +17,15 @@ import { Hotspots, HotspotsOverlay } from './Hotspots';
 import { ViewCubeHud } from './ViewCubeHud';
 import { detectSoftwareWebGL, isWebGLAvailable, prefersReducedMotion } from './glSupport';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
+import { getDevicePartsTree } from '../data/partsTreeLoader';
+import { PartsLeaderOverlay } from './parts/PartsLeaderOverlay';
 import { useAppStore, type CameraPreset } from '../store/useAppStore';
 
 export interface ViewerHandle {
   resetCamera: () => void;
   captureScreenshot: () => void;
+  nudgePan: (dxRatio: number, dyRatio: number) => void;
+  zoomStep: (factor: number) => void;
 }
 
 interface ViewerProps {
@@ -36,6 +40,7 @@ interface CameraRigProps {
   lowQuality: boolean;
   isBlueprint: boolean;
   onRegisterScreenshot: (fn: () => void) => void;
+  onRegisterPanApi: (api: { nudgePan: (dx: number, dy: number) => void; zoomStep: (f: number) => void }) => void;
 }
 
 function getFaceExtentsMm(
@@ -184,6 +189,10 @@ function MeasureOverlay({ pointsMm }: { pointsMm: [number, number, number][] }) 
 }
 
 const TEMP_CAM_AXIS = new THREE.Vector3(0, 1, 0);
+const TEMP_PAN_RIGHT = new THREE.Vector3();
+const TEMP_PAN_UP = new THREE.Vector3();
+const TEMP_PAN_FWD = new THREE.Vector3();
+const TEMP_PAN_DELTA = new THREE.Vector3();
 
 function DemandInvalidator() {
   const { invalidate } = useThree();
@@ -196,23 +205,43 @@ function DemandInvalidator() {
   const showFaceLabels = useAppStore((s) => s.showFaceLabels);
   const ledScenario = useAppStore((s) => s.ledScenario);
   const ledPowerOn = useAppStore((s) => s.ledPowerOn);
+  const ledSizeBoost = useAppStore((s) => s.ledSizeBoost);
+  const trafficLoad = useAppStore((s) => s.trafficLoad);
+  const hoveredLedId = useAppStore((s) => s.hoveredLedId);
   const renderMode = useAppStore((s) => s.renderMode);
   const measurePointsMm = useAppStore((s) => s.measurePointsMm);
+  const sectionCutAxis = useAppStore((s) => s.sectionCutAxis);
+  const sectionCutOffsetMm = useAppStore((s) => s.sectionCutOffsetMm);
+  const isolatedPartId = useAppStore((s) => s.isolatedPartId);
+  const hiddenPartIds = useAppStore((s) => s.hiddenPartIds);
+  const assemblyMode = useAppStore((s) => s.assemblyMode);
+  const assemblyStep = useAppStore((s) => s.assemblyStep);
+  const explodedPartHoverId = useAppStore((s) => s.explodedPartHoverId);
 
   useEffect(() => {
     invalidate();
   }, [
+    assemblyMode,
+    assemblyStep,
     explodeAmount,
+    explodedPartHoverId,
     forceFallbackBox,
+    hiddenPartIds,
     hoveredHotspotId,
+    hoveredLedId,
     invalidate,
+    isolatedPartId,
     layers,
     ledPowerOn,
     ledScenario,
+    ledSizeBoost,
     measurePointsMm,
     renderMode,
+    sectionCutAxis,
+    sectionCutOffsetMm,
     selectedHotspotId,
     showFaceLabels,
+    trafficLoad,
     xrayMode,
   ]);
 
@@ -226,6 +255,7 @@ function CameraRig({
   lowQuality,
   isBlueprint,
   onRegisterScreenshot,
+  onRegisterPanApi,
 }: CameraRigProps) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera, gl, scene, size, invalidate } = useThree();
@@ -239,18 +269,124 @@ function CameraRig({
   const cameraPresetTick = useAppStore((s) => s.cameraPresetTick);
   const walkAroundActive = useAppStore((s) => s.walkAroundActive);
   const setWalkAroundActive = useAppStore((s) => s.setWalkAroundActive);
+  const moveToolActive = useAppStore((s) => s.moveToolActive);
+  const ledScenarioFocusTick = useAppStore((s) => s.ledScenarioFocusTick);
+  const sessionCameraPoses = useAppStore((s) => s.sessionCameraPoses);
+  const saveCameraPose = useAppStore((s) => s.saveCameraPose);
+  const clearCameraPose = useAppStore((s) => s.clearCameraPose);
 
   const tourStops = useMemo(() => getDeviceTourStops(device), [device]);
   const fit = useMemo(() => computeFitCamera(effectiveDims), [effectiveDims]);
+  const panLimit = useMemo(() => {
+    const maxDim = Math.max(mm(effectiveDims.width), mm(effectiveDims.height), mm(effectiveDims.depth));
+    return Math.max(0.45, maxDim * 1.5);
+  }, [effectiveDims]);
 
   const animatingRef = useRef(false);
   const targetPosRef = useRef(fit.position.clone());
   const targetLookRef = useRef(fit.target.clone());
   const targetOrthoZoomRef = useRef(120);
   const prevCameraModeRef = useRef<boolean | null>(null);
+  const lastFocusTickRef = useRef(ledScenarioFocusTick);
+  const restoredForDeviceRef = useRef<string | null>(null);
+  const prevResetSignalRef = useRef(resetSignal);
+
+  const clampTarget = useCallback(
+    (target: THREE.Vector3) => {
+      target.x = THREE.MathUtils.clamp(target.x, -panLimit, panLimit);
+      target.y = THREE.MathUtils.clamp(target.y, -panLimit, panLimit);
+      target.z = THREE.MathUtils.clamp(target.z, -panLimit, panLimit);
+    },
+    [panLimit],
+  );
+
+  const nudgePan = useCallback(
+    (dxRatio: number, dyRatio: number) => {
+      const ctrl = controlsRef.current;
+      if (!ctrl) return;
+      animatingRef.current = false;
+      const dist = Math.max(0.18, camera.position.distanceTo(ctrl.target));
+      const step = dist * 0.16;
+      camera.getWorldDirection(TEMP_PAN_FWD);
+      TEMP_PAN_RIGHT.crossVectors(TEMP_PAN_FWD, camera.up).normalize();
+      TEMP_PAN_UP.crossVectors(TEMP_PAN_RIGHT, TEMP_PAN_FWD).normalize();
+      TEMP_PAN_DELTA.set(0, 0, 0)
+        .addScaledVector(TEMP_PAN_RIGHT, dxRatio * step)
+        .addScaledVector(TEMP_PAN_UP, dyRatio * step);
+      ctrl.target.add(TEMP_PAN_DELTA);
+      clampTarget(ctrl.target);
+      camera.position.add(TEMP_PAN_DELTA);
+      ctrl.update();
+      invalidate();
+    },
+    [camera, clampTarget, invalidate],
+  );
+
+  const zoomStep = useCallback(
+    (factor: number) => {
+      const ctrl = controlsRef.current;
+      if (!ctrl) return;
+      animatingRef.current = false;
+      if ((camera as THREE.OrthographicCamera).isOrthographicCamera) {
+        const ortho = camera as THREE.OrthographicCamera;
+        ortho.zoom = THREE.MathUtils.clamp(ortho.zoom / factor, 18, 1800);
+        ortho.updateProjectionMatrix();
+      } else {
+        const offset = camera.position.clone().sub(ctrl.target);
+        const nextLen = THREE.MathUtils.clamp(offset.length() * factor, fit.minDistance, fit.maxDistance);
+        offset.setLength(nextLen);
+        camera.position.copy(ctrl.target).add(offset);
+      }
+      ctrl.update();
+      invalidate();
+    },
+    [camera, fit.maxDistance, fit.minDistance, invalidate],
+  );
+
+  useEffect(() => {
+    onRegisterPanApi({ nudgePan, zoomStep });
+  }, [nudgePan, onRegisterPanApi, zoomStep]);
+
+  // Arrow-key pan & +/- zoom shortcuts
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) {
+        return;
+      }
+      if (tourActive) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        nudgePan(-1, 0);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nudgePan(1, 0);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        nudgePan(0, 1);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        nudgePan(0, -1);
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        zoomStep(0.84);
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        zoomStep(1.18);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [nudgePan, tourActive, zoomStep]);
 
   useEffect(() => {
     if (tourActive) return;
+    const isReset = resetSignal !== prevResetSignalRef.current;
+    prevResetSignalRef.current = resetSignal;
+    if (isReset) {
+      clearCameraPose(device.id);
+    }
+
     const aspect = size.height > 0 ? size.width / size.height : 1.5;
     const { position: nextPos, orthoZoom } = computePresetCamera(
       effectiveDims,
@@ -265,6 +401,30 @@ function CameraRig({
 
     const modeSwitched = prevCameraModeRef.current !== isBlueprint;
     prevCameraModeRef.current = isBlueprint;
+
+    const shouldRestoreSaved =
+      !isReset &&
+      !isBlueprint &&
+      cameraPreset === 'iso' &&
+      cameraPresetTick === 0 &&
+      restoredForDeviceRef.current !== device.id &&
+      sessionCameraPoses[device.id];
+
+    if (shouldRestoreSaved) {
+      const saved = sessionCameraPoses[device.id];
+      restoredForDeviceRef.current = device.id;
+      camera.position.set(saved.pos[0], saved.pos[1], saved.pos[2]);
+      if (controlsRef.current) {
+        controlsRef.current.target.set(saved.target[0], saved.target[1], saved.target[2]);
+        clampTarget(controlsRef.current.target);
+        controlsRef.current.update();
+      }
+      animatingRef.current = false;
+      invalidate();
+      return;
+    }
+
+    restoredForDeviceRef.current = device.id;
 
     if ((resetSignal === 0 && cameraPresetTick === 0) || modeSwitched) {
       camera.position.copy(nextPos);
@@ -286,15 +446,34 @@ function CameraRig({
     camera,
     cameraPreset,
     cameraPresetTick,
+    clampTarget,
+    clearCameraPose,
+    device.id,
     effectiveDims,
     fit.target,
     invalidate,
     isBlueprint,
     resetSignal,
+    sessionCameraPoses,
     size.height,
     size.width,
     tourActive,
   ]);
+
+  // Smooth auto-focus glide toward front LED zone when scenario changes
+  useEffect(() => {
+    if (ledScenarioFocusTick === lastFocusTickRef.current) return;
+    lastFocusTickRef.current = ledScenarioFocusTick;
+    if (tourActive || isBlueprint) return;
+    const w = mm(effectiveDims.width);
+    const h = mm(effectiveDims.height);
+    const d = mm(effectiveDims.depth);
+    const focusDist = Math.max(w * 0.65, d * 1.15, h * 4.5, 0.52);
+    targetLookRef.current.set(-w * 0.14, 0, d * 0.42);
+    targetPosRef.current.set(-w * 0.18, h * 1.35 + focusDist * 0.28, d * 0.5 + focusDist * 0.85);
+    animatingRef.current = true;
+    invalidate();
+  }, [effectiveDims, invalidate, isBlueprint, ledScenarioFocusTick, tourActive]);
 
   // Smooth flythrough whenever active tour step changes
   useEffect(() => {
@@ -400,15 +579,47 @@ function CameraRig({
       key={isBlueprint ? 'controls-ortho' : 'controls-persp'}
       ref={controlsRef}
       makeDefault
+      enablePan={!tourActive}
+      screenSpacePanning={true}
       enableDamping={!lowQuality}
       dampingFactor={0.07}
+      mouseButtons={{
+        LEFT: moveToolActive ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE,
+        MIDDLE: THREE.MOUSE.PAN,
+        RIGHT: THREE.MOUSE.PAN,
+      }}
+      touches={{
+        ONE: THREE.TOUCH.ROTATE,
+        TWO: THREE.TOUCH.DOLLY_PAN,
+      }}
       minDistance={fit.minDistance}
       maxDistance={fit.maxDistance}
       minZoom={18}
       maxZoom={1800}
       minPolarAngle={0.015}
       maxPolarAngle={Math.PI * 0.985}
-      onChange={() => invalidate()}
+      onChange={() => {
+        if (controlsRef.current) {
+          clampTarget(controlsRef.current.target);
+        }
+        invalidate();
+      }}
+      onEnd={() => {
+        if (controlsRef.current && !tourActive && !isBlueprint) {
+          saveCameraPose(device.id, {
+            pos: [
+              Number(camera.position.x.toFixed(4)),
+              Number(camera.position.y.toFixed(4)),
+              Number(camera.position.z.toFixed(4)),
+            ],
+            target: [
+              Number(controlsRef.current.target.x.toFixed(4)),
+              Number(controlsRef.current.target.y.toFixed(4)),
+              Number(controlsRef.current.target.z.toFixed(4)),
+            ],
+          });
+        }
+      }}
       onStart={() => {
         animatingRef.current = false;
         if (tourActive) {
@@ -453,10 +664,13 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
   const [localResetTick, setLocalResetTick] = useState(0);
   const [contextLost, setContextLost] = useState(false);
   const screenshotFnRef = useRef<(() => void) | null>(null);
+  const panApiRef = useRef<{ nudgePan: (dx: number, dy: number) => void; zoomStep: (f: number) => void } | null>(null);
   const hotspotOverlayRefs = useRef<Map<string, HTMLDivElement | null>>(new Map());
+  const moveToolActive = useAppStore((s) => s.moveToolActive);
 
   const effectiveDims = useMemo(() => getEffectiveDimensionsMM(device), [device]);
   const hotspots = useMemo(() => getDeviceHotspots(device), [device]);
+  const partsTree = useMemo(() => getDevicePartsTree(device), [device]);
 
   const combinedResetTick = cameraResetTick + localResetTick;
 
@@ -477,6 +691,10 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
       ) {
         return;
       }
+      if (e.key === 'r' || e.key === 'R') {
+        triggerCameraReset();
+        return;
+      }
       const preset = KEY_TO_PRESET[e.key];
       if (preset) {
         setCameraPreset(preset);
@@ -484,7 +702,7 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [hideHud, setCameraPreset]);
+  }, [hideHud, setCameraPreset, triggerCameraReset]);
 
   useImperativeHandle(
     ref,
@@ -492,6 +710,12 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
       resetCamera: handleReset,
       captureScreenshot: () => {
         screenshotFnRef.current?.();
+      },
+      nudgePan: (dx, dy) => {
+        panApiRef.current?.nudgePan(dx, dy);
+      },
+      zoomStep: (factor) => {
+        panApiRef.current?.zoomStep(factor);
       },
     }),
     [handleReset],
@@ -531,7 +755,7 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
     <div
       className={`relative h-full w-full select-none ${
         isBlueprint ? 'bg-[#071326]' : 'bg-[#0a0e14]'
-      } ${measureMode ? 'cursor-crosshair' : ''}`}
+      } ${measureMode ? 'cursor-crosshair' : moveToolActive ? 'cursor-grab active:cursor-grabbing' : ''}`}
       onDoubleClick={() => {
         if (!measureMode) triggerCameraReset();
       }}
@@ -554,6 +778,7 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
           }}
           onCreated={({ gl }) => {
             gl.outputColorSpace = THREE.SRGBColorSpace;
+            gl.localClippingEnabled = true;
             const canvas = gl.domElement;
             canvas.addEventListener('webglcontextlost', (e) => {
               e.preventDefault();
@@ -597,9 +822,9 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
               />
               <Bloom
                 mipmapBlur
-                luminanceThreshold={1.15}
-                luminanceSmoothing={0.2}
-                intensity={0.4}
+                luminanceThreshold={0.92}
+                luminanceSmoothing={0.22}
+                intensity={0.55}
               />
             </EffectComposer>
           )}
@@ -621,11 +846,15 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
           onRegisterScreenshot={(fn) => {
             screenshotFnRef.current = fn;
           }}
-          />
+          onRegisterPanApi={(api) => {
+            panApiRef.current = api;
+          }}
+        />
         </Canvas>
       </ErrorBoundary>
 
       <HotspotsOverlay hotspots={hotspots} overlayRefs={hotspotOverlayRefs} />
+      <PartsLeaderOverlay tree={partsTree} />
 
       {!hideHud && (
         <>

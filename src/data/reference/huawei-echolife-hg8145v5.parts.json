@@ -1,0 +1,159 @@
+{
+  "deviceId": "huawei-echolife-hg8145v5",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Generic internal layout (illustrative). Port counts and GPON Wi-Fi ONU role reflect published specs; internal BOSA/PCB placement is illustrative.",
+    "bn": "সাধারণ অভ্যন্তরীণ লেআউট (উদাহরণস্বরূপ)। পোর্ট সংখ্যা ও GPON Wi-Fi ভূমিকা প্রকাশিত স্পেক অনুযায়ী; ভেতরের BOSA ও PCB অবস্থান উদাহরণস্বরূপ।"
+  },
+  "sourceSummary": "Huawei EchoLife HG8145V5 GPON ONT (SC/APC, 4x GE, 1x POTS, USB, dual-band Wi-Fi)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": { "en": "Lower ABS Shell", "bn": "নিচের ABS বডি" },
+      "function": {
+        "en": "Houses PCB standoffs, wall-mount keyholes, and passive ventilation slots.",
+        "bn": "PCB স্ট্যান্ডঅফ, ওয়াল-মাউন্ট কি-হোল এবং বাতাস চলাচলের ছিদ্র ধরে রাখে।"
+      },
+      "keySpec": "173 × 120 × 30 mm (approx)",
+      "material": "White flame-retardant ABS/PC",
+      "fasteners": "Snap latches + 2× screws",
+      "tool": "Plastic spudger",
+      "connections": ["pcb", "optical-bosa"],
+      "kind": "bottom-plate",
+      "sizeMm": [168, 2.2, 116],
+      "offsetMm": [0, -13.5, 0],
+      "explodeVectorMm": [0, -28, 0],
+      "assemblyOrder": 1,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": { "en": "GPON ONT Mainboard PCB", "bn": "GPON ONT মূল বোর্ড" },
+      "function": {
+        "en": "Combines GPON MAC, 4-port Ethernet switch, VoIP FXS codec, and Wi-Fi radios.",
+        "bn": "GPON MAC, ৪-পোর্ট ইথারনেট সুইচ, VoIP কোডেক এবং Wi-Fi রেডিও একত্রিত করে।"
+      },
+      "keySpec": "GPON + Wi-Fi 5 dual-band PCB",
+      "material": "FR-4 green PCB",
+      "fasteners": "M2.5 self-tapping screws (×4)",
+      "tool": "#0 Phillips Driver",
+      "connections": ["bottom-plate", "optical-bosa", "soc-heatsink", "antenna"],
+      "kind": "pcb",
+      "sizeMm": [152, 1.8, 102],
+      "offsetMm": [0, -6, 0],
+      "explodeVectorMm": [0, 8, 0],
+      "assemblyOrder": 2,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "optical-bosa",
+      "order": 3,
+      "name": { "en": "SC/APC BiDi Optical BOSA", "bn": "SC/APC অপটিক্যাল BOSA" },
+      "function": {
+        "en": "Bi-directional optical sub-assembly combining 1490 nm Rx photodiode and 1310 nm Tx laser.",
+        "bn": "১৪৯০ nm Rx রিসিভার এবং ১৩১০ nm Tx লেজারসহ দ্বিমুখী অপটিক্যাল মডিউল।"
+      },
+      "keySpec": "GPON Class B+ · 1490/1310 nm",
+      "material": "Metal TO-can + zirconia sleeve",
+      "fasteners": "Soldered + snap retainer",
+      "tool": "ESD Tweezers",
+      "connections": ["pcb"],
+      "kind": "optical-bosa",
+      "sizeMm": [34, 11, 22],
+      "offsetMm": [-48, -2, -32],
+      "explodeVectorMm": [-38, 28, -42],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "soc-heatsink",
+      "order": 4,
+      "name": { "en": "SoC Heat Spreader Plate", "bn": "SoC হিট স্প্রেডার প্লেট" },
+      "function": {
+        "en": "Passive stamped aluminum spreader cooling the GPON SoC and Wi-Fi RF shield.",
+        "bn": "প্যাসিভ অ্যালুমিনিয়াম প্লেট যা GPON SoC ও Wi-Fi চিপ ঠান্ডা রাখে।"
+      },
+      "keySpec": "Stamped passive aluminum",
+      "material": "Aluminum + thermal pad",
+      "fasteners": "Thermal adhesive / clips",
+      "tool": "None",
+      "connections": ["pcb"],
+      "kind": "soc-heatsink",
+      "sizeMm": [48, 6, 44],
+      "offsetMm": [6, -1, 0],
+      "explodeVectorMm": [0, 38, 0],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "antenna",
+      "order": 5,
+      "name": { "en": "External Wi-Fi Dipole Antennas", "bn": "বাহ্যিক Wi-Fi অ্যান্টেনা" },
+      "function": {
+        "en": "Dual 5 dBi omni-directional antennas serving 2.4 GHz and 5 GHz bands.",
+        "bn": "২.৪ GHz ও ৫ GHz ব্যান্ডের জন্য ২টি ৫ dBi ওমনি অ্যান্টেনা।"
+      },
+      "keySpec": "2× 5 dBi dual-band paddles",
+      "material": "ABS radome + coax pigtail",
+      "fasteners": "Swivel hinge + IPEX snap",
+      "tool": "None",
+      "connections": ["pcb"],
+      "kind": "antenna",
+      "sizeMm": [11, 130, 8],
+      "offsetMm": [-62, 6, -54],
+      "explodeVectorMm": [-36, 20, -48],
+      "assemblyOrder": 5,
+      "documented": true,
+      "source": "Huawei HG8145V5 hardware guide",
+      "qty": 2
+    },
+    {
+      "id": "top-cover",
+      "order": 6,
+      "name": { "en": "Upper ABS Cover & LED Pipes", "bn": "উপরের ABS ঢাকনা ও LED পাইপ" },
+      "function": {
+        "en": "Seals the enclosure and routes light from board LEDs to the front strip.",
+        "bn": "ডিভাইসটি ঢেকে রাখে এবং PCB LED-এর আলো সামনের প্যানেলে আনে।"
+      },
+      "keySpec": "Snap-fit molded PC/ABS lid",
+      "material": "White PC/ABS + acrylic pipes",
+      "fasteners": "Snap clips + 2× rear screws",
+      "tool": "Plastic spudger",
+      "connections": ["bottom-plate"],
+      "kind": "top-cover",
+      "sizeMm": [168, 2.4, 116],
+      "offsetMm": [0, 14, 0],
+      "explodeVectorMm": [0, 68, 0],
+      "assemblyOrder": 6,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "screws",
+      "order": 7,
+      "name": { "en": "Case Screws (M2.5)", "bn": "কেস স্ক্রু (M2.5)" },
+      "function": {
+        "en": "Locks the rear seam beneath rubber feet/label pads.",
+        "bn": "রাবার পায়ের নিচে কেসের পেছনের অংশ আটকে রাখে।"
+      },
+      "keySpec": "M2.5 × 8 mm Phillips",
+      "material": "Nickel-plated steel",
+      "fasteners": "×2 concealed screws",
+      "tool": "#0 Phillips Driver",
+      "connections": ["top-cover", "bottom-plate"],
+      "kind": "screws",
+      "sizeMm": [5, 5, 5],
+      "offsetMm": [0, 17, 0],
+      "explodeVectorMm": [0, 92, 0],
+      "assemblyOrder": 7,
+      "documented": false,
+      "qty": 2
+    }
+  ]
+}

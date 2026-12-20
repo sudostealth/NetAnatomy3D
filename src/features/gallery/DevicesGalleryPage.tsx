@@ -3,18 +3,19 @@ import { ArrowUpRight, Grid3X3, Search } from 'lucide-react';
 import { getBrandById, getDevices } from '../../data/loader';
 import type { DeviceCategory, DeviceData, DeviceFaceData, FaceElementData, FaceName } from '../../data/schemas';
 import { FACE_LABELS, FACE_NAMES } from '../../three/builders/chassis/faceCoordinates';
+import { useLocale } from '../../lib/i18nFormat';
 import { Button, Card, Pill } from '../../ui/primitives';
 
-const CATEGORY_OPTIONS: Array<{ id: 'all' | DeviceCategory; label: string }> = [
-  { id: 'all', label: 'All (43)' },
-  { id: 'router', label: 'Routers' },
-  { id: 'switch', label: 'Switches' },
-  { id: 'olt', label: 'OLTs' },
-  { id: 'onu', label: 'ONUs / ONTs' },
-  { id: 'access-point', label: 'Access Points' },
-  { id: 'media-converter', label: 'Media Converters' },
-  { id: 'splitter', label: 'Splitters' },
-  { id: 'calibration', label: 'Calibration' },
+const CATEGORY_IDS: Array<'all' | DeviceCategory> = [
+  'all',
+  'router',
+  'switch',
+  'olt',
+  'onu',
+  'access-point',
+  'media-converter',
+  'splitter',
+  'calibration',
 ];
 
 function faceElementColor(el: FaceElementData): { fill: string; stroke: string } {
@@ -205,9 +206,26 @@ function FaceContactCard({
 }
 
 export function DevicesGalleryPage() {
+  const { t, isBn, n } = useLocale(['labs', 'catalog']);
   const devices = getDevices();
   const [category, setCategory] = useState<'all' | DeviceCategory>('all');
   const [query, setQuery] = useState('');
+
+  const categoryOptions = useMemo(
+    () =>
+      CATEGORY_IDS.map((id) => ({
+        id,
+        label:
+          id === 'all'
+            ? `${t('catalog:categories.all')} (${n(devices.length)})`
+            : id === 'access-point'
+              ? isBn
+                ? 'অ্যাক্সেস পয়েন্ট'
+                : 'Access Points'
+              : t(`catalog:categories.${id}`),
+      })),
+    [devices.length, isBn, n, t],
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -228,26 +246,25 @@ export function DevicesGalleryPage() {
       <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="space-y-3">
           <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#22D3EE] uppercase">
-            6-Face Hardware Gallery
+            {t('labs:gallery.title')}
           </p>
-          <h1 className="text-[40px] leading-[1.1] font-bold tracking-tight text-slate-100">
-            All {devices.length} Devices · 6-Face Blueprint Sheet
+          <h1 className="text-[36px] sm:text-[40px] leading-[1.15] font-bold tracking-tight text-slate-100">
+            {t('labs:gallery.title')} ({n(devices.length)})
           </h1>
           <p className="max-w-[65ch] text-base leading-[1.6] text-slate-300">
-            Orthographic Front, Rear, Top, Bottom, Left, and Right engineering elevations verified against{' '}
-            <span className="font-mono text-sm text-slate-200">npm run check:devices</span>.
+            {t('labs:gallery.subtitle')}
           </p>
         </div>
 
         <Button to="/catalog" variant="ghost">
           <Grid3X3 className="h-4 w-4" aria-hidden="true" />
-          Back to Catalog
+          {t('labs:gallery.backToCatalog')}
         </Button>
       </header>
 
       <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          {CATEGORY_OPTIONS.map((opt) => (
+          {categoryOptions.map((opt) => (
             <Pill
               key={opt.id}
               active={category === opt.id}
@@ -267,7 +284,7 @@ export function DevicesGalleryPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter model or brand..."
+            placeholder={isBn ? 'মডেল বা ব্র্যান্ড খুঁজুন...' : 'Filter model or brand...'}
             className="w-full rounded-[12px] border border-white/[0.06] bg-[#0B0F17] py-2 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
           />
         </label>
@@ -288,14 +305,14 @@ export function DevicesGalleryPage() {
                     <span className="font-mono">shape: {dev.shape?.type ?? 'box'}</span>
                     <span>·</span>
                     <span className="font-mono tabular-nums">
-                      {dev.dimensionsMM.width} × {dev.dimensionsMM.height} × {dev.dimensionsMM.depth} mm
+                      {n(`${dev.dimensionsMM.width} × ${dev.dimensionsMM.height} × ${dev.dimensionsMM.depth}`)} mm
                     </span>
                   </div>
                   <h2 className="text-[20px] font-semibold text-slate-100">{dev.name}</h2>
                 </div>
 
                 <Button to={`/device/${dev.id}`} variant="ghost" size="sm">
-                  Open 3D Inspector
+                  {t('catalog:openIn3D')}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>

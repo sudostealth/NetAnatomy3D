@@ -1,0 +1,85 @@
+{
+  "brand": "NetAnatomy 3D",
+  "meta": {
+    "title": "NetAnatomy 3D — Network Hardware & FTTH Inspector",
+    "description": "Interactive 3D network hardware anatomy, port compatibility, and FTTH optical budget learning lab for ISP and NOC engineers."
+  },
+  "nav": {
+    "home": "Overview",
+    "catalog": "Catalog",
+    "inspector": "3D Lab",
+    "inspectorDesc": "Inspect 43 routers, OLTs, and ONUs in true millimeter 3D.",
+    "labs": "Labs",
+    "connect": "Connect",
+    "learn": "Learn",
+    "compare": "Compare",
+    "partsLab": "Parts Lab",
+    "partsLabDesc": "Explode RJ45, SFP+, and SC/APC connectors with section cuts.",
+    "exploreHardware": "Explore Hardware",
+    "search": "Search",
+    "openSearch": "Open quick search command palette",
+    "selectLanguage": "Select language",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "primaryNav": "Primary navigation",
+    "mobileNav": "Mobile navigation drawer",
+    "mobileLinks": "Mobile links",
+    "digitsToggle": "Digits",
+    "digitsBangla": "০১২",
+    "digitsLatin": "012"
+  },
+  "actions": {
+    "openLab": "Open 3D Lab",
+    "resetCamera": "Reset View",
+    "screenshot": "Screenshot",
+    "lowQuality": "Low Quality",
+    "highQuality": "High Quality",
+    "fallbackTest": "Fallback Box",
+    "close": "Close",
+    "clear": "Clear",
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "reset": "Reset",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "star": "Star",
+    "follow": "Follow",
+    "starOnGitHub": "Star on GitHub",
+    "backToTop": "Back to top",
+    "open": "Open"
+  },
+  "status": {
+    "online": "online",
+    "pass": "PASS",
+    "fail": "FAIL",
+    "warn": "WARN",
+    "unverified": "unverified",
+    "loading": "Loading…",
+    "verified": "Verified"
+  },
+  "palette": {
+    "placeholder": "Search devices, optics, ports, glossary, or jump to a page…",
+    "noResults": "No matching hardware or page found.",
+    "groupPages": "Pages",
+    "groupDevices": "Devices",
+    "groupModules": "Optical Modules",
+    "groupGlossary": "Glossary",
+    "hint": "Use ↑ ↓ to navigate, Enter to open, Esc to close"
+  },
+  "landing": {
+    "eyebrow": "ISP · FTTH · 3D Hardware Lab",
+    "h1": "Understand network hardware by touching it.",
+    "sub": "Explore routers, OLTs, optics and cables in real 3D. See what connects to what, and why a link fails.",
+    "ctaPrimary": "Explore Hardware",
+    "ctaSecondary": "Open Parts Lab",
+    "ctaTertiary": "Build a Fiber Link"
+  },
+  "footer": {
+    "mission": "Interactive 3D network hardware anatomy, optical link validation, and FTTH fault training.",
+    "tagline": "Built for ISP and NOC engineers",
+    "disclaimer": "Specs for educational use. Brand names belong to their owners; no affiliation."
+  }
+}

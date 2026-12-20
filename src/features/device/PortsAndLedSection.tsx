@@ -8,10 +8,13 @@ import {
   buildExpandedPortInventory,
   type PhysicalPortRow,
 } from '../../engine/devicePhaseU3';
-import { LED_SCENARIO_GUIDES } from '../../engine/deviceInsights';
 import type { LedScenario } from '../../store/useAppStore';
+import { useAppStore } from '../../store/useAppStore';
+import { ALL_LED_SCENARIOS, normalizeScenarioId } from '../../three/led/scenarioMatrix';
+import type { LedSizeBoost } from '../../three/led/types';
 import { Accordion } from '../../ui/primitives';
 import { GlossaryText } from '../../ui/GlossaryTerm';
+import { useLocale } from '../../lib/i18nFormat';
 
 interface PortsAndLedSectionProps {
   device: DeviceData;
@@ -28,15 +31,7 @@ interface PortsAndLedSectionProps {
   onOpenAnalyzer?: () => void;
 }
 
-const SCENARIO_BUTTONS: Array<{ id: LedScenario; label: string }> = [
-  { id: 'normal', label: 'Normal' },
-  { id: 'link-down', label: 'Link Down' },
-  { id: 'los', label: 'LOS' },
-  { id: 'flapping', label: 'Flapping' },
-  { id: 'rogue-onu', label: 'Rogue ONU' },
-  { id: 'overheating', label: 'Overheat' },
-  { id: 'psu-fail', label: 'PSU Fail' },
-];
+const SIZE_BOOST_OPTIONS: LedSizeBoost[] = [1, 1.5, 2];
 
 type PortGroupKey = 'SFP28' | 'SFP+' | 'SFP' | 'QSFP+' | 'PON / Optical' | 'RJ45' | 'Console' | 'Other';
 
@@ -88,7 +83,15 @@ export function PortsAndLedSection({
   onSetLedPowerOn,
   onOpenAnalyzer,
 }: PortsAndLedSectionProps) {
+  const { t, isBn, n } = useLocale('device');
   const [query, setQuery] = useState('');
+  const ledSizeBoost = useAppStore((s) => s.ledSizeBoost);
+  const setLedSizeBoost = useAppStore((s) => s.setLedSizeBoost);
+  const trafficLoad = useAppStore((s) => s.trafficLoad);
+  const setTrafficLoad = useAppStore((s) => s.setTrafficLoad);
+  const hoveredLedId = useAppStore((s) => s.hoveredLedId);
+  const setHoveredLedId = useAppStore((s) => s.setHoveredLedId);
+  const canonicalScenario = normalizeScenarioId(ledScenario);
 
   const inventory = useMemo(
     () => buildExpandedPortInventory(device, reference, modules),
@@ -124,8 +127,6 @@ export function PortsAndLedSection({
     }));
   }, [filteredPorts]);
 
-  const activeGuide = LED_SCENARIO_GUIDES[ledScenario];
-
   return (
     <div className="space-y-5">
       {/* Searchable header */}
@@ -133,10 +134,10 @@ export function PortsAndLedSection({
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-slate-200">
-              Ports ({inventory.length})
+              {t('tabs.ports')} ({n(inventory.length)})
             </h2>
             <p className="text-xs text-slate-400">
-              Select a port to fly the 3D camera directly to it.
+              {isBn ? 'যেকোনো পোর্টে ক্লিক করলে 3D ক্যামেরা সেখানে যাবে।' : 'Select a port to fly the 3D camera directly to it.'}
             </p>
           </div>
           {onOpenAnalyzer && (
@@ -146,7 +147,7 @@ export function PortsAndLedSection({
               className="inline-flex items-center gap-1.5 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3 py-1.5 text-xs font-medium text-[#22D3EE] hover:bg-[#22D3EE]/18 whitespace-nowrap cursor-pointer"
             >
               <Network className="h-3.5 w-3.5" aria-hidden="true" />
-              What plugs in?
+              {isBn ? 'কী লাগবে?' : 'What plugs in?'}
             </button>
           )}
         </div>
@@ -160,15 +161,15 @@ export function PortsAndLedSection({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter ports (e.g. sfp, eth1, console, pon)..."
-            aria-label="Search device ports"
+            placeholder={isBn ? 'পোর্ট খুঁজুন (যেমন sfp, eth1, pon)...' : 'Filter ports (e.g. sfp, eth1, console, pon)...'}
+            aria-label={isBn ? 'ডিভাইস পোর্ট খুঁজুন' : 'Search device ports'}
             className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] py-2 pr-9 pl-9 text-xs text-slate-100 placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              aria-label="Clear port search"
+              aria-label={isBn ? 'পোর্ট সার্চ মুছুন' : 'Clear port search'}
               className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:text-slate-100 cursor-pointer"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -180,7 +181,7 @@ export function PortsAndLedSection({
       {/* Grouped Searchable Port List */}
       {groupedPorts.length === 0 ? (
         <div className="rounded-[12px] bg-[#0B0F17]/70 px-4 py-6 text-center text-xs text-slate-400">
-          No ports match &ldquo;{query}&rdquo;.
+          {isBn ? `"${query}"-এর সাথে কোনো পোর্ট মেলেনি।` : `No ports match "${query}".`}
         </div>
       ) : (
         <div className="space-y-4">
@@ -191,7 +192,7 @@ export function PortsAndLedSection({
                   {key}
                 </h3>
                 <span className="font-mono text-[11px] text-slate-500 tabular-nums">
-                  {rows.length}
+                  {n(rows.length)}
                 </span>
               </div>
 
@@ -256,15 +257,15 @@ export function PortsAndLedSection({
         </div>
       )}
 
-      {/* Calm Progressive Disclosure: LED Legend & Simulator */}
+      {/* Calm Progressive Disclosure: LED Legend & Live Simulator */}
       <Accordion
-        title="LED Legend & States"
-        subtitle={!ledPowerOn ? 'Power Off' : activeGuide.label}
-        defaultOpen={false}
+        title={t('ports.ledLegendTitle')}
+        subtitle={!ledPowerOn ? (isBn ? 'পাওয়ার বন্ধ' : 'Power Off') : t(`ports.scenarios.${canonicalScenario}`)}
+        defaultOpen={true}
       >
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs text-slate-400">Simulate front-panel LEDs</span>
+            <span className="text-xs text-slate-400">{t('ports.ledScenarioTitle')}</span>
             <button
               type="button"
               onClick={() => onSetLedPowerOn(!ledPowerOn)}
@@ -274,46 +275,96 @@ export function PortsAndLedSection({
                   : 'bg-[#F87171]/15 text-[#FCA5A5]'
               }`}
             >
-              {ledPowerOn ? 'Power: ON' : 'Power: OFF'}
+              {ledPowerOn ? (isBn ? 'পাওয়ার: চালু' : 'Power: ON') : (isBn ? 'পাওয়ার: বন্ধ' : 'Power: OFF')}
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="LED fault scenarios">
-            {SCENARIO_BUTTONS.map((btn) => {
-              const active = ledScenario === btn.id && ledPowerOn;
+          {/* All 11 Live LED Scenarios */}
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('ports.ledScenarioTitle')}>
+            {ALL_LED_SCENARIOS.map((meta) => {
+              const active = canonicalScenario === meta.id && ledPowerOn;
+              const isDanger = meta.id === 'los' || meta.id === 'rogue-onu' || meta.id === 'overheat' || meta.id === 'psu-fail';
               return (
                 <button
-                  key={btn.id}
+                  key={meta.id}
                   type="button"
-                  onClick={() => onSetLedScenario(btn.id)}
+                  data-testid={`led-scenario-${meta.id}`}
+                  onClick={() => onSetLedScenario(meta.id)}
                   className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     active
-                      ? btn.id === 'normal'
+                      ? meta.id === 'normal'
                         ? 'bg-[#34D399] text-[#0B0F17] font-semibold'
-                        : btn.id === 'los' ||
-                            btn.id === 'rogue-onu' ||
-                            btn.id === 'overheating' ||
-                            btn.id === 'psu-fail'
+                        : isDanger
                           ? 'bg-[#F87171] text-[#0B0F17] font-semibold'
                           : 'bg-[#FBBF24] text-[#0B0F17] font-semibold'
                       : 'bg-[#0B0F17] text-slate-300 border border-white/[0.06] hover:bg-[#172033]'
                   }`}
                 >
-                  {btn.label}
+                  {isBn ? meta.labelBn : meta.labelEn}
                 </button>
               );
             })}
           </div>
 
-          <p className="text-xs leading-relaxed text-slate-300">
+          {/* LED Size Boost + Traffic Activity Controls */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-[12px] border border-white/[0.06] bg-[#0B0F17]/75 p-2.5">
+            <div className="space-y-1">
+              <span className="text-[10.5px] font-medium text-slate-400">
+                {isBn ? 'LED আকার বৃদ্ধি' : 'LED size boost'}
+              </span>
+              <div className="flex items-center gap-1" role="group" aria-label="LED size boost">
+                {SIZE_BOOST_OPTIONS.map((opt) => (
+                  <button
+                    key={opt}
+                    type="button"
+                    data-testid={`led-boost-${opt}`}
+                    onClick={() => setLedSizeBoost(opt)}
+                    className={`flex-1 rounded-[8px] py-1 font-mono text-[11px] font-medium cursor-pointer ${
+                      ledSizeBoost === opt
+                        ? 'bg-[#22D3EE] text-[#0B0F17]'
+                        : 'bg-[#172033] text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {n(`x${opt}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[10.5px]">
+                <span className="font-medium text-slate-400">
+                  {isBn ? 'ট্রাফিক লোড' : 'Traffic load'}
+                </span>
+                <span className="font-mono text-[#22D3EE] tabular-nums">
+                  {n(`${Math.round(trafficLoad * 100)}%`)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={trafficLoad}
+                aria-label={isBn ? 'ট্রাফিক লোড' : 'Traffic load'}
+                onChange={(e) => setTrafficLoad(Number(e.target.value))}
+                className="w-full accent-[#22D3EE]"
+              />
+            </div>
+          </div>
+
+          <div className="rounded-[10px] border border-[#22D3EE]/25 bg-[#0e1a2a] px-3 py-2 text-xs leading-relaxed text-slate-200">
+            <span className="font-semibold text-[#22D3EE]">
+              {isBn ? 'NOC-এর করণীয়: ' : 'What the NOC should do: '}
+            </span>
             <GlossaryText
               text={
                 !ledPowerOn
-                  ? 'Verify external AC/DC power feed, breaker, and barrel adapter.'
-                  : activeGuide.summary
+                  ? t('ports.nocActions.psu-fail')
+                  : t(`ports.nocActions.${canonicalScenario}`)
               }
             />
-          </p>
+          </div>
 
           <div className="divide-y divide-white/[0.06] rounded-[12px] bg-[#0B0F17]/80 text-xs">
             {ledRows.map((led) => {
@@ -325,18 +376,48 @@ export function PortsAndLedSection({
                     : led.currentStateTone === 'fail'
                       ? 'text-[#F87171]'
                       : 'text-slate-500';
+              const isHovered = hoveredLedId === led.id || (led.hotspotId && hoveredLedId === led.hotspotId);
               return (
                 <div
                   key={led.id}
+                  onMouseEnter={() => {
+                    if (led.hotspotId) {
+                      onHoverPort(led.hotspotId);
+                      setHoveredLedId(led.hotspotId);
+                    }
+                  }}
+                  onMouseLeave={() => {
+                    onHoverPort(null);
+                    setHoveredLedId(null);
+                  }}
                   onClick={() => {
                     if (led.hotspotId) onSelectPort(led.hotspotId, 'front');
                   }}
-                  className={`flex items-start justify-between gap-3 px-3.5 py-2.5 ${
-                    led.hotspotId ? 'cursor-pointer hover:bg-[#172033]/60' : ''
+                  className={`flex items-start justify-between gap-3 px-3.5 py-2.5 transition-colors ${
+                    isHovered
+                      ? 'bg-[#22D3EE]/14'
+                      : led.hotspotId
+                        ? 'cursor-pointer hover:bg-[#172033]/60'
+                        : ''
                   }`}
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <div className="font-mono font-semibold text-slate-100">{led.ledName}</div>
+                    <div className="flex items-center gap-2 font-mono font-semibold text-slate-100">
+                      <span
+                        className="inline-block h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/25"
+                        style={{ backgroundColor: led.colorHex }}
+                        aria-hidden="true"
+                      />
+                      <span>{led.ledName}</span>
+                      {led.isGeneric && (
+                        <span
+                          title={isBn ? 'সাধারণ কনভেনশন' : 'Generic behavior convention'}
+                          className="rounded-full bg-[#FBBF24]/15 px-1.5 py-0.5 font-sans text-[9.5px] font-medium text-[#FDE68A]"
+                        >
+                          {isBn ? 'জেনেরিক' : 'generic'}
+                        </span>
+                      )}
+                    </div>
                     <p className="text-[11px] text-slate-400">
                       <GlossaryText text={led.solidMeaning} maxHighlights={2} />
                     </p>

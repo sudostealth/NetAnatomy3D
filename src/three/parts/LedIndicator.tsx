@@ -1,22 +1,16 @@
-import { useMemo, useRef } from 'react';
-import * as THREE from 'three';
-import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
+import { useMemo } from 'react';
+import { type ThreeEvent } from '@react-three/fiber';
 import { Select } from '@react-three/postprocessing';
 import type { ParsedReferenceElement } from '../../data/referenceLoader';
 import { mm } from '../constants';
-import { getLedMaterial, getPbrMaterialLibrary } from '../materials/pbrLibrary';
-import { prefersReducedMotion } from '../glSupport';
+import { getPbrMaterialLibrary } from '../materials/pbrLibrary';
+import { LedNode3D } from '../led/LedNode3D';
+import {
+  inferLedRole,
+  normalizeBaseLedColor,
+  resolveLedBehavior,
+} from '../led/scenarioMatrix';
 import type { LedRuntimeState } from './types';
-
-export type LedVisualBehavior =
-  | 'off'
-  | 'green'
-  | 'amber'
-  | 'red'
-  | 'blue'
-  | 'cyan'
-  | 'blink-slow'
-  | 'blink-fast';
 
 interface LedIndicatorProps {
   parsed: ParsedReferenceElement;
@@ -26,82 +20,12 @@ interface LedIndicatorProps {
   isHighlighted: boolean;
   isDisc?: boolean;
   paused?: boolean;
+  lowQuality?: boolean;
+  realLightBudgetRemaining?: number;
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
+  onHoverLed?: (id: string | null) => void;
   onMeasureClick?: (e: ThreeEvent<MouseEvent>) => void;
-}
-
-function resolveLedColorAndMode(
-  labelToken: string,
-  elColor: string,
-  ledState: LedRuntimeState,
-): { color: 'green' | 'amber' | 'red' | 'blue' | 'cyan'; behavior: LedVisualBehavior } {
-  const tok = labelToken.toUpperCase();
-  const baseColor: 'green' | 'amber' | 'red' | 'blue' | 'cyan' = elColor
-    .toLowerCase()
-    .includes('blue')
-    ? 'blue'
-    : elColor.toLowerCase().includes('cyan')
-      ? 'cyan'
-      : elColor.toLowerCase().includes('amber')
-        ? 'amber'
-        : elColor.toLowerCase().includes('red')
-          ? 'red'
-          : 'green';
-
-  if (!ledState.powerOn) {
-    return { color: baseColor, behavior: 'off' };
-  }
-
-  if (tok.includes('PWR2')) {
-    if (ledState.scenario === 'psu-fail') {
-      return { color: 'red', behavior: 'off' };
-    }
-  }
-
-  if (tok.includes('LOS') || tok.includes('ALM') || tok.includes('FAULT')) {
-    if (ledState.scenario === 'los' || ledState.scenario === 'rogue-onu') {
-      return { color: 'red', behavior: 'blink-fast' };
-    }
-    if (ledState.scenario === 'overheating' || ledState.scenario === 'psu-fail') {
-      return { color: 'amber', behavior: 'blink-fast' };
-    }
-    return { color: 'red', behavior: 'off' };
-  }
-
-  if (tok.includes('PON')) {
-    if (ledState.scenario === 'los' || ledState.scenario === 'link-down') {
-      return { color: 'green', behavior: 'off' };
-    }
-    if (ledState.scenario === 'flapping') return { color: 'amber', behavior: 'blink-fast' };
-    if (ledState.scenario === 'rogue-onu') return { color: 'amber', behavior: 'blink-slow' };
-    return { color: 'green', behavior: ledState.ponActive ? 'green' : 'off' };
-  }
-
-  if (tok.includes('LINK') || tok.includes('LAN') || tok.includes('WAN') || tok.includes('FX')) {
-    if (ledState.scenario === 'link-down' || ledState.scenario === 'los') {
-      return { color: baseColor, behavior: 'off' };
-    }
-    if (ledState.scenario === 'flapping') return { color: 'amber', behavior: 'blink-fast' };
-    return { color: baseColor, behavior: 'blink-slow' };
-  }
-
-  if (tok.includes('PWR') || tok.includes('POWER') || tok.includes('DC')) {
-    if (ledState.scenario === 'psu-fail') {
-      return { color: 'amber', behavior: 'blink-slow' };
-    }
-    return { color: baseColor === 'blue' ? 'blue' : 'green', behavior: baseColor === 'blue' ? 'blue' : 'green' };
-  }
-
-  if (tok.includes('USR') || tok.includes('SYS') || tok.includes('RUN') || tok.includes('NET') || tok.includes('WLAN') || tok.includes('STATUS')) {
-    if (ledState.scenario === 'overheating') return { color: 'red', behavior: 'blink-fast' };
-    if (ledState.scenario === 'psu-fail') return { color: 'amber', behavior: 'blink-slow' };
-    if (ledState.scenario === 'flapping') return { color: 'amber', behavior: 'blink-fast' };
-    if (ledState.scenario === 'link-down') return { color: baseColor, behavior: baseColor };
-    return { color: baseColor, behavior: 'blink-slow' };
-  }
-
-  return { color: baseColor, behavior: baseColor };
 }
 
 function splitLedBankLabels(label: string, count: number): string[] {
@@ -125,14 +49,14 @@ export function LedIndicator({
   isHighlighted,
   isDisc = false,
   paused = false,
+  lowQuality = false,
+  realLightBudgetRemaining = 0,
   onSelect,
   onHover,
+  onHoverLed,
   onMeasureClick,
 }: LedIndicatorProps) {
   const mats = useMemo(() => getPbrMaterialLibrary(), []);
-  const { invalidate } = useThree();
-  const reducedMotion = useMemo(() => prefersReducedMotion(), []);
-  const meshRefs = useRef<Array<THREE.Mesh | null>>([]);
   const el = parsed.element;
 
   const isRing =
@@ -146,35 +70,32 @@ export function LedIndicator({
   const w = mm(el.size.widthMM);
   const h = mm(el.size.heightMM);
 
+  const deviceType = ledState.deviceType ?? 'switch';
+  const baseColor = useMemo(() => normalizeBaseLedColor(el.color), [el.color]);
+
   const specs = useMemo(
-    () => labels.map((lbl) => resolveLedColorAndMode(lbl, el.color, ledState)),
-    [el.color, labels, ledState],
+    () =>
+      labels.map((lbl) => {
+        const role = inferLedRole(lbl, el.id);
+        return {
+          label: lbl,
+          role,
+          behavior: resolveLedBehavior(
+            deviceType,
+            role,
+            ledState.scenario,
+            baseColor,
+            ledState.powerOn,
+            Boolean(ledState.isVerified ?? el.verified),
+          ),
+        };
+      }),
+    [baseColor, deviceType, el.id, el.verified, labels, ledState.isVerified, ledState.powerOn, ledState.scenario],
   );
 
-  const hasBlink = specs.some(
-    (s) => s.behavior === 'blink-fast' || s.behavior === 'blink-slow',
-  );
-
-  useFrame(({ clock }) => {
-    if (!hasBlink || reducedMotion || paused) return;
-    const t = clock.getElapsedTime();
-    let anyAnimated = false;
-
-    specs.forEach((spec, idx) => {
-      const mesh = meshRefs.current[idx];
-      if (!mesh) return;
-      if (spec.behavior === 'blink-fast' || spec.behavior === 'blink-slow') {
-        anyAnimated = true;
-        const hz = spec.behavior === 'blink-fast' ? 6.5 : 1.8;
-        const on = Math.sin(t * Math.PI * 2 * hz) > -0.15;
-        mesh.material = getLedMaterial(spec.color, on);
-      }
-    });
-
-    if (anyAnimated) {
-      invalidate();
-    }
-  });
+  const sizeBoost = ledState.sizeBoost ?? 1;
+  const trafficLoad = ledState.trafficLoad ?? 0.45;
+  const scenarioStartMs = ledState.scenarioStartMs ?? 0;
 
   return (
     <group
@@ -192,53 +113,85 @@ export function LedIndicator({
         e.stopPropagation();
         document.body.style.cursor = 'pointer';
         onHover(parsed.linkedId);
+        onHoverLed?.(el.id);
       }}
       onPointerOut={(e) => {
         e.stopPropagation();
         document.body.style.cursor = 'auto';
         onHover(null);
+        onHoverLed?.(null);
       }}
     >
       {isRing ? (
         <Select enabled={isHighlighted}>
-          <mesh
-            ref={(node) => {
-              meshRefs.current[0] = node;
-            }}
-            position={[0, 0, mm(0.8)]}
-            material={getLedMaterial(
-              specs[0].color,
-              specs[0].behavior !== 'off',
-            )}
-          >
-            <torusGeometry args={[mm(el.size.widthMM * 0.48), mm(1.5), 12, 48]} />
-          </mesh>
+          <group position={[0, 0, mm(0.8)]}>
+            <mesh>
+              <torusGeometry args={[mm(el.size.widthMM * 0.48), mm(1.8 * sizeBoost), 14, 56]} />
+              <meshStandardMaterial
+                color={specs[0].behavior.pattern === 'off' ? '#1e293b' : '#38b6ff'}
+                emissive={specs[0].behavior.pattern === 'off' ? '#000000' : '#38b6ff'}
+                emissiveIntensity={specs[0].behavior.pattern === 'off' ? 0 : lowQuality ? 2.1 : 4.4}
+                toneMapped={false}
+              />
+            </mesh>
+            <LedNode3D
+              id={`${el.id}-ring-beacon`}
+              position={[0, mm(el.size.widthMM * 0.48), mm(1.2)]}
+              radiusMm={2.0}
+              spec={specs[0].behavior}
+              scenario={ledState.scenario}
+              scenarioStartMs={scenarioStartMs}
+              trafficLoad={trafficLoad}
+              sizeBoost={sizeBoost}
+              roleIndex={0}
+              hovered={isHighlighted || ledState.hoveredLedId === el.id}
+              lowQuality={lowQuality}
+              enableRealLight={realLightBudgetRemaining > 0}
+              paused={paused}
+            />
+          </group>
         </Select>
       ) : (
         <group>
           {/* Dark light-pipe bezel frame */}
-          <mesh position={[0, 0, mm(0.15)]} material={mats.absPlasticGlossy}>
-            <boxGeometry args={[Math.max(w, mm(4)), Math.max(h, mm(3.2)), mm(1.0)]} />
+          <mesh position={[0, 0, mm(0.2)]} material={mats.absPlasticGlossy}>
+            <boxGeometry
+              args={[
+                Math.max(w + mm(2.2), mm(5.6) * Math.max(1, count * 0.85)),
+                Math.max(h + mm(1.6), mm(4.4)),
+                mm(1.2),
+              ]}
+            />
           </mesh>
 
           <Select enabled={isHighlighted}>
             <group>
               {specs.map((spec, idx) => {
-                const lx = count > 1 ? ((idx + 0.5) / count - 0.5) * w * 0.88 : 0;
-                const dotRadius = mm(Math.min(1.35, Math.max(0.85, (el.size.widthMM / count) * 0.24)));
-                const active = spec.behavior !== 'off';
+                const spacing = count > 1 ? Math.max(w * 0.88, mm(count * 3.8 * Math.min(1.4, sizeBoost))) : 0;
+                const lx = count > 1 ? ((idx + 0.5) / count - 0.5) * spacing : 0;
+                const dotRadiusMm = Math.min(2.1, Math.max(1.35, (el.size.widthMM / count) * 0.28));
+                const nodeId = `${el.id}::${spec.label}`;
+                const nodeHovered =
+                  isHighlighted ||
+                  ledState.hoveredLedId === el.id ||
+                  ledState.hoveredLedId === nodeId;
                 return (
-                  <mesh
-                    key={idx}
-                    ref={(node) => {
-                      meshRefs.current[idx] = node;
-                    }}
-                    position={[lx, 0, mm(0.7)]}
-                    rotation={[Math.PI / 2, 0, 0]}
-                    material={getLedMaterial(spec.color, active)}
-                  >
-                    <cylinderGeometry args={[dotRadius, dotRadius, mm(1.0), 12]} />
-                  </mesh>
+                  <LedNode3D
+                    key={nodeId}
+                    id={nodeId}
+                    position={[lx, 0, mm(0.95)]}
+                    radiusMm={dotRadiusMm}
+                    spec={spec.behavior}
+                    scenario={ledState.scenario}
+                    scenarioStartMs={scenarioStartMs}
+                    trafficLoad={trafficLoad}
+                    sizeBoost={sizeBoost}
+                    roleIndex={idx}
+                    hovered={nodeHovered}
+                    lowQuality={lowQuality}
+                    enableRealLight={idx < realLightBudgetRemaining}
+                    paused={paused}
+                  />
                 );
               })}
             </group>

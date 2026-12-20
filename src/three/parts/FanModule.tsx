@@ -43,9 +43,11 @@ export function FanModule({
 
   const spinSpeed = !ledState.powerOn || paused
     ? 0
-    : ledState.scenario === 'los' || ledState.scenario === 'rogue-onu'
-      ? 11.5 // high thermal/alarm RPM
-      : 6.2; // normal cooling RPM
+    : ledState.scenario === 'overheat' || ledState.scenario === 'los' || ledState.scenario === 'rogue-onu'
+      ? 14.5 // high thermal/alarm RPM
+      : ledState.scenario === 'high-traffic'
+        ? 9.2
+        : 6.2; // normal cooling RPM
 
   useFrame((_, delta) => {
     if (!rotorRef.current || spinSpeed <= 0) return;

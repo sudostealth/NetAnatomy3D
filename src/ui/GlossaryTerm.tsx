@@ -1,6 +1,8 @@
 import { Fragment, useId, useMemo, useState } from 'react';
 import { getGlossaryEntries } from '../data/loader';
+import { localizeGlossaryEntry } from '../data/i18n';
 import type { GlossaryEntryData } from '../data/schemas';
+import { useLocale } from '../lib/i18nFormat';
 
 interface GlossaryLookup {
   entriesByToken: Map<string, GlossaryEntryData>;
@@ -47,8 +49,10 @@ interface GlossaryTermProps {
 }
 
 export function GlossaryTerm({ entry, label }: GlossaryTermProps) {
+  const { t, language } = useLocale('glossary');
   const [open, setOpen] = useState(false);
   const tooltipId = useId();
+  const localized = useMemo(() => localizeGlossaryEntry(entry, language), [entry, language]);
 
   return (
     <span
@@ -64,7 +68,7 @@ export function GlossaryTerm({ entry, label }: GlossaryTermProps) {
         onClick={() => setOpen((o) => !o)}
         className="cursor-help border-b border-dotted border-[#22D3EE]/55 text-slate-100 transition-colors hover:border-[#22D3EE] hover:text-[#A5F3FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
       >
-        {label ?? entry.term}
+        {label ?? localized.term}
       </span>
 
       {open && (
@@ -74,17 +78,20 @@ export function GlossaryTerm({ entry, label }: GlossaryTermProps) {
           className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-64 -translate-x-1/2 rounded-[12px] border border-white/[0.12] bg-[#1E293B] p-3 text-left shadow-[0_12px_28px_-10px_rgba(2,6,23,0.75)]"
         >
           <span className="block text-[11px] font-medium text-[#67E8F9]">
-            {entry.term}
-            <span className="text-slate-400 font-normal"> · {entry.category}</span>
+            {localized.term}
+            <span className="text-slate-400 font-normal">
+              {' '}
+              · {t(`categories.${localized.category}`, { defaultValue: localized.category })}
+            </span>
           </span>
           <span className="mt-0.5 block text-xs font-semibold text-slate-100">
-            {entry.fullName}
+            {localized.fullName}
           </span>
           <span className="mt-1 block text-[11px] leading-relaxed text-slate-300">
-            {entry.definition}
+            {localized.definition}
           </span>
           <span className="mt-1.5 block border-t border-white/[0.08] pt-1.5 text-[11px] leading-relaxed text-slate-400">
-            {entry.ispContext}
+            {localized.ispContext}
           </span>
         </span>
       )}

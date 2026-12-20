@@ -3,6 +3,15 @@ import type { DeviceData, FaceName, ModuleData, PortData, SlotData } from '../da
 import { expandReferenceElement, type ParsedReferenceElement } from '../data/referenceLoader';
 import { REF_FACE_NAMES } from '../three/parts/coords';
 import type { LedScenario } from '../store/useAppStore';
+import {
+  inferLedRole,
+  mapCategoryToLedDeviceType,
+  normalizeBaseLedColor,
+  normalizeScenarioId,
+  resolveLedBehavior,
+  SCENARIO_META_MAP,
+} from '../three/led/scenarioMatrix';
+import { LED_COLOR_HEX } from '../three/led/types';
 import { inferPortUse, LED_SCENARIO_GUIDES } from './deviceInsights';
 
 export type ProvenanceKind = 'verified' | 'typical' | 'unverified';
@@ -36,11 +45,13 @@ export interface LedLegendRow {
   ledName: string;
   hotspotId?: string;
   color: string;
+  colorHex: string;
   solidMeaning: string;
   blinkMeaning: string;
   offMeaning: string;
   currentStateLabel: string;
   currentStateTone: 'ok' | 'warn' | 'fail' | 'off';
+  isGeneric: boolean;
   nocAction: string;
   provenance: ProvenanceInfo;
 }
@@ -504,6 +515,32 @@ export function buildDeviceLedLegend(
   const src = pickPrimarySource(reference);
   const rows: LedLegendRow[] = [];
 
+  const canonicalScenario = normalizeScenarioId(scenario);
+  const scenarioMeta = SCENARIO_META_MAP[canonicalScenario];
+  const deviceType = mapCategoryToLedDeviceType(device.category);
+
+  const patternLabel = (pattern: string, activeColor: string): string => {
+    const capColor = activeColor.charAt(0).toUpperCase() + activeColor.slice(1);
+    switch (pattern) {
+      case 'off':
+        return 'Off (Dark)';
+      case 'solid':
+        return `Solid ${capColor}`;
+      case 'slow':
+        return `${capColor} Slow (1 Hz)`;
+      case 'fast':
+        return `${capColor} Fast (4 Hz)`;
+      case 'double-flash':
+        return `${capColor} Double-Flash`;
+      case 'random':
+        return `${capColor} Activity`;
+      case 'breathing':
+        return `${capColor} Breathing`;
+      default:
+        return `${capColor} On`;
+    }
+  };
+
   const addLed = (
     id: string,
     ledName: string,
@@ -513,114 +550,39 @@ export function buildDeviceLedLegend(
     hotspotId?: string,
     verified?: boolean,
   ) => {
-    const upper = ledName.toUpperCase();
-    const isLos = upper.includes('LOS') || upper.includes('ALM') || upper.includes('FAULT');
-    const isPon = upper.includes('PON');
-    const isPwr = upper.includes('PWR') || upper.includes('POWER');
+    const role = inferLedRole(ledName, id);
+    const baseColor = normalizeBaseLedColor(color);
+    const spec = resolveLedBehavior(
+      deviceType,
+      role,
+      canonicalScenario,
+      baseColor,
+      powerOn,
+      Boolean(verified),
+    );
 
-    let solidMeaning = meaning;
-    let blinkMeaning = 'Active traffic / boot handshake in progress';
-    let offMeaning = 'Rail unpowered or link not present';
-    let nocAction = 'Verify chassis power and inspect DDM / interface status.';
-    let currentStateLabel = 'Normal';
-    let currentStateTone: LedLegendRow['currentStateTone'] = 'ok';
+    const solidMeaning = meaning;
+    const blinkMeaning = spec.meaningEn;
+    const offMeaning =
+      role === 'los'
+        ? 'Normal — optical carrier present with zero active LOS alarm'
+        : 'Rail unpowered or link not present';
 
-    if (isLos) {
-      solidMeaning = 'Critical hardware fault, laser LOS, or runaway optical contention';
-      blinkMeaning = 'LOS alarm (Rx optical power below sensitivity <-28 dBm) or rogue ONU';
-      offMeaning = 'Normal — optical carrier present with zero active LOS alarm';
-      nocAction = 'Check drop patch cord for macro-bends, APC/UPC mismatch, and run OLT Rx diagnosis.';
-    } else if (isPon) {
-      solidMeaning = 'ONT/OLT PON optical registration & OMCI/OAM ranging healthy';
-      blinkMeaning = 'Downstream/upstream burst discovery or firmware sync active';
-      offMeaning = 'Optical feeder disconnected or PON port administratively shutdown';
-      nocAction = 'Check OLT PON port admin state and optical budget (-16 to -25 dBm target).';
-    } else if (isPwr) {
-      solidMeaning = 'Primary AC or -48V/12V DC power rail nominal';
-      blinkMeaning = 'Secondary PSU feed missing, PSU under-voltage, or boot self-test';
-      offMeaning = 'Power adapter unplugged, tripped breaker, or failed internal PSU stage';
-      nocAction = 'Inspect breaker / IEC C14 / DC rectifier feed and confirm secondary redundant PSU.';
-    }
+    const currentStateLabel = patternLabel(spec.pattern, spec.color);
+    const currentStateTone: LedLegendRow['currentStateTone'] = !powerOn
+      ? 'off'
+      : spec.pattern === 'off'
+        ? role === 'los'
+          ? 'ok'
+          : 'off'
+        : spec.color === 'red'
+          ? 'fail'
+          : spec.color === 'amber'
+            ? 'warn'
+            : 'ok';
 
-    if (!powerOn) {
-      currentStateLabel = 'Off (Dark)';
-      currentStateTone = 'off';
-    } else if (scenario === 'los') {
-      if (isLos) {
-        currentStateLabel = 'Red Fast Blink';
-        currentStateTone = 'fail';
-      } else if (isPon) {
-        currentStateLabel = 'Off (No Carrier)';
-        currentStateTone = 'fail';
-      } else if (isPwr) {
-        currentStateLabel = 'Solid Green';
-        currentStateTone = 'ok';
-      } else {
-        currentStateLabel = 'Solid (No Link)';
-        currentStateTone = 'warn';
-      }
-    } else if (scenario === 'link-down') {
-      if (isPwr) {
-        currentStateLabel = 'Solid Green';
-        currentStateTone = 'ok';
-      } else if (isLos) {
-        currentStateLabel = 'Off';
-        currentStateTone = 'ok';
-      } else {
-        currentStateLabel = 'Off (Link Down)';
-        currentStateTone = 'warn';
-      }
-    } else if (scenario === 'flapping') {
-      if (isPwr) {
-        currentStateLabel = 'Solid Green';
-        currentStateTone = 'ok';
-      } else if (!isLos) {
-        currentStateLabel = 'Amber Fast Blink';
-        currentStateTone = 'warn';
-      } else {
-        currentStateLabel = 'Off';
-        currentStateTone = 'ok';
-      }
-    } else if (scenario === 'rogue-onu') {
-      if (isLos || isPon) {
-        currentStateLabel = 'Red / Amber Contention';
-        currentStateTone = 'fail';
-      } else if (isPwr) {
-        currentStateLabel = 'Solid Green';
-        currentStateTone = 'ok';
-      } else {
-        currentStateLabel = 'Alert Blink';
-        currentStateTone = 'warn';
-      }
-    } else if (scenario === 'overheating') {
-      if (isLos || upper.includes('USR') || upper.includes('SYS') || upper.includes('STATUS')) {
-        currentStateLabel = 'Red/Amber Thermal Alert';
-        currentStateTone = 'fail';
-      } else {
-        currentStateLabel = 'Solid (Fans 100%)';
-        currentStateTone = 'warn';
-      }
-    } else if (scenario === 'psu-fail') {
-      if (isPwr || isLos) {
-        currentStateLabel = 'Amber PSU Warning';
-        currentStateTone = 'fail';
-      } else {
-        currentStateLabel = 'Amber Degraded';
-        currentStateTone = 'warn';
-      }
-    } else {
-      if (isLos) {
-        currentStateLabel = 'Off (Healthy)';
-        currentStateTone = 'ok';
-      } else if (isPwr) {
-        currentStateLabel = 'Solid';
-        currentStateTone = 'ok';
-      } else {
-        currentStateLabel = 'Green Solid / Slow Blink';
-        currentStateTone = 'ok';
-      }
-    }
-
+    const colorHex = spec.pattern === 'off' ? '#334155' : LED_COLOR_HEX[spec.color];
+    let nocAction = scenarioMeta.nocActionEn;
     if (faultMeaning && !nocAction.includes(faultMeaning)) {
       nocAction = `${faultMeaning}. ${nocAction}`;
     }
@@ -629,17 +591,19 @@ export function buildDeviceLedLegend(
       id,
       ledName,
       hotspotId,
-      color,
+      color: spec.color,
+      colorHex,
       solidMeaning,
       blinkMeaning,
       offMeaning,
       currentStateLabel,
       currentStateTone,
+      isGeneric: !spec.documented,
       nocAction,
       provenance:
-        verified && src
+        verified && src && spec.documented
           ? { kind: 'verified', label: 'Verified', sourceTitle: src.title, sourceUrl: src.url }
-          : typicalProvenance(`Standard hardware status convention (${LED_SCENARIO_GUIDES[scenario].label}).`),
+          : typicalProvenance(`Standard hardware status convention (${LED_SCENARIO_GUIDES[scenario]?.label ?? scenarioMeta.labelEn}).`),
     });
   };
 
@@ -667,11 +631,13 @@ export function buildDeviceLedLegend(
       id: 'passive-status',
       ledName: 'No Active LEDs',
       color: 'none',
+      colorHex: '#475569',
       solidMeaning: 'Passive mechanical/optical assembly with zero electronic LEDs.',
       blinkMeaning: 'N/A',
       offMeaning: 'Normal state (unpowered glass/copper passive component).',
       currentStateLabel: 'Passive Hardware',
       currentStateTone: 'ok',
+      isGeneric: false,
       nocAction: 'Measure light via Optical Power Meter (OPM) or trace break with a Visual Fault Locator (VFL).',
       provenance: typicalProvenance('Passive optical/mechanical equipment has no powered LED indicators.'),
     });

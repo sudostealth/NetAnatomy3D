@@ -1,0 +1,185 @@
+{
+  "deviceId": "mikrotik-crs326-24g-2s+",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Generic internal layout (illustrative). Switch ASIC, RAM, and port specs follow MikroTik datasheet; exact internal screw/trace coordinates are illustrative.",
+    "bn": "সাধারণ অভ্যন্তরীণ লেআউট (উদাহরণস্বরূপ)। সুইচ চিপ, RAM ও পোর্ট স্পেক MikroTik ডেটাশিট অনুযায়ী; স্ক্রু ও ট্রেসের সঠিক অবস্থান উদাহরণস্বরূপ।"
+  },
+  "sourceSummary": "MikroTik CRS326-24G-2S+RM (Marvell 98DX3236, 512 MB RAM, 16 MB Flash, 24x GE, 2x SFP+, fanless)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": { "en": "1U Fanless Steel Base", "bn": "1U ফ্যানলেস স্টিল বেস" },
+      "function": {
+        "en": "Solid steel chassis base supporting silent convection cooling.",
+        "bn": "নীরব প্যাসিভ কুলিংয়ের জন্য মজবুত স্টিল চ্যাসিস বেস।"
+      },
+      "keySpec": "443 × 144 × 44 mm (1U)",
+      "material": "Powder-coated steel",
+      "fasteners": "Integrated standoffs",
+      "tool": "ESD Wrist Strap",
+      "connections": ["pcb", "rack-ears"],
+      "kind": "bottom-plate",
+      "sizeMm": [438, 2.2, 140],
+      "offsetMm": [0, -19.5, 0],
+      "explodeVectorMm": [0, -32, 0],
+      "assemblyOrder": 1,
+      "documented": true,
+      "source": "MikroTik CRS326 datasheet",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": { "en": "24G+2S+ Switch Mainboard", "bn": "২৪G+২S+ সুইচ মাদারবোর্ড" },
+      "function": {
+        "en": "Routes 24× 1G RJ45 and 2× 10G SFP+ lanes directly to the Marvell switch ASIC.",
+        "bn": "২৪টি গিগাবিট RJ45 ও ২টি ১০G SFP+ পোর্ট সরাসরি Marvell সুইচ চিপে যুক্ত করে।"
+      },
+      "keySpec": "24× GE + 2× SFP+ line-rate",
+      "material": "FR-4 PCB",
+      "fasteners": "M3 screws (×6 typical)",
+      "tool": "#1 Phillips Driver",
+      "connections": ["bottom-plate", "soc-heatsink", "magnetics", "sfp-cages"],
+      "kind": "pcb",
+      "sizeMm": [400, 2.0, 120],
+      "offsetMm": [0, -11, 2],
+      "explodeVectorMm": [0, 8, 0],
+      "assemblyOrder": 2,
+      "documented": true,
+      "source": "MikroTik CRS326 block diagram",
+      "qty": 1
+    },
+    {
+      "id": "soc-heatsink",
+      "order": 3,
+      "name": { "en": "Marvell 98DX3236 + Heatsink", "bn": "Marvell 98DX3236 ও হিটসিঙ্ক" },
+      "function": {
+        "en": "Hardware L2/L3 switch chip with embedded ARM CPU, cooled passively with zero fans.",
+        "bn": "হার্ডওয়্যার L2/L3 সুইচ চিপ ও এম্বেডেড ARM CPU — কোনো ফ্যান ছাড়াই ঠান্ডা থাকে।"
+      },
+      "keySpec": "Marvell 98DX3236 · 800 MHz ARM",
+      "material": "Anodized extruded aluminum",
+      "fasteners": "Spring push-pins (×2)",
+      "tool": "Thermal paste",
+      "connections": ["pcb"],
+      "kind": "soc-heatsink",
+      "sizeMm": [66, 15, 58],
+      "offsetMm": [-12, -1, -4],
+      "explodeVectorMm": [0, 48, 0],
+      "assemblyOrder": 3,
+      "documented": true,
+      "source": "MikroTik CRS326 datasheet",
+      "qty": 1
+    },
+    {
+      "id": "memory-ic",
+      "order": 4,
+      "name": { "en": "512 MB DDR3 RAM / 16 MB Flash", "bn": "512 MB RAM ও 16 MB ফ্ল্যাশ" },
+      "function": {
+        "en": "Runs Dual-Boot RouterOS / SwOS firmware and management utilities.",
+        "bn": "RouterOS এবং SwOS ডুয়াল-বুট ফার্মওয়্যার পরিচালনা করে।"
+      },
+      "keySpec": "512 MB RAM · 16 MB Flash",
+      "material": "Epoxy IC packages",
+      "fasteners": "Reflow soldered",
+      "tool": "None",
+      "connections": ["pcb"],
+      "kind": "memory-ic",
+      "sizeMm": [28, 3, 18],
+      "offsetMm": [66, -8, -14],
+      "explodeVectorMm": [34, 34, -12],
+      "assemblyOrder": 4,
+      "documented": true,
+      "source": "MikroTik CRS326 datasheet",
+      "qty": 1
+    },
+    {
+      "id": "magnetics",
+      "order": 5,
+      "name": { "en": "24× RJ45 Port Bank & Magnetics", "bn": "২৪× RJ45 পোর্ট ও ম্যাগনেটিক্স" },
+      "function": {
+        "en": "Stacked 2×12 shielded RJ45 jacks with integrated isolation transformers.",
+        "bn": "আইসোলেশন ট্রান্সফরমারসহ ২৪টি শিল্ডেড RJ45 জ্যাক ব্যাংক।"
+      },
+      "keySpec": "24× 10/100/1000BASE-T",
+      "material": "Nickel-plated shields + ferrite",
+      "fasteners": "PCB soldered",
+      "tool": "Press/solder (factory)",
+      "connections": ["pcb", "faceplate"],
+      "kind": "magnetics",
+      "sizeMm": [210, 26, 26],
+      "offsetMm": [-28, -2, 50],
+      "explodeVectorMm": [-12, 14, 58],
+      "assemblyOrder": 5,
+      "documented": true,
+      "source": "MikroTik CRS326 front layout",
+      "qty": 24
+    },
+    {
+      "id": "sfp-cages",
+      "order": 6,
+      "name": { "en": "2× SFP+ 10G Uplink Cages", "bn": "২× SFP+ 10G আপলিঙ্ক কেজ" },
+      "function": {
+        "en": "EMI-shielded cages supporting 1G SFP or 10G SFP+ fiber/DAC uplinks.",
+        "bn": "1G SFP বা 10G SFP+ ফাইবার/DAC আপলিঙ্কের জন্য EMI-শিল্ডেড কেজ।"
+      },
+      "keySpec": "2× SFP+ 10G",
+      "material": "Nickel-plated zinc alloy",
+      "fasteners": "Press-fit pins",
+      "tool": "None",
+      "connections": ["pcb", "faceplate"],
+      "kind": "sfp-cages",
+      "sizeMm": [34, 14, 48],
+      "offsetMm": [156, -2, 42],
+      "explodeVectorMm": [48, 22, 56],
+      "assemblyOrder": 6,
+      "documented": true,
+      "source": "MikroTik CRS326 datasheet",
+      "qty": 2
+    },
+    {
+      "id": "top-cover",
+      "order": 7,
+      "name": { "en": "Top Steel Cover", "bn": "উপরের স্টিল ঢাকনা" },
+      "function": {
+        "en": "Protects the fanless heatsink and PCB from dust.",
+        "bn": "ফ্যানলেস হিটসিঙ্ক ও সার্কিট বোর্ড ধূলাবালি থেকে রক্ষা করে।"
+      },
+      "keySpec": "443 × 144 mm vented steel",
+      "material": "Powder-coated steel",
+      "fasteners": "M3 screws (×6 typical)",
+      "tool": "#1 Phillips Driver",
+      "connections": ["bottom-plate"],
+      "kind": "top-cover",
+      "sizeMm": [434, 2.2, 138],
+      "offsetMm": [0, 21.5, 0],
+      "explodeVectorMm": [0, 88, 0],
+      "assemblyOrder": 7,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "screws",
+      "order": 8,
+      "name": { "en": "Case Screws (M3)", "bn": "কেস স্ক্রু (M3)" },
+      "function": {
+        "en": "Fastens the top enclosure lid securely.",
+        "bn": "উপরের ঢাকনাটি শক্তভাবে আটকে রাখে।"
+      },
+      "keySpec": "M3 × 6 mm Phillips",
+      "material": "Nickel-plated steel",
+      "fasteners": "×6 perimeter screws",
+      "tool": "#1 Phillips Driver",
+      "connections": ["top-cover", "bottom-plate"],
+      "kind": "screws",
+      "sizeMm": [6, 6, 6],
+      "offsetMm": [0, 24, 0],
+      "explodeVectorMm": [0, 118, 0],
+      "assemblyOrder": 8,
+      "documented": false,
+      "qty": 6
+    }
+  ]
+}

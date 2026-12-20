@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { FolderGit2, Github, Star, UserPlus, Users } from 'lucide-react';
+import { onScroll, animate, ANIME_EASES, useMotionReduced } from '../anim';
+import { useTranslation } from 'react-i18next';
 import { SITE_PROFILE } from '../data/site';
 import { formatGitHubCount, useCountUp, useGitHubStats } from '../lib/github';
 import { useAppStore } from '../store/useAppStore';
@@ -86,6 +87,7 @@ interface StatChipProps {
   label: string;
   value: number | null;
   language: string;
+  useBanglaDigits: boolean;
   icon: typeof Star;
   accentClass: string;
   startCount: boolean;
@@ -98,6 +100,7 @@ function StatChip({
   label,
   value,
   language,
+  useBanglaDigits,
   icon: Icon,
   accentClass,
   startCount,
@@ -110,7 +113,7 @@ function StatChip({
     start: startCount,
     instant: instantCount,
   });
-  const formatted = formatGitHubCount(animated, language);
+  const formatted = formatGitHubCount(animated, language, useBanglaDigits);
 
   return (
     <div
@@ -133,13 +136,43 @@ function StatChip({
 }
 
 export function GitHubProfileCard() {
+  const { t } = useTranslation('footer');
   const language = useAppStore((s) => s.language);
+  const useBanglaDigits = useAppStore((s) => s.useBanglaDigits);
   const qualityMode = useAppStore((s) => s.qualityMode);
-  const reducedMotion = Boolean(useReducedMotion());
+  const reducedMotion = useMotionReduced();
   const { stats, loading } = useGitHubStats();
 
   const cardRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(cardRef, { once: true, amount: 0.2 });
+  const [inView, setInView] = useState(reducedMotion);
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el || reducedMotion) {
+      setInView(true);
+      return;
+    }
+    const obs = onScroll({
+      target: el,
+      enter: 'bottom-=12% top',
+      repeat: false,
+      onEnter: () => {
+        setInView(true);
+        animate(el, {
+          opacity: [0, 1],
+          translateY: [12, 0],
+          duration: 380,
+          ease: ANIME_EASES.outExpo,
+        });
+      },
+    });
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
+      setInView(true);
+    }
+    return () => {
+      obs.revert();
+    };
+  }, [reducedMotion]);
 
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [avatarSrc, setAvatarSrc] = useState<string>(
@@ -209,13 +242,9 @@ export function GitHubProfileCard() {
   const tagline = language === 'bn' ? SITE_PROFILE.taglineBn : SITE_PROFILE.tagline;
 
   return (
-    <motion.div
+    <div
       ref={cardRef}
       data-testid="github-profile-card"
-      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -296,7 +325,7 @@ export function GitHubProfileCard() {
                   {SITE_PROFILE.displayName}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#34D399]/12 px-2 py-0.5 text-[11px] font-medium text-[#34D399]">
-                  online
+                  {t('profile.online')}
                 </span>
               </div>
               <a
@@ -316,9 +345,10 @@ export function GitHubProfileCard() {
           {/* 3 Live Stat Chips */}
           <div className="grid grid-cols-3 gap-2.5">
             <StatChip
-              label={language === 'bn' ? 'স্টার' : 'Stars'}
+              label={t('profile.stars')}
               value={stats?.stars ?? null}
               language={language}
+              useBanglaDigits={useBanglaDigits}
               icon={Star}
               accentClass="text-[#FBBF24]"
               startCount={inView}
@@ -327,9 +357,10 @@ export function GitHubProfileCard() {
               testId="profile-stat-stars"
             />
             <StatChip
-              label={language === 'bn' ? 'ফলোয়ার' : 'Followers'}
+              label={t('profile.followers')}
               value={stats?.followers ?? null}
               language={language}
+              useBanglaDigits={useBanglaDigits}
               icon={Users}
               accentClass="text-[#22D3EE]"
               startCount={inView}
@@ -338,9 +369,10 @@ export function GitHubProfileCard() {
               testId="profile-stat-followers"
             />
             <StatChip
-              label={language === 'bn' ? 'রিপো' : 'Repos'}
+              label={t('profile.repos')}
               value={stats?.public_repos ?? null}
               language={language}
+              useBanglaDigits={useBanglaDigits}
               icon={FolderGit2}
               accentClass="text-[#A78BFA]"
               startCount={inView}
@@ -355,27 +387,27 @@ export function GitHubProfileCard() {
             <MagneticActionButton
               href={SITE_PROFILE.profileUrl}
               variant="secondary"
-              ariaLabel={`Follow @${SITE_PROFILE.githubUser} on GitHub`}
+              ariaLabel={`${t('profile.follow')} @${SITE_PROFILE.githubUser}`}
               testId="profile-follow-btn"
               disabledMotion={disableEffects}
             >
               <UserPlus className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
-              <span>{language === 'bn' ? 'ফলো করুন' : 'Follow'}</span>
+              <span>{t('profile.follow')}</span>
             </MagneticActionButton>
 
             <MagneticActionButton
               href={SITE_PROFILE.repoUrl}
               variant="primary"
-              ariaLabel={`Star ${SITE_PROFILE.repoName} on GitHub`}
+              ariaLabel={`${t('profile.starOnGitHub')} ${SITE_PROFILE.repoName}`}
               testId="profile-star-btn"
               disabledMotion={disableEffects}
             >
               <Star className="h-4 w-4 transition-transform duration-300 group-hover:rotate-[72deg]" aria-hidden="true" />
-              <span>{language === 'bn' ? 'গিটহাবে স্টার' : 'Star on GitHub'}</span>
+              <span>{t('profile.starOnGitHub')}</span>
             </MagneticActionButton>
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

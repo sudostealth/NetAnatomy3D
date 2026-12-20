@@ -4,12 +4,14 @@ import type { DeviceData } from '../../data/schemas';
 import { buildVendorCliPlaybook } from '../../engine/devicePhaseU3';
 import { SourceBadge } from '../../ui/SourceBadge';
 import { GlossaryText } from '../../ui/GlossaryTerm';
+import { useLocale } from '../../lib/i18nFormat';
 
 interface ConfigCliPanelProps {
   device: DeviceData;
 }
 
 export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
+  const { t, isBn } = useLocale('device');
   const playbook = useMemo(() => buildVendorCliPlaybook(device), [device]);
   const [selectedFamily, setSelectedFamily] = useState<string>(playbook.primaryFamily);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -38,11 +40,10 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
       <div className="space-y-1">
         <h2 className="flex items-center gap-1.5 font-semibold text-slate-200">
           <Terminal className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-          NOC CLI Verification &amp; Output Interpreter
+          {t('config.title')}
         </h2>
         <p className="text-[11px] text-slate-400">
-          Auto-selected <span className="text-slate-200">{playbook.primaryFamily}</span> for{' '}
-          {device.model}. Switch vendor family below when auditing upstream peers.
+          {t('config.note')}
         </p>
       </div>
 
@@ -90,12 +91,12 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
                 {copiedId === entry.id ? (
                   <>
                     <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
-                    Copied
+                    {t('config.copied')}
                   </>
                 ) : (
                   <>
                     <Copy className="h-3 w-3" aria-hidden="true" />
-                    Copy Command
+                    {t('config.copy')}
                   </>
                 )}
               </button>
@@ -111,7 +112,7 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
 
             <div className="space-y-1">
               <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                What Output To Expect
+                {isBn ? 'প্রত্যাশিত আউটপুট' : 'What Output To Expect'}
               </div>
               <pre className="overflow-x-auto rounded border border-white/10 bg-[#070b13] p-2.5 font-mono text-[10.5px] leading-relaxed text-slate-300">
                 {entry.expectedOutput}
@@ -120,7 +121,7 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
 
             <div className="space-y-1 border-t border-white/10 pt-2">
               <div className="text-[10px] font-semibold uppercase tracking-wider text-sky-300">
-                How To Read It
+                {isBn ? 'কীভাবে পড়বেন' : 'How To Read It'}
               </div>
               <ul className="list-disc space-y-1 pl-4 text-[11px] text-slate-300">
                 {entry.howToRead.map((line, idx) => (

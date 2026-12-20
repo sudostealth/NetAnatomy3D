@@ -4,12 +4,10 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from 'react';
-import Lenis from 'lenis';
-import { useReducedMotion } from 'framer-motion';
+import { animate, useMotionReduced } from '../../../anim';
 import { useAppStore } from '../../../store/useAppStore';
 import {
   isFinePointerDevice,
@@ -44,18 +42,21 @@ export function useHomeAnim() {
   return useContext(HomeAnimContext);
 }
 
+/**
+ * Anime.js v4/v5 motion context for the Home page (replaces Lenis + framer-motion).
+ * Uses native scroll + Anime.js onScroll/animate for smooth, conflict-free scrolling.
+ */
 export function HomeAnimProvider({ children }: { children: ReactNode }) {
-  const prefersReduced = Boolean(useReducedMotion());
+  const reducedMotion = useMotionReduced();
   const qualityMode = useAppStore((s) => s.qualityMode);
   const lowQuality = qualityMode === 'low';
-  const disableRichMotion = prefersReduced || lowQuality;
+  const disableRichMotion = reducedMotion || lowQuality;
 
   const [isFinePointer, setIsFinePointer] = useState<boolean>(() => isFinePointerDevice());
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth < 768 : false,
   );
   const [lowFpsMobile, setLowFpsMobile] = useState(false);
-  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const updateEnv = () => {
@@ -72,7 +73,6 @@ export function HomeAnimProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Track scroll velocity for ambient backdrop pulse acceleration
   useEffect(() => {
     if (disableRichMotion) return;
     const onScroll = () => recordScrollSample(window.scrollY);
@@ -80,7 +80,6 @@ export function HomeAnimProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, [disableRichMotion]);
 
-  // Brief FPS sample on mobile (<768px) to degrade pinned scroll story if FPS < 40
   useEffect(() => {
     if (!isMobileViewport || disableRichMotion) {
       setLowFpsMobile(false);
@@ -89,16 +88,11 @@ export function HomeAnimProvider({ children }: { children: ReactNode }) {
     let frames = 0;
     let rafId = 0;
     const start = performance.now();
-    const sampleDurationMs = 900;
-
     const step = (now: number) => {
       frames += 1;
       const elapsed = now - start;
-      if (elapsed >= sampleDurationMs) {
-        const fps = (frames / elapsed) * 1000;
-        if (fps < 40) {
-          setLowFpsMobile(true);
-        }
+      if (elapsed >= 900) {
+        if ((frames / elapsed) * 1000 < 40) setLowFpsMobile(true);
         return;
       }
       rafId = requestAnimationFrame(step);
@@ -106,45 +100,6 @@ export function HomeAnimProvider({ children }: { children: ReactNode }) {
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
   }, [isMobileViewport, disableRichMotion]);
-
-  // Lenis smooth scroll (lerp: 0.1) on Home desktop when motion is allowed
-  useEffect(() => {
-    const isTouch = !isFinePointer;
-    if (disableRichMotion || isTouch) {
-      if (lenisRef.current) {
-        lenisRef.current.destroy();
-        lenisRef.current = null;
-      }
-      return;
-    }
-
-    const lenis = new Lenis({
-      lerp: 0.1,
-      smoothWheel: true,
-      syncTouch: false,
-      touchMultiplier: 1,
-    });
-    lenisRef.current = lenis;
-
-    let rafId = 0;
-    let active = true;
-
-    const raf = (time: number) => {
-      if (!active) return;
-      if (!document.hidden) {
-        lenis.raf(time);
-      }
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      active = false;
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, [disableRichMotion, isFinePointer]);
 
   const setCursorMode = useCallback((mode: CursorMode) => {
     setGlobalCursorMode(mode);
@@ -154,30 +109,31 @@ export function HomeAnimProvider({ children }: { children: ReactNode }) {
     (sectionId: string) => {
       const target = document.getElementById(sectionId);
       if (!target) return;
-      const offset = -72;
-      if (lenisRef.current && !disableRichMotion) {
-        lenisRef.current.scrollTo(target, { offset, duration: 0.85 });
-      } else {
-        const top = target.getBoundingClientRect().top + window.scrollY + offset;
-        window.scrollTo({
-          top: Math.max(0, top),
-          behavior: disableRichMotion ? 'auto' : 'smooth',
-        });
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 72);
+      if (disableRichMotion) {
+        window.scrollTo({ top, behavior: 'auto' });
+        return;
       }
+      const proxy = { y: window.scrollY };
+      animate(proxy, {
+        y: top,
+        duration: 720,
+        ease: 'inOut(3)',
+        onUpdate: () => {
+          window.scrollTo({ top: proxy.y, behavior: 'instant' as ScrollBehavior });
+        },
+      });
     },
     [disableRichMotion],
   );
 
-  // Reset global cursor mode when leaving Home
   useEffect(() => {
-    return () => {
-      setGlobalCursorMode('default');
-    };
+    return () => setGlobalCursorMode('default');
   }, []);
 
   const value = useMemo<HomeAnimContextValue>(
     () => ({
-      reducedMotion: prefersReduced,
+      reducedMotion,
       lowQuality,
       disableRichMotion,
       isTouchDevice: !isFinePointer,
@@ -187,7 +143,7 @@ export function HomeAnimProvider({ children }: { children: ReactNode }) {
       scrollToSection,
     }),
     [
-      prefersReduced,
+      reducedMotion,
       lowQuality,
       disableRichMotion,
       isFinePointer,
@@ -198,9 +154,5 @@ export function HomeAnimProvider({ children }: { children: ReactNode }) {
     ],
   );
 
-  return (
-    <HomeAnimContext.Provider value={value}>
-      {children}
-    </HomeAnimContext.Provider>
-  );
+  return <HomeAnimContext.Provider value={value}>{children}</HomeAnimContext.Provider>;
 }

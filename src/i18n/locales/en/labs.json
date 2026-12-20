@@ -1,0 +1,111 @@
+{
+  "partsLab": {
+    "title": "Parts Lab",
+    "subtitle": "Inspect connectors, optics, cables, and splitters up close.",
+    "variant": "Variant",
+    "color": "Color",
+    "assembly": {
+      "mated": "Mated",
+      "plug": "Plug",
+      "jack": "Jack"
+    },
+    "modes": {
+      "explode": "Explode",
+      "section": "Section Cut",
+      "insert": "Insert",
+      "measure": "Measure",
+      "scope": "Inspection Scope",
+      "lightPath": "Light Path",
+      "compare": "Compare"
+    },
+    "controls": {
+      "explodeAmount": "Explode Amount",
+      "cutDepth": "Section Plane",
+      "insertDepth": "Insertion Depth",
+      "measureHint": "Click two points to measure in mm",
+      "lightWavelength": "Wavelength",
+      "cleanliness": "Ferrule Condition",
+      "clean": "Clean",
+      "dusty": "Dusty",
+      "scratched": "Scratched",
+      "oil": "Oil Film",
+      "compareLeft": "Left Part",
+      "compareRight": "Right Part",
+      "returnOverview": "Press Esc to return to full part"
+    },
+    "inspector": {
+      "about": "About",
+      "specs": "Specs",
+      "parts": "Parts",
+      "quiz": "Quiz",
+      "showAllSpecs": "Show all specs",
+      "hideExtraSpecs": "Show key specs",
+      "whatIsIt": "What is it",
+      "whereUsed": "Where used in ISP",
+      "howToIdentify": "How to identify",
+      "commonFaults": "Common faults",
+      "unverified": "Unverified",
+      "checkAnswer": "Check Answer",
+      "correct": "Correct",
+      "tryAgain": "Try again",
+      "resetQuiz": "Reset quiz",
+      "togglePanel": "Toggle inspector panel"
+    }
+  },
+  "connect": {
+    "title": "3D Port-to-Port Compatibility Lab",
+    "subtitle": "Select two ports, pick optics and patch cable, and validate optical power budget live.",
+    "endpointA": "Endpoint A",
+    "endpointB": "Endpoint B",
+    "device": "Device",
+    "port": "Port",
+    "module": "Optical Module",
+    "cable": "Cable / Patch Cord",
+    "distance": "Fiber Distance (km)",
+    "splitterRatio": "PLC Splitter",
+    "splices": "Fusion Splices",
+    "connectors": "Mated Connectors",
+    "resultTitle": "Link Validation Result",
+    "passLabel": "PASS — Link Compatible",
+    "failLabel": "FAIL — Incompatible Link",
+    "warnLabel": "WARN — Check Carefully",
+    "reason": "Reason",
+    "whyItMatters": "Why it matters",
+    "fix": "How to fix",
+    "powerBudget": "Optical Power Budget",
+    "txPower": "Tx Power",
+    "totalLoss": "Total ODN Loss",
+    "rxPower": "Estimated Rx Power",
+    "sensitivity": "Rx Sensitivity",
+    "margin": "Power Margin",
+    "budgetPass": "PASS — Healthy optical margin",
+    "budgetWarn": "WARN — Low margin, risk of flapping",
+    "budgetFail": "FAIL — Below Rx sensitivity (LOS alarm)",
+    "overload": "FAIL — Receiver overload (> -8 dBm)",
+    "openDrawer": "Details"
+  },
+  "compare": {
+    "title": "Compare Hardware Side by Side",
+    "subtitle": "Select up to 3 devices to compare ports, optical uplinks, dimensions, and ISP roles.",
+    "addDevice": "Add device",
+    "remove": "Remove",
+    "clearAll": "Clear all",
+    "emptyTitle": "Select at least two devices",
+    "emptyDesc": "Pick devices from the selector above or click Compare in the Catalog.",
+    "specs": {
+      "brand": "Brand",
+      "role": "Typical Role",
+      "category": "Category",
+      "dimensions": "Dimensions (mm)",
+      "maxSpeed": "Max Port Speed",
+      "portsCount": "Fixed Ports",
+      "slotsCount": "Transceiver Slots",
+      "power": "Power"
+    }
+  },
+  "gallery": {
+    "title": "6-Face Blueprint Gallery",
+    "subtitle": "Orthographic engineering views of every hardware model across front, rear, left, right, top, and bottom faces.",
+    "backToCatalog": "Back to Catalog"
+  }
+}

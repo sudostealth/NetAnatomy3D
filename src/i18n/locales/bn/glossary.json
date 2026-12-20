@@ -1,0 +1,23 @@
+{
+  "title": "ISP ও অপটিক্যাল পরিভাষা কোষ",
+  "subtitle": "ইঞ্জিনিয়ার ও NOC অপারেটরদের জন্য সহজ ভাষায় প্রয়োজনীয় ব্যাখ্যা।",
+  "searchPlaceholder": "শব্দ লিখুন (যেমন OLT, LOS, dBm, VLAN)…",
+  "allCategories": "সবগুলো",
+  "emptyResults": "খোঁজা শব্দের সাথে কোনো পরিভাষা মেলেনি",
+  "emptyDesc": "\"{{query}}\" খুঁজে কিছু পাওয়া যায়নি। সার্চ মুছুন অথবা সবগুলো দেখুন।",
+  "clearSearch": "সার্চ মুছুন",
+  "resetFilter": "ফিল্টার রিসেট করুন",
+  "jumpAria": "পরিভাষা A থেকে Z জাম্প বার",
+  "ispContextLabel": "ISP নোট",
+  "categories": {
+    "all": "সবগুলো",
+    "ftth": "FTTH / PON",
+    "optical": "অপটিকস",
+    "isp": "ISP ও কোর",
+    "switching": "সুইচিং",
+    "copper": "কপার",
+    "ethernet": "Ethernet",
+    "routing": "রাউটিং",
+    "hardware": "হার্ডওয়্যার"
+  }
+}

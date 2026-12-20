@@ -1,0 +1,11 @@
+{
+  "boundaryTitle": "NetAnatomy 3D Viewport Recovery",
+  "boundaryFallback": "An unexpected rendering error occurred.",
+  "reloadApp": "Reload Application",
+  "webglLost": "WebGL context was lost. Try lowering quality mode or resetting the view.",
+  "webglUnsupported": "3D acceleration is unavailable on this browser. Showing 2D fallback preview.",
+  "networkError": "Could not load external data. Showing last cached values.",
+  "notFoundTitle": "Page not found",
+  "notFoundDesc": "The page you requested does not exist.",
+  "goHome": "Return home"
+}

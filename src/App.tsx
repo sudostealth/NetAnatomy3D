@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { useEffect } from 'react';
+import i18n from './i18n';
 import { Navbar } from './ui/Navbar';
 import { LandingPage } from './ui/LandingPage';
 import { NetworkBackdrop } from './ui/NetworkBackdrop';
@@ -15,9 +16,17 @@ import { DevicesGalleryPage } from './features/gallery/DevicesGalleryPage';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { PageTransition } from './ui/Feedback';
 import { StyleguidePage } from './ui/StyleguidePage';
+import { AnimLabPage } from './features/anim-lab/AnimLabPage';
+import { syncGlobalEnginePause } from './anim';
+import { useAppStore } from './store/useAppStore';
 
 function AppShell() {
   const location = useLocation();
+  const animationsPaused = useAppStore((s) => s.animationsPaused);
+
+  useEffect(() => {
+    syncGlobalEnginePause(animationsPaused);
+  }, [animationsPaused]);
 
   const isFullViewport3D =
     location.pathname.startsWith('/device/') ||
@@ -30,22 +39,21 @@ function AppShell() {
       <Navbar />
 
       <div className="relative z-10 flex-1">
-        <AnimatePresence mode="wait">
-          <PageTransition transitionKey={location.pathname}>
-            <Routes location={location}>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/catalog" element={<CatalogPage />} />
-              <Route path="/devices-gallery" element={<DevicesGalleryPage />} />
-              <Route path="/device/:id" element={<DeviceInspectorPage />} />
-              <Route path="/lab" element={<LabPage />} />
-              <Route path="/connect" element={<ConnectPage />} />
-              <Route path="/learn" element={<LearnPage />} />
-              <Route path="/compare" element={<ComparePage />} />
-              <Route path="/resources" element={<ResourcesPage />} />
-              <Route path="/styleguide" element={<StyleguidePage />} />
-            </Routes>
-          </PageTransition>
-        </AnimatePresence>
+        <PageTransition transitionKey={location.pathname}>
+          <Routes location={location}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/catalog" element={<CatalogPage />} />
+            <Route path="/devices-gallery" element={<DevicesGalleryPage />} />
+            <Route path="/device/:id" element={<DeviceInspectorPage />} />
+            <Route path="/lab" element={<LabPage />} />
+            <Route path="/connect" element={<ConnectPage />} />
+            <Route path="/learn" element={<LearnPage />} />
+            <Route path="/compare" element={<ComparePage />} />
+            <Route path="/resources" element={<ResourcesPage />} />
+            <Route path="/styleguide" element={<StyleguidePage />} />
+            <Route path="/anim-lab" element={<AnimLabPage />} />
+          </Routes>
+        </PageTransition>
       </div>
 
       {!isFullViewport3D && <Footer />}
@@ -59,26 +67,24 @@ export default function App() {
       fallback={(err, reset) => (
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B0F17] p-6 text-center text-slate-100">
           <h1 className="text-xl font-semibold text-[#22D3EE]">
-            NetAnatomy 3D Viewport Recovery
+            {i18n.t('errors:boundaryTitle')}
           </h1>
           <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-slate-400">
-            {err.message || 'An unexpected rendering error occurred.'}
+            {err.message || i18n.t('errors:boundaryFallback')}
           </p>
           <button
             type="button"
             onClick={reset}
             className="mt-5 rounded-[12px] bg-[#22D3EE] px-5 py-2.5 text-sm font-semibold text-[#0B0F17] transition-colors duration-[250ms] ease-out hover:bg-[#38DFFA] cursor-pointer"
           >
-            Reload Application
+            {i18n.t('errors:reloadApp')}
           </button>
         </div>
       )}
     >
-      <MotionConfig reducedMotion="user">
-        <BrowserRouter>
-          <AppShell />
-        </BrowserRouter>
-      </MotionConfig>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
     </ErrorBoundary>
   );
 }

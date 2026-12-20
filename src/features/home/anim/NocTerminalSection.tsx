@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { ArrowRight, Terminal } from 'lucide-react';
-import { CALM_EASE } from '../../../ui/motion';
+import { animate, onScroll, stagger, ANIME_EASES } from '../../../anim';
+import { animateScrambleOrFade } from '../../../anim/text';
+import { useTranslation } from 'react-i18next';
 import { useHomeAnim } from './homeAnimContext';
 import { LinkUpCard } from './LinkUpCard';
 import { WordSplitReveal } from './WordSplitReveal';
@@ -56,64 +57,86 @@ const NOC_TRACES: NocTrace[] = [
 ];
 
 /**
- * "See it like a NOC" interactive terminal.
- * - Types the command only when entering viewport.
- * - Streams output lines with 60ms stagger.
- * - Vertical status LED strip reflects each line's state (green/amber/red).
- * - Cross-fading tabs (OLT CLI, RouterOS, PPPoE) + hover tooltip on command line.
+ * "See it like a NOC" interactive terminal driven by Anime.js:
+ * - Command line resolves via scrambleText on enter / tab switch
+ * - Output lines stagger in with LED strip color tweens
  */
 export function NocTerminalSection() {
+  const { t } = useTranslation('home');
   const { reducedMotion } = useHomeAnim();
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
+  const cmdRef = useRef<HTMLSpanElement>(null);
+  const outputRef = useRef<HTMLDivElement>(null);
+  const ledsRef = useRef<HTMLDivElement>(null);
 
   const [traceIdx, setTraceIdx] = useState(0);
-  const [typedCount, setTypedCount] = useState(0);
-  const [visibleLines, setVisibleLines] = useState(0);
+  const [entered, setEntered] = useState(reducedMotion);
   const [showTip, setShowTip] = useState(false);
 
   const activeTrace = NOC_TRACES[traceIdx];
 
   useEffect(() => {
-    if (!inView) return;
-
-    if (reducedMotion) {
-      setTypedCount(activeTrace.command.length);
-      setVisibleLines(activeTrace.output.length);
+    const section = sectionRef.current;
+    if (!section || reducedMotion) {
+      setEntered(true);
       return;
     }
 
-    setTypedCount(0);
-    setVisibleLines(0);
+    const obs = onScroll({
+      target: section,
+      enter: 'bottom-=18% top',
+      repeat: false,
+      onEnter: () => setEntered(true),
+    });
 
-    let lineTimer: number | null = null;
-    const typeInterval = window.setInterval(() => {
-      setTypedCount((prev) => {
-        if (prev >= activeTrace.command.length) {
-          window.clearInterval(typeInterval);
-          // Start staggered output lines (60ms each)
-          let shown = 0;
-          lineTimer = window.setInterval(() => {
-            shown += 1;
-            setVisibleLines(shown);
-            if (shown >= activeTrace.output.length && lineTimer) {
-              window.clearInterval(lineTimer);
-            }
-          }, 60);
-          return prev;
-        }
-        return prev + 2;
-      });
-    }, 16);
+    if (section.getBoundingClientRect().top < window.innerHeight * 0.9) {
+      setEntered(true);
+    }
 
     return () => {
-      window.clearInterval(typeInterval);
-      if (lineTimer) window.clearInterval(lineTimer);
+      obs.revert();
     };
-  }, [activeTrace.command.length, activeTrace.output.length, inView, reducedMotion, traceIdx]);
+  }, [reducedMotion]);
 
-  const displayedCmd = activeTrace.command.slice(0, typedCount);
-  const typingDone = typedCount >= activeTrace.command.length;
+  useEffect(() => {
+    if (!entered) return;
+    const cmdEl = cmdRef.current;
+    const outEl = outputRef.current;
+    const ledsEl = ledsRef.current;
+    if (!cmdEl || !outEl || !ledsEl) return;
+
+    const cleanupScramble = animateScrambleOrFade(cmdEl, activeTrace.command, {
+      duration: 620,
+      chars: '01abcdef/-:_>',
+      cursor: '▒',
+      reduced: reducedMotion,
+    });
+
+    const lines = outEl.querySelectorAll('[data-noc-line]');
+    const leds = ledsEl.querySelectorAll('[data-noc-led]');
+
+    const lineAnim = animate(lines, {
+      opacity: [0, 1],
+      translateX: reducedMotion ? [0, 0] : [-8, 0],
+      duration: reducedMotion ? 160 : 320,
+      delay: reducedMotion ? 0 : stagger(65, { start: 260 }),
+      ease: ANIME_EASES.outExpo,
+    });
+
+    const ledAnim = animate(leds, {
+      scale: reducedMotion ? [1, 1] : [0.5, 1.15, 1],
+      opacity: [0.3, 1],
+      duration: reducedMotion ? 160 : 340,
+      delay: reducedMotion ? 0 : stagger(65, { start: 290 }),
+      ease: ANIME_EASES.springSnap,
+    });
+
+    return () => {
+      cleanupScramble();
+      lineAnim.revert();
+      ledAnim.revert();
+    };
+  }, [activeTrace, entered, reducedMotion]);
 
   return (
     <section
@@ -124,11 +147,10 @@ export function NocTerminalSection() {
     >
       <LinkUpCard className="lg:col-span-7 lg:order-1 order-2" ledPosition="top-right">
         <div className="rounded-[16px] border border-white/[0.06] bg-[#111827]/72 p-5 sm:p-6 space-y-4 shadow-[var(--shadow-calm)]">
-          {/* Header & Tabs */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-300">
               <Terminal className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
-              <span>CLI trace preview</span>
+              <span>{t('terminal.previewLabel')}</span>
             </div>
             <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="NOC CLI platforms">
               {NOC_TRACES.map((trace, i) => {
@@ -154,18 +176,15 @@ export function NocTerminalSection() {
             </div>
           </div>
 
-          {/* Terminal Window with Vertical Status LED Strip */}
           <div className="flex gap-3 rounded-[12px] bg-[#0B0F17] p-4 border border-white/[0.05]">
-            {/* Vertical status LED strip */}
             <div
+              ref={ledsRef}
               aria-hidden="true"
-              className="flex flex-col items-center justify-start gap-2 pt-7 shrink-0"
+              className="flex flex-col items-center justify-start gap-2.5 pt-7 shrink-0"
             >
               {activeTrace.output.map((line, i) => {
-                const lit = i < visibleLines;
-                const colorClass = !lit
-                  ? 'bg-slate-700/60'
-                  : line.status === 'fault'
+                const colorClass =
+                  line.status === 'fault'
                     ? 'bg-[#F87171] shadow-[0_0_8px_rgba(248,113,113,0.85)]'
                     : line.status === 'warn'
                       ? 'bg-[#FBBF24] shadow-[0_0_8px_rgba(251,191,36,0.85)]'
@@ -173,84 +192,70 @@ export function NocTerminalSection() {
                 return (
                   <span
                     key={`${activeTrace.id}-led-${i}`}
-                    className={`h-2 w-2 rounded-full transition-colors duration-200 ${colorClass}`}
+                    data-noc-led
+                    className={`h-2 w-2 rounded-full ${colorClass}`}
                   />
                 );
               })}
             </div>
 
-            {/* Output content */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTrace.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18, ease: CALM_EASE }}
-                className="min-w-0 flex-1 font-mono text-xs leading-[1.7] space-y-2 overflow-x-auto"
+            <div className="min-w-0 flex-1 font-mono text-xs leading-[1.7] space-y-2 overflow-x-auto">
+              <div
+                className="relative inline-flex flex-wrap items-center gap-2 cursor-help"
+                onMouseEnter={() => setShowTip(true)}
+                onMouseLeave={() => setShowTip(false)}
+                onFocus={() => setShowTip(true)}
+                onBlur={() => setShowTip(false)}
+                tabIndex={0}
               >
-                {/* Hoverable command line with tooltip */}
-                <div
-                  className="relative inline-flex flex-wrap items-center gap-2 cursor-help"
-                  onMouseEnter={() => setShowTip(true)}
-                  onMouseLeave={() => setShowTip(false)}
-                  onFocus={() => setShowTip(true)}
-                  onBlur={() => setShowTip(false)}
-                  tabIndex={0}
-                >
-                  <span className="text-[#34D399]">{activeTrace.prompt}</span>
-                  <span className="text-[#22D3EE] break-all">
-                    {displayedCmd}
-                    {!typingDone && (
-                      <span className="ml-0.5 inline-block h-3.5 w-1.5 bg-[#22D3EE] align-middle" />
-                    )}
+                <span className="text-[#34D399]">{activeTrace.prompt}</span>
+                <span ref={cmdRef} className="text-[#22D3EE] break-all">
+                  {activeTrace.command}
+                </span>
+                {showTip && (
+                  <span
+                    role="tooltip"
+                    className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-64 rounded-[10px] border border-white/[0.12] bg-[#172033] px-3 py-2 font-sans text-[11px] leading-snug text-slate-200 shadow-[var(--shadow-calm)]"
+                  >
+                    {t(`terminal.tooltips.${activeTrace.id}`, {
+                      defaultValue: activeTrace.tooltip,
+                    })}
                   </span>
-                  {showTip && (
-                    <span
-                      role="tooltip"
-                      className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-64 rounded-[10px] border border-white/[0.12] bg-[#172033] px-3 py-2 font-sans text-[11px] leading-snug text-slate-200 shadow-[var(--shadow-calm)]"
-                    >
-                      {activeTrace.tooltip}
-                    </span>
-                  )}
-                </div>
+                )}
+              </div>
 
-                {/* Staggered output lines */}
-                <div className="space-y-1 min-h-[66px]">
-                  {activeTrace.output.slice(0, visibleLines).map((line, idx) => (
-                    <motion.div
-                      key={`${activeTrace.id}-${idx}`}
-                      initial={reducedMotion ? false : { opacity: 0, x: -6 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.2, ease: CALM_EASE }}
-                      className={
-                        line.status === 'fault'
-                          ? 'text-[#F87171]'
-                          : line.status === 'warn'
-                            ? 'text-[#FBBF24]'
-                            : line.status === 'ok'
-                              ? 'text-[#34D399]'
-                              : 'text-slate-300'
-                      }
-                    >
-                      {line.text}
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
+              <div ref={outputRef} className="space-y-1 min-h-[66px]">
+                {activeTrace.output.map((line, idx) => (
+                  <div
+                    key={`${activeTrace.id}-${idx}`}
+                    data-noc-line
+                    className={
+                      line.status === 'fault'
+                        ? 'text-[#F87171]'
+                        : line.status === 'warn'
+                          ? 'text-[#FBBF24]'
+                          : line.status === 'ok'
+                            ? 'text-[#34D399]'
+                            : 'text-slate-300'
+                    }
+                  >
+                    {line.text}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </LinkUpCard>
 
       <div className="space-y-4 lg:col-span-5 lg:pl-4 lg:order-2 order-1">
         <WordSplitReveal
-          text="See it like a NOC"
+          text={t('terminal.title')}
           as="h2"
           className="text-[28px] leading-[1.2] font-semibold tracking-tight text-slate-100"
         />
         <p className="max-w-[52ch] text-base leading-[1.6] text-slate-400">
-          Match physical ports directly to real GPON OLT, MikroTik RouterOS, and PPPoE verification outputs. Hover any command for context.
+          {t('terminal.subtitle')}
         </p>
         <div className="pt-1">
           <Link
@@ -258,7 +263,7 @@ export function NocTerminalSection() {
             data-cursor="link"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#22D3EE] hover:text-[#38DFFA]"
           >
-            Inspect CLI commands
+            {t('terminal.cta')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

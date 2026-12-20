@@ -1,0 +1,295 @@
+{
+  "deviceId": "mikrotik-ccr2004-1g-12s-2xs",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Generic internal layout (illustrative). SoC, RAM, storage, and port counts follow MikroTik published specs; internal screw/ribbon coordinates are illustrative.",
+    "bn": "সাধারণ অভ্যন্তরীণ লেআউট (উদাহরণস্বরূপ)। চিপ, RAM ও পোর্ট সংখ্যা MikroTik-এর প্রকাশিত স্পেক থেকে নেওয়া; ভেতরের স্ক্রু ও রিবনের সঠিক অবস্থান উদাহরণস্বরূপ।"
+  },
+  "sourceSummary": "MikroTik CCR2004-1G-12S+2XS datasheet (Annapurna AL32400, 4 GB DDR4, 128 MB NAND, dual AC PSU, 2x cooling fans)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": { "en": "1U Steel Chassis Base", "bn": "1U স্টিল চ্যাসিস বেস" },
+      "function": {
+        "en": "Rigid 19-inch 1U steel enclosure tray providing EMI shielding and standoff mounting.",
+        "bn": "EMI শিল্ডিং ও স্ট্যান্ডঅফ মাউন্টিংয়ের জন্য শক্ত 1U স্টিল ট্রে।"
+      },
+      "keySpec": "443 × 224 × 44 mm (1U)",
+      "material": "Powder-coated steel",
+      "fasteners": "Integrated M3 standoffs",
+      "tool": "ESD Wrist Strap",
+      "connections": ["pcb", "psu", "fan"],
+      "kind": "bottom-plate",
+      "sizeMm": [438, 2.2, 220],
+      "offsetMm": [0, -19.5, 0],
+      "explodeVectorMm": [0, -34, 0],
+      "assemblyOrder": 1,
+      "instruction": {
+        "en": "Set the 1U steel chassis base flat on an ESD mat with the front port cutouts facing forward.",
+        "bn": "সামনের পোর্ট অংশ সামনে রেখে 1U চ্যাসিস বেসটি ESD ম্যাটের ওপর বসান।"
+      },
+      "documented": true,
+      "source": "MikroTik CCR2004-1G-12S+2XS brochure",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": { "en": "Main Routerboard PCB", "bn": "মূল রাউটারবোর্ড PCB" },
+      "function": {
+        "en": "High-speed multi-layer board routing 12× SFP+ 10G, 2× SFP28 25G, and 1G management lanes.",
+        "bn": "১২টি SFP+ 10G, ২টি SFP28 25G এবং ১G ম্যানেজমেন্ট লেন সংযুক্তকারী মূল সার্কিট বোর্ড।"
+      },
+      "keySpec": "AL32400 host PCB · 16-lane SerDes",
+      "material": "FR-4 High-Tg multi-layer PCB",
+      "fasteners": "M3 chassis screws (×8 typical)",
+      "tool": "#1 Phillips Driver",
+      "connections": ["bottom-plate", "soc-heatsink", "memory-ic", "sfp-cages", "psu"],
+      "kind": "pcb",
+      "sizeMm": [400, 2.0, 182],
+      "offsetMm": [0, -11, 2],
+      "explodeVectorMm": [0, 8, 0],
+      "assemblyOrder": 2,
+      "instruction": {
+        "en": "Lower the main PCB onto the brass standoffs, aligning the front port pads toward the bezel.",
+        "bn": "পোর্টের অংশ সামনের দিকে মিলিয়ে PCB-টি ব্রাস স্ট্যান্ডঅফের ওপর আলতো করে বসান।"
+      },
+      "documented": true,
+      "source": "MikroTik CCR2004-1G-12S+2XS block diagram",
+      "qty": 1
+    },
+    {
+      "id": "soc-heatsink",
+      "order": 3,
+      "name": { "en": "AL32400 CPU + Finned Heatsink", "bn": "AL32400 CPU ও ফিনড হিটসিঙ্ক" },
+      "function": {
+        "en": "Annapurna Labs Alpine v2 quad-core ARM 1.7 GHz CPU cooled by extruded aluminum fins.",
+        "bn": "১.৭ GHz কোয়াড-কোর ARM প্রসেসর, অ্যালুমিনিয়াম ফিন দ্বারা ঠান্ডা থাকে।"
+      },
+      "keySpec": "AL32400 · 4-core ARM Cortex-A57 1.7 GHz",
+      "material": "Extruded Aluminum 6063",
+      "fasteners": "Spring-loaded push clips (×4)",
+      "tool": "Thermal paste + clip tool",
+      "connections": ["pcb"],
+      "kind": "soc-heatsink",
+      "sizeMm": [76, 17, 72],
+      "offsetMm": [-62, -1, -6],
+      "explodeVectorMm": [-28, 52, -8],
+      "assemblyOrder": 3,
+      "instruction": {
+        "en": "Seat the aluminum heatsink squarely on the AL32400 die and press diagonal spring pins until they click.",
+        "bn": "AL32400 চিপের ওপর হিটসিঙ্ক সোজা করে বসিয়ে কোণাকুণি ক্লিপগুলো ক্লিক শব্দ হওয়া পর্যন্ত চাপ দিন।"
+      },
+      "documented": true,
+      "source": "MikroTik CCR2004-1G-12S+2XS datasheet",
+      "qty": 1
+    },
+    {
+      "id": "memory-ic",
+      "order": 4,
+      "name": { "en": "4 GB DDR4 RAM & 128 MB NAND", "bn": "4 GB DDR4 RAM ও 128 MB NAND" },
+      "function": {
+        "en": "Holds full BGP routing tables, RouterOS runtime, and persistent startup configuration.",
+        "bn": "BGP রাউটিং টেবিল, RouterOS এবং ডিভাইসের কনফিগারেশন সংরক্ষণ করে।"
+      },
+      "keySpec": "4 GB DDR4 · 128 MB NAND Flash",
+      "material": "BGA epoxy silicon packages",
+      "fasteners": "Soldered / SODIMM slot",
+      "tool": "ESD Tweezers",
+      "connections": ["pcb"],
+      "kind": "memory-ic",
+      "sizeMm": [46, 3.2, 22],
+      "offsetMm": [-120, -8.5, 22],
+      "explodeVectorMm": [-55, 36, 18],
+      "assemblyOrder": 4,
+      "documented": true,
+      "source": "MikroTik CCR2004-1G-12S+2XS datasheet",
+      "qty": 1
+    },
+    {
+      "id": "sfp-cages",
+      "order": 5,
+      "name": { "en": "12× SFP+ & 2× SFP28 Cage Bank", "bn": "১২× SFP+ ও ২× SFP28 কেজ ব্যাংক" },
+      "function": {
+        "en": "Shielded EMI cages accepting 10G SFP+ and 25G SFP28 optical/DAC transceivers.",
+        "bn": "১০G SFP+ এবং ২৫G SFP28 অপটিক্যাল মডিউল ধারণ করার EMI-শিল্ডেড কেজ।"
+      },
+      "keySpec": "12× SFP+ (10G) + 2× SFP28 (25G)",
+      "material": "Nickel-plated zinc/copper alloy",
+      "fasteners": "Press-fit EMI pins",
+      "tool": "Press fixture (factory)",
+      "connections": ["pcb", "faceplate"],
+      "kind": "sfp-cages",
+      "sizeMm": [214, 15, 48],
+      "offsetMm": [66, -3, 74],
+      "explodeVectorMm": [26, 22, 68],
+      "assemblyOrder": 5,
+      "documented": true,
+      "source": "MikroTik CCR2004-1G-12S+2XS front specs",
+      "qty": 14
+    },
+    {
+      "id": "psu",
+      "order": 6,
+      "name": { "en": "Dual Redundant AC PSU Modules", "bn": "ডুয়াল রিডানডেন্ট AC PSU মডিউল" },
+      "function": {
+        "en": "Dual 100–240 V AC power supplies (1+1 failover) delivering 12 V DC up to 49 W total.",
+        "bn": "১০০–২৪০V AC থেকে ১২V DC সরবরাহ করে (১+১ ব্যাকআপ ফেইলওভার)।"
+      },
+      "keySpec": "2× AC 100–240 V · 49 W max",
+      "material": "Galvanized steel cage + SMPS PCB",
+      "fasteners": "M3 thumb/case screws (×4)",
+      "tool": "#1 Phillips Driver",
+      "connections": ["bottom-plate", "power-cable"],
+      "kind": "psu",
+      "sizeMm": [112, 24, 134],
+      "offsetMm": [146, -4, -36],
+      "explodeVectorMm": [92, 28, -42],
+      "assemblyOrder": 6,
+      "instruction": {
+        "en": "Slide both redundant AC PSU bays into the rear-right rail slot and lock with M3 screws.",
+        "bn": "দুটি AC PSU মডিউল পেছন-ডানদিকের স্লটে বসিয়ে M3 স্ক্রু দিয়ে আটকে দিন।"
+      },
+      "documented": true,
+      "source": "MikroTik CCR2004-1G-12S+2XS datasheet",
+      "qty": 2
+    },
+    {
+      "id": "power-cable",
+      "order": 7,
+      "name": { "en": "Internal 12 V DC Power Harness", "bn": "অভ্যন্তরীণ ১২V DC পাওয়ার কেবল" },
+      "function": {
+        "en": "Connects redundant PSU output buses to the mainboard power header.",
+        "bn": "PSU থেকে মাদারবোর্ডে ১২V DC পাওয়ার সংযোগ বহন করে।"
+      },
+      "keySpec": "Keyed DC power harness (illustrative)",
+      "material": "18 AWG braided copper + JST housing",
+      "fasteners": "Locking latch header",
+      "tool": "None",
+      "connections": ["psu", "pcb"],
+      "kind": "power-cable",
+      "sizeMm": [66, 6, 30],
+      "offsetMm": [58, -4, -30],
+      "explodeVectorMm": [48, 48, -24],
+      "assemblyOrder": 7,
+      "documented": false,
+      "qty": 2
+    },
+    {
+      "id": "fan",
+      "order": 8,
+      "name": { "en": "Dual 40 mm PWM Cooling Fans", "bn": "ডুয়াল ৪০ মিমি PWM কুলিং ফ্যান" },
+      "function": {
+        "en": "High-static-pressure side/rear fans exhausting heat generated by 10G/25G optics.",
+        "bn": "১০G/২৫G অপটিক্যাল মডিউলের তাপ বাইরে বের করে দেয়।"
+      },
+      "keySpec": "2× 40 mm DC PWM fans",
+      "material": "Glass-filled PBT",
+      "fasteners": "M3 fan screws (×4 each)",
+      "tool": "#2 Phillips Driver",
+      "connections": ["bottom-plate", "pcb"],
+      "kind": "fan",
+      "sizeMm": [38, 34, 24],
+      "offsetMm": [-168, 0, -90],
+      "explodeVectorMm": [-72, 16, -78],
+      "assemblyOrder": 8,
+      "documented": true,
+      "source": "MikroTik CCR2004-1G-12S+2XS cooling spec",
+      "qty": 2
+    },
+    {
+      "id": "rack-ears",
+      "order": 9,
+      "name": { "en": "19-inch Rack Mount Ears", "bn": "১৯-ইঞ্চি র‍্যাক মাউন্ট ইয়ার" },
+      "function": {
+        "en": "Standard EIA-310 L-brackets for mounting in 19-inch server/ISP cabinets.",
+        "bn": "১৯-ইঞ্চি ISP র‍্যাকে ডিভাইসটি বসানোর জন্য EIA-310 ব্র্যাকেট।"
+      },
+      "keySpec": "EIA-310 · 465.1 mm hole center",
+      "material": "Powder-coated steel",
+      "fasteners": "M4 countersunk screws (×8)",
+      "tool": "#2 Phillips Driver",
+      "connections": ["bottom-plate"],
+      "kind": "rack-ears",
+      "sizeMm": [20, 42, 26],
+      "offsetMm": [-230, 0, 96],
+      "explodeVectorMm": [-78, 0, 34],
+      "assemblyOrder": 9,
+      "documented": true,
+      "source": "MikroTik rackmount kit",
+      "qty": 2
+    },
+    {
+      "id": "faceplate",
+      "order": 10,
+      "name": { "en": "Front Silkscreen Faceplate", "bn": "সামনের সিল্কস্ক্রিন ফেসপ্লেট" },
+      "function": {
+        "en": "Masks SFP cage seams, labels ports, and houses LED light pipes.",
+        "bn": "পোর্টের নাম প্রদর্শন করে এবং LED লাইট পাইপ ধরে রাখে।"
+      },
+      "keySpec": "443 × 44 mm anodized front",
+      "material": "Anodized Aluminum / Silkscreen",
+      "fasteners": "Side M3 countersunk screws",
+      "tool": "#1 Phillips Driver",
+      "connections": ["bottom-plate", "sfp-cages"],
+      "kind": "faceplate",
+      "sizeMm": [440, 42, 4.5],
+      "offsetMm": [0, 0, 111],
+      "explodeVectorMm": [0, 0, 92],
+      "assemblyOrder": 10,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 11,
+      "name": { "en": "Top Enclosure Lid", "bn": "উপরের স্টিল ঢাকনা" },
+      "function": {
+        "en": "Completes the airflow wind tunnel and protects internal electronics from dust/ESD.",
+        "bn": "বাতাস প্রবাহের টানেল তৈরি করে এবং ধূলাবালি থেকে ভেতরের অংশ রক্ষা করে।"
+      },
+      "keySpec": "443 × 224 mm vented steel lid",
+      "material": "Powder-coated steel",
+      "fasteners": "M3 lid screws (×6 typical)",
+      "tool": "#1 Phillips Driver",
+      "connections": ["bottom-plate", "faceplate"],
+      "kind": "top-cover",
+      "sizeMm": [434, 2.2, 218],
+      "offsetMm": [0, 21.5, 0],
+      "explodeVectorMm": [0, 96, 0],
+      "assemblyOrder": 11,
+      "instruction": {
+        "en": "Lower the top cover straight over the chassis flange so the rear vent tabs interlock.",
+        "bn": "পিছনের ট্যাবগুলো মিলিয়ে উপরের ঢাকনাটি সোজা নিচে নামিয়ে বসান।"
+      },
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "screws",
+      "order": 12,
+      "name": { "en": "Top Lid Fasteners (M3)", "bn": "উপরের ঢাকনার স্ক্রু (M3)" },
+      "function": {
+        "en": "Locks the top enclosure lid and bonds metal ground planes together.",
+        "bn": "ঢাকনাটি আটকে রাখে এবং মেটাল গ্রাউন্ডিং নিশ্চিত করে।"
+      },
+      "keySpec": "M3 × 6 mm Phillips pan-head",
+      "material": "Nickel-plated steel",
+      "fasteners": "×6 perimeter screws",
+      "tool": "#1 Phillips Driver",
+      "connections": ["top-cover", "bottom-plate"],
+      "kind": "screws",
+      "sizeMm": [6, 6, 6],
+      "offsetMm": [0, 24, 0],
+      "explodeVectorMm": [0, 128, 0],
+      "assemblyOrder": 12,
+      "instruction": {
+        "en": "Drive all 6 M3 screws evenly in a star pattern until snug.",
+        "bn": "৬টি M3 স্ক্রু আড়াআড়ি ক্রমে সমানভাবে টাইট দিন।"
+      },
+      "documented": false,
+      "qty": 6
+    }
+  ]
+}

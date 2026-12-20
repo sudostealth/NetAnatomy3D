@@ -1,0 +1,39 @@
+{
+  "mission": "Interactive 3D network hardware anatomy, optical link validation, and FTTH fault training.",
+  "tagline": "Built for ISP and NOC engineers",
+  "disclaimer": "Specs for educational use. Brand names belong to their owners; no affiliation.",
+  "columns": {
+    "explore": "Explore",
+    "learn": "Learn",
+    "project": "Project"
+  },
+  "links": {
+    "catalog": "Catalog",
+    "lab3d": "3D Lab",
+    "partsLab": "Parts Lab",
+    "connect": "Connect",
+    "compare": "Compare",
+    "learningPath": "Learning Path",
+    "faultScenarios": "Fault Scenarios",
+    "glossary": "Glossary",
+    "designSystem": "Design System",
+    "docs": "Docs",
+    "reportSpec": "Report a wrong spec",
+    "changelog": "Changelog",
+    "githubRepo": "GitHub Repository"
+  },
+  "profile": {
+    "online": "online",
+    "stars": "Stars",
+    "followers": "Followers",
+    "repos": "Repos",
+    "follow": "Follow",
+    "starOnGitHub": "Star on GitHub"
+  },
+  "controls": {
+    "languageLabel": "Language switch",
+    "lowQualityOn": "Low Quality: On",
+    "lowQualityOff": "Low Quality: Off",
+    "backToTop": "Back to top"
+  }
+}

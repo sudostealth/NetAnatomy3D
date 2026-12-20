@@ -4,6 +4,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import type { DeviceHotspotView } from '../data/loader';
 import { mm } from './constants';
 import { useAppStore } from '../store/useAppStore';
+import { useLocale } from '../lib/i18nFormat';
 
 export type HotspotOverlayRefMap = MutableRefObject<Map<string, HTMLDivElement | null>>;
 
@@ -158,6 +159,7 @@ export function Hotspots({ hotspots, overlayRefs }: HotspotsProps) {
  * Pure React DOM sibling overlay projected in sync with <Hotspots>.
  */
 export function HotspotsOverlay({ hotspots, overlayRefs }: HotspotsProps) {
+  const { n } = useLocale('device');
   const selectedHotspotId = useAppStore((s) => s.selectedHotspotId);
   const hoveredHotspotId = useAppStore((s) => s.hoveredHotspotId);
   const setSelectedHotspotId = useAppStore((s) => s.setSelectedHotspotId);
@@ -209,7 +211,7 @@ export function HotspotsOverlay({ hotspots, overlayRefs }: HotspotsProps) {
               onMouseLeave={() => handleHover(null)}
               className={`flex h-[18px] min-w-[18px] items-center justify-center rounded-full border px-1 font-mono text-[9px] font-bold leading-none transition-colors duration-150 select-none cursor-pointer ${pinClass}`}
             >
-              {indexNumber}
+              {n(indexNumber)}
             </button>
 
             {(isHovered || isSelected) && (
@@ -217,7 +219,7 @@ export function HotspotsOverlay({ hotspots, overlayRefs }: HotspotsProps) {
                 <div className="rounded border border-cyan-400/55 bg-[#070b14]/95 px-2.5 py-1 text-[11px] text-slate-100 shadow-lg whitespace-nowrap">
                   <div className="font-semibold text-cyan-300">{hotspot.label}</div>
                   <div className="font-mono text-[9.5px] uppercase text-slate-400">
-                    #{indexNumber} · {hotspot.kind}
+                    #{n(indexNumber)} · {hotspot.kind}
                   </div>
                 </div>
                 <svg width="2" height="12" viewBox="0 0 2 12" className="overflow-visible" aria-hidden="true">

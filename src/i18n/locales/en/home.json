@@ -1,0 +1,136 @@
+{
+  "eyebrow": "ISP · FTTH · 3D Hardware Lab",
+  "h1": "Understand network hardware by touching it.",
+  "sub": "Explore routers, OLTs, optics and cables in real 3D. See what connects to what, and why a link fails.",
+  "ctaPrimary": "Explore Hardware",
+  "ctaSecondary": "Open Parts Lab",
+  "ctaTertiary": "Build a Fiber Link",
+  "orbitHint": "Drag to orbit · Hover to inspect",
+  "stats": {
+    "devices": "Devices",
+    "ports": "Ports",
+    "modules": "Modules",
+    "rules": "Rules"
+  },
+  "rackNav": {
+    "ariaLabel": "Home sections",
+    "jumpTo": "Jump to {{label}}",
+    "hero": "Hero",
+    "brands": "Brands",
+    "fiberLink": "Fiber Link",
+    "learn": "Learn & Faults",
+    "nocCli": "NOC CLI"
+  },
+  "brands": {
+    "title": "Explore by brand",
+    "subtitleMobile": "Filter millimeter-accurate routers, OLTs, switches, and optics by vendor.",
+    "subtitleDesktop": "Scroll to sweep vendors — hover any chip to see catalog model count.",
+    "browseCatalog": "Browse catalog",
+    "modelsCount": "{{count}} models",
+    "specsLabel": "Specs"
+  },
+  "story": {
+    "title": "How a fiber link works",
+    "staticSubtitle": "Five steps from the POP uplink to the subscriber ONU.",
+    "skip": "Skip animation",
+    "openBuilder": "Open link builder",
+    "prevStep": "Previous step",
+    "nextStep": "Next step",
+    "ariaLabel": "How a fiber link works interactive scroll story",
+    "breakIt": "Break it",
+    "breakItStatic": "Break it (dirty ferrule)",
+    "restore": "Clean ferrule & restore",
+    "restoreStatic": "Restore clean ferrule",
+    "dirtyWarning": "Dirty SC/APC end-face injected ~13.4 dB extra loss. Clean ferrule to restore link.",
+    "rxMeterLabel": "ONU Optical Rx Meter",
+    "passiveSplitCaption": "Passive split divides optical power evenly across 4 drops",
+    "apcWarning": "Never mate blue UPC into green APC — adds ~4–5 dB loss and damages end-faces",
+    "upcSub": "Blue housing · ~-50 dB RL",
+    "apcSub": "Green housing · ~-60 dB RL",
+    "bidiCaption": "2.488G Down / 1.244G Up on one single-mode strand",
+    "lightEnters": "Light packet enters POP uplink ·",
+    "downstream": "1490 nm Downstream →",
+    "upstream": "← 1310 nm Upstream",
+    "steps": [
+      {
+        "eyebrow": "01 · Backhaul",
+        "title": "IIG / NTTN uplink enters the POP",
+        "caption": "A single 10G optical stream arrives at the provider core over single-mode OS2 fiber.",
+        "metric": "+1.2 dBm · 10GBASE-LR"
+      },
+      {
+        "eyebrow": "02 · Aggregation",
+        "title": "OLT runs 1490 nm down and 1310 nm up",
+        "caption": "One fiber carries both directions simultaneously using BiDi wavelength separation.",
+        "metric": "TX +3.5 dBm · Class B+"
+      },
+      {
+        "eyebrow": "03 · ODN",
+        "title": "PLC 1:4 splitter divides the beam",
+        "caption": "Passive quartz waveguides split light evenly into 4 branches at roughly 7.2 dB loss.",
+        "metric": "25% share · -7.2 dB"
+      },
+      {
+        "eyebrow": "04 · Connector",
+        "title": "UPC blue vs APC green mating",
+        "caption": "Flat 0° UPC and angled 8° APC ferrules must match—mixing them spikes reflection loss.",
+        "metric": "APC -60 dB return loss"
+      },
+      {
+        "eyebrow": "05 · Subscriber",
+        "title": "ONU locks optical Rx power",
+        "caption": "The home ONU reads -21.4 dBm with solid green LEDs. Trigger a dirty ferrule to see LOS.",
+        "metric": "RX -21.4 dBm · OK"
+      }
+    ]
+  },
+  "learnSection": {
+    "title": "Learn step by step",
+    "subtitle": "Follow short interactive 3D lessons from physical connectors up to full FTTH networks.",
+    "cta": "Start learning",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Connectors & Fiber",
+        "body": "Compare RJ45 pairs, OS2 vs OM4 fiber cores, and 8° APC vs 0° UPC ferrules."
+      },
+      {
+        "step": "02",
+        "title": "Optics & SFP Modules",
+        "body": "Check 1G/10G SFP+ wavelengths, BiDi pairs, and DDM optical power levels."
+      },
+      {
+        "step": "03",
+        "title": "OLT, Splitter & ONU",
+        "body": "Follow a live GPON signal from the POP chassis through splitters to the home."
+      }
+    ]
+  },
+  "faultTeaser": {
+    "title": "Find faults like a NOC engineer",
+    "subtitle": "Read real optical clues to isolate bent drops, APC/UPC mismatches, and red LOS alarms in seconds.",
+    "cta": "Open Fault Lab",
+    "quickCheck": "Quick check",
+    "prompt": "Pole splitter output #4 measures -18.8 dBm and neighbor ONUs stay online, but one home ONU shows red LOS.",
+    "choiceA": "OLT SFP laser failed at POP",
+    "choiceB": "Bent or broken drop cable after splitter",
+    "feedbackCorrect": "Correct — healthy neighbors prove the OLT laser is fine, isolating loss to the drop cable.",
+    "feedbackWrong": "Neighbor ONUs remain online, so the issue is after the splitter on the subscriber drop."
+  },
+  "terminal": {
+    "title": "See it like a NOC",
+    "subtitle": "Match physical ports directly to real GPON OLT, MikroTik RouterOS, and PPPoE verification outputs. Hover any command for context.",
+    "previewLabel": "CLI trace preview",
+    "cta": "Inspect CLI commands",
+    "tooltips": {
+      "olt-ddm": "Reads real-time Tx/Rx optical power (dBm) and temperature from every ONU on PON 0/1.",
+      "mikrotik-sfp": "Checks link state, negotiated 10G rate, wavelength, and SFP+ transceiver DDM levels.",
+      "mikrotik-ppp": "Lists live subscriber PPPoE sessions with caller MAC address and assigned public IP."
+    }
+  },
+  "bdBanner": {
+    "title": "Built for Bangladeshi ISP workflows",
+    "subtitle": "Modeled around MikroTik CCRs, V-SOL and BDCOM OLTs, Huawei/ZTE ONTs, and rooftop FDB splitters—with English and বাংলা interface support.",
+    "cta": "Read docs & notes"
+  }
+}

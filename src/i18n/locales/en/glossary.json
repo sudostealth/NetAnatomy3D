@@ -1,0 +1,23 @@
+{
+  "title": "ISP & Optical Glossary",
+  "subtitle": "Quick plain-language definitions for engineers and NOC operators.",
+  "searchPlaceholder": "Search term (e.g. OLT, LOS, dBm, VLAN)…",
+  "allCategories": "All",
+  "emptyResults": "No glossary terms match your filter",
+  "emptyDesc": "Nothing matched \"{{query}}\". Clear the search or switch back to All.",
+  "clearSearch": "Clear glossary search",
+  "resetFilter": "Reset glossary filter",
+  "jumpAria": "Glossary A to Z jump",
+  "ispContextLabel": "ISP note",
+  "categories": {
+    "all": "All",
+    "ftth": "FTTH / PON",
+    "optical": "Optics",
+    "isp": "ISP & Core",
+    "switching": "Switching",
+    "copper": "Copper",
+    "ethernet": "Ethernet",
+    "routing": "Routing",
+    "hardware": "Hardware"
+  }
+}

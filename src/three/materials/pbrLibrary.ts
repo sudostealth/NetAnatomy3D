@@ -403,9 +403,9 @@ export function getLedMaterial(
   const mat = new THREE.MeshStandardMaterial({
     color: active ? new THREE.Color(hex) : new THREE.Color('#1e252e'),
     emissive: active ? new THREE.Color(hex) : new THREE.Color('#000000'),
-    emissiveIntensity: active ? 2.4 : 0,
-    roughness: 0.25,
-    metalness: 0.1,
+    emissiveIntensity: active ? 4.2 : 0,
+    roughness: 0.22,
+    metalness: 0.08,
     toneMapped: false,
   });
 

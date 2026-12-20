@@ -1,25 +1,23 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useHomeAnim } from './homeAnimContext';
 
 export interface RackSectionItem {
   id: string;
-  label: string;
+  labelKey: string;
   unit: string;
 }
 
 export const HOME_RACK_SECTIONS: RackSectionItem[] = [
-  { id: 'hero', label: 'Hero', unit: '1U' },
-  { id: 'brands', label: 'Brands', unit: '2U' },
-  { id: 'fiber-link', label: 'Fiber Link', unit: '3U' },
-  { id: 'learn', label: 'Learn & Faults', unit: '4U' },
-  { id: 'noc-cli', label: 'NOC CLI', unit: '5U' },
+  { id: 'hero', labelKey: 'rackNav.hero', unit: '1U' },
+  { id: 'brands', labelKey: 'rackNav.brands', unit: '2U' },
+  { id: 'fiber-link', labelKey: 'rackNav.fiberLink', unit: '3U' },
+  { id: 'learn', labelKey: 'rackNav.learn', unit: '4U' },
+  { id: 'noc-cli', labelKey: 'rackNav.nocCli', unit: '5U' },
 ];
 
-/**
- * Right-edge "rack unit" indicator: 5 horizontal 1U slot ticks showing the
- * active Home section. Clicking smoothly scrolls to that section.
- */
 export function RackUnitNav() {
+  const { t } = useTranslation('home');
   const { scrollToSection } = useHomeAnim();
   const [activeId, setActiveId] = useState<string>(HOME_RACK_SECTIONS[0].id);
 
@@ -52,32 +50,32 @@ export function RackUnitNav() {
 
   return (
     <nav
-      aria-label="Home sections"
+      aria-label={t('rackNav.ariaLabel')}
       data-testid="rack-unit-nav"
       className="fixed right-1.5 lg:right-2.5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-2.5 md:flex"
     >
       {HOME_RACK_SECTIONS.map((sec) => {
         const active = activeId === sec.id;
+        const label = t(sec.labelKey);
         return (
           <button
             key={sec.id}
             type="button"
             onClick={() => scrollToSection(sec.id)}
-            aria-label={`Jump to ${sec.label}`}
+            aria-label={t('rackNav.jumpTo', { label })}
             aria-current={active ? 'location' : undefined}
             data-active={String(active)}
             className="group flex items-center gap-2 py-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
           >
             <span
-              className={`pointer-events-none rounded-[6px] bg-[#111827]/90 px-2 py-0.5 font-mono text-[10px] tracking-wide whitespace-nowrap transition-[opacity,transform] duration-200 ${
+              className={`pointer-events-none rounded-[6px] bg-[#111827]/90 px-2 py-0.5 text-[10px] tracking-wide whitespace-nowrap transition-[opacity,transform] duration-200 ${
                 active
                   ? 'text-[#22D3EE] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
                   : 'text-slate-400 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100'
               }`}
             >
-              {sec.unit} · {sec.label}
+              <span className="font-mono">{sec.unit}</span> · {label}
             </span>
-            {/* 1U rack-unit tick bar */}
             <span
               className={`relative block h-[4px] rounded-[2px] transition-[width,background-color,box-shadow] duration-[260ms] ease-out ${
                 active

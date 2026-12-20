@@ -1,6 +1,5 @@
-import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
-import { calmTransition } from './motion';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { animate, ANIME_EASES, useMotionReduced } from '../anim';
 
 export interface TabItem<T extends string = string> {
   id: T;
@@ -24,17 +23,62 @@ export function Tabs<T extends string = string>({
   value,
   onChange,
   ariaLabel,
-  layoutId = 'calm-tabs-underline',
   className = '',
   compact = false,
 }: TabsProps<T>) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const mountedRef = useRef(false);
+  const reduced = useMotionReduced();
+
+  useEffect(() => {
+    const list = listRef.current;
+    const indicator = indicatorRef.current;
+    if (!list || !indicator) return;
+
+    const activeBtn = list.querySelector<HTMLButtonElement>('[aria-selected="true"]');
+    if (!activeBtn) {
+      indicator.style.opacity = '0';
+      return;
+    }
+
+    const x = activeBtn.offsetLeft + 4;
+    const w = Math.max(8, activeBtn.offsetWidth - 8);
+
+    if (reduced || !mountedRef.current) {
+      mountedRef.current = true;
+      indicator.style.opacity = '1';
+      indicator.style.width = `${w}px`;
+      indicator.style.transform = `translateX(${x}px)`;
+      return;
+    }
+
+    const anim = animate(indicator, {
+      translateX: x,
+      width: w,
+      opacity: 1,
+      duration: 320,
+      ease: ANIME_EASES.springSnap,
+    });
+
+    return () => {
+      anim.pause();
+    };
+  }, [value, items.length, reduced]);
 
   return (
     <div
+      ref={listRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={`flex items-center gap-1 overflow-x-auto border-b border-white/[0.06] ${className}`}
+      className={`relative flex items-center gap-1 overflow-x-auto border-b border-white/[0.06] ${className}`}
     >
+      <span
+        ref={indicatorRef}
+        aria-hidden="true"
+        style={{ opacity: 0 }}
+        className="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-[#22D3EE]"
+      />
       {items.map((item) => {
         const active = item.id === value;
         return (
@@ -44,7 +88,7 @@ export function Tabs<T extends string = string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`relative inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-[250ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE] ${
+            className={`relative inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-[220ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE] ${
               compact ? 'px-3 py-2 text-xs' : 'px-4 py-2.5 text-sm'
             } font-medium ${
               active ? 'text-[#22D3EE]' : 'text-slate-400 hover:text-slate-100'
@@ -56,13 +100,6 @@ export function Tabs<T extends string = string>({
               <span className="font-mono text-xs text-slate-400 tabular-nums">
                 {item.badge}
               </span>
-            )}
-            {active && (
-              <motion.span
-                layoutId={layoutId}
-                transition={calmTransition}
-                className="absolute inset-x-1 bottom-0 h-[2px] rounded-full bg-[#22D3EE]"
-              />
             )}
           </button>
         );

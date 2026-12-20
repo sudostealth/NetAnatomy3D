@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { motion } from 'framer-motion';
 import { ArrowRight, Check, Search, SlidersHorizontal, X } from 'lucide-react';
+import { animate, ANIME_EASES, stagger, useMotionReduced } from '../../anim';
 import {
   getBrands,
   getCables,
@@ -12,6 +12,8 @@ import {
 } from '../../data/loader';
 import type { DeviceCategory, DeviceData } from '../../data/schemas';
 import { useAppStore } from '../../store/useAppStore';
+import { useLocale } from '../../lib/i18nFormat';
+import { localizeDeviceRole } from '../../data/i18n';
 import {
   getCachedDeviceThumbnail,
   requestDeviceThumbnail,
@@ -25,24 +27,23 @@ import {
   EmptyState,
   Pill,
   Skeleton,
-  calmTransition,
 } from '../../ui/primitives';
 
 type CatalogSection = 'devices' | 'modules' | 'cables' | 'connectors';
 
-const CATEGORIES: Array<{ id: 'all' | DeviceCategory; label: string }> = [
-  { id: 'all', label: 'All' },
-  { id: 'router', label: 'Routers' },
-  { id: 'switch', label: 'Switches' },
-  { id: 'olt', label: 'OLTs' },
-  { id: 'onu', label: 'ONUs / ONTs' },
-  { id: 'media-converter', label: 'Media Converters' },
-  { id: 'access-point', label: 'Access Points' },
-  { id: 'splitter', label: 'Splitters' },
-  { id: 'calibration', label: 'Calibration' },
+const CATEGORY_IDS: Array<'all' | DeviceCategory> = [
+  'all',
+  'router',
+  'switch',
+  'olt',
+  'onu',
+  'media-converter',
+  'access-point',
+  'splitter',
+  'calibration',
 ];
 
-function DeviceThumbnail({ device }: { device: DeviceData }) {
+function DeviceThumbnail({ device, openLabel }: { device: DeviceData; openLabel: string }) {
   const [src, setSrc] = useState<string | undefined>(() =>
     getCachedDeviceThumbnail(device.id),
   );
@@ -82,7 +83,7 @@ function DeviceThumbnail({ device }: { device: DeviceData }) {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0B0F17]/90 via-[#0B0F17]/40 to-transparent opacity-0 transition-opacity duration-[240ms] ease-out group-hover:opacity-100"
       />
       <span className="pointer-events-none absolute right-3 bottom-3 inline-flex translate-y-1.5 items-center gap-1.5 rounded-full bg-[#22D3EE] px-3 py-1 text-xs font-semibold text-[#0B0F17] opacity-0 shadow-[0_6px_18px_-6px_rgba(34,211,238,0.65)] transition-[opacity,transform] duration-[240ms] ease-out group-hover:translate-y-0 group-hover:opacity-100">
-        Open in 3D
+        {openLabel}
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </span>
 
@@ -143,7 +144,22 @@ const SPEED_LABELS: Record<string, string> = {
 };
 
 export function CatalogPage() {
+  const { t, isBn, n } = useLocale('catalog');
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const categories = useMemo(
+    () =>
+      CATEGORY_IDS.map((id) => ({
+        id,
+        label:
+          id === 'access-point'
+            ? isBn
+              ? 'অ্যাক্সেস পয়েন্ট'
+              : 'Access Points'
+            : t(`categories.${id}`),
+      })),
+    [isBn, t],
+  );
 
   const brands = getBrands();
   const devices = getDevices();
@@ -168,6 +184,10 @@ export function CatalogPage() {
   const [compareOnly, setCompareOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [gridLoading, setGridLoading] = useState(true);
+  const segListRef = useRef<HTMLDivElement>(null);
+  const segPillRef = useRef<HTMLSpanElement>(null);
+  const deviceGridRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useMotionReduced();
 
   useEffect(() => {
     const id = window.setTimeout(() => setGridLoading(false), 120);
@@ -237,6 +257,52 @@ export function CatalogPage() {
     speedFilter,
   ]);
 
+  // Sliding spring pill for Devices / Optics / Cables / Connectors
+  useEffect(() => {
+    const list = segListRef.current;
+    const pill = segPillRef.current;
+    if (!list || !pill) return;
+    const activeBtn = list.querySelector<HTMLButtonElement>('[aria-selected="true"]');
+    if (!activeBtn) {
+      pill.style.opacity = '0';
+      return;
+    }
+    const x = activeBtn.offsetLeft;
+    const w = activeBtn.offsetWidth;
+    if (reducedMotion) {
+      pill.style.opacity = '1';
+      pill.style.width = `${w}px`;
+      pill.style.transform = `translateX(${x}px)`;
+      return;
+    }
+    animate(pill, {
+      translateX: x,
+      width: w,
+      opacity: 1,
+      duration: 300,
+      ease: ANIME_EASES.springSnap,
+    });
+  }, [section, reducedMotion]);
+
+  // Stagger-in device cards whenever filters change
+  useEffect(() => {
+    if (section !== 'devices' || gridLoading || reducedMotion) return;
+    const grid = deviceGridRef.current;
+    if (!grid) return;
+    const cards = grid.querySelectorAll('.catalog-card-item');
+    if (cards.length === 0) return;
+    const anim = animate(cards, {
+      opacity: [0, 1],
+      translateY: [10, 0],
+      delay: stagger(35, { from: 'first' }),
+      duration: 320,
+      ease: ANIME_EASES.outExpo,
+    });
+    return () => {
+      anim.revert();
+    };
+  }, [section, gridLoading, selectedBrand, selectedCategory, speedFilter, portFilter, ponFilter, compareOnly, searchQuery, reducedMotion]);
+
   const filteredModules = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return modules;
@@ -289,12 +355,12 @@ export function CatalogPage() {
     if (selectedBrand !== 'all') {
       chips.push({
         id: 'brand',
-        label: `Brand: ${brandNameMap.get(selectedBrand) ?? selectedBrand}`,
+        label: `${isBn ? 'ব্র্যান্ড' : 'Brand'}: ${brandNameMap.get(selectedBrand) ?? selectedBrand}`,
         onRemove: () => handleSelectBrand('all'),
       });
     }
     if (selectedCategory !== 'all') {
-      const catLabel = CATEGORIES.find((c) => c.id === selectedCategory)?.label ?? selectedCategory;
+      const catLabel = categories.find((c) => c.id === selectedCategory)?.label ?? selectedCategory;
       chips.push({
         id: 'category',
         label: catLabel,
@@ -325,12 +391,12 @@ export function CatalogPage() {
     if (compareOnly) {
       chips.push({
         id: 'compare',
-        label: 'In Compare only',
+        label: isBn ? 'শুধু তুলনায় থাকা' : 'In Compare only',
         onRemove: () => setCompareOnly(false),
       });
     }
     return chips;
-  }, [brandNameMap, compareOnly, ponFilter, portFilter, selectedBrand, selectedCategory, speedFilter]);
+  }, [brandNameMap, categories, compareOnly, isBn, ponFilter, portFilter, selectedBrand, selectedCategory, speedFilter]);
 
   const drawerFilterCount =
     (speedFilter !== 'all' ? 1 : 0) +
@@ -339,10 +405,10 @@ export function CatalogPage() {
     (compareOnly ? 1 : 0);
 
   const segmentItems: Array<{ id: CatalogSection; label: string; count: number }> = [
-    { id: 'devices', label: 'Devices', count: devices.length },
-    { id: 'modules', label: 'Optics', count: modules.length },
-    { id: 'cables', label: 'Cables', count: cables.length },
-    { id: 'connectors', label: 'Connectors', count: connectors.length },
+    { id: 'devices', label: t('tabs.devices'), count: devices.length },
+    { id: 'modules', label: t('tabs.optics'), count: modules.length },
+    { id: 'cables', label: t('tabs.cables'), count: cables.length },
+    { id: 'connectors', label: t('tabs.connectors'), count: connectors.length },
   ];
 
   return (
@@ -355,16 +421,16 @@ export function CatalogPage() {
               to="/devices-gallery"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors hover:text-[#22D3EE]"
             >
-              6-Face Blueprint Gallery
+              {t('blueprintGallery')}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
           <h1 className="text-[34px] sm:text-[42px] leading-[1.1] font-bold tracking-tight text-slate-100">
-            Network Hardware Catalog
+            {t('title')}
           </h1>
           <p className="max-w-[65ch] text-balance text-base leading-[1.6] text-slate-400">
-            Browse {devices.length} ISP/FTTH devices, optics, cables, and connectors in true millimeter 3D.
+            {t('subtitle')}
           </p>
 
           {/* Centered big search input with icon */}
@@ -378,15 +444,15 @@ export function CatalogPage() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search model, brand, ISP role, or port..."
-                aria-label="Search hardware catalog"
+                placeholder={t('searchPlaceholder')}
+                aria-label={t('searchPlaceholder')}
                 className="h-13 w-full rounded-full border border-white/[0.1] bg-[#111827]/80 pr-10 pl-12 text-base text-slate-100 placeholder:text-slate-500 shadow-[var(--shadow-calm)] backdrop-blur-[12px] transition-colors focus:border-[#22D3EE] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
+                  aria-label={isBn ? 'অনুসন্ধান মুছুন' : 'Clear search'}
                   className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-white/[0.06] hover:text-slate-100 cursor-pointer"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -399,17 +465,17 @@ export function CatalogPage() {
                 type="button"
                 data-testid="catalog-filters-btn"
                 onClick={() => setFiltersOpen(true)}
-                className={`inline-flex h-13 shrink-0 items-center gap-2 rounded-full border px-4 sm:px-5 text-sm font-medium transition-colors cursor-pointer ${
+                className={`inline-flex h-13 shrink-0 items-center gap-2 rounded-full border px-4 sm:px-5 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   drawerFilterCount > 0
                     ? 'border-[#22D3EE]/50 bg-[#22D3EE]/12 text-[#22D3EE]'
                     : 'border-white/[0.1] bg-[#111827]/80 text-slate-200 hover:bg-[#172033]'
                 }`}
               >
                 <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">Filters</span>
+                <span className="hidden sm:inline">{t('filtersButton')}</span>
                 {drawerFilterCount > 0 && (
                   <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#22D3EE] px-1.5 font-mono text-[11px] font-semibold text-[#0B0F17] tabular-nums">
-                    {drawerFilterCount}
+                    {n(drawerFilterCount)}
                   </span>
                 )}
               </button>
@@ -418,10 +484,17 @@ export function CatalogPage() {
 
           {/* Animated segmented control: Devices / Optics / Cables / Connectors */}
           <div
+            ref={segListRef}
             role="tablist"
             aria-label="Catalog resource type"
-            className="mt-2 inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/[0.06] bg-[#111827]/80 p-1 backdrop-blur-[12px]"
+            className="relative mt-2 inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/[0.06] bg-[#111827]/80 p-1 backdrop-blur-[12px]"
           >
+            <span
+              ref={segPillRef}
+              aria-hidden="true"
+              style={{ opacity: 0 }}
+              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-[#22D3EE]"
+            />
             {segmentItems.map((item) => {
               const active = section === item.id;
               return (
@@ -435,20 +508,13 @@ export function CatalogPage() {
                     active ? 'text-[#0B0F17]' : 'text-slate-400 hover:text-slate-100'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="catalog-segmented-pill"
-                      transition={calmTransition}
-                      className="absolute inset-0 rounded-full bg-[#22D3EE]"
-                    />
-                  )}
                   <span className="relative z-10">{item.label}</span>
                   <span
                     className={`relative z-10 hidden sm:inline font-mono text-[11px] tabular-nums ${
                       active ? 'text-[#0B0F17]/75' : 'text-slate-500'
                     }`}
                   >
-                    {item.count}
+                    {n(item.count)}
                   </span>
                 </button>
               );
@@ -476,9 +542,9 @@ export function CatalogPage() {
                     : 'border-white/[0.06] bg-[#111827]/65 text-slate-300 hover:bg-[#172033] hover:text-slate-100'
                 }`}
               >
-                <span>All Brands</span>
+                <span>{t('allBrands')}</span>
                 <span className="font-mono text-[11px] opacity-75 tabular-nums">
-                  {devices.length}
+                  {n(devices.length)}
                 </span>
               </button>
 
@@ -499,7 +565,7 @@ export function CatalogPage() {
                     }`}
                   >
                     <span>{brand.name}</span>
-                    <span className="font-mono text-[11px] opacity-70 tabular-nums">{count}</span>
+                    <span className="font-mono text-[11px] opacity-70 tabular-nums">{n(count)}</span>
                   </button>
                 );
               })}
@@ -511,7 +577,7 @@ export function CatalogPage() {
               role="group"
               aria-label="Device category filter"
             >
-              {CATEGORIES.map((cat) => (
+              {categories.map((cat) => (
                 <Pill
                   key={cat.id}
                   active={selectedCategory === cat.id}
@@ -544,7 +610,7 @@ export function CatalogPage() {
                   onClick={resetAllFilters}
                   className="text-xs text-slate-400 hover:text-slate-100 ml-1 cursor-pointer"
                 >
-                  Clear all
+                  {t('clearFilters')}
                 </button>
               </div>
             )}
@@ -560,29 +626,29 @@ export function CatalogPage() {
           ) : filteredDevices.length === 0 ? (
             <EmptyState
               icon={<Search className="h-5 w-5" aria-hidden="true" />}
-              title="No hardware matches these filters"
-              description="Try removing a brand, speed, port, or PON filter to browse all modeled devices."
+              title={t('emptyTitle')}
+              description={t('emptyDesc')}
               action={
                 <Button variant="primary" onClick={resetAllFilters}>
-                  Reset Filters
+                  {t('clearFilters')}
                 </Button>
               }
             />
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div ref={deviceGridRef} className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredDevices.map((device) => {
                 const isCompared = compareIds.includes(device.id);
                 return (
                   <Card
                     key={device.id}
                     interactive
-                    className="group relative flex flex-col justify-between p-5 transition-[transform,box-shadow,background-color] duration-[240ms] ease-out hover:-translate-y-1 hover:bg-[#172033]/75"
+                    className="catalog-card-item group relative flex flex-col justify-between p-5 transition-[transform,box-shadow,background-color] duration-[240ms] ease-out hover:-translate-y-1 hover:bg-[#172033]/75"
                   >
                     <Link
                       to={`/device/${device.id}`}
                       className="block space-y-3.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22D3EE] rounded-[12px]"
                     >
-                      <DeviceThumbnail device={device} />
+                      <DeviceThumbnail device={device} openLabel={t('openIn3D')} />
 
                       <div className="space-y-1">
                         <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
@@ -590,14 +656,14 @@ export function CatalogPage() {
                             {brandNameMap.get(device.brand) ?? device.brand}
                           </span>
                           <span className="font-mono text-slate-400 tabular-nums shrink-0">
-                            {device.ports.length} ports
+                            {n(device.ports.length)} {t('card.ports')}
                           </span>
                         </div>
                         <h3 className="text-[19px] leading-[1.25] font-semibold text-slate-100 group-hover:text-white">
                           {device.model}
                         </h3>
                         <p className="text-sm leading-[1.5] text-slate-400 line-clamp-1">
-                          {device.typicalIspRole}
+                          {localizeDeviceRole(device.typicalIspRole, isBn ? 'bn' : 'en')}
                         </p>
                       </div>
                     </Link>
@@ -605,23 +671,23 @@ export function CatalogPage() {
                     <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
                       <Link
                         to={`/device/${device.id}`}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#22D3EE] hover:text-[#38DFFA]"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#22D3EE] hover:text-[#38DFFA] whitespace-nowrap"
                       >
-                        Open in 3D
+                        {t('openIn3D')}
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                       <button
                         type="button"
                         onClick={() => toggleCompareId(device.id)}
                         aria-pressed={isCompared}
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                           isCompared
                             ? 'bg-[#34D399]/14 text-[#34D399]'
                             : 'text-slate-400 hover:bg-white/[0.05] hover:text-slate-100'
                         }`}
                       >
                         {isCompared && <Check className="h-3 w-3" aria-hidden="true" />}
-                        {isCompared ? 'Compared' : 'Compare'}
+                        {isCompared ? t('card.inCompare') : t('card.addCompare')}
                       </button>
                     </div>
                   </Card>
@@ -646,28 +712,28 @@ export function CatalogPage() {
               </p>
               <dl className="grid grid-cols-2 gap-3 border-t border-white/[0.06] pt-4 text-xs">
                 <div>
-                  <dt className="text-slate-400">Wavelength Tx/Rx</dt>
+                  <dt className="text-slate-400">{t('card.wavelengthTxRx')}</dt>
                   <dd className="mt-0.5 font-mono text-slate-100 tabular-nums">
-                    {String(mod.wavelengthTx ?? '—')} / {String(mod.wavelengthRx ?? '—')} nm
+                    {n(String(mod.wavelengthTx ?? '—'))} / {n(String(mod.wavelengthRx ?? '—'))} nm
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-400">Connector / Reach</dt>
+                  <dt className="text-slate-400">{t('card.connectorReach')}</dt>
                   <dd className="mt-0.5 font-mono text-slate-100 tabular-nums">
-                    {mod.connector} · {mod.reachKm} km
+                    {mod.connector} · {n(mod.reachKm)} km
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-400">Tx / Rx Sens.</dt>
+                  <dt className="text-slate-400">{t('card.txRxSens')}</dt>
                   <dd className="mt-0.5 font-mono text-slate-100 tabular-nums">
-                    {mod.txPowerDbm ? `${mod.txPowerDbm[0]}..${mod.txPowerDbm[1]} dBm` : '—'} /{' '}
-                    {mod.rxSensitivityDbm !== undefined ? `${mod.rxSensitivityDbm} dBm` : '—'}
+                    {mod.txPowerDbm ? `${n(mod.txPowerDbm[0])}..${n(mod.txPowerDbm[1])} dBm` : '—'} /{' '}
+                    {mod.rxSensitivityDbm !== undefined ? `${n(mod.rxSensitivityDbm)} dBm` : '—'}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-400">BiDi / PON Class</dt>
+                  <dt className="text-slate-400">{t('card.bidiPonClass')}</dt>
                   <dd className="mt-0.5 font-mono text-slate-100">
-                    {mod.bidi ? 'Single-Fiber BiDi' : 'Duplex'} · {mod.ponClass ?? 'N/A'}
+                    {mod.bidi ? t('card.singleFiberBidi') : t('card.duplex')} · {mod.ponClass ?? 'N/A'}
                   </dd>
                 </div>
               </dl>
@@ -692,15 +758,15 @@ export function CatalogPage() {
               </p>
               <dl className="grid grid-cols-2 gap-3 border-t border-white/[0.06] pt-4 text-xs">
                 <div>
-                  <dt className="text-slate-400">Ends</dt>
+                  <dt className="text-slate-400">{t('card.ends')}</dt>
                   <dd className="mt-0.5 font-mono text-slate-100">
                     {cable.connectorA} ↔ {cable.connectorB}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-400">Max Speed / Reach</dt>
+                  <dt className="text-slate-400">{t('card.maxSpeedReach')}</dt>
                   <dd className="mt-0.5 font-mono text-slate-100 tabular-nums">
-                    {cable.maxSpeedGbps}G · {cable.maxReachM} m
+                    {n(cable.maxSpeedGbps)}G · {n(cable.maxReachM)} m
                   </dd>
                 </div>
               </dl>
@@ -725,22 +791,22 @@ export function CatalogPage() {
               </p>
               <dl className="space-y-1.5 border-t border-white/[0.06] pt-4 text-xs">
                 <div className="flex justify-between">
-                  <dt className="text-slate-400">Polish</dt>
+                  <dt className="text-slate-400">{t('card.polish')}</dt>
                   <dd className="font-mono text-slate-100">{conn.polish}</dd>
                 </div>
                 {conn.ferruleDiameterMm && (
                   <div className="flex justify-between">
-                    <dt className="text-slate-400">Ferrule</dt>
+                    <dt className="text-slate-400">{t('card.ferrule')}</dt>
                     <dd className="font-mono text-slate-100 tabular-nums">
-                      {conn.ferruleDiameterMm} mm
+                      {n(conn.ferruleDiameterMm)} mm
                     </dd>
                   </div>
                 )}
                 {conn.returnLossDb && (
                   <div className="flex justify-between">
-                    <dt className="text-slate-400">Return Loss</dt>
+                    <dt className="text-slate-400">{t('card.returnLoss')}</dt>
                     <dd className="font-mono text-slate-100 tabular-nums">
-                      &gt; {conn.returnLossDb} dB
+                      &gt; {n(conn.returnLossDb)} dB
                     </dd>
                   </div>
                 )}
@@ -754,44 +820,48 @@ export function CatalogPage() {
       <Drawer
         open={filtersOpen}
         onClose={() => setFiltersOpen(false)}
-        title="Advanced Filters"
-        subtitle="Narrow hardware by minimum speed, interface type, PON standard, or compare list."
+        title={t('filtersTitle')}
+        subtitle={
+          isBn
+            ? 'গতি, পোর্ট টাইপ, PON স্ট্যান্ডার্ড বা তুলনা তালিকা দিয়ে হার্ডওয়্যার ফিল্টার করুন।'
+            : 'Narrow hardware by minimum speed, interface type, PON standard, or compare list.'
+        }
         footer={
           <div className="flex items-center justify-between gap-3">
             <Button variant="quiet" size="sm" onClick={resetAllFilters}>
-              Reset all
+              {t('clearFilters')}
             </Button>
             <Button variant="primary" size="sm" onClick={() => setFiltersOpen(false)}>
-              Show {filteredDevices.length} devices
+              {n(t('resultsCount', { count: filteredDevices.length }))}
             </Button>
           </div>
         }
       >
         <div className="space-y-6">
           <label className="block space-y-2">
-            <span className="text-sm font-medium text-slate-200">Minimum Link Speed</span>
+            <span className="text-sm font-medium text-slate-200">{t('filters.minSpeed')}</span>
             <select
               value={speedFilter}
               onChange={(e) => setSpeedFilter(e.target.value)}
               className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#22D3EE] focus:outline-none"
             >
-              <option value="all">Any Speed</option>
-              <option value="1">1 Gbps+</option>
-              <option value="2.5">2.5 Gbps+</option>
-              <option value="10">10 Gbps+</option>
-              <option value="25">25 Gbps+</option>
-              <option value="40">40 Gbps+</option>
+              <option value="all">{t('filters.any')}</option>
+              <option value="1">{n('1 Gbps+')}</option>
+              <option value="2.5">{n('2.5 Gbps+')}</option>
+              <option value="10">{n('10 Gbps+')}</option>
+              <option value="25">{n('25 Gbps+')}</option>
+              <option value="40">{n('40 Gbps+')}</option>
             </select>
           </label>
 
           <label className="block space-y-2">
-            <span className="text-sm font-medium text-slate-200">Port / Transceiver Cage</span>
+            <span className="text-sm font-medium text-slate-200">{t('filters.portType')}</span>
             <select
               value={portFilter}
               onChange={(e) => setPortFilter(e.target.value)}
               className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#22D3EE] focus:outline-none"
             >
-              <option value="all">All Port Types</option>
+              <option value="all">{t('filters.any')}</option>
               <option value="RJ45">RJ45 Copper</option>
               <option value="SFP">SFP (1G)</option>
               <option value="SFP+">SFP+ (10G)</option>
@@ -804,13 +874,13 @@ export function CatalogPage() {
           </label>
 
           <label className="block space-y-2">
-            <span className="text-sm font-medium text-slate-200">PON Standard</span>
+            <span className="text-sm font-medium text-slate-200">{t('filters.ponType')}</span>
             <select
               value={ponFilter}
               onChange={(e) => setPonFilter(e.target.value)}
               className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#22D3EE] focus:outline-none"
             >
-              <option value="all">Any PON</option>
+              <option value="all">{t('filters.any')}</option>
               <option value="GPON">GPON</option>
               <option value="EPON">EPON</option>
               <option value="XGS-PON">XGS-PON</option>
@@ -820,13 +890,15 @@ export function CatalogPage() {
 
           <div className="space-y-3 border-t border-white/[0.06] pt-5">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-slate-200">Compare selection</span>
+              <span className="text-sm font-medium text-slate-200">
+                {n(t('filters.compareSelected', { count: compareIds.length }))}
+              </span>
               <Badge tone={compareIds.length > 0 ? 'cyan' : 'neutral'}>
-                {compareIds.length}/3 selected
+                {n(`${compareIds.length}/3`)}
               </Badge>
             </div>
             <label className="flex items-center justify-between gap-3 rounded-[12px] bg-[#0B0F17] px-4 py-3 text-sm text-slate-200 cursor-pointer">
-              <span>Show only compared devices</span>
+              <span>{isBn ? 'শুধু তুলনার ডিভাইস দেখান' : 'Show only compared devices'}</span>
               <input
                 type="checkbox"
                 checked={compareOnly}
@@ -850,7 +922,7 @@ export function CatalogPage() {
               </div>
             )}
             <Button to="/compare" variant="ghost" size="sm" className="w-full justify-center">
-              Open Comparison Table
+              {t('filters.compareAction')}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           </div>
@@ -867,7 +939,7 @@ export function CatalogPage() {
           >
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-200">
               <span className="font-semibold text-[#22D3EE]">
-                Compare ({compareDevices.length}/3):
+                {n(t('filters.compareSelected', { count: compareDevices.length }))}:
               </span>
               {compareDevices.map((d) => (
                 <button
@@ -884,10 +956,10 @@ export function CatalogPage() {
 
             <div className="flex items-center gap-2">
               <Button variant="quiet" size="sm" onClick={clearCompareIds}>
-                Clear
+                {isBn ? 'মুছুন' : 'Clear'}
               </Button>
               <Button to="/compare" variant="primary" size="sm">
-                Compare Table
+                {t('filters.compareAction')}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Button>
             </div>

@@ -2,15 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowUp, Globe, Star } from 'lucide-react';
+import { ArrowUp, Globe, Pause, Play, Star } from 'lucide-react';
+import { animate, onScroll, ANIME_EASES, syncGlobalEnginePause, useMotionReduced } from '../anim';
+import { DotGridCanvas } from '../anim/DotGridCanvas';
 import { PROJECT_CONFIG } from '../config/project';
 import { SITE_PROFILE } from '../data/site';
+import { switchAppLanguage } from '../i18n';
 import { formatGitHubCount, useCountUp, useGitHubStats } from '../lib/github';
+import { formatLocalizedDigits } from '../lib/i18nFormat';
 import { useAppStore } from '../store/useAppStore';
 import { FooterNetworkCanvas } from './FooterNetworkCanvas';
 import { GitHubProfileCard } from './GitHubProfileCard';
-import { CALM_EASE } from './motion';
 
 interface CableLinkProps {
   to?: string;
@@ -20,11 +22,6 @@ interface CableLinkProps {
   testId?: string;
 }
 
-/**
- * Footer link with a calm optical-cable hover:
- * - Cable line draws smoothly underneath (200ms)
- * - Small LED dot turns green (#34D399)
- */
 function FooterCableLink({ to, href, children, trailing, testId }: CableLinkProps) {
   const inner = (
     <>
@@ -70,21 +67,32 @@ function FooterCableLink({ to, href, children, trailing, testId }: CableLinkProp
 }
 
 export function Footer() {
-  const { t, i18n } = useTranslation();
-  const reducedMotion = Boolean(useReducedMotion());
+  const { t } = useTranslation(['footer', 'common']);
+  const reducedMotion = useMotionReduced();
   const qualityMode = useAppStore((s) => s.qualityMode);
   const setQualityMode = useAppStore((s) => s.setQualityMode);
+  const animationsPaused = useAppStore((s) => s.animationsPaused);
+  const setAnimationsPaused = useAppStore((s) => s.setAnimationsPaused);
   const language = useAppStore((s) => s.language);
   const setLanguage = useAppStore((s) => s.setLanguage);
+  const useBanglaDigits = useAppStore((s) => s.useBanglaDigits);
+  const setUseBanglaDigits = useAppStore((s) => s.setUseBanglaDigits);
+
+  const fiberLineRef = useRef<HTMLDivElement>(null);
+  const pulseElRef = useRef<HTMLDivElement>(null);
 
   const { stats } = useGitHubStats();
   const animatedStars = useCountUp(stats?.stars ?? null, {
     durationMs: 700,
     instant: reducedMotion,
   });
-  const starText = formatGitHubCount(animatedStars, language);
+  const starText = formatGitHubCount(animatedStars, language, useBanglaDigits);
 
-  const currentYear = new Date().getFullYear();
+  const currentYear = formatLocalizedDigits(
+    new Date().getFullYear(),
+    language,
+    useBanglaDigits,
+  );
   const footerRef = useRef<HTMLElement>(null);
   const backBtnRef = useRef<HTMLButtonElement>(null);
   const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
@@ -93,14 +101,38 @@ export function Footer() {
     active: false,
   });
 
-  const inViewOnce = useInView(footerRef, { once: true, amount: 0.12 });
-  const entered = reducedMotion || inViewOnce;
-
+  const [entered, setEntered] = useState(reducedMotion);
   const [isVisible, setIsVisible] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
-  const [scrollPulseKey, setScrollPulseKey] = useState(0);
   const [showScrollPulse, setShowScrollPulse] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    const line = fiberLineRef.current;
+    if (!el || !line) return;
+    if (reducedMotion) {
+      setEntered(true);
+      line.style.transform = 'scaleX(1)';
+      return;
+    }
+    const obs = onScroll({
+      target: el,
+      enter: 'bottom-=10% top',
+      repeat: false,
+      onEnter: () => {
+        setEntered(true);
+        animate(line, {
+          scaleX: [0, 1],
+          duration: 680,
+          ease: ANIME_EASES.outExpo,
+        });
+      },
+    });
+    return () => {
+      obs.revert();
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     setIsTouchDevice(
@@ -109,7 +141,6 @@ export function Footer() {
     );
   }, []);
 
-  // Pause canvas loop cleanly when footer is off-screen
   useEffect(() => {
     const el = footerRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
@@ -145,7 +176,6 @@ export function Footer() {
     const rect = backBtnRef.current.getBoundingClientRect();
     const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
     const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-    // Pull up to 8px toward cursor
     setMagnet({
       x: Math.max(-8, Math.min(8, dx * 8)),
       y: Math.max(-8, Math.min(8, dy * 8)),
@@ -158,9 +188,20 @@ export function Footer() {
 
   const handleBackToTop = () => {
     if (!reducedMotion && qualityMode !== 'low') {
-      setScrollPulseKey((k) => k + 1);
       setShowScrollPulse(true);
-      window.setTimeout(() => setShowScrollPulse(false), 780);
+      window.setTimeout(() => {
+        if (pulseElRef.current) {
+          animate(pulseElRef.current, {
+            translateY: ['100vh', '-24vh'],
+            opacity: [0.95, 0],
+            duration: 720,
+            ease: ANIME_EASES.outExpo,
+            onComplete: () => setShowScrollPulse(false),
+          });
+        } else {
+          setShowScrollPulse(false);
+        }
+      }, 16);
     }
     window.scrollTo({
       top: 0,
@@ -168,28 +209,27 @@ export function Footer() {
     });
   };
 
+  const toggleAnimationsPaused = () => {
+    const next = !animationsPaused;
+    setAnimationsPaused(next);
+    syncGlobalEnginePause(next);
+  };
+
   const selectLanguage = (next: 'en' | 'bn') => {
     setLanguage(next);
-    void i18n.changeLanguage(next);
+    void switchAppLanguage(next);
   };
 
   return (
     <>
-      {/* Vertical optical light pulse travelling up the right page edge on back-to-top */}
-      <AnimatePresence>
-        {showScrollPulse && (
-          <motion.div
-            key={scrollPulseKey}
-            aria-hidden="true"
-            data-testid="back-to-top-pulse"
-            initial={{ opacity: 0.95, y: '100vh' }}
-            animate={{ opacity: 0, y: '-24vh' }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.72, ease: CALM_EASE }}
-            className="pointer-events-none fixed right-0 top-0 z-50 h-[28vh] w-[3px] rounded-full bg-gradient-to-t from-transparent via-[#22D3EE] to-[#A78BFA] shadow-[0_0_16px_rgba(34,211,238,0.85)]"
-          />
-        )}
-      </AnimatePresence>
+      {showScrollPulse && (
+        <div
+          ref={pulseElRef}
+          aria-hidden="true"
+          data-testid="back-to-top-pulse"
+          className="pointer-events-none fixed right-0 top-0 z-50 h-[28vh] w-[3px] rounded-full bg-gradient-to-t from-transparent via-[#22D3EE] to-[#A78BFA] shadow-[0_0_16px_rgba(34,211,238,0.85)]"
+        />
+      )}
 
       <footer
         ref={footerRef}
@@ -198,17 +238,14 @@ export function Footer() {
         onMouseLeave={handleFooterMouseLeave}
         className="relative z-10 overflow-hidden bg-[#0B0F17]/94 backdrop-blur-[12px]"
       >
-        {/* Top edge: animated fiber gradient line + slow light pulse every 6s */}
         <div
           aria-hidden="true"
           className="relative h-[2px] w-full overflow-hidden bg-white/[0.05]"
         >
-          <motion.div
+          <div
+            ref={fiberLineRef}
             data-testid="footer-fiber-line"
-            initial={{ scaleX: reducedMotion ? 1 : 0 }}
-            animate={{ scaleX: entered ? 1 : 0 }}
-            transition={{ duration: 0.65, ease: CALM_EASE }}
-            style={{ transformOrigin: '0% 50%' }}
+            style={{ transformOrigin: '0% 50%', transform: entered ? 'scaleX(1)' : 'scaleX(0)' }}
             className="h-full w-full bg-gradient-to-r from-[#22D3EE]/15 via-[#22D3EE]/70 to-[#A78BFA]/55"
           />
           {!reducedMotion && qualityMode !== 'low' && (
@@ -216,32 +253,23 @@ export function Footer() {
           )}
         </div>
 
-        {/* Faint dot-grid background */}
-        <div
-          aria-hidden="true"
-          style={{
-            backgroundImage:
-              'radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-          className="pointer-events-none absolute inset-0 opacity-45"
-        />
+        {/* Subtle Anime.js DotGridCanvas with pointer proximity */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50">
+          <DotGridCanvas cols={19} rows={7} variant="footer" />
+        </div>
 
-        {/* Mouse-reactive 14-node network canvas */}
         <FooterNetworkCanvas
           pointerRef={pointerRef}
           active={isVisible}
           staticMode={staticCanvas}
         />
 
-        {/* Subtle bottom-to-top veil so footer links remain high contrast */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0F17]/55 via-transparent to-[#0B0F17]/75"
         />
 
         <div className="relative z-10 mx-auto max-w-[1440px] space-y-14 px-5 py-16 sm:px-6 lg:py-20">
-          {/* Top Row: Brand + one line left, big GitHub Profile Card right */}
           <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
             <div className="max-w-[54ch] space-y-4">
               <Link
@@ -251,7 +279,7 @@ export function Footer() {
                 {PROJECT_CONFIG.name}
               </Link>
               <p className="text-base leading-relaxed text-slate-400">
-                {t('footer.mission')}
+                {t('footer:mission')}
               </p>
             </div>
 
@@ -260,64 +288,63 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Middle Row: 3 calm link columns (15px links, no tiny uppercase headings) */}
           <div className="grid gap-10 border-t border-white/[0.06] pt-12 sm:grid-cols-3 lg:gap-12">
             <div className="space-y-4">
               <h3 className="text-sm font-semibold text-slate-200">
-                Explore
+                {t('footer:columns.explore')}
               </h3>
               <ul className="space-y-3">
                 <li>
-                  <FooterCableLink to="/catalog">Catalog</FooterCableLink>
+                  <FooterCableLink to="/catalog">{t('footer:links.catalog')}</FooterCableLink>
                 </li>
                 <li>
-                  <FooterCableLink to="/device/vsol-v1600d4">3D Lab</FooterCableLink>
+                  <FooterCableLink to="/device/vsol-v1600d4">{t('footer:links.lab3d')}</FooterCableLink>
                 </li>
                 <li>
-                  <FooterCableLink to="/lab">Parts Lab</FooterCableLink>
+                  <FooterCableLink to="/lab">{t('footer:links.partsLab')}</FooterCableLink>
                 </li>
                 <li>
-                  <FooterCableLink to="/connect">Connect</FooterCableLink>
+                  <FooterCableLink to="/connect">{t('footer:links.connect')}</FooterCableLink>
                 </li>
                 <li>
-                  <FooterCableLink to="/compare">Compare</FooterCableLink>
+                  <FooterCableLink to="/compare">{t('footer:links.compare')}</FooterCableLink>
                 </li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h3 className="text-sm font-semibold text-slate-200">
-                Learn
+                {t('footer:columns.learn')}
               </h3>
               <ul className="space-y-3">
                 <li>
-                  <FooterCableLink to="/learn">Learning Path</FooterCableLink>
+                  <FooterCableLink to="/learn">{t('footer:links.learningPath')}</FooterCableLink>
                 </li>
                 <li>
-                  <FooterCableLink to="/learn?tab=faults">Fault Scenarios</FooterCableLink>
+                  <FooterCableLink to="/learn?tab=faults">{t('footer:links.faultScenarios')}</FooterCableLink>
                 </li>
                 <li>
-                  <FooterCableLink to="/learn?tab=glossary">Glossary</FooterCableLink>
+                  <FooterCableLink to="/learn?tab=glossary">{t('footer:links.glossary')}</FooterCableLink>
                 </li>
                 <li>
-                  <FooterCableLink to="/styleguide">Design System</FooterCableLink>
+                  <FooterCableLink to="/styleguide">{t('footer:links.designSystem')}</FooterCableLink>
                 </li>
               </ul>
             </div>
 
             <div className="space-y-4">
               <h3 className="text-sm font-semibold text-slate-200">
-                Project
+                {t('footer:columns.project')}
               </h3>
               <ul className="space-y-3">
                 <li>
-                  <FooterCableLink to="/resources">Docs</FooterCableLink>
+                  <FooterCableLink to="/resources">{t('footer:links.docs')}</FooterCableLink>
                 </li>
                 <li>
-                  <FooterCableLink to="/resources#report">Report a wrong spec</FooterCableLink>
+                  <FooterCableLink to="/resources#report">{t('footer:links.reportSpec')}</FooterCableLink>
                 </li>
                 <li>
-                  <FooterCableLink to="/resources#changelog">Changelog</FooterCableLink>
+                  <FooterCableLink to="/resources#changelog">{t('footer:links.changelog')}</FooterCableLink>
                 </li>
                 <li>
                   <FooterCableLink
@@ -335,14 +362,13 @@ export function Footer() {
                       </span>
                     }
                   >
-                    GitHub Repository
+                    {t('footer:links.githubRepo')}
                   </FooterCableLink>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Bottom Bar: copyright, version, disclaimer, language switch, Low Quality toggle, magnetic back-to-top */}
           <div className="flex flex-col gap-5 border-t border-white/[0.06] pt-8 md:flex-row md:items-center md:justify-between">
             <div className="space-y-1 text-sm text-slate-400">
               <div className="tabular-nums text-slate-300">
@@ -351,14 +377,14 @@ export function Footer() {
                   v{PROJECT_CONFIG.version}
                 </span>
               </div>
-              <p className="text-xs text-slate-500">{t('footer.disclaimer')}</p>
+              <p className="text-xs text-slate-500">{t('footer:disclaimer')}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
               {/* Language Switch */}
               <div
                 role="group"
-                aria-label="Language switch"
+                aria-label={t('footer:controls.languageLabel')}
                 data-testid="footer-language-switch"
                 className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#111827]/90 p-1"
               >
@@ -389,6 +415,50 @@ export function Footer() {
                 </button>
               </div>
 
+              {/* Optional Bangla Digits Toggle */}
+              {language === 'bn' && (
+                <button
+                  type="button"
+                  data-testid="footer-digits-toggle"
+                  onClick={() => setUseBanglaDigits(!useBanglaDigits)}
+                  aria-pressed={useBanglaDigits}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111827]/90 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-[#172033] hover:text-[#22D3EE] whitespace-nowrap cursor-pointer"
+                >
+                  <span>{t('common:nav.digitsToggle')}:</span>
+                  <span className="font-mono text-[#22D3EE]">
+                    {useBanglaDigits ? t('common:nav.digitsBangla') : t('common:nav.digitsLatin')}
+                  </span>
+                </button>
+              )}
+
+              {/* Pause Animations Toggle (A11y) */}
+              <button
+                type="button"
+                data-testid="footer-pause-animations"
+                onClick={toggleAnimationsPaused}
+                aria-pressed={animationsPaused}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  animationsPaused
+                    ? 'border-[#FBBF24]/45 bg-[#FBBF24]/14 text-[#FDE68A]'
+                    : 'border-white/[0.08] bg-[#111827]/90 text-slate-400 hover:bg-[#172033] hover:text-slate-200'
+                }`}
+              >
+                {animationsPaused ? (
+                  <Play className="h-3 w-3" aria-hidden="true" />
+                ) : (
+                  <Pause className="h-3 w-3" aria-hidden="true" />
+                )}
+                <span>
+                  {animationsPaused
+                    ? language === 'bn'
+                      ? 'অ্যানিমেশন চালু করুন'
+                      : 'Resume animations'
+                    : language === 'bn'
+                      ? 'অ্যানিমেশন বিরতি'
+                      : 'Pause animations'}
+                </span>
+              </button>
+
               {/* Low Quality Toggle */}
               <button
                 type="button"
@@ -400,7 +470,9 @@ export function Footer() {
                     : 'border-white/[0.08] bg-[#111827]/90 text-slate-400 hover:bg-[#172033] hover:text-slate-200'
                 }`}
               >
-                {qualityMode === 'low' ? 'Low Quality: On' : 'Low Quality: Off'}
+                {qualityMode === 'low'
+                  ? t('footer:controls.lowQualityOn')
+                  : t('footer:controls.lowQualityOff')}
               </button>
 
               {/* Magnetic Back-to-Top Button */}
@@ -410,7 +482,7 @@ export function Footer() {
                 onClick={handleBackToTop}
                 onMouseMove={handleBackMouseMove}
                 onMouseLeave={handleBackMouseLeave}
-                aria-label="Back to top"
+                aria-label={t('footer:controls.backToTop')}
                 data-testid="footer-back-to-top"
                 style={{
                   transform: staticCanvas

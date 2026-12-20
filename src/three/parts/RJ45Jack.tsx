@@ -49,12 +49,16 @@ export function RJ45Jack({
   const cavH = outerH * 0.72;
   const pins = isRj11 ? PIN_INDEXES_6 : PIN_INDEXES_8;
 
-  const linkOn = !isConsole && !isRj11 && ledState.powerOn && ledState.scenario !== 'los';
+  const isLinkDown = ledState.scenario === 'los' || ledState.scenario === 'link-down';
+  const is100M = ledState.scenario === '100m-negotiation';
+  const linkColor: 'green' | 'amber' = is100M || ledState.scenario === 'link-flapping' ? 'amber' : 'green';
+  const linkOn = !isConsole && !isRj11 && ledState.powerOn && !isLinkDown;
   const actOn =
     !isConsole &&
     !isRj11 &&
     ledState.powerOn &&
-    (ledState.scenario === 'normal' || ledState.scenario === 'flapping');
+    !isLinkDown &&
+    ledState.scenario !== 'psu-fail';
 
   const shieldMat = useMemo(() => {
     if (isConsole) {
@@ -137,15 +141,15 @@ export function RJ45Jack({
         <>
           <mesh
             position={[-outerW * 0.34, outerH * 0.36, mm(0.95)]}
-            material={getLedMaterial('green', linkOn)}
+            material={getLedMaterial(linkColor, linkOn)}
           >
-            <boxGeometry args={[outerW * 0.16, outerH * 0.12, mm(0.6)]} />
+            <boxGeometry args={[outerW * 0.19, outerH * 0.14, mm(0.7)]} />
           </mesh>
           <mesh
             position={[outerW * 0.34, outerH * 0.36, mm(0.95)]}
             material={getLedMaterial('amber', actOn)}
           >
-            <boxGeometry args={[outerW * 0.16, outerH * 0.12, mm(0.6)]} />
+            <boxGeometry args={[outerW * 0.19, outerH * 0.14, mm(0.7)]} />
           </mesh>
         </>
       )}
@@ -187,8 +191,17 @@ export function RJ45JackBank({
   const ledLeftRef = useRef<THREE.InstancedMesh>(null);
   const ledRightRef = useRef<THREE.InstancedMesh>(null);
 
-  const linkOn = ledState.powerOn && ledState.scenario !== 'los';
-  const actOn = ledState.powerOn && (ledState.scenario === 'normal' || ledState.scenario === 'flapping');
+  const linkOn = ledState.powerOn && ledState.scenario !== 'los' && ledState.scenario !== 'link-down';
+  const actOn =
+    ledState.powerOn &&
+    (ledState.scenario === 'normal' ||
+      ledState.scenario === 'link-flapping' ||
+      ledState.scenario === 'high-traffic' ||
+      ledState.scenario === '100m-negotiation');
+  const linkColor =
+    ledState.scenario === '100m-negotiation' || ledState.scenario === 'link-flapping'
+      ? 'amber'
+      : 'green';
 
   useLayoutEffect(() => {
     if (
@@ -310,7 +323,7 @@ export function RJ45JackBank({
       <instancedMesh
         ref={ledLeftRef}
         args={[undefined, undefined, placements.length]}
-        material={getLedMaterial('green', linkOn)}
+        material={getLedMaterial(linkColor, linkOn)}
       >
         <boxGeometry args={[1, 1, 1]} />
       </instancedMesh>

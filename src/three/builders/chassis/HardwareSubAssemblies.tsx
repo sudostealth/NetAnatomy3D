@@ -36,26 +36,36 @@ export function LedElementMesh({
   const isPonLed = label.includes('PON') || props.ledRole === 'pon';
   const isPwrLed = label.includes('PWR') || props.ledRole === 'pwr';
 
+  const isFlapping = ledScenario === 'link-flapping' || ledScenario === 'flapping';
+  const isOverheat = ledScenario === 'overheat' || ledScenario === 'overheating';
+
   const activeColor: typeof baseColor =
-    isLosLed && (ledLosAlarm || ledScenario === 'los' || ledScenario === 'rogue-onu')
+    isLosLed && (ledLosAlarm || ledScenario === 'los' || ledScenario === 'rogue-onu' || isOverheat || ledScenario === 'psu-fail')
       ? 'red'
-      : baseColor;
+      : (ledScenario === '100m-negotiation' || ledScenario === 'firmware-upgrade' || isFlapping) && !isPwrLed
+        ? 'amber'
+        : baseColor;
 
   const isStaticActive =
     ledPowerOn &&
     (isPwrLed
-      ? true
+      ? ledScenario !== 'psu-fail'
       : isLosLed
-        ? ledLosAlarm || ledScenario === 'los' || ledScenario === 'rogue-onu'
+        ? ledLosAlarm || ledScenario === 'los' || ledScenario === 'rogue-onu' || isOverheat || ledScenario === 'psu-fail'
         : isPonLed
-          ? ledPonActive && ledScenario !== 'los'
-          : ledScenario !== 'los');
+          ? ledPonActive && ledScenario !== 'los' && ledScenario !== 'link-down'
+          : ledScenario !== 'los' && ledScenario !== 'link-down');
 
   const shouldBlink =
     ledPowerOn &&
     !reducedMotion &&
-    ((ledScenario === 'flapping' && !isPwrLed) ||
+    ((isFlapping && !isPwrLed) ||
       (ledScenario === 'los' && isLosLed) ||
+      (ledScenario === 'high-traffic' && !isPwrLed && !isLosLed) ||
+      (ledScenario === 'booting') ||
+      (ledScenario === 'firmware-upgrade' && !isLosLed) ||
+      (isOverheat && isLosLed) ||
+      (ledScenario === 'psu-fail' && (isPwrLed || isLosLed)) ||
       (ledScenario === 'rogue-onu' && (isLosLed || isPonLed)));
 
   const matOn = useMemo(() => getLedMaterial(activeColor, true), [activeColor]);
@@ -67,7 +77,14 @@ export function LedElementMesh({
       meshRef.current.material = isStaticActive ? matOn : matOff;
       return;
     }
-    const freq = ledScenario === 'rogue-onu' ? 9 : ledScenario === 'flapping' ? 4 : 2.5;
+    const freq =
+      ledScenario === 'rogue-onu' || ledScenario === 'high-traffic'
+        ? 8
+        : isFlapping
+          ? 8
+          : ledScenario === 'firmware-upgrade'
+            ? 2
+            : 4;
     const on = Math.sin(clock.getElapsedTime() * freq * Math.PI) > 0;
     meshRef.current.material = on ? matOn : matOff;
   });

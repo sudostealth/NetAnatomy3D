@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { CALM_EASE } from '../../../ui/motion';
-import { useHomeAnim } from './homeAnimContext';
+import { useEffect, useRef } from 'react';
+import { animate, createTimeline, onScroll, ANIME_EASES, useMotionReduced } from '../../../anim';
+import { useLocale } from '../../../lib/i18nFormat';
 
 interface SignalStatProps {
   target: number;
@@ -12,7 +11,8 @@ interface SignalStatProps {
 }
 
 /**
- * Slim Home stat item: counts up once on view with a tiny filling signal-strength bar.
+ * Slim Home stat item powered by Anime.js:
+ * Counts up once with round + fills signal bar inside the same timeline.
  */
 export function SignalStat({
   target,
@@ -20,60 +20,92 @@ export function SignalStat({
   strength = 0.82,
   delay = 0,
 }: SignalStatProps) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.3 });
-  const { reducedMotion } = useHomeAnim();
-  const hasStartedRef = useRef(false);
-  const [val, setVal] = useState(reducedMotion ? target : 0);
+  const { n } = useLocale('home');
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const numRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const reduced = useMotionReduced();
 
   useEffect(() => {
-    if (reducedMotion) {
-      setVal(target);
-      hasStartedRef.current = true;
+    const root = rootRef.current;
+    const numEl = numRef.current;
+    const barEl = barRef.current;
+    if (!root || !numEl || !barEl) return;
+
+    if (reduced) {
+      numEl.textContent = n(target);
+      barEl.style.transform = `scaleX(${strength})`;
       return;
     }
-    if (!inView || hasStartedRef.current) return;
-    hasStartedRef.current = true;
 
-    let rafId = 0;
-    const durationMs = 520;
-    const start = performance.now() + delay * 1000;
+    let fired = false;
+    let tl: ReturnType<typeof createTimeline> | null = null;
 
-    const step = (now: number) => {
-      if (now < start) {
-        rafId = requestAnimationFrame(step);
-        return;
-      }
-      const t = Math.min(1, (now - start) / durationMs);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setVal(Math.round(eased * target));
-      if (t < 1) rafId = requestAnimationFrame(step);
+    const run = () => {
+      if (fired) return;
+      fired = true;
+      const proxy = { value: 0 };
+      tl = createTimeline({ autoplay: true })
+        .add(proxy, {
+          value: target,
+          duration: 760,
+          delay: delay * 1000,
+          ease: ANIME_EASES.outExpo,
+          onUpdate: () => {
+            numEl.textContent = n(Math.round(proxy.value));
+          },
+          onComplete: () => {
+            numEl.textContent = n(target);
+          },
+        })
+        .add(
+          barEl,
+          {
+            scaleX: [0, strength],
+            duration: 680,
+            ease: ANIME_EASES.outExpo,
+          },
+          delay * 1000,
+        );
     };
 
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [inView, reducedMotion, target, delay]);
+    const obs = onScroll({
+      target: root,
+      enter: 'bottom-=10% top',
+      repeat: false,
+      onEnter: run,
+    });
 
-  const active = reducedMotion || inView;
+    if (root.getBoundingClientRect().top < window.innerHeight * 0.95) {
+      run();
+    } else {
+      animate(barEl, { scaleX: 0, duration: 0 });
+    }
+
+    return () => {
+      obs.revert();
+      tl?.revert();
+    };
+  }, [delay, n, reduced, strength, target]);
 
   return (
-    <span ref={ref} className="inline-flex items-center gap-2.5">
-      {/* Tiny filling signal-strength bar */}
+    <span ref={rootRef} className="inline-flex items-center gap-2.5">
       <span
         aria-hidden="true"
         className="relative h-1.5 w-8 overflow-hidden rounded-full bg-white/[0.08]"
       >
-        <motion.span
-          initial={{ scaleX: reducedMotion ? strength : 0 }}
-          animate={active ? { scaleX: strength } : { scaleX: 0 }}
-          transition={{ duration: 0.55, delay, ease: CALM_EASE }}
-          style={{ transformOrigin: '0% 50%' }}
+        <span
+          ref={barRef}
+          style={{ transformOrigin: '0% 50%', transform: reduced ? `scaleX(${strength})` : 'scaleX(0)' }}
           className="block h-full w-full rounded-full bg-gradient-to-r from-[#22D3EE] to-[#34D399]"
         />
       </span>
       <span className="inline-flex items-baseline gap-1.5">
-        <span className="font-mono text-sm font-semibold text-slate-200 tabular-nums">
-          {val}
+        <span
+          ref={numRef}
+          className="font-mono text-sm font-semibold text-slate-200 tabular-nums"
+        >
+          {n(reduced ? target : 0)}
         </span>
         <span className="text-slate-400">{label}</span>
       </span>

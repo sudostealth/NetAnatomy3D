@@ -13,7 +13,8 @@ const rawModules = import.meta.glob('./reference/*.json', { eager: true }) as Re
 
 const referenceMap = new Map<string, ReferenceDevice>();
 
-for (const mod of Object.values(rawModules)) {
+for (const [path, mod] of Object.entries(rawModules)) {
+  if (path.endsWith('.parts.json')) continue;
   const payload =
     mod && typeof mod === 'object' && 'default' in mod ? (mod as { default: unknown }).default : mod;
   const parsed = ReferenceDeviceSchema.parse(payload);

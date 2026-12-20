@@ -1,0 +1,117 @@
+{
+  "deviceId": "ubiquiti-unifi-u6-pro",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Generic internal layout (illustrative). Physical diameter, Wi-Fi 6 class, and PoE input follow Ubiquiti specs; internal RF shield layout is illustrative.",
+    "bn": "সাধারণ অভ্যন্তরীণ লেআউট (উদাহরণস্বরূপ)। ব্যাস, Wi-Fi 6 ও PoE স্পেক প্রকাশিত তথ্য অনুযায়ী; ভেতরের RF শিল্ড নকশা উদাহরণস্বরূপ।"
+  },
+  "sourceSummary": "Ubiquiti UniFi U6-Pro ceiling AP (Ø197 × 35 mm, Wi-Fi 6, 1x GbE PoE+)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": { "en": "Metal Backplate & Heat Sink", "bn": "মেটাল ব্যাকপ্লেট ও হিটসিঙ্ক" },
+      "function": {
+        "en": "Doubles as structural ceiling twist-lock mount and full-surface heat sink.",
+        "bn": "সিলিং লক মাউন্ট ও তাপ ছড়িয়ে দেওয়ার হিটসিঙ্ক হিসেবে কাজ করে।"
+      },
+      "keySpec": "Ø197 mm cast aluminum base",
+      "material": "Die-cast aluminum + steel mount",
+      "fasteners": "Bayonet twist-lock ring",
+      "tool": "None",
+      "connections": ["pcb"],
+      "kind": "bottom-plate",
+      "sizeMm": [172, 3.0, 172],
+      "offsetMm": [0, -14, 0],
+      "explodeVectorMm": [0, -34, 0],
+      "assemblyOrder": 1,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": { "en": "Circular Wi-Fi 6 Radio PCB", "bn": "গোল Wi-Fi 6 রেডিও PCB" },
+      "function": {
+        "en": "Hosts PoE+ PD converter, Qualcomm SoC, and RF front-end filters.",
+        "bn": "PoE+ পাওয়ার সার্কিট, প্রসেসর এবং Wi-Fi 6 RF ফিল্টার ধারণ করে।"
+      },
+      "keySpec": "Dual-band 4×4 + 2×2 MIMO",
+      "material": "FR-4 circular PCB",
+      "fasteners": "M2.5 screws (×4)",
+      "tool": "#0 Phillips Driver",
+      "connections": ["bottom-plate", "soc-heatsink", "antenna"],
+      "kind": "pcb",
+      "sizeMm": [146, 2.0, 146],
+      "offsetMm": [0, -4, 0],
+      "explodeVectorMm": [0, 8, 0],
+      "assemblyOrder": 2,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "soc-heatsink",
+      "order": 3,
+      "name": { "en": "EMI Shield & Thermal Pad Stack", "bn": "EMI শিল্ড ও থার্মাল প্যাড" },
+      "function": {
+        "en": "Suppresses RF interference between 2.4/5 GHz chains and bridges heat to backplate.",
+        "bn": "রেডিও সিগন্যাল ইন্টারফেরেন্স কমায় এবং তাপ ব্যাকপ্লেটে পাঠায়।"
+      },
+      "keySpec": "Stamped nickel EMI cans",
+      "material": "Nickel-silver alloy",
+      "fasteners": "Soldered shield frame",
+      "tool": "None",
+      "connections": ["pcb"],
+      "kind": "soc-heatsink",
+      "sizeMm": [72, 6, 72],
+      "offsetMm": [0, 2, 0],
+      "explodeVectorMm": [0, 38, 0],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "antenna",
+      "order": 4,
+      "name": { "en": "Internal Phased Patch Antennas", "bn": "অভ্যন্তরীণ প্যাচ অ্যান্টেনা অ্যারে" },
+      "function": {
+        "en": "Multi-sector internal PCB antenna array delivering 360° ceiling coverage.",
+        "bn": "সিলিং থেকে ৩৬০° সিগন্যাল কভারেজের জন্য অভ্যন্তরীণ অ্যান্টেনা অ্যারে।"
+      },
+      "keySpec": "4 dBi (2.4 GHz) / 6 dBi (5 GHz)",
+      "material": "Stamped brass / copper traces",
+      "fasteners": "Plastic standoffs + RF leads",
+      "tool": "ESD Tweezers",
+      "connections": ["pcb"],
+      "kind": "antenna",
+      "sizeMm": [110, 8, 110],
+      "offsetMm": [0, 8, 0],
+      "explodeVectorMm": [0, 62, 0],
+      "assemblyOrder": 4,
+      "documented": true,
+      "source": "Ubiquiti U6-Pro datasheet",
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 5,
+      "name": { "en": "Polycarbonate Radome + LED Ring", "bn": "পলিকার্বোনেট ডোম ও LED রিং" },
+      "function": {
+        "en": "RF-transparent matte white dome with recessed status LED ring diffuser.",
+        "bn": "রেডিও-স্বচ্ছ সাদা ডোম কভার এবং বৃত্তাকার স্ট্যাটাস LED ডিফিউজার।"
+      },
+      "keySpec": "Ø197 mm IP54-rated shell",
+      "material": "UV-stabilized polycarbonate",
+      "fasteners": "Perimeter snap clips",
+      "tool": "Plastic spudger",
+      "connections": ["bottom-plate"],
+      "kind": "top-cover",
+      "sizeMm": [194, 4, 194],
+      "offsetMm": [0, 15, 0],
+      "explodeVectorMm": [0, 96, 0],
+      "assemblyOrder": 5,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

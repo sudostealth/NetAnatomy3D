@@ -5,6 +5,7 @@ import { buildCategoryFaultPlaybook } from '../../engine/devicePhaseU3';
 import type { LedScenario } from '../../store/useAppStore';
 import { SourceBadge } from '../../ui/SourceBadge';
 import { GlossaryText } from '../../ui/GlossaryTerm';
+import { useLocale } from '../../lib/i18nFormat';
 
 interface FaultsPlaybookPanelProps {
   device: DeviceData;
@@ -15,6 +16,7 @@ export function FaultsPlaybookPanel({
   device,
   onSimulateLed,
 }: FaultsPlaybookPanelProps) {
+  const { isBn, n } = useLocale('device');
   const faults = useMemo(() => buildCategoryFaultPlaybook(device), [device]);
   const [severityFilter, setSeverityFilter] = useState<'all' | 'critical' | 'warning'>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -39,14 +41,18 @@ export function FaultsPlaybookPanel({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="font-semibold text-slate-200">
-            Field Faults Playbook ({faults.length} Scenarios)
+            {isBn
+              ? `ফিল্ড ফল্ট প্লেবুক (${n(faults.length)} টি দৃশ্যপট)`
+              : `Field Faults Playbook (${faults.length} Scenarios)`}
           </h2>
           <p className="text-[11px] text-slate-400">
-            Structured NOC workflow: Symptoms → Cause → Test → Fix.
+            {isBn
+              ? 'NOC কার্যপ্রণালি: লক্ষণ → কারণ → পরীক্ষা → সমাধান।'
+              : 'Structured NOC workflow: Symptoms → Cause → Test → Fix.'}
           </p>
         </div>
 
-        <div className="flex gap-1" role="group" aria-label="Filter faults by severity">
+        <div className="flex gap-1" role="group" aria-label={isBn ? 'গুরুত্ব অনুযায়ী ফিল্টার' : 'Filter faults by severity'}>
           {(['all', 'critical', 'warning'] as const).map((sev) => (
             <button
               key={sev}
@@ -58,7 +64,9 @@ export function FaultsPlaybookPanel({
                   : 'border border-white/10 bg-[#121822] text-slate-300 hover:border-white/25'
               }`}
             >
-              {sev}
+              {isBn
+                ? (sev === 'all' ? 'সবগুলো' : sev === 'critical' ? 'জরুরি' : 'সতর্কতা')
+                : sev}
             </button>
           ))}
         </div>
@@ -69,7 +77,7 @@ export function FaultsPlaybookPanel({
         <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3 space-y-1.5">
           <div className="flex items-center gap-1.5 font-semibold text-amber-200">
             <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-            Model-Specific Notes ({device.model})
+            {isBn ? `মডেল-নির্দিষ্ট নোট (${device.model})` : `Model-Specific Notes (${device.model})`}
           </div>
           <ul className="list-disc space-y-1 pl-4 text-[11px] text-amber-100/90">
             {device.commonFaults.map((f, i) => (
@@ -108,25 +116,25 @@ export function FaultsPlaybookPanel({
 
             <dl className="space-y-1.5 text-[11px] leading-relaxed">
               <div>
-                <dt className="inline font-semibold text-rose-300">Symptoms: </dt>
+                <dt className="inline font-semibold text-rose-300">{isBn ? 'লক্ষণ: ' : 'Symptoms: '}</dt>
                 <dd className="inline text-slate-300">
                   <GlossaryText text={flt.symptoms} maxHighlights={3} />
                 </dd>
               </div>
               <div>
-                <dt className="inline font-semibold text-amber-300">Cause: </dt>
+                <dt className="inline font-semibold text-amber-300">{isBn ? 'কারণ: ' : 'Cause: '}</dt>
                 <dd className="inline text-slate-300">
                   <GlossaryText text={flt.cause} maxHighlights={3} />
                 </dd>
               </div>
               <div>
-                <dt className="inline font-semibold text-sky-300">Test: </dt>
+                <dt className="inline font-semibold text-sky-300">{isBn ? 'পরীক্ষা: ' : 'Test: '}</dt>
                 <dd className="inline text-slate-300">
                   <GlossaryText text={flt.testStep} maxHighlights={3} />
                 </dd>
               </div>
               <div>
-                <dt className="inline font-semibold text-emerald-300">Fix: </dt>
+                <dt className="inline font-semibold text-emerald-300">{isBn ? 'সমাধান: ' : 'Fix: '}</dt>
                 <dd className="inline text-slate-200">
                   <GlossaryText text={flt.fix} maxHighlights={3} />
                 </dd>
@@ -163,7 +171,7 @@ export function FaultsPlaybookPanel({
                   className="inline-flex items-center gap-1 rounded border border-cyan-400/35 bg-cyan-500/10 px-2 py-1 text-[10.5px] font-medium text-cyan-200 hover:bg-cyan-500/20 whitespace-nowrap"
                 >
                   <Activity className="h-3 w-3" aria-hidden="true" />
-                  Simulate 3D LED
+                  {isBn ? '৩ডি LED দেখুন' : 'Simulate 3D LED'}
                 </button>
               )}
             </div>

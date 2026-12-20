@@ -29,6 +29,7 @@ import { PON_CLASS_BUDGET_DB, powerBudget, type PonClass } from '../../engine/po
 import type { SourceSelection } from '../../engine/portCompatibilityScanner';
 import { GlossaryText } from '../../ui/GlossaryTerm';
 import { Button, Card, Tabs } from '../../ui/primitives';
+import { useLocale } from '../../lib/i18nFormat';
 import {
   ConnectCanvas3D,
   type ConnectEndpointSelection,
@@ -93,6 +94,7 @@ function buildEndpoint(
 }
 
 export function ConnectPage() {
+  const { t, isBn, n } = useLocale('labs');
   const [searchParams] = useSearchParams();
   const allDevices = useMemo(
     () => getDevices().filter((d) => d.id !== 'test-calibration-cube'),
@@ -509,16 +511,16 @@ export function ConnectPage() {
     () => [
       {
         id: 'port-to-port' as const,
-        label: 'Port-to-Port 3D Lab',
+        label: isBn ? 'পোর্ট-টু-পোর্ট 3D ল্যাব' : 'Port-to-Port 3D Lab',
         icon: <Cable className="h-3.5 w-3.5" aria-hidden="true" />,
       },
       {
         id: 'build-a-link' as const,
-        label: 'Build a Link (PON Sandbox)',
+        label: isBn ? 'লিঙ্ক তৈরি করুন (PON)' : 'Build a Link (PON Sandbox)',
         icon: <Radio className="h-3.5 w-3.5" aria-hidden="true" />,
       },
     ],
-    [],
+    [isBn],
   );
 
   return (
@@ -529,13 +531,11 @@ export function ConnectPage() {
           <div className="space-y-0.5">
             <h1 className="text-xl font-semibold text-slate-100">
               {labMode === 'port-to-port'
-                ? '3D Port-to-Port Compatibility Lab'
-                : 'Build a Link — FTTH PON Optical Budget Sandbox'}
+                ? t('connect.title')
+                : t('connect.powerBudget')}
             </h1>
             <p className="text-xs text-slate-400">
-              {labMode === 'port-to-port'
-                ? 'Drag cables between 3D ports, insert SFP/PON transceivers into cages, and test real compatibility rules.'
-                : 'Simulate OLT → Feeder → PLC Splitters → Drop → ONU optical attenuation, class headroom, and 20 km ranging.'}
+              {t('connect.subtitle')}
             </p>
           </div>
 
@@ -647,29 +647,31 @@ export function ConnectPage() {
                     }
                   >
                     {connectionResult.severity === 'ok'
-                      ? 'Compatible Link'
+                      ? t('connect.passLabel')
                       : connectionResult.severity === 'warn'
-                        ? 'Caution / Adapter Needed'
-                        : 'Incompatible Link'}
+                        ? t('connect.warnLabel')
+                        : t('connect.failLabel')}
                   </span>
                 </div>
                 {connectionResult.negotiatedSpeedGbps !== undefined && (
                   <span className="font-mono text-xs text-slate-200 tabular-nums">
-                    {connectionResult.negotiatedSpeedGbps} Gbps
+                    {n(connectionResult.negotiatedSpeedGbps)} Gbps
                   </span>
                 )}
               </div>
 
               <p className="text-xs font-medium leading-relaxed text-slate-100">
+                <span className="font-semibold text-slate-300">{t('connect.reason')}: </span>
                 <GlossaryText text={connectionResult.reason} maxHighlights={5} />
               </p>
               <p className="text-xs leading-relaxed text-slate-300">
-                <span className="font-semibold text-slate-200">Why it matters: </span>
+                <span className="font-semibold text-slate-200">{t('connect.whyItMatters')}: </span>
                 <GlossaryText text={connectionResult.whyItMatters} maxHighlights={5} />
               </p>
               <div className="flex items-start gap-2 rounded-[12px] bg-[#0B0F17]/75 p-3 text-xs text-[#A5F3FC]">
                 <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
                 <span>
+                  <strong className="mr-1">{t('connect.fix')}:</strong>
                   <GlossaryText text={connectionResult.fix} maxHighlights={5} />
                 </span>
               </div>
@@ -982,14 +984,14 @@ export function ConnectPage() {
                     }
                   >
                     {ponBudget.status === 'PASS'
-                      ? 'LINK PASS · Stable Registration'
+                      ? t('connect.budgetPass')
                       : ponBudget.status === 'WARN'
-                        ? 'LOS-RISK WARNING · Low Margin'
-                        : 'LINK FAIL · ONU LOS / Out of Spec'}
+                        ? t('connect.budgetWarn')
+                        : t('connect.budgetFail')}
                   </span>
                 </div>
                 <span className="font-mono text-base font-bold text-slate-100 tabular-nums">
-                  {ponBudget.rxDbm} dBm
+                  {n(ponBudget.rxDbm)} dBm
                 </span>
               </div>
 
@@ -998,48 +1000,48 @@ export function ConnectPage() {
               {/* Formula Breakdown */}
               <div className="rounded-[12px] bg-[#0B0F17]/80 p-3 font-mono text-xs space-y-1.5 tabular-nums">
                 <div className="flex justify-between text-slate-300">
-                  <span>OLT Tx Power ({ponConfig.ponClass})</span>
-                  <span className="text-[#22D3EE]">+{ponConfig.txPowerDbm.toFixed(2)} dBm</span>
+                  <span>{t('connect.txPower')} ({ponConfig.ponClass})</span>
+                  <span className="text-[#22D3EE]">{n(`+${ponConfig.txPowerDbm.toFixed(2)} dBm`)}</span>
                 </div>
                 <div className="flex justify-between text-slate-300">
                   <span>
-                    Splitters ({ponConfig.splitter1Ratio}
+                    {t('connect.splitterRatio')} ({ponConfig.splitter1Ratio}
                     {ponConfig.splitter2LossDb > 0 ? ` + ${ponConfig.splitter2Ratio}` : ''})
                   </span>
-                  <span className="text-[#FBBF24]">-{ponBudget.splitterLossDb} dB</span>
+                  <span className="text-[#FBBF24]">{n(`-${ponBudget.splitterLossDb} dB`)}</span>
                 </div>
                 <div className="flex justify-between text-slate-300">
                   <span>
-                    Fiber ({(ponConfig.feederKm + ponConfig.dropMeters / 1000).toFixed(2)} km @{' '}
-                    {ponConfig.wavelengthNm} nm)
+                    Fiber ({n((ponConfig.feederKm + ponConfig.dropMeters / 1000).toFixed(2))} km @{' '}
+                    {n(ponConfig.wavelengthNm)} nm)
                   </span>
-                  <span className="text-[#FBBF24]">-{ponBudget.fiberLossDb} dB</span>
+                  <span className="text-[#FBBF24]">{n(`-${ponBudget.fiberLossDb} dB`)}</span>
                 </div>
                 <div className="flex justify-between text-slate-300">
-                  <span>Connectors ({ponConfig.connectors} × 0.3 dB)</span>
-                  <span className="text-[#FBBF24]">-{ponBudget.connectorLossDb} dB</span>
+                  <span>{t('connect.connectors')} ({n(ponConfig.connectors)} × {n('0.3')} dB)</span>
+                  <span className="text-[#FBBF24]">{n(`-${ponBudget.connectorLossDb} dB`)}</span>
                 </div>
                 <div className="flex justify-between text-slate-300">
-                  <span>Fusion Splices ({ponConfig.splices} × 0.1 dB)</span>
-                  <span className="text-[#FBBF24]">-{ponBudget.spliceLossDb} dB</span>
+                  <span>{t('connect.splices')} ({n(ponConfig.splices)} × {n('0.1')} dB)</span>
+                  <span className="text-[#FBBF24]">{n(`-${ponBudget.spliceLossDb} dB`)}</span>
                 </div>
                 {ponBudget.extraPenaltyDb > 0 && (
                   <div className="flex justify-between text-[#F87171]">
                     <span>APC ↔ UPC Reflection Penalty</span>
-                    <span>-{ponBudget.extraPenaltyDb} dB</span>
+                    <span>{n(`-${ponBudget.extraPenaltyDb} dB`)}</span>
                   </div>
                 )}
                 <div className="flex justify-between border-t border-white/[0.06] pt-1.5 font-semibold text-slate-100">
                   <span>
-                    Total ODN Loss (Budget {PON_CLASS_BUDGET_DB[ponConfig.ponClass]} dB)
+                    {t('connect.totalLoss')} ({n(PON_CLASS_BUDGET_DB[ponConfig.ponClass])} dB)
                   </span>
                   <span>
-                    {ponBudget.totalLossDb} dB · Margin {ponBudget.marginDb} dB
+                    {n(`${ponBudget.totalLossDb} dB`)} · {t('connect.margin')} {n(`${ponBudget.marginDb} dB`)}
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#A5F3FC]">Fix: {ponBudget.fix}</p>
+              <p className="text-xs text-[#A5F3FC]">{t('connect.fix')}: {ponBudget.fix}</p>
             </div>
 
             {/* OLT + Fiber + Splitter Controls */}

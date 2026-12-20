@@ -1,0 +1,116 @@
+{
+  "deviceId": "mc-1000-sc-sm-bidi-a",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Generic internal layout (illustrative). Standard 1G BiDi media converter architecture shown for education.",
+    "bn": "সাধারণ অভ্যন্তরীণ লেআউট (উদাহরণস্বরূপ)। শিক্ষামূলক ব্যবহারের জন্য স্ট্যান্ডার্ড ১G BiDi মিডিয়া কনভার্টারের গঠন দেখানো হয়েছে।"
+  },
+  "sourceSummary": "Typical 1000BASE-BX10 BiDi SC Single-Mode media converter",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": { "en": "Metal Shielded Base", "bn": "মেটাল শিল্ডেড বেস" },
+      "function": {
+        "en": "Compact steel enclosure tray shielding Ethernet & optical PHY stages.",
+        "bn": "ইথারনেট ও অপটিক্যাল সার্কিটকে EMI থেকে সুরক্ষা দেয়।"
+      },
+      "keySpec": "94 × 70 × 26 mm steel case",
+      "material": "Powder-coated steel",
+      "fasteners": "Side flange screws",
+      "tool": "#1 Phillips Driver",
+      "connections": ["pcb"],
+      "kind": "bottom-plate",
+      "sizeMm": [90, 2.0, 66],
+      "offsetMm": [0, -11.5, 0],
+      "explodeVectorMm": [0, -24, 0],
+      "assemblyOrder": 1,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": { "en": "Media Converter PCB", "bn": "মিডিয়া কনভার্টার PCB" },
+      "function": {
+        "en": "Converts 1000BASE-T copper electrical frames to 1000BASE-BX optical serial stream.",
+        "bn": "তামার ইথারনেট সিগন্যালকে অপটিক্যাল ফাইবার সিগন্যালে রূপান্তর করে।"
+      },
+      "keySpec": "Copper-to-Fiber PHY bridge",
+      "material": "FR-4 green PCB",
+      "fasteners": "M2 screws (×4)",
+      "tool": "#0 Phillips Driver",
+      "connections": ["bottom-plate", "optical-bosa", "magnetics"],
+      "kind": "pcb",
+      "sizeMm": [80, 1.6, 58],
+      "offsetMm": [0, -4, 0],
+      "explodeVectorMm": [0, 8, 0],
+      "assemblyOrder": 2,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "optical-bosa",
+      "order": 3,
+      "name": { "en": "SC BiDi Optical Transceiver (1×9)", "bn": "SC BiDi অপটিক্যাল ট্রান্সসিভার" },
+      "function": {
+        "en": "Transmits 1310 nm and receives 1550 nm simultaneously over one OS2 fiber.",
+        "bn": "একই ফাইবারে ১৩১০ nm পাঠায় এবং ১৫৫০ nm গ্রহণ করে।"
+      },
+      "keySpec": "1310 nm Tx / 1550 nm Rx SC",
+      "material": "Nickel shield + ceramic sleeve",
+      "fasteners": "Through-hole soldered",
+      "tool": "None",
+      "connections": ["pcb"],
+      "kind": "optical-bosa",
+      "sizeMm": [38, 12, 24],
+      "offsetMm": [-18, 2, 16],
+      "explodeVectorMm": [-28, 24, 34],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "magnetics",
+      "order": 4,
+      "name": { "en": "1G RJ45 Jack & Magnetics", "bn": "১G RJ45 জ্যাক ও ম্যাগনেটিক্স" },
+      "function": {
+        "en": "Provides shielded copper Ethernet termination with isolation transformers.",
+        "bn": "আইসোলেশন ট্রান্সফরমারসহ গিগাবিট কপার পোর্ট সংযোগ দেয়।"
+      },
+      "keySpec": "10/100/1000BASE-T RJ45",
+      "material": "Shielded metal + ferrite",
+      "fasteners": "PCB soldered",
+      "tool": "None",
+      "connections": ["pcb"],
+      "kind": "magnetics",
+      "sizeMm": [20, 14, 22],
+      "offsetMm": [22, 2, 18],
+      "explodeVectorMm": [28, 22, 34],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 5,
+      "name": { "en": "Top Metal U-Cover", "bn": "উপরের মেটাল কভার" },
+      "function": {
+        "en": "Encloses the converter and provides LED legend printing.",
+        "bn": "কনভার্টারটি ঢেকে রাখে ও LED নির্দেশনা দেখায়।"
+      },
+      "keySpec": "94 × 70 mm stamped steel",
+      "material": "Powder-coated steel",
+      "fasteners": "Side M2.5 screws (×4)",
+      "tool": "#0 Phillips Driver",
+      "connections": ["bottom-plate"],
+      "kind": "top-cover",
+      "sizeMm": [92, 2.0, 68],
+      "offsetMm": [0, 12, 0],
+      "explodeVectorMm": [0, 62, 0],
+      "assemblyOrder": 5,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-import { useRef, useState, type ReactNode } from 'react';
-import { motion, useSpring } from 'framer-motion';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createAnimatable, ANIME_EASES } from '../../../anim';
 import { useHomeAnim } from './homeAnimContext';
 
 interface TiltTeaserCardProps {
@@ -9,10 +9,7 @@ interface TiltTeaserCardProps {
 }
 
 /**
- * Interactive 3D tilt teaser card (max ±5°) with soft moving highlight
- * and subtle domain micro-animation on hover:
- * - 'learn': tiny plug sliding into a jack with LED lighting green
- * - 'fault': status LED flipping green -> red with "LOS" badge
+ * Interactive 3D tilt teaser card (max ±5°) driven by Anime.js createAnimatable.
  */
 export function TiltTeaserCard({
   children,
@@ -21,49 +18,53 @@ export function TiltTeaserCard({
 }: TiltTeaserCardProps) {
   const { disableRichMotion, isTouchDevice } = useHomeAnim();
   const ref = useRef<HTMLDivElement>(null);
+  const animRef = useRef<ReturnType<typeof createAnimatable> | null>(null);
   const [hovered, setHovered] = useState(false);
   const [spot, setSpot] = useState({ x: 50, y: 50 });
 
   const enableTilt = !disableRichMotion && !isTouchDevice;
 
-  const rotateX = useSpring(0, { stiffness: 260, damping: 24 });
-  const rotateY = useSpring(0, { stiffness: 260, damping: 24 });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !enableTilt) return;
+    animRef.current = createAnimatable(el, {
+      rotateX: { duration: 240, ease: ANIME_EASES.springGentle },
+      rotateY: { duration: 240, ease: ANIME_EASES.springGentle },
+    });
+    return () => {
+      animRef.current?.revert();
+      animRef.current = null;
+    };
+  }, [enableTilt]);
 
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!enableTilt || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    rotateY.set((px - 0.5) * 10); // max ±5°
-    rotateX.set((0.5 - py) * 10); // max ±5°
+    animRef.current?.rotateY?.((px - 0.5) * 10);
+    animRef.current?.rotateX?.((0.5 - py) * 10);
     setSpot({ x: px * 100, y: py * 100 });
   };
 
   const onLeave = () => {
     setHovered(false);
-    rotateX.set(0);
-    rotateY.set(0);
+    animRef.current?.rotateX?.(0);
+    animRef.current?.rotateY?.(0);
   };
 
   return (
-    <motion.div
+    <div
       ref={ref}
       onPointerEnter={() => setHovered(true)}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      style={
-        enableTilt
-          ? {
-              rotateX,
-              rotateY,
-              transformPerspective: 900,
-              willChange: hovered ? 'transform' : 'auto',
-            }
-          : undefined
-      }
+      style={{
+        perspective: enableTilt ? '900px' : undefined,
+        willChange: hovered && enableTilt ? 'transform' : 'auto',
+      }}
       className={`group relative rounded-[16px] ${className}`}
     >
-      {/* Moving soft highlight */}
       {enableTilt && (
         <div
           aria-hidden="true"
@@ -75,13 +76,11 @@ export function TiltTeaserCard({
         />
       )}
 
-      {/* Mini domain hover micro-animation */}
       {variant === 'learn' && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute right-5 bottom-4 z-20 flex items-center gap-1"
         >
-          {/* Plug sliding into jack */}
           <span
             className={`block h-2.5 w-3.5 rounded-[2px] bg-[#22D3EE]/80 transition-transform duration-300 ease-out ${
               hovered ? 'translate-x-1.5' : 'translate-x-0'
@@ -90,9 +89,7 @@ export function TiltTeaserCard({
           <span className="flex h-3.5 w-4 items-center justify-center rounded-[2px] border border-white/[0.2] bg-[#0B0F17]">
             <span
               className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-                hovered
-                  ? 'bg-[#34D399] shadow-[0_0_8px_#34D399]'
-                  : 'bg-slate-600'
+                hovered ? 'bg-[#34D399] shadow-[0_0_8px_#34D399]' : 'bg-slate-600'
               }`}
             />
           </span>
@@ -118,6 +115,6 @@ export function TiltTeaserCard({
       )}
 
       {children}
-    </motion.div>
+    </div>
   );
 }

@@ -1,8 +1,8 @@
 import type * as THREE from 'three';
 import type { ReferenceDevice, ReferenceElement } from '../../data/referenceSchema';
 import type { DeviceData, FaceName } from '../../data/schemas';
-import type { LedScenario } from '../../store/useAppStore';
 import type { ParsedReferenceElement } from '../../data/referenceLoader';
+import type { LedDeviceType, LedScenarioId, LedSizeBoost } from '../led/types';
 
 export interface ReferenceChassisProps {
   device: DeviceData;
@@ -19,7 +19,13 @@ export interface LedRuntimeState {
   powerOn: boolean;
   ponActive: boolean;
   losAlarm: boolean;
-  scenario: LedScenario;
+  scenario: LedScenarioId;
+  deviceType?: LedDeviceType;
+  scenarioStartMs?: number;
+  trafficLoad?: number;
+  sizeBoost?: LedSizeBoost;
+  hoveredLedId?: string | null;
+  isVerified?: boolean;
 }
 
 export interface ChassisShapeProfile {

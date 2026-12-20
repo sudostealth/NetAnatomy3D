@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
-import { CALM_EASE, VIEWPORT_ONCE } from '../../../ui/motion';
-import { useHomeAnim } from './homeAnimContext';
+import { useEffect, useRef } from 'react';
+import { useMotionReduced, onScroll } from '../../../anim';
+import { animateHeadlineWords } from '../../../anim/text';
 
 interface WordSplitRevealProps {
   text: string;
@@ -12,7 +12,8 @@ interface WordSplitRevealProps {
 }
 
 /**
- * Splits a heading by words and fades each word up 12px with 40ms stagger (once).
+ * Splits a heading by words via Anime.js splitText (Bangla-safe word wrap)
+ * and rises each word y: 105% -> 0% inside overflow-hidden clip masks with outExpo.
  */
 export function WordSplitReveal({
   text,
@@ -21,46 +22,52 @@ export function WordSplitReveal({
   immediate = false,
   delay = 0,
 }: WordSplitRevealProps) {
-  const { reducedMotion } = useHomeAnim();
-  const words = text.split(' ').filter(Boolean);
+  const reduced = useMotionReduced();
+  const ref = useRef<HTMLHeadingElement>(null);
   const Tag = as;
 
-  if (reducedMotion) {
-    return (
-      <Tag className={className} style={{ textWrap: 'balance' }}>
-        {text}
-      </Tag>
-    );
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    let cleanup: (() => void) | null = null;
+    const run = () => {
+      if (cleanup) cleanup();
+      cleanup = animateHeadlineWords(el, {
+        delay: delay * 1000,
+        staggerMs: 50,
+        duration: 680,
+        reduced,
+      });
+    };
+
+    if (immediate || reduced) {
+      run();
+      return () => {
+        cleanup?.();
+      };
+    }
+
+    const obs = onScroll({
+      target: el,
+      enter: 'bottom-=12% top',
+      repeat: false,
+      onEnter: run,
+    });
+
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+      run();
+    }
+
+    return () => {
+      obs.revert();
+      cleanup?.();
+    };
+  }, [delay, immediate, reduced, text]);
 
   return (
-    <Tag
-      className={className}
-      style={{ textWrap: 'balance' }}
-      aria-label={text}
-    >
-      {words.map((word, idx) => (
-        <span
-          key={`${word}-${idx}`}
-          aria-hidden="true"
-          className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0"
-        >
-          <motion.span
-            className="inline-block"
-            initial={{ opacity: 0, y: 12 }}
-            {...(immediate
-              ? { animate: { opacity: 1, y: 0 } }
-              : { whileInView: { opacity: 1, y: 0 }, viewport: VIEWPORT_ONCE })}
-            transition={{
-              duration: 0.38,
-              delay: delay + idx * 0.04,
-              ease: CALM_EASE,
-            }}
-          >
-            {word}
-          </motion.span>
-        </span>
-      ))}
+    <Tag ref={ref} className={className} style={{ textWrap: 'balance' }} aria-label={text}>
+      {text}
     </Tag>
   );
 }

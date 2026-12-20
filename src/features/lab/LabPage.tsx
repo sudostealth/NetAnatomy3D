@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { motion } from 'framer-motion';
+import { animate, ANIME_EASES, stagger, useMotionReduced } from '../../anim';
 import {
   ArrowLeftRight,
   Cable,
@@ -11,6 +11,7 @@ import {
   GitBranch,
   Layers,
   Microscope,
+  Move,
   PanelRightClose,
   PanelRightOpen,
   Pause,
@@ -37,7 +38,8 @@ import {
 } from '../../three/builders/parts/AssemblyWalkthrough3D';
 import { detectSoftwareWebGL } from '../../three/glSupport';
 import { useAppStore } from '../../store/useAppStore';
-import { calmTransition } from '../../ui/primitives';
+import { useLocale } from '../../lib/i18nFormat';
+import { localizePart } from '../../data/i18n';
 import { playMechanicalClick } from './labAudio';
 import { LabViewport3D, type SectionCutAxis } from './LabViewport3D';
 import { FiberInspectionScopePanel } from './FiberInspectionScopePanel';
@@ -208,6 +210,7 @@ function SwatchRow({
 }
 
 export function LabPage() {
+  const { t, language, isBn, n } = useLocale('labs');
   const [searchParams, setSearchParams] = useSearchParams();
   const initialParam = searchParams.get('part') as LabPartId | null;
   const initialPart = getLabPartById(initialParam ?? 'rj45-assembly');
@@ -245,8 +248,14 @@ export function LabPage() {
   const [snapToast, setSnapToast] = useState<string | null>(null);
   const snapTimerRef = useRef<number | null>(null);
   const screenshotFnRef = useRef<(() => void) | null>(null);
+  const railRef = useRef<HTMLElement>(null);
+  const variantGroupRef = useRef<HTMLDivElement>(null);
+  const variantPillRef = useRef<HTMLSpanElement>(null);
+  const reducedMotion = useMotionReduced();
 
   const qualityMode = useAppStore((s) => s.qualityMode);
+  const moveToolActive = useAppStore((s) => s.moveToolActive);
+  const setMoveToolActive = useAppStore((s) => s.setMoveToolActive);
   const setQualityMode = useAppStore((s) => s.setQualityMode);
   const selectedHotspotId = useAppStore((s) => s.selectedHotspotId);
   const setSelectedHotspotId = useAppStore((s) => s.setSelectedHotspotId);
@@ -254,7 +263,8 @@ export function LabPage() {
 
   const isSoftwareGl = useMemo(() => detectSoftwareWebGL(), []);
   const lowQuality = qualityMode === 'low' || isSoftwareGl;
-  const activePart = useMemo(() => getLabPartById(partId), [partId]);
+  const rawActivePart = useMemo(() => getLabPartById(partId), [partId]);
+  const activePart = useMemo(() => localizePart(rawActivePart, language), [rawActivePart, language]);
 
   const selectedHotspot = useMemo(
     () =>
@@ -386,16 +396,61 @@ export function LabPage() {
 
   const variantOptions = useMemo(() => getVariantOptions(activePart.id), [activePart.id]);
   const colorSwatches = useMemo(() => getColorSwatches(activePart.id), [activePart.id]);
+
+  // Rail stagger-in once on mount via Anime.js
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail || reducedMotion) return;
+    const btns = rail.querySelectorAll('button');
+    if (btns.length === 0) return;
+    const anim = animate(btns, {
+      opacity: [0, 1],
+      translateX: [-8, 0],
+      delay: stagger(32),
+      duration: 320,
+      ease: ANIME_EASES.outExpo,
+    });
+    return () => {
+      anim.revert();
+    };
+  }, [reducedMotion]);
+
+  // Sliding spring pill for Variant segmented control
+  useEffect(() => {
+    const group = variantGroupRef.current;
+    const pill = variantPillRef.current;
+    if (!group || !pill) return;
+    const activeBtn = group.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!activeBtn) {
+      pill.style.opacity = '0';
+      return;
+    }
+    const x = activeBtn.offsetLeft;
+    const w = activeBtn.offsetWidth;
+    if (reducedMotion) {
+      pill.style.opacity = '1';
+      pill.style.width = `${w}px`;
+      pill.style.transform = `translateX(${x}px)`;
+      return;
+    }
+    animate(pill, {
+      translateX: x,
+      width: w,
+      opacity: 1,
+      duration: 280,
+      ease: ANIME_EASES.springSnap,
+    });
+  }, [partProps.variant, activePart.id, variantOptions.length, inspectorOpen, reducedMotion]);
   const explodeVal = partProps.explode ?? 0;
   const walkthroughSteps = WALKTHROUGH_STEPS[walkthroughKind];
 
   const modeDockItems: Array<{ id: LabMode; label: string; icon: typeof Layers }> = [
-    { id: 'explode', label: 'Explode & Light', icon: Layers },
-    { id: 'section', label: 'Section Cut', icon: Scissors },
-    { id: 'insert', label: 'Insert & Assembly', icon: Wrench },
-    { id: 'measure', label: 'Measure (mm)', icon: Ruler },
-    { id: 'scope', label: 'Fiber Scope', icon: Microscope },
-    { id: 'compare', label: 'Compare 1:1', icon: ArrowLeftRight },
+    { id: 'explode', label: t('partsLab.modes.explode'), icon: Layers },
+    { id: 'section', label: t('partsLab.modes.section'), icon: Scissors },
+    { id: 'insert', label: t('partsLab.modes.insert'), icon: Wrench },
+    { id: 'measure', label: t('partsLab.modes.measure'), icon: Ruler },
+    { id: 'scope', label: t('partsLab.modes.scope'), icon: Microscope },
+    { id: 'compare', label: t('partsLab.modes.compare'), icon: ArrowLeftRight },
   ];
 
   const is3DStage = labMode !== 'scope' && labMode !== 'compare';
@@ -404,11 +459,12 @@ export function LabPage() {
     <div className="relative flex h-[calc(100vh-64px)] flex-col lg:flex-row overflow-hidden bg-[#0B0F17]">
       {/* Left: Slim vertical part switcher rail (desktop) / compact strip (mobile) */}
       <nav
-        aria-label="Parts switcher"
+        ref={railRef}
+        aria-label={t('partsLab.title')}
         className="flex shrink-0 flex-row items-center gap-1 overflow-x-auto border-b border-white/[0.06] bg-[#0D131F] px-2.5 py-2 lg:w-[160px] lg:flex-col lg:items-stretch lg:overflow-x-visible lg:overflow-y-auto lg:border-r lg:border-b-0 lg:px-2 lg:py-3"
       >
         <div className="hidden px-2 pb-2 text-[11px] font-medium text-slate-500 lg:block">
-          Components
+          {isBn ? 'যন্ত্রাংশ' : 'Components'}
         </div>
         {LAB_PARTS.map((p) => {
           const Icon = partIcon(p.id);
@@ -459,6 +515,7 @@ export function LabPage() {
             walkthroughKind={walkthroughKind}
             walkthroughStep={walkthroughStep}
             resetTick={resetTick}
+            moveToolActive={moveToolActive}
             onSelectHotspotId={setSelectedHotspotId}
             onAddMeasurePointMm={addMeasurePoint}
             onResetCamera={() => {
@@ -477,7 +534,7 @@ export function LabPage() {
           <div className="pointer-events-none absolute top-3.5 left-3.5 z-20 flex flex-col gap-1.5">
             {selectedHotspot && (
               <div className="rounded-full border border-[#22D3EE]/35 bg-[#111827]/95 px-3 py-1 text-xs text-[#A5F3FC]">
-                {selectedHotspot.label} · Esc to return
+                {selectedHotspot.label} · {t('partsLab.controls.returnOverview')}
               </div>
             )}
             {snapToast && (
@@ -526,6 +583,19 @@ export function LabPage() {
               }`}
             >
               {qualityMode === 'low' ? 'LQ' : 'HQ'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMoveToolActive(!moveToolActive)}
+              aria-pressed={moveToolActive}
+              data-testid="lab-move-btn"
+              title="Move / Pan canvas"
+              aria-label="Toggle Move pan mode"
+              className={`rounded-full p-1.5 transition-colors cursor-pointer ${
+                moveToolActive ? 'bg-[#22D3EE] text-[#0B0F17]' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Move className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
@@ -579,10 +649,10 @@ export function LabPage() {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-slate-300">
                     <label htmlFor="lab-explode-slider" className="font-medium">
-                      Explode separation
+                      {t('partsLab.controls.explodeAmount')}
                     </label>
                     <span className="font-mono text-[#22D3EE] tabular-nums">
-                      {Math.round(explodeVal * 100)}%
+                      {n(`${Math.round(explodeVal * 100)}%`)}
                     </span>
                   </div>
                   <input
@@ -635,7 +705,7 @@ export function LabPage() {
 
               {supportsLightPath && (
                 <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5">
-                  <span className="text-slate-300 font-medium">Light Path</span>
+                  <span className="text-slate-300 font-medium">{t('partsLab.modes.lightPath')}</span>
                   <button
                     type="button"
                     data-testid="toggle-light-path"
@@ -649,7 +719,7 @@ export function LabPage() {
                     }`}
                   >
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    {(partProps.lightPathActive ?? true) ? 'On' : 'Off'}
+                    {(partProps.lightPathActive ?? true) ? (isBn ? 'চালু' : 'On') : (isBn ? 'বন্ধ' : 'Off')}
                   </button>
                 </div>
               )}
@@ -686,7 +756,7 @@ export function LabPage() {
               className="pointer-events-auto w-[min(92vw,340px)] rounded-[14px] border border-white/[0.1] bg-[#111827]/95 p-3.5 text-xs shadow-[var(--shadow-calm)] space-y-2.5"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="font-medium text-slate-200">Section Plane</span>
+                <span className="font-medium text-slate-200">{t('partsLab.controls.cutDepth')}</span>
                 <div className="flex gap-1">
                   {(['off', 'x', 'y', 'z'] as const).map((ax) => (
                     <button
@@ -840,17 +910,17 @@ export function LabPage() {
               <div className="flex items-center justify-between">
                 <span className="font-mono text-sm font-semibold text-[#FDE68A] tabular-nums">
                   {measureDistanceMm !== null
-                    ? `${measureDistanceMm.toFixed(2)} mm`
+                    ? `${n(measureDistanceMm.toFixed(2))} mm`
                     : measurePointsMm.length === 1
-                      ? 'Pick 2nd point...'
-                      : 'Click 2 points'}
+                      ? (isBn ? '২য় বিন্দু নির্বাচন করুন...' : 'Pick 2nd point...')
+                      : t('partsLab.controls.measureHint')}
                 </span>
                 <button
                   type="button"
                   onClick={() => setMeasurePointsMm([])}
                   className="text-[11px] text-slate-400 hover:text-white cursor-pointer"
                 >
-                  Clear
+                  {isBn ? 'মুছুন' : 'Clear'}
                 </button>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -878,9 +948,9 @@ export function LabPage() {
             >
               {(
                 [
-                  { id: 'mated', label: 'Mated' },
-                  { id: 'plug', label: 'Plug' },
-                  { id: 'jack', label: 'Jack' },
+                  { id: 'mated', label: t('partsLab.assembly.mated') },
+                  { id: 'plug', label: t('partsLab.assembly.plug') },
+                  { id: 'jack', label: t('partsLab.assembly.jack') },
                 ] as const
               ).map((step, idx) => {
                 const active = partProps.variant === step.id;
@@ -890,13 +960,13 @@ export function LabPage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => updateProp('variant', step.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#22D3EE]/18 text-[#A5F3FC]'
                         : 'text-slate-400 hover:text-slate-100'
                     }`}
                   >
-                    <span className="font-mono text-[10px] opacity-70">{idx + 1}</span>
+                    <span className="font-mono text-[10px] opacity-70">{n(idx + 1)}</span>
                     {step.label}
                   </button>
                 );
@@ -971,12 +1041,19 @@ export function LabPage() {
             <section className="space-y-3">
               {variantOptions.length > 0 && (
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-medium text-slate-400">Variant</span>
+                  <span className="text-[11px] font-medium text-slate-400">{t('partsLab.variant')}</span>
                   <div
+                    ref={variantGroupRef}
                     role="group"
-                    aria-label="Variant"
-                    className="flex items-center gap-1 rounded-full border border-white/[0.06] bg-[#0B0F17] p-1"
+                    aria-label={t('partsLab.variant')}
+                    className="relative flex items-center gap-1 rounded-full border border-white/[0.06] bg-[#0B0F17] p-1"
                   >
+                    <span
+                      ref={variantPillRef}
+                      aria-hidden="true"
+                      style={{ opacity: 0 }}
+                      className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-[#22D3EE]"
+                    />
                     {variantOptions.map((opt) => {
                       const active = partProps.variant === opt.id;
                       return (
@@ -989,14 +1066,12 @@ export function LabPage() {
                             active ? 'text-[#0B0F17]' : 'text-slate-400 hover:text-slate-100'
                           }`}
                         >
-                          {active && (
-                            <motion.span
-                              layoutId="lab-variant-pill"
-                              transition={calmTransition}
-                              className="absolute inset-0 rounded-full bg-[#22D3EE]"
-                            />
-                          )}
-                          <span className="relative z-10">{opt.label}</span>
+                          <span className="relative z-10">
+                            {activePart.id === 'rj45-assembly' &&
+                            (opt.id === 'mated' || opt.id === 'plug' || opt.id === 'jack')
+                              ? t(`partsLab.assembly.${opt.id}`)
+                              : opt.label}
+                          </span>
                         </button>
                       );
                     })}

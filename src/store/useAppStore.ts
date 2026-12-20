@@ -1,18 +1,58 @@
 import { create } from 'zustand';
 import type { FaceName } from '../data/schemas';
+import { normalizeScenarioId } from '../three/led/scenarioMatrix';
+import type { LedScenarioId, LedSizeBoost } from '../three/led/types';
 
 export type QualityMode = 'high' | 'low';
 export type AppLanguage = 'en' | 'bn';
-export type LedScenario =
-  | 'normal'
-  | 'link-down'
-  | 'los'
-  | 'flapping'
-  | 'rogue-onu'
-  | 'overheating'
-  | 'psu-fail';
+
+export const LANG_STORAGE_KEY = 'netanatomy:lang';
+export const BN_DIGITS_STORAGE_KEY = 'netanatomy:bn-digits';
+export const ANIM_PAUSED_STORAGE_KEY = 'netanatomy:anim-paused';
+
+function readStoredAnimPaused(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(ANIM_PAUSED_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function readStoredLanguage(): AppLanguage {
+  if (typeof window === 'undefined') return 'en';
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    return saved === 'bn' ? 'bn' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+function readStoredBnDigits(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    const saved = window.localStorage.getItem(BN_DIGITS_STORAGE_KEY);
+    if (saved === 'false' || saved === '0') return false;
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Supports all 11 canonical Phase C scenarios plus legacy aliases
+ * ('flapping' -> 'link-flapping', 'overheating' -> 'overheat').
+ */
+export type LedScenario = LedScenarioId | 'flapping' | 'overheating';
 export type CameraPreset = 'iso' | FaceName;
 export type RenderMode = 'photo' | 'blueprint';
+export type SectionCutAxisState = 'off' | 'x' | 'y' | 'z';
+
+export interface SavedCameraPose {
+  pos: [number, number, number];
+  target: [number, number, number];
+}
 
 export interface ViewerLayersState {
   body: boolean;
@@ -27,6 +67,7 @@ interface AppState {
   selectedHotspotId: string | null;
   hoveredHotspotId: string | null;
   hoveredFaceElementId: string | null;
+  hoveredLedId: string | null;
   qualityMode: QualityMode;
   explodeAmount: number;
   xrayMode: boolean;
@@ -35,23 +76,44 @@ interface AppState {
   cameraPreset: CameraPreset;
   cameraPresetTick: number;
   walkAroundActive: boolean;
+  moveToolActive: boolean;
   showFaceLabels: boolean;
   measureMode: boolean;
   measurePointsMm: [number, number, number][];
+  sectionCutAxis: SectionCutAxisState;
+  sectionCutOffsetMm: number;
   layers: ViewerLayersState;
   ledPowerOn: boolean;
   ledPonActive: boolean;
   ledLosAlarm: boolean;
-  ledScenario: LedScenario;
+  ledScenario: LedScenarioId;
+  ledScenarioStartMs: number;
+  ledScenarioFocusTick: number;
+  ledSizeBoost: LedSizeBoost;
+  trafficLoad: number;
+  // Explode / Assembly state
+  explodedPartHoverId: string | null;
+  selectedPartId: string | null;
+  isolatedPartId: string | null;
+  hiddenPartIds: string[];
+  assemblyMode: boolean;
+  assemblyStep: number;
+  assemblyPlaying: boolean;
+  assemblyDirection: 'assemble' | 'disassemble';
+  // Session camera persistence
+  sessionCameraPoses: Record<string, SavedCameraPose>;
   tourActive: boolean;
   tourStepIndex: number;
   renderMode: RenderMode;
   language: AppLanguage;
+  useBanglaDigits: boolean;
+  animationsPaused: boolean;
   compareIds: string[];
   setSelectedDeviceId: (id: string) => void;
   setSelectedHotspotId: (id: string | null) => void;
   setHoveredHotspotId: (id: string | null) => void;
   setHoveredFaceElementId: (id: string | null) => void;
+  setHoveredLedId: (id: string | null) => void;
   setQualityMode: (mode: QualityMode) => void;
   setExplodeAmount: (val: number) => void;
   setXrayMode: (val: boolean) => void;
@@ -59,22 +121,61 @@ interface AppState {
   triggerCameraReset: () => void;
   setCameraPreset: (preset: CameraPreset) => void;
   setWalkAroundActive: (active: boolean) => void;
+  setMoveToolActive: (active: boolean) => void;
   setShowFaceLabels: (show: boolean) => void;
   setMeasureMode: (active: boolean) => void;
   addMeasurePointMm: (pt: [number, number, number]) => void;
   clearMeasurePoints: () => void;
+  setSectionCutAxis: (axis: SectionCutAxisState) => void;
+  setSectionCutOffsetMm: (offsetMm: number) => void;
   toggleLayer: (layer: keyof ViewerLayersState) => void;
   setLayer: (layer: keyof ViewerLayersState, value: boolean) => void;
   setLedPowerOn: (val: boolean) => void;
   setLedPonActive: (val: boolean) => void;
   setLedLosAlarm: (val: boolean) => void;
-  setLedScenario: (scenario: LedScenario) => void;
+  setLedScenario: (scenario: LedScenario, focusCamera?: boolean) => void;
+  setLedSizeBoost: (boost: LedSizeBoost) => void;
+  setTrafficLoad: (load: number) => void;
+  setExplodedPartHoverId: (id: string | null) => void;
+  setSelectedPartId: (id: string | null) => void;
+  setIsolatedPartId: (id: string | null) => void;
+  toggleHiddenPartId: (id: string) => void;
+  resetPartVisibility: () => void;
+  setAssemblyMode: (active: boolean) => void;
+  setAssemblyStep: (step: number) => void;
+  setAssemblyPlaying: (playing: boolean) => void;
+  setAssemblyDirection: (dir: 'assemble' | 'disassemble') => void;
+  saveCameraPose: (deviceId: string, pose: SavedCameraPose) => void;
+  clearCameraPose: (deviceId: string) => void;
   setTourActive: (active: boolean) => void;
   setTourStepIndex: (idx: number) => void;
   setRenderMode: (mode: RenderMode) => void;
   setLanguage: (lang: AppLanguage) => void;
+  setUseBanglaDigits: (enabled: boolean) => void;
+  setAnimationsPaused: (paused: boolean) => void;
   toggleCompareId: (id: string) => void;
   clearCompareIds: () => void;
+}
+
+const SESSION_POSES_KEY = 'netanatomy:cam-poses-v1';
+
+function readSessionPoses(): Record<string, SavedCameraPose> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_POSES_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, SavedCameraPose>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeSessionPoses(poses: Record<string, SavedCameraPose>) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(SESSION_POSES_KEY, JSON.stringify(poses));
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -82,6 +183,7 @@ export const useAppStore = create<AppState>((set) => ({
   selectedHotspotId: null,
   hoveredHotspotId: null,
   hoveredFaceElementId: null,
+  hoveredLedId: null,
   qualityMode: 'high',
   explodeAmount: 0,
   xrayMode: false,
@@ -90,9 +192,12 @@ export const useAppStore = create<AppState>((set) => ({
   cameraPreset: 'iso',
   cameraPresetTick: 0,
   walkAroundActive: false,
+  moveToolActive: false,
   showFaceLabels: false,
   measureMode: false,
   measurePointsMm: [],
+  sectionCutAxis: 'off',
+  sectionCutOffsetMm: 0,
   layers: {
     body: true,
     ports: true,
@@ -104,10 +209,25 @@ export const useAppStore = create<AppState>((set) => ({
   ledPonActive: true,
   ledLosAlarm: false,
   ledScenario: 'normal',
+  ledScenarioStartMs: 0,
+  ledScenarioFocusTick: 0,
+  ledSizeBoost: 1,
+  trafficLoad: 0.45,
+  explodedPartHoverId: null,
+  selectedPartId: null,
+  isolatedPartId: null,
+  hiddenPartIds: [],
+  assemblyMode: false,
+  assemblyStep: 0,
+  assemblyPlaying: false,
+  assemblyDirection: 'assemble',
+  sessionCameraPoses: readSessionPoses(),
   tourActive: false,
   tourStepIndex: 0,
   renderMode: 'photo',
-  language: 'en',
+  language: readStoredLanguage(),
+  useBanglaDigits: readStoredBnDigits(),
+  animationsPaused: readStoredAnimPaused(),
   compareIds: ['mikrotik-ccr2004-1g-12s-2xs', 'mikrotik-ccr2116-12g-4s+'],
   setSelectedDeviceId: (id) =>
     set({
@@ -115,17 +235,27 @@ export const useAppStore = create<AppState>((set) => ({
       selectedHotspotId: null,
       hoveredHotspotId: null,
       hoveredFaceElementId: null,
+      hoveredLedId: null,
       tourActive: false,
       tourStepIndex: 0,
       cameraPreset: 'iso',
       walkAroundActive: false,
       measurePointsMm: [],
+      explodedPartHoverId: null,
+      selectedPartId: null,
+      isolatedPartId: null,
+      hiddenPartIds: [],
+      assemblyMode: false,
+      assemblyStep: 0,
+      assemblyPlaying: false,
+      sectionCutAxis: 'off',
     }),
   setSelectedHotspotId: (id) => set({ selectedHotspotId: id }),
   setHoveredHotspotId: (id) => set({ hoveredHotspotId: id }),
   setHoveredFaceElementId: (id) => set({ hoveredFaceElementId: id }),
+  setHoveredLedId: (hoveredLedId) => set({ hoveredLedId }),
   setQualityMode: (qualityMode) => set({ qualityMode }),
-  setExplodeAmount: (explodeAmount) => set({ explodeAmount }),
+  setExplodeAmount: (explodeAmount) => set({ explodeAmount, assemblyMode: false, assemblyPlaying: false }),
   setXrayMode: (xrayMode) => set({ xrayMode }),
   setForceFallbackBox: (forceFallbackBox) => set({ forceFallbackBox }),
   triggerCameraReset: () =>
@@ -145,6 +275,7 @@ export const useAppStore = create<AppState>((set) => ({
     })),
   setWalkAroundActive: (walkAroundActive) =>
     set({ walkAroundActive, tourActive: false }),
+  setMoveToolActive: (moveToolActive) => set({ moveToolActive }),
   setShowFaceLabels: (showFaceLabels) => set({ showFaceLabels }),
   setMeasureMode: (measureMode) =>
     set((s) => ({
@@ -157,6 +288,8 @@ export const useAppStore = create<AppState>((set) => ({
         s.measurePointsMm.length >= 2 ? [pt] : [...s.measurePointsMm, pt],
     })),
   clearMeasurePoints: () => set({ measurePointsMm: [] }),
+  setSectionCutAxis: (sectionCutAxis) => set({ sectionCutAxis }),
+  setSectionCutOffsetMm: (sectionCutOffsetMm) => set({ sectionCutOffsetMm }),
   toggleLayer: (layer) =>
     set((s) => ({
       layers: { ...s.layers, [layer]: !s.layers[layer] },
@@ -168,21 +301,98 @@ export const useAppStore = create<AppState>((set) => ({
   setLedPowerOn: (ledPowerOn) => set({ ledPowerOn }),
   setLedPonActive: (ledPonActive) => set({ ledPonActive }),
   setLedLosAlarm: (ledLosAlarm) =>
-    set({
+    set((s) => ({
       ledLosAlarm,
       ledScenario: ledLosAlarm ? 'los' : 'normal',
-    }),
-  setLedScenario: (ledScenario) =>
-    set({
+      ledScenarioStartMs: typeof performance !== 'undefined' ? performance.now() : Date.now(),
+      ledScenarioFocusTick: s.ledScenarioFocusTick + 1,
+    })),
+  setLedScenario: (rawScenario, focusCamera = true) => {
+    const ledScenario = normalizeScenarioId(rawScenario);
+    const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    set((s) => ({
       ledScenario,
       ledPowerOn: true,
-      ledPonActive: ledScenario === 'normal' || ledScenario === 'flapping',
+      ledPonActive:
+        ledScenario === 'normal' ||
+        ledScenario === 'link-flapping' ||
+        ledScenario === 'high-traffic' ||
+        ledScenario === 'booting' ||
+        ledScenario === '100m-negotiation',
       ledLosAlarm: ledScenario === 'los' || ledScenario === 'rogue-onu',
+      ledScenarioStartMs: nowMs,
+      ledScenarioFocusTick: focusCamera ? s.ledScenarioFocusTick + 1 : s.ledScenarioFocusTick,
+    }));
+  },
+  setLedSizeBoost: (ledSizeBoost) => set({ ledSizeBoost }),
+  setTrafficLoad: (trafficLoad) =>
+    set({ trafficLoad: Math.max(0, Math.min(1, trafficLoad)) }),
+  setExplodedPartHoverId: (explodedPartHoverId) => set({ explodedPartHoverId }),
+  setSelectedPartId: (selectedPartId) => set({ selectedPartId }),
+  setIsolatedPartId: (isolatedPartId) =>
+    set((s) => ({ isolatedPartId: s.isolatedPartId === isolatedPartId ? null : isolatedPartId })),
+  toggleHiddenPartId: (id) =>
+    set((s) => ({
+      hiddenPartIds: s.hiddenPartIds.includes(id)
+        ? s.hiddenPartIds.filter((x) => x !== id)
+        : [...s.hiddenPartIds, id],
+    })),
+  resetPartVisibility: () => set({ isolatedPartId: null, hiddenPartIds: [] }),
+  setAssemblyMode: (assemblyMode) =>
+    set({
+      assemblyMode,
+      assemblyPlaying: false,
+      explodeAmount: assemblyMode ? 1 : 0,
+    }),
+  setAssemblyStep: (assemblyStep) => set({ assemblyStep }),
+  setAssemblyPlaying: (assemblyPlaying) => set({ assemblyPlaying }),
+  setAssemblyDirection: (assemblyDirection) => set({ assemblyDirection }),
+  saveCameraPose: (deviceId, pose) =>
+    set((s) => {
+      const next = { ...s.sessionCameraPoses, [deviceId]: pose };
+      writeSessionPoses(next);
+      return { sessionCameraPoses: next };
+    }),
+  clearCameraPose: (deviceId) =>
+    set((s) => {
+      const next = { ...s.sessionCameraPoses };
+      delete next[deviceId];
+      writeSessionPoses(next);
+      return { sessionCameraPoses: next };
     }),
   setTourActive: (tourActive) => set({ tourActive, walkAroundActive: false }),
   setTourStepIndex: (tourStepIndex) => set({ tourStepIndex }),
   setRenderMode: (renderMode) => set({ renderMode }),
-  setLanguage: (language) => set({ language }),
+  setLanguage: (language) => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(LANG_STORAGE_KEY, language);
+      } catch {
+        // ignore storage errors
+      }
+    }
+    set({ language });
+  },
+  setUseBanglaDigits: (useBanglaDigits) => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(BN_DIGITS_STORAGE_KEY, String(useBanglaDigits));
+      } catch {
+        // ignore storage errors
+      }
+    }
+    set({ useBanglaDigits });
+  },
+  setAnimationsPaused: (animationsPaused) => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(ANIM_PAUSED_STORAGE_KEY, String(animationsPaused));
+      } catch {
+        // ignore storage errors
+      }
+    }
+    set({ animationsPaused });
+  },
   toggleCompareId: (id) =>
     set((state) => {
       if (state.compareIds.includes(id)) {

@@ -31,7 +31,9 @@ interface LabCameraRigProps {
   turntable: boolean;
   lowQuality: boolean;
   walkthroughActive: boolean;
+  moveToolActive: boolean;
   onRegisterScreenshot: (fn: () => void) => void;
+  onRequestReset: () => void;
 }
 
 function computePartCamera(scaleMm: number, factor: number) {
@@ -69,7 +71,9 @@ function LabCameraRig({
   turntable,
   lowQuality,
   walkthroughActive,
+  moveToolActive,
   onRegisterScreenshot,
+  onRequestReset,
 }: LabCameraRigProps) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera, gl, scene } = useThree();
@@ -78,6 +82,7 @@ function LabCameraRig({
     () => computePartCamera(part.scaleMm, part.cameraDistanceFactor),
     [part.cameraDistanceFactor, part.scaleMm],
   );
+  const panLimit = useMemo(() => Math.max(0.25, mm(part.scaleMm) * 1.5), [part.scaleMm]);
 
   const animatingRef = useRef(false);
   const targetPosRef = useRef(fit.position.clone());
@@ -162,17 +167,91 @@ function LabCameraRig({
     }
   });
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) {
+        return;
+      }
+      const ctrl = controlsRef.current;
+      if (!ctrl) return;
+      if (e.key === 'r' || e.key === 'R') {
+        onRequestReset();
+        return;
+      }
+      const dist = Math.max(0.08, camera.position.distanceTo(ctrl.target));
+      const step = dist * 0.16;
+      const fwd = new THREE.Vector3();
+      const right = new THREE.Vector3();
+      const up = new THREE.Vector3();
+      camera.getWorldDirection(fwd);
+      right.crossVectors(fwd, camera.up).normalize();
+      up.crossVectors(right, fwd).normalize();
+      const deltaVec = new THREE.Vector3();
+
+      if (e.key === 'ArrowLeft') deltaVec.addScaledVector(right, -step);
+      else if (e.key === 'ArrowRight') deltaVec.addScaledVector(right, step);
+      else if (e.key === 'ArrowUp') deltaVec.addScaledVector(up, step);
+      else if (e.key === 'ArrowDown') deltaVec.addScaledVector(up, -step);
+      else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        const off = camera.position.clone().sub(ctrl.target);
+        off.setLength(THREE.MathUtils.clamp(off.length() * 0.84, fit.minDistance, fit.maxDistance));
+        camera.position.copy(ctrl.target).add(off);
+        ctrl.update();
+        return;
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        const off = camera.position.clone().sub(ctrl.target);
+        off.setLength(THREE.MathUtils.clamp(off.length() * 1.18, fit.minDistance, fit.maxDistance));
+        camera.position.copy(ctrl.target).add(off);
+        ctrl.update();
+        return;
+      } else {
+        return;
+      }
+
+      e.preventDefault();
+      animatingRef.current = false;
+      ctrl.target.add(deltaVec);
+      ctrl.target.x = THREE.MathUtils.clamp(ctrl.target.x, -panLimit, panLimit);
+      ctrl.target.y = THREE.MathUtils.clamp(ctrl.target.y, -panLimit, panLimit);
+      ctrl.target.z = THREE.MathUtils.clamp(ctrl.target.z, -panLimit, panLimit);
+      camera.position.add(deltaVec);
+      ctrl.update();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [camera, fit.maxDistance, fit.minDistance, onRequestReset, panLimit]);
+
   return (
     <OrbitControls
       ref={controlsRef}
       makeDefault
+      enablePan={!walkthroughActive}
+      screenSpacePanning={true}
       autoRotate={turntable && !selectedHotspot && !walkthroughActive}
       autoRotateSpeed={1.45}
       enableDamping={!lowQuality}
       dampingFactor={0.07}
+      mouseButtons={{
+        LEFT: moveToolActive ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE,
+        MIDDLE: THREE.MOUSE.PAN,
+        RIGHT: THREE.MOUSE.PAN,
+      }}
+      touches={{
+        ONE: THREE.TOUCH.ROTATE,
+        TWO: THREE.TOUCH.DOLLY_PAN,
+      }}
       minDistance={fit.minDistance}
       maxDistance={fit.maxDistance}
       maxPolarAngle={Math.PI * 0.49}
+      onChange={() => {
+        if (!controlsRef.current) return;
+        controlsRef.current.target.x = THREE.MathUtils.clamp(controlsRef.current.target.x, -panLimit, panLimit);
+        controlsRef.current.target.y = THREE.MathUtils.clamp(controlsRef.current.target.y, -panLimit, panLimit);
+        controlsRef.current.target.z = THREE.MathUtils.clamp(controlsRef.current.target.z, -panLimit, panLimit);
+      }}
       onStart={() => {
         animatingRef.current = false;
       }}
@@ -343,6 +422,7 @@ interface LabViewport3DProps {
   walkthroughKind: WalkthroughKind | null;
   walkthroughStep: number;
   resetTick: number;
+  moveToolActive?: boolean;
   onSelectHotspotId: (id: string | null) => void;
   onAddMeasurePointMm: (pt: [number, number, number]) => void;
   onResetCamera: () => void;
@@ -365,6 +445,7 @@ export function LabViewport3D({
   walkthroughKind,
   walkthroughStep,
   resetTick,
+  moveToolActive = false,
   onSelectHotspotId,
   onAddMeasurePointMm,
   onResetCamera,
@@ -431,7 +512,9 @@ export function LabViewport3D({
 
   return (
     <div
-      className="relative h-full w-full select-none"
+      className={`relative h-full w-full select-none ${
+        measureMode ? 'cursor-crosshair' : moveToolActive ? 'cursor-grab active:cursor-grabbing' : ''
+      }`}
       onDoubleClick={onResetCamera}
       role="region"
       aria-label={`3D part lab for ${part.title}`}
@@ -523,16 +606,18 @@ export function LabViewport3D({
             turntable={turntable}
             lowQuality={lowQuality}
             walkthroughActive={walkthroughActive}
+            moveToolActive={moveToolActive}
             onRegisterScreenshot={onRegisterScreenshot}
+            onRequestReset={onResetCamera}
           />
 
           {!lowQuality && (
             <EffectComposer multisampling={0}>
               <Bloom
                 mipmapBlur
-                luminanceThreshold={1.15}
-                luminanceSmoothing={0.2}
-                intensity={0.42}
+                luminanceThreshold={0.92}
+                luminanceSmoothing={0.22}
+                intensity={0.5}
               />
             </EffectComposer>
           )}

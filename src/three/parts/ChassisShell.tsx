@@ -20,6 +20,8 @@ interface ChassisShellProps {
   explodeAmount: number;
   xrayMode: boolean;
   blueprintMode?: boolean;
+  clippingPlanes?: THREE.Plane[];
+  hidePlaceholderInternals?: boolean;
   onMeasureClick?: (e: ThreeEvent<MouseEvent>) => void;
 }
 
@@ -330,6 +332,8 @@ export function ChassisShell({
   explodeAmount,
   xrayMode,
   blueprintMode = false,
+  clippingPlanes,
+  hidePlaceholderInternals = false,
   onMeasureClick,
 }: ChassisShellProps) {
   const mats = useMemo(() => getPbrMaterialLibrary(), []);
@@ -403,11 +407,20 @@ export function ChassisShell({
   }, [blueprintMode, bodyMaterial, device.faces?.front?.material?.finish, mats, profile.isPlastic, xrayMode]);
 
   useEffect(() => {
-    if (blueprintMode || xrayMode) {
-      return () => bodyMaterial.dispose();
+    if (bodyMaterial) {
+      bodyMaterial.clippingPlanes = clippingPlanes ?? null;
+      bodyMaterial.needsUpdate = true;
     }
-    return undefined;
-  }, [blueprintMode, bodyMaterial, xrayMode]);
+    if (frontTrimMaterial && frontTrimMaterial !== bodyMaterial) {
+      frontTrimMaterial.clippingPlanes = clippingPlanes ?? null;
+      frontTrimMaterial.needsUpdate = true;
+    }
+    return () => {
+      if (blueprintMode || xrayMode) {
+        bodyMaterial.dispose();
+      }
+    };
+  }, [blueprintMode, bodyMaterial, clippingPlanes, frontTrimMaterial, xrayMode]);
 
   // Extract screws, vents, rack ears, feet, keyholes purely from ReferenceDevice faces
   const { screws, vents, rackEars, feet, keyholes, ceilingRing, hasDinClip } = useMemo(() => {
@@ -525,29 +538,29 @@ export function ChassisShell({
           {/* Distinct front anodized faceplate collar for metal/rack enclosures */}
           {!profile.isDisc && !xrayMode && !blueprintMode && (
             <mesh
-              position={[0, 0, D / 2 - mm(0.9)]}
+              position={[0, 0, D / 2 - mm(0.6)]}
               material={frontTrimMaterial}
               castShadow
               receiveShadow
               onClick={onMeasureClick}
             >
-              <boxGeometry args={[W - mm(3.6), H - mm(3.6), mm(1.8)]} />
+              <boxGeometry args={[W - mm(3.6), H - mm(3.6), mm(1.5)]} />
             </mesh>
           )}
 
-          {/* Top cover seam lines (non-disc) */}
+          {/* Top cover seam lines (non-disc) — lifted 0.35 mm above shell to eliminate z-fighting */}
           {!profile.isDisc && !xrayMode && (
             <group ref={topCoverRef}>
               <mesh
-                position={[0, H / 2 - mm(0.25), 0]}
+                position={[0, H / 2 + mm(0.35), 0]}
                 material={bodyMaterial}
                 castShadow={!blueprintMode}
                 receiveShadow
                 onClick={onMeasureClick}
               >
-                <boxGeometry args={[W * 0.96, mm(0.6), D * 0.92]} />
+                <boxGeometry args={[W * 0.96, mm(0.65), D * 0.92]} />
               </mesh>
-              <lineSegments position={[0, H / 2 + mm(0.06), 0]} geometry={topLidEdgesGeo}>
+              <lineSegments position={[0, H / 2 + mm(0.72), 0]} geometry={topLidEdgesGeo}>
                 <lineBasicMaterial
                   color={blueprintMode ? '#38bdf8' : '#0b1018'}
                   transparent
@@ -615,8 +628,8 @@ export function ChassisShell({
         </group>
       )}
 
-      {/* Internal Mainboard, SoC Heatsink, Internal Bus */}
-      {showInteriorDetails && (
+      {/* Internal Mainboard, SoC Heatsink, Internal Bus (fallback when ExplodeAssemblyGroup inactive) */}
+      {showInteriorDetails && !hidePlaceholderInternals && (
         <group name="chassis-internals">
           {device.parts && device.parts.length > 0 ? (
             device.parts.map((part) => {

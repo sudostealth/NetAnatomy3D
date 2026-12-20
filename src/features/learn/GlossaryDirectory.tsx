@@ -1,20 +1,14 @@
 import { useMemo, useState } from 'react';
 import { BookOpen, Search, X } from 'lucide-react';
 import type { GlossaryEntryData } from '../../data/schemas';
+import { useLocale } from '../../lib/i18nFormat';
 import { Button, Card, EmptyState, Pill } from '../../ui/primitives';
 
 interface GlossaryDirectoryProps {
   entries: GlossaryEntryData[];
 }
 
-const CATEGORIES = [
-  { id: 'all', label: 'All' },
-  { id: 'ftth', label: 'FTTH / PON' },
-  { id: 'optical', label: 'Optics' },
-  { id: 'isp', label: 'ISP & Core' },
-  { id: 'switching', label: 'Switching' },
-  { id: 'copper', label: 'Copper' },
-] as const;
+const CATEGORY_IDS = ['all', 'ftth', 'optical', 'isp', 'switching', 'copper'] as const;
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -24,8 +18,9 @@ function firstLetterOf(term: string): string {
 }
 
 export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
+  const { t } = useLocale('glossary');
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<(typeof CATEGORIES)[number]['id']>('all');
+  const [category, setCategory] = useState<(typeof CATEGORY_IDS)[number]>('all');
 
   const sortedFiltered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -76,15 +71,15 @@ export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search glossary terms (OLT, BiDi, dBm...)"
-            aria-label="Search glossary"
+            placeholder={t('searchPlaceholder')}
+            aria-label={t('title')}
             className="w-full rounded-full border border-white/[0.08] bg-[#111827]/80 py-2.5 pr-9 pl-10 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:border-[#22D3EE] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              aria-label="Clear glossary search"
+              aria-label={t('clearSearch')}
               className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:text-white cursor-pointer"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -93,13 +88,13 @@ export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
         </div>
 
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-          {CATEGORIES.map((cat) => (
+          {CATEGORY_IDS.map((catId) => (
             <Pill
-              key={cat.id}
-              active={category === cat.id}
-              onClick={() => setCategory(cat.id)}
+              key={catId}
+              active={category === catId}
+              onClick={() => setCategory(catId)}
             >
-              <span className="whitespace-nowrap">{cat.label}</span>
+              <span className="whitespace-nowrap">{t(`categories.${catId}`)}</span>
             </Pill>
           ))}
         </div>
@@ -107,7 +102,7 @@ export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
 
       {/* A-Z Jump Bar */}
       <nav
-        aria-label="Glossary A to Z jump"
+        aria-label={t('jumpAria')}
         className="flex flex-wrap items-center gap-1 rounded-[14px] border border-white/[0.06] bg-[#111827]/70 p-2"
       >
         {ALPHABET.map((letter) => {
@@ -134,8 +129,8 @@ export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
       {grouped.length === 0 ? (
         <EmptyState
           icon={<BookOpen className="h-5 w-5" aria-hidden="true" />}
-          title="No glossary terms match your filter"
-          description={`Nothing matched "${query}". Clear the search or switch back to All.`}
+          title={t('emptyResults')}
+          description={t('emptyDesc', { query })}
           action={
             <Button
               variant="ghost"
@@ -145,7 +140,7 @@ export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
                 setCategory('all');
               }}
             >
-              Reset glossary filter
+              {t('resetFilter')}
             </Button>
           }
         />
@@ -165,12 +160,14 @@ export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
                   <Card key={entry.id} className="p-4 space-y-1.5">
                     <div className="flex items-baseline justify-between gap-2">
                       <h4 className="text-base font-semibold text-slate-100">{entry.term}</h4>
-                      <span className="font-mono text-[11px] text-slate-500">{entry.category}</span>
+                      <span className="font-mono text-[11px] text-slate-500">
+                        {t(`categories.${entry.category}`, { defaultValue: entry.category })}
+                      </span>
                     </div>
                     <div className="text-xs font-medium text-slate-300">{entry.fullName}</div>
                     <p className="text-xs leading-[1.6] text-slate-400">{entry.definition}</p>
                     <p className="pt-1.5 text-[11px] leading-relaxed text-slate-400 border-t border-white/[0.05]">
-                      <span className="font-medium text-slate-300">ISP note: </span>
+                      <span className="font-medium text-slate-300">{t('ispContextLabel')}: </span>
                       {entry.ispContext}
                     </p>
                   </Card>

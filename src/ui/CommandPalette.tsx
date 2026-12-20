@@ -1,15 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, Box, Layers, Search, Wrench, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   getBrands,
   getDevices,
   getFaultScenarios,
   getLessons,
 } from '../data/loader';
+import { localizeFaultScenario, localizeLesson } from '../data/i18n';
+import { useAppStore } from '../store/useAppStore';
+import { animate, ANIME_DURATIONS, ANIME_EASES, stagger, useMotionReduced } from '../anim';
 import { Kbd } from './primitives';
-import { pageTransition, scaleIn } from './motion';
 
 interface CommandItem {
   id: string;
@@ -25,9 +27,14 @@ interface CommandPaletteProps {
 }
 
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
+  const { t } = useTranslation('common');
+  const language = useAppStore((s) => s.language);
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const reduced = useMotionReduced();
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   const allItems = useMemo<CommandItem[]>(() => {
     const devices = getDevices().map((d) => ({
@@ -44,23 +51,29 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       kind: 'brand' as const,
       to: `/catalog?brand=${encodeURIComponent(b.id)}`,
     }));
-    const lessons = getLessons().map((l) => ({
-      id: `lesson-${l.id}`,
-      label: l.title,
-      sublabel: l.subtitle,
-      kind: 'lesson' as const,
-      to: `/learn?tab=lessons&lesson=${encodeURIComponent(l.id)}`,
-    }));
-    const faults = getFaultScenarios().map((f) => ({
-      id: `fault-${f.id}`,
-      label: f.title,
-      sublabel: `NOC Fault Lab · ${f.symptom}`,
-      kind: 'fault' as const,
-      to: `/learn?tab=faults`,
-    }));
+    const lessons = getLessons().map((raw) => {
+      const l = localizeLesson(raw, language);
+      return {
+        id: `lesson-${l.id}`,
+        label: l.title,
+        sublabel: l.subtitle,
+        kind: 'lesson' as const,
+        to: `/learn?tab=lessons&lesson=${encodeURIComponent(l.id)}`,
+      };
+    });
+    const faults = getFaultScenarios().map((raw) => {
+      const f = localizeFaultScenario(raw, language);
+      return {
+        id: `fault-${f.id}`,
+        label: f.title,
+        sublabel: `${f.symptom}`,
+        kind: 'fault' as const,
+        to: `/learn?tab=faults`,
+      };
+    });
 
     return [...devices, ...brands, ...lessons, ...faults];
-  }, []);
+  }, [language]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -77,6 +90,40 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   useEffect(() => {
     setActiveIndex(0);
   }, [query, open]);
+
+  useEffect(() => {
+    if (!open || reduced) return;
+    const backdrop = backdropRef.current;
+    const modal = modalRef.current;
+    const a1 = backdrop
+      ? animate(backdrop, { opacity: [0, 1], duration: 180, ease: ANIME_EASES.outQuad })
+      : null;
+    const a2 = modal
+      ? animate(modal, {
+          opacity: [0, 1],
+          scale: [0.97, 1],
+          translateY: [8, 0],
+          duration: ANIME_DURATIONS.fast,
+          ease: ANIME_EASES.outExpo,
+        })
+      : null;
+    const items = modal?.querySelectorAll('li');
+    const a3 =
+      items && items.length > 0
+        ? animate(items, {
+            opacity: [0, 1],
+            translateY: [6, 0],
+            delay: stagger(20, { start: 40 }),
+            duration: 240,
+            ease: ANIME_EASES.outExpo,
+          })
+        : null;
+    return () => {
+      a1?.revert();
+      a2?.revert();
+      a3?.revert();
+    };
+  }, [open, reduced]);
 
   useEffect(() => {
     if (!open) return;
@@ -102,28 +149,29 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeIndex, navigate, onClose, open, results]);
 
+  const kindLabel = (kind: CommandItem['kind']) => {
+    if (kind === 'device') return t('palette.groupDevices');
+    if (kind === 'brand') return t('nav.catalog');
+    if (kind === 'lesson') return t('nav.learn');
+    return t('nav.labs');
+  };
+
+  if (!open) return null;
+
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={pageTransition.initial}
-          animate={pageTransition.animate}
-          exit={pageTransition.exit}
-          transition={pageTransition.transition}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#05080E]/75 px-4 pt-20 backdrop-blur-[12px]"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Quick command palette"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={scaleIn.initial}
-            animate={scaleIn.animate}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={scaleIn.transition}
-            className="w-full max-w-xl overflow-hidden rounded-[16px] border border-white/[0.06] bg-[#111827] shadow-[var(--shadow-calm)]"
-            onClick={(e) => e.stopPropagation()}
-          >
+    <div
+      ref={backdropRef}
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#05080E]/75 px-4 pt-20 backdrop-blur-[12px]"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t('nav.openSearch')}
+      onClick={onClose}
+    >
+      <div
+        ref={modalRef}
+        className="w-full max-w-xl overflow-hidden rounded-[16px] border border-white/[0.06] bg-[#111827] shadow-[var(--shadow-calm)]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-3.5">
           <Search className="h-4 w-4 text-[#22D3EE] shrink-0" aria-hidden="true" />
           <input
@@ -131,13 +179,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to device, brand, OLT, ONT, SFP, or lesson..."
+            placeholder={t('palette.placeholder')}
             className="w-full bg-transparent text-base text-slate-100 placeholder:text-slate-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close command palette"
+            aria-label={t('actions.close')}
             className="rounded-[12px] p-1.5 text-slate-400 hover:bg-[#172033] hover:text-slate-100 cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -147,7 +195,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         <ul className="max-h-80 overflow-y-auto divide-y divide-white/[0.04] p-2">
           {results.length === 0 ? (
             <li className="px-4 py-8 text-center text-sm text-slate-400">
-              No matching device, brand, or lesson found.
+              {t('palette.noResults')}
             </li>
           ) : (
             results.map((item, idx) => {
@@ -185,8 +233,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                         <div className="truncate text-xs text-slate-400">{item.sublabel}</div>
                       </div>
                     </div>
-                    <span className="text-xs text-slate-500 capitalize shrink-0">
-                      {item.kind}
+                    <span className="text-xs text-slate-500 shrink-0">
+                      {kindLabel(item.kind)}
                     </span>
                   </button>
                 </li>
@@ -195,22 +243,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-white/[0.06] bg-[#0B0F17]/60 px-5 py-2.5 text-xs text-slate-400">
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5">
-              <Kbd>↑↓</Kbd> navigate
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Kbd>Enter</Kbd> open
-            </span>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] bg-[#0B0F17]/60 px-5 py-2.5 text-xs text-slate-400">
+          <span>{t('palette.hint')}</span>
           <span className="inline-flex items-center gap-1.5">
-            <Kbd>Esc</Kbd> close
+            <Kbd>Esc</Kbd> {t('actions.close')}
           </span>
         </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   );
 }

@@ -21,6 +21,7 @@ import { GenericNetworkChassis } from '../../three/GenericNetworkChassis';
 import { getProceduralBuilder } from '../../three/builders/registry';
 import { getLabPartById } from '../../three/builders/parts/partCatalog';
 import type { LabBuilderProps, LabPartId } from '../../three/builders/parts/types';
+import { useLocale } from '../../lib/i18nFormat';
 import { useAppStore } from '../../store/useAppStore';
 import { IspChain3DScene } from './IspChain3DScene';
 import { FaultScene3D } from './FaultScene3D';
@@ -220,6 +221,7 @@ interface LearnViewport3DProps {
 }
 
 export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
+  const { t } = useLocale('learn');
   const qualityMode = useAppStore((s) => s.qualityMode);
   const setQualityMode = useAppStore((s) => s.setQualityMode);
   const setSelectedHotspotId = useAppStore((s) => s.setSelectedHotspotId);
@@ -273,13 +275,13 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
   if (contextLost) {
     return (
       <div className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-lg border border-white/10 bg-[#0a0e14] p-6 text-center">
-        <p className="text-sm font-medium text-slate-200">3D WebGL context was interrupted.</p>
+        <p className="text-sm font-medium text-slate-200">{t('viewport.contextLost')}</p>
         <button
           type="button"
           onClick={() => setContextLost(false)}
           className="mt-3 rounded-md border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-medium text-slate-100 hover:bg-slate-700"
         >
-          Restore 3D Viewport
+          {t('viewport.restore')}
         </button>
       </div>
     );
@@ -290,7 +292,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
       className="relative h-full min-h-[380px] w-full overflow-hidden rounded-lg border border-white/10 bg-[#0a0e14] select-none"
       onDoubleClick={handleReset}
       role="region"
-      aria-label="Interactive 3D educational hardware viewport"
+      aria-label={t('viewport.ariaLabel')}
     >
       <Canvas
         shadows={!lowQuality}
@@ -397,7 +399,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
           aria-expanded={dockOpen}
         >
           <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
-          <span>{dockOpen ? 'Hide Controls' : 'Show Controls'}</span>
+          <span>{dockOpen ? t('viewport.hideControls') : t('viewport.showControls')}</span>
           {dockOpen ? (
             <ChevronDown className="h-3 w-3" aria-hidden="true" />
           ) : (
@@ -416,7 +418,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
                   : 'text-slate-300 hover:bg-[#172033] hover:text-white'
               }`}
             >
-              {qualityMode === 'low' ? 'Low Qual' : 'High Qual'}
+              {qualityMode === 'low' ? t('viewport.lowQual') : t('viewport.highQual')}
             </button>
             <button
               type="button"
@@ -424,7 +426,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
               className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:bg-[#172033] whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              Reset View
+              {t('viewport.resetView')}
             </button>
             <button
               type="button"
@@ -432,7 +434,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
               className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:bg-[#172033] whitespace-nowrap cursor-pointer"
             >
               <Camera className="h-3 w-3" aria-hidden="true" />
-              Shot
+              {t('viewport.shot')}
             </button>
           </div>
         )}

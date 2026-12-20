@@ -37,9 +37,11 @@ export function PSUModule({
   const isDc48 = desc.includes('dc-48v') || desc.includes('-48v') || desc.includes('mpwc');
   const statusColor: 'green' | 'amber' | 'red' = !ledState.powerOn
     ? 'red'
-    : ledState.scenario === 'los' || ledState.scenario === 'rogue-onu'
-      ? 'amber'
-      : 'green';
+    : ledState.scenario === 'psu-fail'
+      ? 'red'
+      : ledState.scenario === 'overheat' || ledState.scenario === 'los' || ledState.scenario === 'rogue-onu'
+        ? 'amber'
+        : 'green';
 
   return (
     <group

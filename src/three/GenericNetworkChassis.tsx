@@ -230,9 +230,26 @@ function LegacySceneChassis({ device }: GenericNetworkChassisProps) {
       if (ledScenario === 'los' && isLosLed) {
         const blink = Math.sin(t * 10) > 0;
         mesh.material = getLedMaterial('red', blink);
-      } else if (ledScenario === 'flapping' && (isPonOrRun || !upper.includes('PWR'))) {
-        const flip = Math.sin(t * 4.5) > 0;
-        mesh.material = getLedMaterial(flip ? 'green' : 'amber', true);
+      } else if (ledScenario === 'link-flapping' && (isPonOrRun || !upper.includes('PWR'))) {
+        const flip = Math.sin(t * 12) > 0;
+        mesh.material = getLedMaterial(flip ? 'amber' : 'green', flip);
+      } else if (ledScenario === '100m-negotiation' && (isPonOrRun || !upper.includes('PWR'))) {
+        mesh.material = getLedMaterial('amber', true);
+      } else if (ledScenario === 'high-traffic' && isPonOrRun) {
+        const burst = Math.sin(t * 24 + i * 2.1) > -0.25;
+        mesh.material = getLedMaterial('green', burst);
+      } else if (ledScenario === 'booting') {
+        const phase = Math.floor(t * 3) % Math.max(1, device.leds.length);
+        mesh.material = getLedMaterial(i === phase ? 'amber' : 'green', i <= phase);
+      } else if (ledScenario === 'firmware-upgrade' && !isLosLed) {
+        const pulse = Math.sin(t * 5 + i * 0.6) > 0;
+        mesh.material = getLedMaterial('amber', pulse);
+      } else if (ledScenario === 'overheat' && (isLosLed || upper.includes('USR') || upper.includes('SYS'))) {
+        const blink = Math.sin(t * 6) > 0;
+        mesh.material = getLedMaterial('red', blink);
+      } else if (ledScenario === 'psu-fail' && (upper.includes('PWR') || isLosLed)) {
+        const blink = Math.sin(t * 8) > 0;
+        mesh.material = getLedMaterial(isLosLed ? 'red' : 'amber', blink);
       } else if (ledScenario === 'rogue-onu' && (isLosLed || isPonOrRun)) {
         const burst = Math.sin(t * 20) > 0;
         mesh.material = getLedMaterial(isLosLed ? 'red' : 'amber', burst);
@@ -440,7 +457,7 @@ function LegacySceneChassis({ device }: GenericNetworkChassisProps) {
         const ledColor =
           (ledLosAlarm || ledScenario === 'los' || ledScenario === 'rogue-onu') && isLosLed
             ? 'red'
-            : ledScenario === 'flapping' && !upper.includes('PWR')
+            : ledScenario === 'link-flapping' && !upper.includes('PWR')
               ? 'amber'
               : led.color;
         return (

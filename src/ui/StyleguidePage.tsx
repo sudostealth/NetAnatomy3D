@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Layers, RotateCcw, Search, Terminal } from 'lucide-react';
+import { animate, ANIME_EASES, stagger, useMotionReduced } from '../anim';
 import { Accordion } from './Accordion';
 import { Button } from './Button';
 import { Badge, Card, Kbd, Pill } from './Card';
@@ -8,7 +8,6 @@ import { Drawer } from './Drawer';
 import { EmptyState, Skeleton, Tooltip } from './Feedback';
 import { SectionHeader } from './SectionHeader';
 import { Tabs } from './Tabs';
-import { fadeUp, hoverLift, scaleIn, stagger, staggerItem } from './motion';
 
 const COLOR_SWATCHES = [
   { name: 'Canvas Background', hex: '#0B0F17', role: 'App backdrop & base canvas' },
@@ -38,6 +37,26 @@ export function StyleguidePage() {
   const [selectedRatio, setSelectedRatio] = useState<'1:8' | '1:16' | '1:32'>('1:8');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [motionReplayKey, setMotionReplayKey] = useState(0);
+  const motionGridRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useMotionReduced();
+
+  useEffect(() => {
+    const grid = motionGridRef.current;
+    if (!grid || reducedMotion) return;
+    const cards = grid.querySelectorAll('.sg-motion-card');
+    if (cards.length === 0) return;
+    const anim = animate(cards, {
+      opacity: [0, 1],
+      translateY: [12, 0],
+      scale: [0.98, 1],
+      delay: stagger(60),
+      duration: 380,
+      ease: ANIME_EASES.outExpo,
+    });
+    return () => {
+      anim.revert();
+    };
+  }, [motionReplayKey, reducedMotion]);
 
   return (
     <main className="relative z-10 mx-auto max-w-[1200px] px-5 py-14 md:py-24 sm:px-6 space-y-20">
@@ -269,11 +288,11 @@ export function StyleguidePage() {
         </div>
       </section>
 
-      {/* 6. Motion System Presets (Phase UX-1) */}
+      {/* 6. Motion System Presets (Powered by Anime.js) */}
       <section className="space-y-8">
         <SectionHeader
           title="Motion System Presets"
-          description="Centralized Framer Motion presets: fadeUp (y 12, 350ms), stagger (60ms), scaleIn (0.98 to 1, 250ms), hoverLift (-2px), and pageTransition (fade 200ms). Honors prefers-reduced-motion globally."
+          description="Centralized Anime.js presets: outExpo, inOut(3), springSnap, 60ms stagger, and scroll-synced timelines. Honors prefers-reduced-motion and the footer Pause toggle globally."
           action={
             <Button variant="ghost" onClick={() => setMotionReplayKey((k) => k + 1)}>
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
@@ -282,54 +301,39 @@ export function StyleguidePage() {
           }
         />
 
-        <motion.div
-          key={motionReplayKey}
-          variants={stagger}
-          initial="hidden"
-          animate="visible"
+        <div
+          ref={motionGridRef}
           className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
-          <motion.div variants={staggerItem} whileHover={hoverLift} className="rounded-[16px]">
+          <div className="sg-motion-card rounded-[16px] transition-transform duration-[220ms] hover:-translate-y-0.5">
             <Card className="p-5 space-y-1.5 h-full">
               <div className="font-mono text-xs text-[#22D3EE]">fadeUp</div>
-              <div className="text-sm font-semibold text-slate-100">y: 12 → 0 · 350ms</div>
+              <div className="text-sm font-semibold text-slate-100">y: 12 → 0 · 380ms</div>
               <p className="text-xs text-slate-400">Once-only scroll &amp; hero entrances.</p>
             </Card>
-          </motion.div>
-          <motion.div variants={staggerItem} whileHover={hoverLift} className="rounded-[16px]">
+          </div>
+          <div className="sg-motion-card rounded-[16px] transition-transform duration-[220ms] hover:-translate-y-0.5">
             <Card className="p-5 space-y-1.5 h-full">
               <div className="font-mono text-xs text-[#22D3EE]">stagger</div>
               <div className="text-sm font-semibold text-slate-100">60ms step interval</div>
               <p className="text-xs text-slate-400">Calm cadence for sibling card grids.</p>
             </Card>
-          </motion.div>
-          <motion.div
-            initial={scaleIn.initial}
-            animate={scaleIn.animate}
-            transition={scaleIn.transition}
-            whileHover={hoverLift}
-            className="rounded-[16px]"
-          >
+          </div>
+          <div className="sg-motion-card rounded-[16px] transition-transform duration-[220ms] hover:-translate-y-0.5">
             <Card className="p-5 space-y-1.5 h-full">
-              <div className="font-mono text-xs text-[#A78BFA]">scaleIn</div>
-              <div className="text-sm font-semibold text-slate-100">0.98 → 1 · 250ms</div>
-              <p className="text-xs text-slate-400">Overlays, modals, and popovers.</p>
+              <div className="font-mono text-xs text-[#A78BFA]">springSnap</div>
+              <div className="text-sm font-semibold text-slate-100">bounce 0.16 · 360ms</div>
+              <p className="text-xs text-slate-400">Active pills, tabs, and overlays.</p>
             </Card>
-          </motion.div>
-          <motion.div
-            initial={fadeUp.initial}
-            animate={fadeUp.animate}
-            transition={fadeUp.transition}
-            whileHover={hoverLift}
-            className="rounded-[16px]"
-          >
+          </div>
+          <div className="sg-motion-card rounded-[16px] transition-transform duration-[220ms] hover:-translate-y-0.5">
             <Card className="p-5 space-y-1.5 h-full">
               <div className="font-mono text-xs text-[#34D399]">hoverLift</div>
               <div className="text-sm font-semibold text-slate-100">translateY -2px</div>
               <p className="text-xs text-slate-400">Subtle lift with growing shadow.</p>
             </Card>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </section>
 
       <Drawer

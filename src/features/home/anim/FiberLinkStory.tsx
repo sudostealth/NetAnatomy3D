@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { AnimatePresence, motion, useScroll } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowRight,
@@ -8,67 +7,30 @@ import {
   ChevronRight,
   RotateCcw,
 } from 'lucide-react';
-import { CALM_EASE } from '../../../ui/motion';
+import {
+  animate,
+  createDrawable,
+  createMotionPath,
+  createTimeline,
+  morphTo,
+  onScroll,
+  stagger,
+  ANIME_EASES,
+} from '../../../anim';
+import { useLocale } from '../../../lib/i18nFormat';
 import { useHomeAnim } from './homeAnimContext';
 import { WordSplitReveal } from './WordSplitReveal';
 
 interface StoryStep {
   number: number;
   id: string;
-  label: string;
   eyebrow: string;
   title: string;
   caption: string;
   metric: string;
 }
 
-const STORY_STEPS: StoryStep[] = [
-  {
-    number: 1,
-    id: 'iig',
-    label: 'IIG Uplink',
-    eyebrow: '01 · Backhaul',
-    title: 'IIG / NTTN uplink enters the POP',
-    caption: 'A single 10G optical stream arrives at the provider core over single-mode OS2 fiber.',
-    metric: '+1.2 dBm · 10GBASE-LR',
-  },
-  {
-    number: 2,
-    id: 'olt',
-    label: 'OLT',
-    eyebrow: '02 · Aggregation',
-    title: 'OLT runs 1490 nm down and 1310 nm up',
-    caption: 'One fiber carries both directions simultaneously using BiDi wavelength separation.',
-    metric: 'TX +3.5 dBm · Class B+',
-  },
-  {
-    number: 3,
-    id: 'splitter',
-    label: 'Splitter',
-    eyebrow: '03 · ODN',
-    title: 'PLC 1:4 splitter divides the beam',
-    caption: 'Passive quartz waveguides split light evenly into 4 branches at roughly 7.2 dB loss.',
-    metric: '25% share · -7.2 dB',
-  },
-  {
-    number: 4,
-    id: 'drop',
-    label: 'Drop Fiber',
-    eyebrow: '04 · Connector',
-    title: 'UPC blue vs APC green mating',
-    caption: 'Flat 0° UPC and angled 8° APC ferrules must match—mixing them spikes reflection loss.',
-    metric: 'APC -60 dB return loss',
-  },
-  {
-    number: 5,
-    id: 'onu',
-    label: 'ONU',
-    eyebrow: '05 · Subscriber',
-    title: 'ONU locks optical Rx power',
-    caption: 'The home ONU reads -21.4 dBm with solid green LEDs. Trigger a dirty ferrule to see LOS.',
-    metric: 'RX -21.4 dBm · OK',
-  },
-];
+const STEP_IDS = ['uplink', 'olt', 'splitter', 'drop', 'onu'] as const;
 
 function StepDiagram({
   activeStep,
@@ -79,13 +41,142 @@ function StepDiagram({
   isBroken: boolean;
   reducedMotion: boolean;
 }) {
+  const { t, n } = useLocale('home');
+  const stageRef = useRef<HTMLDivElement>(null);
   const rxValue = isBroken ? -34.8 : -21.4;
-  // Map -40..-8 dBm to 0..100% gauge fill
   const gaugePct = Math.max(4, Math.min(100, ((rxValue + 40) / 32) * 100));
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const cleanups: Array<() => void> = [];
+
+    if (!reducedMotion) {
+      const enterAnim = animate(stage, {
+        opacity: [0, 1],
+        translateY: [10, 0],
+        duration: 320,
+        ease: ANIME_EASES.outExpo,
+      });
+      cleanups.push(() => enterAnim.revert());
+    }
+
+    // Step 0 (uplink): motion path photon traveling along fiber
+    if (activeStep === 0 && !reducedMotion) {
+      const path = stage.querySelector('#uplink-fiber-path');
+      const pkt = stage.querySelector('#uplink-photon');
+      if (path && pkt) {
+        const mp = createMotionPath(path);
+        const a = animate(pkt, {
+          ...mp,
+          duration: 1400,
+          loop: true,
+          ease: 'inOutQuad',
+        });
+        cleanups.push(() => a.revert());
+      }
+    }
+
+    // Step 1 (olt): opposite-direction 1490nm & 1310nm BiDi packets
+    if (activeStep === 1 && !reducedMotion) {
+      const down = stage.querySelector('#bidi-down-pkt');
+      const up = stage.querySelector('#bidi-up-pkt');
+      if (down) {
+        const a = animate(down, {
+          translateX: ['-15%', '320%'],
+          duration: 1500,
+          loop: true,
+          ease: 'linear',
+        });
+        cleanups.push(() => a.revert());
+      }
+      if (up) {
+        const a = animate(up, {
+          translateX: ['320%', '-15%'],
+          duration: 1500,
+          loop: true,
+          ease: 'linear',
+        });
+        cleanups.push(() => a.revert());
+      }
+    }
+
+    // Step 2 (splitter): createDrawable input + 4 staggered fan-out branches
+    if (activeStep === 2) {
+      const inLine = stage.querySelector('#splitter-in-line');
+      const branches = stage.querySelectorAll('.splitter-branch');
+      if (reducedMotion) {
+        branches.forEach((b) => b.setAttribute('stroke-dashoffset', '0'));
+      } else if (inLine) {
+        const [dIn] = createDrawable(inLine);
+        const dBranches = createDrawable(branches);
+        const tl = createTimeline({ autoplay: true })
+          .add(dIn, { draw: ['0 0', '0 1'], duration: 420, ease: ANIME_EASES.outExpo })
+          .add(
+            dBranches,
+            {
+              draw: ['0 0', '0 1'],
+              duration: 500,
+              delay: stagger(75, { from: 'first' }),
+              ease: ANIME_EASES.outExpo,
+            },
+            '-=120',
+          );
+        cleanups.push(() => tl.revert());
+      }
+    }
+
+    // Step 3 (drop): UPC <-> APC ferrule morphTo demonstration
+    if (activeStep === 3 && !reducedMotion) {
+      const morphPath = stage.querySelector('#ferrule-morph-path');
+      const apcTarget = stage.querySelector('#ferrule-apc-target');
+      if (morphPath && apcTarget) {
+        const a = animate(morphPath, {
+          d: morphTo(apcTarget),
+          duration: 900,
+          loop: true,
+          alternate: true,
+          loopDelay: 600,
+          ease: ANIME_EASES.inOutCubic,
+        });
+        cleanups.push(() => a.revert());
+      }
+    }
+
+    // Step 4 (onu): Rx gauge needle/bar tween + Break it side timeline
+    if (activeStep === 4) {
+      const bar = stage.querySelector('#rx-gauge-bar');
+      if (bar) {
+        const a = animate(bar, {
+          width: `${gaugePct}%`,
+          duration: reducedMotion ? 120 : 480,
+          ease: isBroken ? ANIME_EASES.inOutCubic : ANIME_EASES.outExpo,
+        });
+        cleanups.push(() => a.revert());
+      }
+      if (isBroken && !reducedMotion) {
+        const led = stage.querySelector('[data-testid="onu-los-led"]');
+        if (led) {
+          const a = animate(led, {
+            scale: [1, 1.35, 1],
+            opacity: [1, 0.5, 1],
+            duration: 600,
+            loop: true,
+            ease: 'inOutQuad',
+          });
+          cleanups.push(() => a.revert());
+        }
+      }
+    }
+
+    return () => {
+      for (const fn of cleanups) fn();
+    };
+  }, [activeStep, gaugePct, isBroken, reducedMotion]);
 
   return (
     <div className="relative flex min-h-[290px] w-full flex-col justify-center overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0B0F17]/92 p-6 sm:p-8 shadow-[var(--shadow-calm)]">
-      {/* Subtle blueprint grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -96,329 +187,290 @@ function StepDiagram({
         }}
       />
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`${activeStep}-${isBroken ? 'fault' : 'ok'}`}
-          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
-          transition={{ duration: 0.28, ease: CALM_EASE }}
-          className="relative z-10 flex flex-col items-center justify-center gap-6"
-        >
-          {/* Step 1: IIG Uplink */}
-          {activeStep === 0 && (
-            <div className="w-full max-w-md space-y-5">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-                <span>IIG / NTTN</span>
-                <span className="text-[#22D3EE]">OS2 SMF · 1310 nm</span>
-                <span>POP Core</span>
-              </div>
-              <div className="relative flex items-center justify-between">
-                <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[12px] border border-white/[0.12] bg-[#172033]">
-                  <span className="font-mono text-[11px] font-semibold text-slate-200">NTTN</span>
-                  <span className="font-mono text-[10px] text-[#34D399]">TX OK</span>
-                </div>
-                <div className="relative mx-2 h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.12]">
-                  {!reducedMotion && (
-                    <motion.div
-                      initial={{ x: '-30%' }}
-                      animate={{ x: '260%' }}
-                      transition={{ duration: 1.4, ease: CALM_EASE, repeat: 1 }}
-                      className="h-full w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#22D3EE] to-[#67E8F9] shadow-[0_0_12px_rgba(34,211,238,0.85)]"
-                    />
-                  )}
-                </div>
-                <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[12px] border border-[#22D3EE]/45 bg-[#111827]">
-                  <span className="font-mono text-[11px] font-semibold text-[#22D3EE]">POP</span>
-                  <span className="font-mono text-[10px] text-slate-400">10G SFP+</span>
-                </div>
-              </div>
-              <div className="text-center font-mono text-xs text-slate-300">
-                Light packet enters POP uplink · <span className="text-[#34D399]">+1.2 dBm</span>
-              </div>
+      <div
+        ref={stageRef}
+        key={`${activeStep}-${isBroken ? 'fault' : 'ok'}`}
+        className="relative z-10 flex flex-col items-center justify-center gap-6"
+      >
+        {/* Step 1: IIG Uplink with SVG motion path */}
+        {activeStep === 0 && (
+          <div className="w-full max-w-md space-y-5">
+            <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+              <span>IIG / NTTN</span>
+              <span className="text-[#22D3EE]">OS2 SMF · 1310 nm</span>
+              <span>POP Core</span>
             </div>
-          )}
-
-          {/* Step 2: OLT BiDi */}
-          {activeStep === 1 && (
-            <div className="w-full max-w-md space-y-5">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#22D3EE]">1490 nm Downstream →</span>
-                <span className="text-[#A78BFA]">← 1310 nm Upstream</span>
+            <div className="relative flex items-center justify-between">
+              <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[12px] border border-white/[0.12] bg-[#172033]">
+                <span className="font-mono text-[11px] font-semibold text-slate-200">NTTN</span>
+                <span className="font-mono text-[10px] text-[#34D399]">TX OK</span>
               </div>
-              <div className="space-y-4">
-                <div className="relative h-3 w-full overflow-hidden rounded-full bg-white/[0.06]">
-                  <motion.div
-                    initial={{ x: reducedMotion ? '0%' : '-40%' }}
-                    animate={{ x: '110%' }}
-                    transition={
-                      reducedMotion
-                        ? { duration: 0 }
-                        : { duration: 1.5, ease: 'linear', repeat: 1 }
-                    }
-                    className="h-full w-24 rounded-full bg-gradient-to-r from-transparent via-[#22D3EE] to-[#67E8F9]"
-                  />
-                </div>
-                <div className="flex items-center justify-center gap-3">
-                  <div className="rounded-[10px] border border-[#22D3EE]/35 bg-[#111827] px-4 py-2 font-mono text-xs text-[#22D3EE]">
-                    OLT GPON SFP (Class B+)
-                  </div>
-                  <div className="flex gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]" />
-                    <span className="h-2 w-2 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]" />
-                  </div>
-                </div>
-                <div className="relative h-3 w-full overflow-hidden rounded-full bg-white/[0.06]">
-                  <motion.div
-                    initial={{ x: reducedMotion ? '0%' : '140%' }}
-                    animate={{ x: '-30%' }}
-                    transition={
-                      reducedMotion
-                        ? { duration: 0 }
-                        : { duration: 1.5, ease: 'linear', repeat: 1 }
-                    }
-                    className="h-full w-24 rounded-full bg-gradient-to-l from-transparent via-[#A78BFA] to-[#C4B5FD]"
-                  />
-                </div>
-              </div>
-              <div className="text-center font-mono text-xs text-slate-300">
-                2.488G Down / 1.244G Up on one single-mode strand
-              </div>
-            </div>
-          )}
-
-          {/* Step 3: PLC 1:4 Splitter */}
-          {activeStep === 2 && (
-            <div className="w-full max-w-md space-y-4">
-              <svg
-                viewBox="0 0 380 150"
-                className="mx-auto h-auto w-full max-w-[380px]"
-                aria-label="1 to 4 PLC splitter beam division"
-              >
-                <defs>
-                  <linearGradient id="split-in" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.2" />
-                    <stop offset="100%" stopColor="#22D3EE" stopOpacity="1" />
-                  </linearGradient>
-                </defs>
-                {/* Input fiber */}
-                <motion.line
-                  x1="12"
-                  y1="75"
-                  x2="138"
-                  y2="75"
-                  stroke="url(#split-in)"
-                  strokeWidth="3.5"
-                  initial={{ pathLength: reducedMotion ? 1 : 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.45, ease: CALM_EASE }}
+              <svg viewBox="0 0 220 28" className="mx-2 h-7 flex-1 overflow-visible" aria-hidden="true">
+                <path
+                  id="uplink-fiber-path"
+                  d="M 0 14 C 70 4, 150 24, 220 14"
+                  fill="none"
+                  stroke="rgba(34,211,238,0.35)"
+                  strokeWidth="2.5"
                 />
-                {/* Splitter block */}
-                <rect
-                  x="138"
-                  y="45"
-                  width="66"
-                  height="60"
-                  rx="10"
-                  fill="#172033"
-                  stroke="#A78BFA"
+                <circle
+                  id="uplink-photon"
+                  cx="0"
+                  cy="0"
+                  r="4.5"
+                  fill="#67E8F9"
+                  style={{ filter: 'drop-shadow(0 0 6px rgba(34,211,238,0.9))' }}
+                />
+              </svg>
+              <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[12px] border border-[#22D3EE]/45 bg-[#111827]">
+                <span className="font-mono text-[11px] font-semibold text-[#22D3EE]">POP</span>
+                <span className="font-mono text-[10px] text-slate-400">10G SFP+</span>
+              </div>
+            </div>
+            <div className="text-center font-mono text-xs text-slate-300">
+              {t('story.lightEnters')} <span className="text-[#34D399]">{n('+1.2 dBm')}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Step 2: OLT BiDi opposite-direction packets */}
+        {activeStep === 1 && (
+          <div className="w-full max-w-md space-y-5">
+            <div className="flex items-center justify-between text-xs font-mono">
+              <span className="text-[#22D3EE]">{t('story.downstream')}</span>
+              <span className="text-[#A78BFA]">{t('story.upstream')}</span>
+            </div>
+            <div className="space-y-4">
+              <div className="relative h-3 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                <div
+                  id="bidi-down-pkt"
+                  className="h-full w-24 rounded-full bg-gradient-to-r from-transparent via-[#22D3EE] to-[#67E8F9]"
+                />
+              </div>
+              <div className="flex items-center justify-center gap-3">
+                <div className="rounded-[10px] border border-[#22D3EE]/35 bg-[#111827] px-4 py-2 font-mono text-xs text-[#22D3EE]">
+                  OLT GPON SFP (Class B+)
+                </div>
+                <div className="flex gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]" />
+                  <span className="h-2 w-2 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]" />
+                </div>
+              </div>
+              <div className="relative h-3 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                <div
+                  id="bidi-up-pkt"
+                  className="h-full w-24 rounded-full bg-gradient-to-l from-transparent via-[#A78BFA] to-[#C4B5FD]"
+                />
+              </div>
+            </div>
+            <div className="text-center font-mono text-xs text-slate-300">
+              {n(t('story.bidiCaption'))}
+            </div>
+          </div>
+        )}
+
+        {/* Step 3: PLC 1:4 Splitter draw */}
+        {activeStep === 2 && (
+          <div className="w-full max-w-md space-y-4">
+            <svg
+              viewBox="0 0 380 150"
+              className="mx-auto h-auto w-full max-w-[380px]"
+              aria-label="1 to 4 PLC splitter beam division"
+            >
+              <defs>
+                <linearGradient id="split-in" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.2" />
+                  <stop offset="100%" stopColor="#22D3EE" stopOpacity="1" />
+                </linearGradient>
+              </defs>
+              <line
+                id="splitter-in-line"
+                x1="12"
+                y1="75"
+                x2="138"
+                y2="75"
+                stroke="url(#split-in)"
+                strokeWidth="3.5"
+              />
+              <rect
+                x="138"
+                y="45"
+                width="66"
+                height="60"
+                rx="10"
+                fill="#172033"
+                stroke="#A78BFA"
+                strokeWidth="1.5"
+              />
+              <text x="171" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="11" fontFamily="monospace">
+                PLC 1:4
+              </text>
+              <text x="171" y="89" textAnchor="middle" fill="#A78BFA" fontSize="9.5" fontFamily="monospace">
+                -7.2 dB
+              </text>
+              {[24, 58, 92, 126].map((targetY, idx) => (
+                <g key={targetY}>
+                  <path
+                    className="splitter-branch"
+                    d={`M 204 ${57 + idx * 12} C 245 ${57 + idx * 12}, 255 ${targetY}, 315 ${targetY}`}
+                    fill="none"
+                    stroke="#22D3EE"
+                    strokeWidth="2"
+                    strokeOpacity="0.82"
+                  />
+                  <text x="324" y={targetY + 4} fill="#94a3b8" fontSize="10" fontFamily="monospace">
+                    25% · -7.2 dB
+                  </text>
+                </g>
+              ))}
+            </svg>
+            <div className="text-center font-mono text-xs text-slate-300">
+              {n(t('story.passiveSplitCaption'))}
+            </div>
+          </div>
+        )}
+
+        {/* Step 4: Drop Fiber UPC vs APC morphTo */}
+        {activeStep === 3 && (
+          <div className="grid w-full max-w-md grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="rounded-[14px] border border-sky-400/25 bg-[#111827]/80 p-4 space-y-2.5 text-center">
+              <svg viewBox="0 0 120 44" className="mx-auto h-11 w-28" aria-label="UPC to APC ferrule morph">
+                <path
+                  id="ferrule-morph-path"
+                  d="M 10 8 L 58 8 L 58 36 L 10 36 Z"
+                  fill="rgba(56,189,248,0.68)"
+                  stroke="#7dd3fc"
                   strokeWidth="1.5"
                 />
-                <text
-                  x="171"
-                  y="73"
-                  textAnchor="middle"
-                  fill="#e2e8f0"
-                  fontSize="11"
-                  fontFamily="monospace"
-                >
-                  PLC 1:4
-                </text>
-                <text
-                  x="171"
-                  y="89"
-                  textAnchor="middle"
-                  fill="#A78BFA"
-                  fontSize="9.5"
-                  fontFamily="monospace"
-                >
-                  -7.2 dB
-                </text>
-
-                {/* 4 output branches */}
-                {[24, 58, 92, 126].map((targetY, idx) => (
-                  <g key={targetY}>
-                    <motion.path
-                      d={`M 204 ${57 + idx * 12} C 245 ${57 + idx * 12}, 255 ${targetY}, 315 ${targetY}`}
-                      fill="none"
-                      stroke="#22D3EE"
-                      strokeWidth="2"
-                      strokeOpacity="0.78"
-                      initial={{ pathLength: reducedMotion ? 1 : 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{
-                        duration: 0.5,
-                        delay: reducedMotion ? 0 : 0.2 + idx * 0.08,
-                        ease: CALM_EASE,
-                      }}
-                    />
-                    <text
-                      x="324"
-                      y={targetY + 4}
-                      fill="#94a3b8"
-                      fontSize="10"
-                      fontFamily="monospace"
-                    >
-                      25% · -7.2 dB
-                    </text>
-                  </g>
-                ))}
+                <path
+                  id="ferrule-apc-target"
+                  d="M 10 8 L 64 8 L 52 36 L 10 36 Z"
+                  fill="none"
+                  stroke="none"
+                  className="hidden"
+                />
+                <line x1="60" y1="6" x2="60" y2="38" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 2" opacity="0.4" />
+                <path d="M 64 8 L 110 8 L 110 36 L 64 36 Z" fill="rgba(52,211,153,0.45)" stroke="#34d399" strokeWidth="1.2" />
               </svg>
-              <div className="text-center font-mono text-xs text-slate-300">
-                Passive split divides optical power evenly across 4 drops
+              <div className="font-mono text-xs font-semibold text-sky-300">
+                SC/UPC · 0° ↔ 8°
               </div>
+              <div className="text-[11px] text-slate-400">{n(t('story.upcSub'))}</div>
             </div>
-          )}
 
-          {/* Step 4: Drop Fiber UPC vs APC */}
-          {activeStep === 3 && (
-            <div className="grid w-full max-w-md grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-[14px] border border-sky-400/25 bg-[#111827]/80 p-4 space-y-2.5 text-center">
-                <div className="mx-auto flex h-12 items-center justify-center gap-1">
-                  <span className="h-6 w-12 rounded-l-[4px] bg-sky-500/80 border border-sky-300/60" />
-                  <span className="h-5 w-1 bg-slate-200" title="0° Flat Ferrule" />
-                  <span className="h-6 w-12 rounded-r-[4px] bg-sky-500/80 border border-sky-300/60" />
-                </div>
-                <div className="font-mono text-xs font-semibold text-sky-300">
-                  SC/UPC · 0° Flat
-                </div>
-                <div className="text-[11px] text-slate-400">Blue housing · ~-50 dB RL</div>
+            <div className="rounded-[14px] border border-emerald-400/35 bg-[#111827]/80 p-4 space-y-2.5 text-center">
+              <div className="mx-auto flex h-11 items-center justify-center gap-1">
+                <span
+                  className="h-6 w-12 rounded-l-[4px] bg-emerald-500/80 border border-emerald-300/60"
+                  style={{ clipPath: 'polygon(0 0, 100% 0, 88% 100%, 0 100%)' }}
+                />
+                <span className="h-6 w-1 bg-emerald-200 rotate-[8deg]" title="8° Angled Ferrule" />
+                <span
+                  className="h-6 w-12 rounded-r-[4px] bg-emerald-500/80 border border-emerald-300/60"
+                  style={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0 100%)' }}
+                />
               </div>
-
-              <div className="rounded-[14px] border border-emerald-400/35 bg-[#111827]/80 p-4 space-y-2.5 text-center">
-                <div className="mx-auto flex h-12 items-center justify-center gap-1">
-                  <span
-                    className="h-6 w-12 rounded-l-[4px] bg-emerald-500/80 border border-emerald-300/60"
-                    style={{ clipPath: 'polygon(0 0, 100% 0, 88% 100%, 0 100%)' }}
-                  />
-                  <span className="h-6 w-1 bg-emerald-200 rotate-[8deg]" title="8° Angled Ferrule" />
-                  <span
-                    className="h-6 w-12 rounded-r-[4px] bg-emerald-500/80 border border-emerald-300/60"
-                    style={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0 100%)' }}
-                  />
-                </div>
-                <div className="font-mono text-xs font-semibold text-[#34D399]">
-                  SC/APC · 8° Angled
-                </div>
-                <div className="text-[11px] text-slate-400">Green housing · ~-60 dB RL</div>
+              <div className="font-mono text-xs font-semibold text-[#34D399]">
+                SC/APC · 8° Angled
               </div>
-              <div className="sm:col-span-2 text-center font-mono text-[11px] text-[#FBBF24]">
-                Never mate blue UPC into green APC — adds ~4–5 dB loss and damages end-faces
-              </div>
+              <div className="text-[11px] text-slate-400">{n(t('story.apcSub'))}</div>
             </div>
-          )}
+            <div className="sm:col-span-2 text-center font-mono text-[11px] text-[#FBBF24]">
+              {n(t('story.apcWarning'))}
+            </div>
+          </div>
+        )}
 
-          {/* Step 5: ONU Rx Gauge + Break It Fault Replay */}
-          {activeStep === 4 && (
-            <div className="w-full max-w-md space-y-5">
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <div className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-                    ONU Optical Rx Meter
-                  </div>
-                  <div
-                    data-testid="onu-rx-reading"
-                    className={`font-mono text-2xl font-bold tabular-nums ${
-                      isBroken ? 'text-[#F87171]' : 'text-[#34D399]'
-                    }`}
-                  >
-                    {rxValue.toFixed(1)} dBm{' '}
-                    <span className="text-sm font-semibold">
-                      {isBroken ? '· LOS' : '· OK'}
-                    </span>
-                  </div>
+        {/* Step 5: ONU Rx Gauge + Break It Fault Replay */}
+        {activeStep === 4 && (
+          <div className="w-full max-w-md space-y-5">
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <div className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
+                  {t('story.rxMeterLabel')}
                 </div>
-
-                {/* Status LEDs */}
-                <div className="flex items-center gap-3 rounded-[12px] bg-[#111827] px-3.5 py-2.5 border border-white/[0.06]">
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]" />
-                    <span className="font-mono text-[9px] text-slate-400">PWR</span>
-                  </div>
-                  <div className="flex flex-col items-center gap-1">
-                    <span
-                      className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                        isBroken
-                          ? 'bg-slate-600'
-                          : 'bg-[#34D399] shadow-[0_0_8px_#34D399]'
-                      }`}
-                    />
-                    <span className="font-mono text-[9px] text-slate-400">PON</span>
-                  </div>
-                  <div className="flex flex-col items-center gap-1">
-                    <span
-                      data-testid="onu-los-led"
-                      data-status={isBroken ? 'fault' : 'ok'}
-                      className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                        isBroken
-                          ? 'bg-[#F87171] shadow-[0_0_10px_#F87171]'
-                          : 'bg-slate-700'
-                      }`}
-                    />
-                    <span className="font-mono text-[9px] text-slate-400">LOS</span>
-                  </div>
+                <div
+                  data-testid="onu-rx-reading"
+                  className={`font-mono text-2xl font-bold tabular-nums ${
+                    isBroken ? 'text-[#F87171]' : 'text-[#34D399]'
+                  }`}
+                >
+                  {n(rxValue.toFixed(1))} dBm{' '}
+                  <span className="text-sm font-semibold">{isBroken ? '· LOS' : '· OK'}</span>
                 </div>
               </div>
 
-              {/* Rx Budget Bar */}
-              <div className="space-y-1.5">
-                <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#172033]">
-                  <motion.div
-                    initial={false}
-                    animate={{ width: `${gaugePct}%` }}
-                    transition={{ duration: 0.45, ease: CALM_EASE }}
-                    className={`h-full rounded-full ${
-                      isBroken
-                        ? 'bg-gradient-to-r from-[#F87171] to-[#EF4444]'
-                        : 'bg-gradient-to-r from-[#22D3EE] to-[#34D399]'
+              <div className="flex items-center gap-3 rounded-[12px] bg-[#111827] px-3.5 py-2.5 border border-white/[0.06]">
+                <div className="flex flex-col items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]" />
+                  <span className="font-mono text-[9px] text-slate-400">PWR</span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <span
+                    className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                      isBroken ? 'bg-slate-600' : 'bg-[#34D399] shadow-[0_0_8px_#34D399]'
                     }`}
                   />
+                  <span className="font-mono text-[9px] text-slate-400">PON</span>
                 </div>
-                <div className="flex justify-between font-mono text-[10px] text-slate-500 tabular-nums">
-                  <span>-40 dBm (LOS)</span>
-                  <span>-27 dBm min</span>
-                  <span>-8 dBm max</span>
+                <div className="flex flex-col items-center gap-1">
+                  <span
+                    data-testid="onu-los-led"
+                    data-status={isBroken ? 'fault' : 'ok'}
+                    className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                      isBroken ? 'bg-[#F87171] shadow-[0_0_10px_#F87171]' : 'bg-slate-700'
+                    }`}
+                  />
+                  <span className="font-mono text-[9px] text-slate-400">LOS</span>
                 </div>
               </div>
-
-              {isBroken && (
-                <div className="flex items-center gap-2 rounded-[10px] border border-[#F87171]/35 bg-[#F87171]/10 px-3.5 py-2 text-xs text-[#FCA5A5]">
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-[#F87171]" aria-hidden="true" />
-                  <span>
-                    Dirty SC/APC end-face injected ~13.4 dB extra loss. Clean ferrule to restore link.
-                  </span>
-                </div>
-              )}
             </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
+
+            <div className="space-y-1.5">
+              <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#172033]">
+                <div
+                  id="rx-gauge-bar"
+                  style={{ width: `${gaugePct}%` }}
+                  className={`h-full rounded-full ${
+                    isBroken
+                      ? 'bg-gradient-to-r from-[#F87171] to-[#EF4444]'
+                      : 'bg-gradient-to-r from-[#22D3EE] to-[#34D399]'
+                  }`}
+                />
+              </div>
+              <div className="flex justify-between font-mono text-[10px] text-slate-500 tabular-nums">
+                <span>{n('-40 dBm (LOS)')}</span>
+                <span>{n('-27 dBm min')}</span>
+                <span>{n('-8 dBm max')}</span>
+              </div>
+            </div>
+
+            {isBroken && (
+              <div className="flex items-center gap-2 rounded-[10px] border border-[#F87171]/35 bg-[#F87171]/10 px-3.5 py-2 text-xs text-[#FCA5A5]">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-[#F87171]" aria-hidden="true" />
+                <span>{n(t('story.dirtyWarning'))}</span>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
 /**
  * Pinned scroll story: "How a fiber link works" (~300vh on desktop).
- * - Scroll progress drives steps 1 -> 5 smoothly forward & reverse.
- * - Clickable step indicator (1–5), arrow-key navigation, "Skip animation" link.
- * - Step 5 includes a "Break it" button to simulate a dirty connector fault.
- * - Reduced motion or mobile (<768px) with FPS < 40 degrades to 5 static stacked cards.
+ * Driven by ONE Anime.js createTimeline with labels ('uplink', 'olt', 'splitter', 'drop', 'onu')
+ * synced to scroll progress via onScroll({ sync: 0.3 }).
  */
 export function FiberLinkStory() {
+  const { t, n } = useLocale('home');
   const { reducedMotion, lowQuality, isMobileViewport, lowFpsMobile, scrollToSection } =
     useHomeAnim();
 
   const wrapperRef = useRef<HTMLElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<ReturnType<typeof createTimeline> | null>(null);
   const [scrollStep, setScrollStep] = useState(0);
   const [manualStep, setManualStep] = useState<number | null>(null);
   const [isBroken, setIsBroken] = useState(false);
@@ -426,30 +478,80 @@ export function FiberLinkStory() {
   const staticFallback = reducedMotion || lowQuality || (isMobileViewport && lowFpsMobile);
   const activeStep = manualStep ?? scrollStep;
 
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ['start start', 'end end'],
-  });
+  const storySteps: StoryStep[] = useMemo(() => {
+    const raw = t('story.steps', { returnObjects: true }) as Array<{
+      eyebrow: string;
+      title: string;
+      caption: string;
+      metric: string;
+    }>;
+    const list = Array.isArray(raw) ? raw : [];
+    return STEP_IDS.map((id, idx) => ({
+      number: idx + 1,
+      id,
+      eyebrow: list[idx]?.eyebrow ?? `0${idx + 1}`,
+      title: list[idx]?.title ?? '',
+      caption: list[idx]?.caption ?? '',
+      metric: list[idx]?.metric ?? '',
+    }));
+  }, [t]);
 
+  // ONE Anime.js timeline synced to scroll via onScroll({ sync: 0.3 })
   useEffect(() => {
-    if (staticFallback) return;
-    return scrollYProgress.on('change', (latest) => {
-      const idx = Math.min(4, Math.max(0, Math.floor(latest * 5)));
-      setScrollStep((prev) => {
-        if (prev !== idx) {
-          setManualStep(null);
+    if (staticFallback || !wrapperRef.current) return;
+    const el = wrapperRef.current;
+    const proxy = { progress: 0 };
+
+    const tl = createTimeline({ autoplay: false })
+      .label('uplink', 0)
+      .add(proxy, { progress: 0.2, duration: 1000, ease: 'linear' })
+      .label('olt', 1000)
+      .add(proxy, { progress: 0.4, duration: 1000, ease: 'linear' })
+      .label('splitter', 2000)
+      .add(proxy, { progress: 0.6, duration: 1000, ease: 'linear' })
+      .label('drop', 3000)
+      .add(proxy, { progress: 0.8, duration: 1000, ease: 'linear' })
+      .label('onu', 4000)
+      .add(proxy, { progress: 1.0, duration: 1000, ease: 'linear' });
+
+    timelineRef.current = tl;
+
+    const obs = onScroll({
+      target: el,
+      enter: 'top top',
+      leave: 'bottom bottom',
+      sync: 0.3,
+      onUpdate: (self) => {
+        const p = Math.max(0, Math.min(1, self.progress));
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${p})`;
         }
-        return idx;
-      });
-      if (idx < 4) setIsBroken(false);
-    });
-  }, [scrollYProgress, staticFallback]);
+        const idx = Math.min(4, Math.max(0, Math.floor(p * 5)));
+        setScrollStep((prev) => {
+          if (prev !== idx) {
+            setManualStep(null);
+          }
+          return idx;
+        });
+        if (idx < 4) setIsBroken(false);
+      },
+    }).link(tl);
+
+    return () => {
+      obs.revert();
+      tl.revert();
+      timelineRef.current = null;
+    };
+  }, [staticFallback]);
 
   const jumpToStep = useCallback(
     (idx: number) => {
       const clamped = Math.max(0, Math.min(4, idx));
       setManualStep(clamped);
       if (clamped < 4) setIsBroken(false);
+      if (timelineRef.current) {
+        timelineRef.current.seek(clamped * 1000);
+      }
 
       if (!staticFallback && wrapperRef.current) {
         const rect = wrapperRef.current.getBoundingClientRect();
@@ -472,9 +574,8 @@ export function FiberLinkStory() {
     }
   };
 
-  const current = STORY_STEPS[activeStep];
+  const current = storySteps[activeStep];
 
-  // Static stacked-card degradation for reduced motion or low-FPS mobile
   if (staticFallback) {
     return (
       <section
@@ -486,32 +587,32 @@ export function FiberLinkStory() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1.5">
             <h2 className="text-[28px] leading-[1.2] font-semibold tracking-tight text-slate-100">
-              How a fiber link works
+              {t('story.title')}
             </h2>
             <p className="max-w-[65ch] text-base text-slate-400">
-              Five steps from the POP uplink to the subscriber ONU.
+              {t('story.staticSubtitle')}
             </p>
           </div>
           <Link
             to="/connect"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#22D3EE] hover:text-[#38DFFA] whitespace-nowrap shrink-0"
           >
-            Open link builder
+            {t('story.openBuilder')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {STORY_STEPS.map((s) => (
+          {storySteps.map((s) => (
             <div
               key={s.id}
               data-testid={`fiber-static-card-${s.number}`}
               className="rounded-[16px] border border-white/[0.06] bg-[#111827]/72 p-5 space-y-2.5"
             >
-              <div className="font-mono text-[11px] text-[#22D3EE]">{s.eyebrow}</div>
+              <div className="font-mono text-[11px] text-[#22D3EE]">{n(s.eyebrow)}</div>
               <h3 className="text-base font-semibold text-slate-100">{s.title}</h3>
               <p className="text-sm leading-relaxed text-slate-400">{s.caption}</p>
-              <div className="pt-1 font-mono text-xs text-[#34D399]">{s.metric}</div>
+              <div className="pt-1 font-mono text-xs text-[#34D399]">{n(s.metric)}</div>
             </div>
           ))}
         </div>
@@ -522,10 +623,10 @@ export function FiberLinkStory() {
             onClick={() => setIsBroken((b) => !b)}
             className="inline-flex items-center gap-2 rounded-[12px] border border-[#F87171]/35 bg-[#F87171]/10 px-4 py-2 text-sm font-medium text-[#FCA5A5] cursor-pointer"
           >
-            {isBroken ? 'Restore clean ferrule' : 'Break it (dirty ferrule)'}
+            {isBroken ? t('story.restoreStatic') : t('story.breakItStatic')}
           </button>
           <span className="font-mono text-sm text-slate-300" data-testid="onu-rx-reading">
-            ONU Rx: {isBroken ? '-34.8 dBm · LOS' : '-21.4 dBm · OK'}
+            ONU Rx: {isBroken ? n('-34.8 dBm · LOS') : n('-21.4 dBm · OK')}
           </span>
         </div>
       </section>
@@ -541,15 +642,14 @@ export function FiberLinkStory() {
       data-active-step={activeStep + 1}
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      aria-label="How a fiber link works interactive scroll story"
+      aria-label={t('story.ariaLabel')}
       className="relative outline-none focus-visible:ring-1 focus-visible:ring-[#22D3EE]/40 rounded-[20px]"
       style={{ height: '300vh' }}
     >
       <div className="sticky top-[68px] flex h-[calc(100vh-80px)] min-h-[540px] flex-col justify-center gap-6 py-4">
-        {/* Top bar: section header + Skip animation */}
         <div className="flex items-center justify-between gap-4">
           <WordSplitReveal
-            text="How a fiber link works"
+            text={t('story.title')}
             as="h2"
             className="text-[26px] sm:text-[32px] leading-[1.15] font-semibold tracking-tight text-slate-100"
           />
@@ -559,43 +659,40 @@ export function FiberLinkStory() {
             data-testid="skip-fiber-story"
             className="text-xs font-medium text-slate-400 hover:text-[#22D3EE] transition-colors whitespace-nowrap cursor-pointer"
           >
-            Skip animation
+            {t('story.skip')}
           </button>
         </div>
 
-        {/* Main 2-column stage */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-          {/* Left: Step caption (max 2 lines) + controls */}
-          <div className="space-y-6 lg:col-span-5">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25, ease: CALM_EASE }}
-                className="space-y-3"
-              >
-                <p className="font-mono text-xs font-medium tracking-[0.12em] text-[#22D3EE] uppercase">
-                  {current.eyebrow}
-                </p>
-                <h3 className="text-2xl sm:text-[26px] font-semibold leading-[1.2] text-slate-100">
-                  {current.title}
-                </h3>
-                <p className="line-clamp-2 max-w-[46ch] text-base leading-[1.55] text-slate-400">
-                  {current.caption}
-                </p>
-                <div
-                  className={`pt-1 font-mono text-xs tabular-nums ${
-                    activeStep === 4 && isBroken ? 'text-[#F87171]' : 'text-[#34D399]'
-                  }`}
-                >
-                  {activeStep === 4 && isBroken ? 'RX -34.8 dBm · LOS' : current.metric}
-                </div>
-              </motion.div>
-            </AnimatePresence>
+        {/* Hairline timeline progress bar synced directly to onScroll */}
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]" aria-hidden="true">
+          <div
+            ref={progressBarRef}
+            style={{ transformOrigin: '0% 50%', transform: 'scaleX(0)' }}
+            className="h-full w-full bg-gradient-to-r from-[#22D3EE] to-[#A78BFA]"
+          />
+        </div>
 
-            {/* Step 5 fault simulation button */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-6 lg:col-span-5">
+            <div key={current.id} className="space-y-3">
+              <p className="font-mono text-xs font-medium tracking-[0.12em] text-[#22D3EE] uppercase">
+                {n(current.eyebrow)}
+              </p>
+              <h3 className="text-2xl sm:text-[26px] font-semibold leading-[1.2] text-slate-100">
+                {current.title}
+              </h3>
+              <p className="line-clamp-2 max-w-[46ch] text-base leading-[1.55] text-slate-400">
+                {current.caption}
+              </p>
+              <div
+                className={`pt-1 font-mono text-xs tabular-nums ${
+                  activeStep === 4 && isBroken ? 'text-[#F87171]' : 'text-[#34D399]'
+                }`}
+              >
+                {activeStep === 4 && isBroken ? n('RX -34.8 dBm · LOS') : n(current.metric)}
+              </div>
+            </div>
+
             {activeStep === 4 && (
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -611,21 +708,20 @@ export function FiberLinkStory() {
                   {isBroken ? (
                     <>
                       <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                      Clean ferrule &amp; restore
+                      {t('story.restore')}
                     </>
                   ) : (
                     <>
                       <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                      Break it
+                      {t('story.breakIt')}
                     </>
                   )}
                 </button>
               </div>
             )}
 
-            {/* Clickable 1-5 step indicator + Prev/Next */}
             <div className="flex flex-wrap items-center gap-2 pt-2">
-              {STORY_STEPS.map((s, idx) => {
+              {storySteps.map((s, idx) => {
                 const isActive = idx === activeStep;
                 return (
                   <button
@@ -640,7 +736,7 @@ export function FiberLinkStory() {
                         : 'bg-[#111827] text-slate-400 border border-white/[0.06] hover:text-slate-200 hover:bg-[#172033]'
                     }`}
                   >
-                    {s.number}
+                    {n(s.number)}
                   </button>
                 );
               })}
@@ -648,7 +744,7 @@ export function FiberLinkStory() {
               <div className="ml-2 inline-flex items-center gap-1">
                 <button
                   type="button"
-                  aria-label="Previous step"
+                  aria-label={t('story.prevStep')}
                   onClick={() => jumpToStep(activeStep - 1)}
                   disabled={activeStep === 0}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-white/[0.06] bg-[#111827] text-slate-300 disabled:opacity-35 hover:bg-[#172033] cursor-pointer disabled:cursor-not-allowed"
@@ -657,7 +753,7 @@ export function FiberLinkStory() {
                 </button>
                 <button
                   type="button"
-                  aria-label="Next step"
+                  aria-label={t('story.nextStep')}
                   onClick={() => jumpToStep(activeStep + 1)}
                   disabled={activeStep === 4}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-white/[0.06] bg-[#111827] text-slate-300 disabled:opacity-35 hover:bg-[#172033] cursor-pointer disabled:cursor-not-allowed"
@@ -673,13 +769,12 @@ export function FiberLinkStory() {
                 data-cursor="link"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[#22D3EE] hover:text-[#38DFFA]"
               >
-                Open link builder
+                {t('story.openBuilder')}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          {/* Right: Animated diagram */}
           <div className="lg:col-span-7">
             <StepDiagram
               activeStep={activeStep}

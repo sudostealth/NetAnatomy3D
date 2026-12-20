@@ -1,45 +1,71 @@
-let sharedAudioCtx: AudioContext | null = null;
-
 /**
- * Synthesizes a subtle tactile mechanical latch click via Web Audio API.
- * Fails silently in headless or restricted audio environments.
+ * Zero-dependency Web Audio synthesizer for subtle mechanical clicks during
+ * explode/assembly step transitions. Automatically silent when blocked or muted.
  */
-export function playMechanicalClick(kind: 'latch' | 'sfp' | 'snap' = 'latch'): void {
-  if (typeof window === 'undefined') return;
+
+let audioCtx: AudioContext | null = null;
+
+function getCtx(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
   const Ctor =
-    window.AudioContext ??
-    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctor) return;
+    window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!Ctor) return null;
+  if (!audioCtx) {
+    try {
+      audioCtx = new Ctor();
+    } catch {
+      return null;
+    }
+  }
+  if (audioCtx.state === 'suspended') {
+    void audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+export function playMechanicalClick(kind: 'seat' | 'screw' | 'latch' | 'step' | 'sfp' | 'snap' = 'seat') {
+  const ctx = getCtx();
+  if (!ctx) return;
 
   try {
-    if (!sharedAudioCtx) {
-      sharedAudioCtx = new Ctor();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    if (kind === 'screw') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(220, now + 0.045);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+      return;
     }
-    if (sharedAudioCtx.state === 'suspended') {
-      void sharedAudioCtx.resume().catch(() => {});
+
+    if (kind === 'latch') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(760, now);
+      osc.frequency.exponentialRampToValueAtTime(1180, now + 0.032);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+      return;
     }
 
-    const now = sharedAudioCtx.currentTime;
-    const osc = sharedAudioCtx.createOscillator();
-    const gain = sharedAudioCtx.createGain();
-
-    const startFreq = kind === 'sfp' ? 920 : kind === 'snap' ? 1450 : 1220;
-    const endFreq = kind === 'sfp' ? 240 : 320;
-    const duration = kind === 'sfp' ? 0.055 : 0.038;
-
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(startFreq, now);
-    osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
-
-    gain.gain.setValueAtTime(0.08, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-    osc.connect(gain);
-    gain.connect(sharedAudioCtx.destination);
-
+    // Soft tactile snap
+    osc.type = kind === 'step' ? 'sine' : 'triangle';
+    osc.frequency.setValueAtTime(kind === 'step' ? 360 : 280, now);
+    osc.frequency.exponentialRampToValueAtTime(95, now + 0.04);
+    gain.gain.setValueAtTime(0.055, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain).connect(ctx.destination);
     osc.start(now);
-    osc.stop(now + duration);
+    osc.stop(now + 0.055);
   } catch {
-    // Ignore audio context restrictions in headless/automated browsers
+    // ignore audio errors
   }
 }

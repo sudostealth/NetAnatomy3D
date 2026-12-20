@@ -38,6 +38,9 @@ import {
   getRefFaceDimensionsMm,
   refFaceToScenePos,
 } from './coords';
+import { getDevicePartsTree } from '../../data/partsTreeLoader';
+import { mapCategoryToLedDeviceType } from '../led/scenarioMatrix';
+import { ExplodeAssemblyGroup } from './ExplodeAssemblyGroup';
 import type { LedRuntimeState } from './types';
 
 interface ReferenceChassisBuilderProps {
@@ -105,10 +108,31 @@ export function ReferenceChassisBuilder({
   const ledPonActive = useAppStore((s) => s.ledPonActive);
   const ledLosAlarm = useAppStore((s) => s.ledLosAlarm);
   const ledScenario = useAppStore((s) => s.ledScenario);
+  const ledScenarioStartMs = useAppStore((s) => s.ledScenarioStartMs);
+  const ledSizeBoost = useAppStore((s) => s.ledSizeBoost);
+  const trafficLoad = useAppStore((s) => s.trafficLoad);
+  const hoveredLedId = useAppStore((s) => s.hoveredLedId);
+  const setHoveredLedId = useAppStore((s) => s.setHoveredLedId);
+  const sectionCutAxis = useAppStore((s) => s.sectionCutAxis);
+  const sectionCutOffsetMm = useAppStore((s) => s.sectionCutOffsetMm);
+  const assemblyMode = useAppStore((s) => s.assemblyMode);
 
   const dims = reference.dimensionsMM;
   const profile = useMemo(() => deriveChassisShapeProfile(reference, device), [device, reference]);
   const isBlueprint = renderMode === 'blueprint';
+  const deviceType = useMemo(() => mapCategoryToLedDeviceType(device.category), [device.category]);
+  const partsTree = useMemo(() => getDevicePartsTree(device), [device]);
+
+  const clippingPlanes = useMemo(() => {
+    if (sectionCutAxis === 'off') return undefined;
+    const normal =
+      sectionCutAxis === 'x'
+        ? new THREE.Vector3(-1, 0, 0)
+        : sectionCutAxis === 'y'
+          ? new THREE.Vector3(0, -1, 0)
+          : new THREE.Vector3(0, 0, -1);
+    return [new THREE.Plane(normal, mm(sectionCutOffsetMm))];
+  }, [sectionCutAxis, sectionCutOffsetMm]);
 
   const ledState: LedRuntimeState = useMemo(
     () => ({
@@ -116,8 +140,25 @@ export function ReferenceChassisBuilder({
       ponActive: ledPonActive,
       losAlarm: ledLosAlarm,
       scenario: ledScenario,
+      deviceType,
+      scenarioStartMs: ledScenarioStartMs,
+      trafficLoad,
+      sizeBoost: ledSizeBoost,
+      hoveredLedId,
+      isVerified: Boolean(reference.verified),
     }),
-    [ledLosAlarm, ledPonActive, ledPowerOn, ledScenario],
+    [
+      deviceType,
+      hoveredLedId,
+      ledLosAlarm,
+      ledPonActive,
+      ledPowerOn,
+      ledScenario,
+      ledScenarioStartMs,
+      ledSizeBoost,
+      reference.verified,
+      trafficLoad,
+    ],
   );
 
   const handleMeasureClick = useMemo(() => {
@@ -351,20 +392,34 @@ export function ReferenceChassisBuilder({
     });
   }, [dims, facingFace, layers.labels, reference.faces, showFaceLabels]);
 
+  let remainingRealLights = lowQuality || isBlueprint ? 0 : 8;
+  const showExplodeGroup = explodeAmount > 0.02 || assemblyMode || xrayMode;
+  const isTeardownActive = explodeAmount > 0.14 || assemblyMode;
+
   return (
     <group ref={groupRef} name={`reference-chassis-${reference.deviceId}`}>
       <ChassisShell
         reference={reference}
         device={device}
-        showBody={layers.body}
+        showBody={layers.body && !isTeardownActive}
         showInternals={layers.internals}
         explodeAmount={explodeAmount}
         xrayMode={xrayMode}
         blueprintMode={isBlueprint}
+        clippingPlanes={clippingPlanes}
+        hidePlaceholderInternals={showExplodeGroup}
         onMeasureClick={handleMeasureClick}
       />
 
-      {layers.body && !xrayMode && (
+      {layers.internals && (
+        <ExplodeAssemblyGroup
+          tree={partsTree}
+          clippingPlanes={clippingPlanes}
+          lowQuality={lowQuality}
+        />
+      )}
+
+      {layers.body && !xrayMode && !isTeardownActive && (
         <Faceplate
           reference={reference}
           showLabels={layers.labels}
@@ -428,6 +483,9 @@ export function ReferenceChassisBuilder({
         const kind = parsed.element.kind;
         if (kind === 'led') {
           if (!layers.leds) return null;
+          const budgetForNode = Math.max(0, remainingRealLights);
+          const countInNode = Math.max(1, parsed.count);
+          remainingRealLights = Math.max(0, remainingRealLights - Math.min(budgetForNode, countInNode));
           return (
             <LedIndicator
               key={key}
@@ -437,9 +495,12 @@ export function ReferenceChassisBuilder({
               ledState={ledState}
               isHighlighted={isHighlighted}
               isDisc={profile.isDisc}
-              paused={isBlueprint || lowQuality}
+              paused={isBlueprint}
+              lowQuality={lowQuality}
+              realLightBudgetRemaining={budgetForNode}
               onSelect={handleSelect}
               onHover={handleHover}
+              onHoverLed={setHoveredLedId}
               onMeasureClick={handleMeasureClick}
             />
           );
@@ -603,7 +664,7 @@ export function ReferenceChassisBuilder({
       {isBlueprint && <BlueprintDimensionsOverlay reference={reference} />}
 
       {/* 3D Leader-Line Callout Labels for primary facing face */}
-      {activeCallouts.map(({ element, title, linkedId, basePos, tipPos }) => {
+      {!isTeardownActive && activeCallouts.map(({ element, title, linkedId, basePos, tipPos }) => {
         const isHovered = hoveredFaceElementId === element.id || hoveredHotspotId === linkedId;
         return (
           <group key={`callout-${facingFace}-${element.id}`}>
