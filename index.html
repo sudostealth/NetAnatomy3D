@@ -24,9 +24,55 @@
         min-height: 100%;
         margin: 0;
       }
+      #boot-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #0B0F17;
+        transition: opacity 380ms ease-out;
+      }
+      #boot-preloader.is-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot-preloader .bp-track {
+        width: 180px;
+        height: 2px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      #boot-preloader .bp-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #22D3EE, #34D399, #A78BFA);
+        transform-origin: left center;
+        animation: bp-pulse 1.4s ease-in-out infinite;
+      }
+      @keyframes bp-pulse {
+        0% { transform: scaleX(0.18); opacity: 0.7; }
+        50% { transform: scaleX(0.68); opacity: 1; }
+        100% { transform: scaleX(0.18); opacity: 0.7; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-preloader .bp-bar { animation: none; transform: scaleX(0.5); }
+      }
     </style>
   </head>
   <body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-100">
+    <div id="boot-preloader" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+        <path d="M4 12 L9 5 L15 19 L20 12" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="4" cy="12" r="2" stroke="#34D399" stroke-width="1.6" />
+        <circle cx="20" cy="12" r="2" stroke="#A78BFA" stroke-width="1.6" />
+      </svg>
+      <div class="bp-track"><div class="bp-bar"></div></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

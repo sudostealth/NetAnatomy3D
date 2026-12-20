@@ -48,6 +48,8 @@ export type LedScenario = LedScenarioId | 'flapping' | 'overheating';
 export type CameraPreset = 'iso' | FaceName;
 export type RenderMode = 'photo' | 'blueprint';
 export type SectionCutAxisState = 'off' | 'x' | 'y' | 'z';
+export type LightingPreset = 'studio' | 'dark' | 'bright';
+export type MaterialDebugMode = 'realistic' | 'clay';
 
 export interface SavedCameraPose {
   pos: [number, number, number];
@@ -105,6 +107,11 @@ interface AppState {
   tourActive: boolean;
   tourStepIndex: number;
   renderMode: RenderMode;
+  lightingPreset: LightingPreset;
+  exposure: number;
+  bloomGlow: number;
+  materialDebugMode: MaterialDebugMode;
+  exposureDiagnostic: boolean;
   language: AppLanguage;
   useBanglaDigits: boolean;
   animationsPaused: boolean;
@@ -150,6 +157,11 @@ interface AppState {
   setTourActive: (active: boolean) => void;
   setTourStepIndex: (idx: number) => void;
   setRenderMode: (mode: RenderMode) => void;
+  setLightingPreset: (preset: LightingPreset) => void;
+  setExposure: (val: number) => void;
+  setBloomGlow: (val: number) => void;
+  setMaterialDebugMode: (mode: MaterialDebugMode) => void;
+  setExposureDiagnostic: (enabled: boolean) => void;
   setLanguage: (lang: AppLanguage) => void;
   setUseBanglaDigits: (enabled: boolean) => void;
   setAnimationsPaused: (paused: boolean) => void;
@@ -225,6 +237,11 @@ export const useAppStore = create<AppState>((set) => ({
   tourActive: false,
   tourStepIndex: 0,
   renderMode: 'photo',
+  lightingPreset: 'studio',
+  exposure: 0.9,
+  bloomGlow: 0.5,
+  materialDebugMode: 'realistic',
+  exposureDiagnostic: false,
   language: readStoredLanguage(),
   useBanglaDigits: readStoredBnDigits(),
   animationsPaused: readStoredAnimPaused(),
@@ -301,13 +318,12 @@ export const useAppStore = create<AppState>((set) => ({
   setLedPowerOn: (ledPowerOn) => set({ ledPowerOn }),
   setLedPonActive: (ledPonActive) => set({ ledPonActive }),
   setLedLosAlarm: (ledLosAlarm) =>
-    set((s) => ({
+    set(() => ({
       ledLosAlarm,
       ledScenario: ledLosAlarm ? 'los' : 'normal',
       ledScenarioStartMs: typeof performance !== 'undefined' ? performance.now() : Date.now(),
-      ledScenarioFocusTick: s.ledScenarioFocusTick + 1,
     })),
-  setLedScenario: (rawScenario, focusCamera = true) => {
+  setLedScenario: (rawScenario, focusCamera = false) => {
     const ledScenario = normalizeScenarioId(rawScenario);
     const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
     set((s) => ({
@@ -363,6 +379,15 @@ export const useAppStore = create<AppState>((set) => ({
   setTourActive: (tourActive) => set({ tourActive, walkAroundActive: false }),
   setTourStepIndex: (tourStepIndex) => set({ tourStepIndex }),
   setRenderMode: (renderMode) => set({ renderMode }),
+  setLightingPreset: (lightingPreset) =>
+    set({
+      lightingPreset,
+      exposure: lightingPreset === 'dark' ? 0.82 : lightingPreset === 'bright' ? 0.96 : 0.9,
+    }),
+  setExposure: (exposure) => set({ exposure: Math.max(0.55, Math.min(1.35, exposure)) }),
+  setBloomGlow: (bloomGlow) => set({ bloomGlow: Math.max(0, Math.min(1.5, bloomGlow)) }),
+  setMaterialDebugMode: (materialDebugMode) => set({ materialDebugMode }),
+  setExposureDiagnostic: (exposureDiagnostic) => set({ exposureDiagnostic }),
   setLanguage: (language) => {
     if (typeof window !== 'undefined') {
       try {

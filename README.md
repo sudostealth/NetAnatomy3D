@@ -43,4 +43,15 @@ npm run dev
 npm run validate:data
 npm run lint
 npm run build
+npm run anime:check
+npm run i18n:check
 ```
+
+## Troubleshooting
+
+- **Camera snaps back after rotating or zooming**: Confirm `CameraRig` in `/src/three/Viewer.tsx` never lists `sessionCameraPoses` in its auto-fit `useEffect` dependencies (it reads `useAppStore.getState().sessionCameraPoses` only when `device.id` changes), and that `setLedScenario` keeps `focusCamera = false` by default. Press `R` or double-click the canvas to explicitly reset.
+- **Cannot zoom close enough to ports**: Macro zoom supports `25%–1000%` (`minDistance = fitDistance / 10`, `maxDistance = fitDistance * 4`) with dynamic `near = max(0.0001, radius * 0.001)`. Use the bottom-left zoom slider/`+`/`-` buttons or scroll wheel; past `220%` an automatic mm scale bar appears.
+- **Device looks overly white / washed out**: Open **Tools → Lighting** in the 3D viewer to switch between `Studio`, `Dark`, and `Bright` presets, lower **Exposure** (default `0.90` with `ACESFilmicToneMapping`), toggle **Realistic / Clay**, or open **Clip** to inspect the live luminance histogram and false-color clipped-pixel overlay (`(255,255,255)` target `< 3%`). Selective bloom (`luminanceThreshold={1.08}`) affects LEDs only.
+- **Anime.js errors or layout jitter**: Run `npm run anime:check` to ensure zero legacy v3 syntax (`anime({`, `anime.timeline`, `anime.stagger`). See `/docs/animejs-notes.md` for verified `animejs@5.1.0` modular import signatures and StrictMode cleanup rules.
+- **Slow or stuck loading screen / WebGL loss**: The inline boot preloader transitions to the task-based preloader (min `500 ms`, max safety cap `6 s`, cached return visits skip immediately). If a WebGL context is lost, click **Restore 3D Viewport**; if a GLB fails to load without a fallback builder, click **Retry**.
+

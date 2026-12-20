@@ -45,17 +45,17 @@ export function Tabs<T extends string = string>({
     const x = activeBtn.offsetLeft + 4;
     const w = Math.max(8, activeBtn.offsetWidth - 8);
 
+    const scaleX = Math.max(0.01, w / 100);
     if (reduced || !mountedRef.current) {
       mountedRef.current = true;
       indicator.style.opacity = '1';
-      indicator.style.width = `${w}px`;
-      indicator.style.transform = `translateX(${x}px)`;
+      indicator.style.transform = `translateX(${x}px) scaleX(${scaleX})`;
       return;
     }
 
     const anim = animate(indicator, {
       translateX: x,
-      width: w,
+      scaleX,
       opacity: 1,
       duration: 320,
       ease: ANIME_EASES.springSnap,
@@ -76,8 +76,8 @@ export function Tabs<T extends string = string>({
       <span
         ref={indicatorRef}
         aria-hidden="true"
-        style={{ opacity: 0 }}
-        className="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-[#22D3EE]"
+        style={{ opacity: 0, width: '100px', transformOrigin: 'left center' }}
+        className="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-[#22D3EE] will-change-transform"
       />
       {items.map((item) => {
         const active = item.id === value;

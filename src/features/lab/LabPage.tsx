@@ -427,19 +427,24 @@ export function LabPage() {
     }
     const x = activeBtn.offsetLeft;
     const w = activeBtn.offsetWidth;
+    const scaleX = Math.max(0.01, w / 100);
+    pill.style.width = '100px';
+    pill.style.transformOrigin = 'left center';
     if (reducedMotion) {
       pill.style.opacity = '1';
-      pill.style.width = `${w}px`;
-      pill.style.transform = `translateX(${x}px)`;
+      pill.style.transform = `translateX(${x}px) scaleX(${scaleX})`;
       return;
     }
-    animate(pill, {
+    const anim = animate(pill, {
       translateX: x,
-      width: w,
+      scaleX,
       opacity: 1,
       duration: 280,
       ease: ANIME_EASES.springSnap,
     });
+    return () => {
+      anim.pause();
+    };
   }, [partProps.variant, activePart.id, variantOptions.length, inspectorOpen, reducedMotion]);
   const explodeVal = partProps.explode ?? 0;
   const walkthroughSteps = WALKTHROUGH_STEPS[walkthroughKind];

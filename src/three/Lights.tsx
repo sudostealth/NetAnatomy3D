@@ -3,25 +3,80 @@ import * as THREE from 'three';
 import { useThree } from '@react-three/fiber';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
+import type { LightingPreset } from '../store/useAppStore';
+
 interface LightsProps {
   lowQuality: boolean;
   blueprintMode?: boolean;
   studioBoost?: boolean;
+  preset?: LightingPreset;
 }
+
+const PRESET_RIG: Record<
+  LightingPreset,
+  {
+    env: number;
+    hemi: number;
+    key: number;
+    keyColor: string;
+    fill: number;
+    fillColor: string;
+    rim: number;
+    rimColor: string;
+    bounce: number;
+  }
+> = {
+  studio: {
+    env: 0.48,
+    hemi: 0.28,
+    key: 1.32,
+    keyColor: '#fff5ea',
+    fill: 0.42,
+    fillColor: '#90bcf0',
+    rim: 0.56,
+    rimColor: '#cfe2ff',
+    bounce: 0.18,
+  },
+  dark: {
+    env: 0.28,
+    hemi: 0.16,
+    key: 0.92,
+    keyColor: '#e9f1ff',
+    fill: 0.34,
+    fillColor: '#6da2e8',
+    rim: 0.68,
+    rimColor: '#9dd5ff',
+    bounce: 0.12,
+  },
+  bright: {
+    env: 0.62,
+    hemi: 0.36,
+    key: 1.52,
+    keyColor: '#fff9f0',
+    fill: 0.54,
+    fillColor: '#a8cdf7',
+    rim: 0.62,
+    rimColor: '#dceaff',
+    bounce: 0.22,
+  },
+};
 
 export function Lights({
   lowQuality,
   blueprintMode = false,
   studioBoost = false,
+  preset = 'studio',
 }: LightsProps) {
   const { gl, scene, invalidate } = useThree();
+  const rig = PRESET_RIG[preset] ?? PRESET_RIG.studio;
+  const boost = studioBoost ? 1.12 : 1;
 
   useEffect(() => {
     const pmremGenerator = new THREE.PMREMGenerator(gl);
     const roomEnv = new RoomEnvironment();
     const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
     scene.environment = envTarget.texture;
-    scene.environmentIntensity = blueprintMode ? 0.25 : studioBoost ? 1.05 : 0.85;
+    scene.environmentIntensity = blueprintMode ? 0.22 : rig.env * boost;
     invalidate();
 
     return () => {
@@ -30,21 +85,21 @@ export function Lights({
       roomEnv.dispose();
       pmremGenerator.dispose();
     };
-  }, [blueprintMode, gl, invalidate, scene, studioBoost]);
+  }, [blueprintMode, boost, gl, invalidate, rig.env, scene]);
 
   return (
     <>
       <hemisphereLight
         args={[
-          blueprintMode ? '#dbeafe' : '#c7ddf7',
-          '#1b222c',
-          blueprintMode ? 0.85 : studioBoost ? 0.65 : 0.55,
+          blueprintMode ? '#dbeafe' : '#bdd4f0',
+          '#11161f',
+          blueprintMode ? 0.68 : rig.hemi * boost,
         ]}
       />
       <directionalLight
         position={[2.4, 3.2, 2.8]}
-        intensity={blueprintMode ? 1.15 : studioBoost ? 2.0 : 1.75}
-        color={blueprintMode ? '#e0f2fe' : '#fff7ed'}
+        intensity={blueprintMode ? 0.95 : rig.key * boost}
+        color={blueprintMode ? '#e0f2fe' : rig.keyColor}
         castShadow={!lowQuality && !blueprintMode}
         shadow-mapSize-width={lowQuality ? 512 : 1024}
         shadow-mapSize-height={lowQuality ? 512 : 1024}
@@ -59,18 +114,18 @@ export function Lights({
       />
       <directionalLight
         position={[-2.6, 1.4, 1.2]}
-        intensity={studioBoost ? 0.85 : 0.65}
-        color="#8ab8f2"
+        intensity={blueprintMode ? 0.42 : rig.fill * boost}
+        color={rig.fillColor}
       />
       <directionalLight
         position={[0.4, 2.2, -3.0]}
-        intensity={studioBoost ? 1.15 : 0.95}
-        color="#dceaff"
+        intensity={blueprintMode ? 0.55 : rig.rim * boost}
+        color={rig.rimColor}
       />
       <directionalLight
         position={[0.2, -2.8, 0.5]}
-        intensity={studioBoost ? 0.8 : 0.72}
-        color="#cfe2ff"
+        intensity={blueprintMode ? 0.25 : rig.bounce * boost}
+        color="#8eb0db"
       />
     </>
   );

@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { DeviceData } from '../data/schemas';
+import { Html } from '@react-three/drei';
 import { getReferenceDeviceById } from '../data/referenceLoader';
 import { FallbackBox } from './builders/FallbackBox';
 import { GenericNetworkChassis } from './builders/GenericNetworkChassis';
@@ -27,6 +28,7 @@ export function ModelLoader({
 }: ModelLoaderProps) {
   const [glbScene, setGlbScene] = useState<THREE.Group | null>(null);
   const [loadStatus, setLoadStatus] = useState<LoadStatus>('idle');
+  const [retryTick, setRetryTick] = useState(0);
 
   const reference = useMemo(
     () => (forceFallback ? undefined : getReferenceDeviceById(device.id)),
@@ -83,7 +85,7 @@ export function ModelLoader({
       cancelled = true;
       dracoLoader.dispose();
     };
-  }, [device.modelPath, forceFallback, onBoundsReady]);
+  }, [device.modelPath, forceFallback, onBoundsReady, retryTick]);
 
   if (forceFallback) {
     return <FallbackBox dimensionsMm={reference ? reference.dimensionsMM : device.dimensionsMM} />;
@@ -98,10 +100,27 @@ export function ModelLoader({
     }
     if (loadStatus === 'error' && !reference && !ProceduralBuilder) {
       return (
-        <FallbackBox
-          dimensionsMm={device.dimensionsMM}
-          label={`GLB NOT FOUND (${device.modelPath})`}
-        />
+        <group>
+          <FallbackBox
+            dimensionsMm={device.dimensionsMM}
+            label={`GLB NOT FOUND (${device.modelPath})`}
+          />
+          <Html center>
+            <div
+              data-testid="glb-error-retry"
+              className="flex flex-col items-center gap-2 rounded-[12px] border border-rose-400/40 bg-[#0b0f17]/95 px-4 py-3 text-center text-xs text-slate-200 shadow-lg"
+            >
+              <span>Could not load 3D model.</span>
+              <button
+                type="button"
+                onClick={() => setRetryTick((t) => t + 1)}
+                className="rounded-[8px] bg-[#22D3EE] px-3 py-1 font-semibold text-[#0B0F17] cursor-pointer"
+              >
+                Retry
+              </button>
+            </div>
+          </Html>
+        </group>
       );
     }
   }

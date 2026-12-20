@@ -37,7 +37,7 @@ import { getDeviceProvenance } from '../../engine/devicePhaseU3';
 import type { SourceSelection } from '../../engine/portCompatibilityScanner';
 import { Viewer, type ViewerHandle } from '../../three/Viewer';
 import { FACE_LABELS, FACE_NAMES } from '../../three/builders/chassis/faceCoordinates';
-import { useAppStore, type LedScenario, type SectionCutAxisState } from '../../store/useAppStore';
+import { useAppStore, type LedScenario, type LightingPreset, type MaterialDebugMode, type SectionCutAxisState } from '../../store/useAppStore';
 import { ALL_LED_SCENARIOS } from '../../three/led/scenarioMatrix';
 import type { LedSizeBoost } from '../../three/led/types';
 import { useLocale } from '../../lib/i18nFormat';
@@ -238,6 +238,16 @@ export function DeviceInspectorPage() {
   const setSectionCutAxis = useAppStore((s) => s.setSectionCutAxis);
   const sectionCutOffsetMm = useAppStore((s) => s.sectionCutOffsetMm);
   const setSectionCutOffsetMm = useAppStore((s) => s.setSectionCutOffsetMm);
+  const lightingPreset = useAppStore((s) => s.lightingPreset);
+  const setLightingPreset = useAppStore((s) => s.setLightingPreset);
+  const exposure = useAppStore((s) => s.exposure);
+  const setExposure = useAppStore((s) => s.setExposure);
+  const bloomGlow = useAppStore((s) => s.bloomGlow);
+  const setBloomGlow = useAppStore((s) => s.setBloomGlow);
+  const materialDebugMode = useAppStore((s) => s.materialDebugMode);
+  const setMaterialDebugMode = useAppStore((s) => s.setMaterialDebugMode);
+  const exposureDiagnostic = useAppStore((s) => s.exposureDiagnostic);
+  const setExposureDiagnostic = useAppStore((s) => s.setExposureDiagnostic);
 
   const [active2dFace, setActive2dFace] = useState<FaceName>('front');
   const [activeTab, setActiveTab] = useState<PrimaryTab>('overview');
@@ -836,6 +846,102 @@ export function DeviceInspectorPage() {
                         className="w-full accent-[#FBBF24]"
                       />
                     )}
+                  </div>
+
+                  {/* Lighting & Exposure Calibration */}
+                  <div className="space-y-2 border-t border-white/[0.06] pt-2.5">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-medium text-slate-300">
+                        {isBn ? 'আলো' : 'Lighting'}
+                      </span>
+                      <div className="flex gap-1">
+                        {(['studio', 'dark', 'bright'] as LightingPreset[]).map((p) => (
+                          <button
+                            key={p}
+                            type="button"
+                            data-testid={`tools-light-${p}`}
+                            onClick={() => setLightingPreset(p)}
+                            className={`rounded px-1.5 py-0.5 text-[10px] capitalize cursor-pointer ${
+                              lightingPreset === p
+                                ? 'bg-[#22D3EE] text-[#0B0F17] font-semibold'
+                                : 'bg-[#172033] text-slate-400 hover:text-slate-200'
+                            }`}
+                          >
+                            {p}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-0.5">
+                      <div className="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>{isBn ? 'এক্সপোজার' : 'Exposure'}</span>
+                        <span className="font-mono text-[#22D3EE] tabular-nums">
+                          {exposure.toFixed(2)}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        data-testid="tools-exposure-slider"
+                        min={0.55}
+                        max={1.35}
+                        step={0.02}
+                        value={exposure}
+                        onChange={(e) => setExposure(Number(e.target.value))}
+                        className="w-full accent-[#22D3EE]"
+                      />
+                    </div>
+
+                    <div className="space-y-0.5">
+                      <div className="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>{isBn ? 'গ্লো' : 'LED Glow'}</span>
+                        <span className="font-mono text-[#22D3EE] tabular-nums">
+                          {bloomGlow.toFixed(2)}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        data-testid="tools-glow-slider"
+                        min={0}
+                        max={1.5}
+                        step={0.05}
+                        value={bloomGlow}
+                        onChange={(e) => setBloomGlow(Number(e.target.value))}
+                        className="w-full accent-[#22D3EE]"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between gap-1 pt-0.5">
+                      <div className="flex gap-1">
+                        {(['realistic', 'clay'] as MaterialDebugMode[]).map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            data-testid={`tools-mat-${m}`}
+                            onClick={() => setMaterialDebugMode(m)}
+                            className={`rounded px-2 py-0.5 text-[10px] capitalize cursor-pointer ${
+                              materialDebugMode === m
+                                ? 'bg-[#A78BFA]/25 text-[#E9D5FF] border border-[#A78BFA]/45 font-semibold'
+                                : 'bg-[#172033] text-slate-400 border border-transparent hover:text-slate-200'
+                            }`}
+                          >
+                            {m}
+                          </button>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        data-testid="tools-clip-overlay"
+                        onClick={() => setExposureDiagnostic(!exposureDiagnostic)}
+                        className={`rounded px-2 py-0.5 text-[10px] cursor-pointer ${
+                          exposureDiagnostic
+                            ? 'bg-rose-500/20 text-rose-200 border border-rose-400/40 font-semibold'
+                            : 'bg-[#172033] text-slate-400 border border-transparent hover:text-slate-200'
+                        }`}
+                      >
+                        {isBn ? 'ক্লিপ' : 'Clip'}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Compact Pan D-Pad */}

@@ -17,6 +17,8 @@ import { ErrorBoundary } from './ui/ErrorBoundary';
 import { PageTransition } from './ui/Feedback';
 import { StyleguidePage } from './ui/StyleguidePage';
 import { AnimLabPage } from './features/anim-lab/AnimLabPage';
+import { AppPreloader } from './ui/AppPreloader';
+import { RouteProgressBar } from './ui/RouteProgressBar';
 import { syncGlobalEnginePause } from './anim';
 import { useAppStore } from './store/useAppStore';
 
@@ -35,6 +37,8 @@ function AppShell() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#0B0F17] text-slate-100">
+      <AppPreloader />
+      <RouteProgressBar />
       {!isFullViewport3D && <NetworkBackdrop />}
       <Navbar />
 

@@ -76,19 +76,22 @@ export function Navbar() {
     const actRect = activeEl.getBoundingClientRect();
     const x = actRect.left - navRect.left;
     const w = actRect.width;
+    const scaleX = Math.max(0.01, w / 100);
     if (reducedMotion) {
       pill.style.opacity = '1';
-      pill.style.transform = `translateX(${x}px)`;
-      pill.style.width = `${w}px`;
+      pill.style.transform = `translateX(${x}px) scaleX(${scaleX})`;
       return;
     }
-    animate(pill, {
+    const anim = animate(pill, {
       translateX: x,
-      width: w,
+      scaleX,
       opacity: 1,
       duration: 360,
       ease: ANIME_EASES.springSnap,
     });
+    return () => {
+      anim.pause();
+    };
   }, [location.pathname, reducedMotion]);
 
   // Animate dropdown popovers & mobile drawer via Anime.js
@@ -290,8 +293,8 @@ export function Navbar() {
             <span
               ref={activePillRef}
               aria-hidden="true"
-              style={{ opacity: 0 }}
-              className="pointer-events-none absolute -bottom-[1px] left-0 h-[2px] rounded-full bg-[#22D3EE]"
+              style={{ opacity: 0, width: '100px', transformOrigin: 'left center' }}
+              className="pointer-events-none absolute -bottom-[1px] left-0 h-[2px] rounded-full bg-[#22D3EE] will-change-transform"
             />
             {primaryLinks.map((item) => {
               const active = location.pathname.startsWith(item.matchPrefix);

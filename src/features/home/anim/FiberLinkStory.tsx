@@ -146,10 +146,10 @@ function StepDiagram({
 
     // Step 4 (onu): Rx gauge needle/bar tween + Break it side timeline
     if (activeStep === 4) {
-      const bar = stage.querySelector('#rx-gauge-bar');
+      const bar = stage.querySelector<HTMLElement>('#rx-gauge-bar');
       if (bar) {
         const a = animate(bar, {
-          width: `${gaugePct}%`,
+          scaleX: Math.max(0.01, Math.min(1, gaugePct / 100)),
           duration: reducedMotion ? 120 : 480,
           ease: isBroken ? ANIME_EASES.inOutCubic : ANIME_EASES.outExpo,
         });
@@ -430,8 +430,8 @@ function StepDiagram({
               <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#172033]">
                 <div
                   id="rx-gauge-bar"
-                  style={{ width: `${gaugePct}%` }}
-                  className={`h-full rounded-full ${
+                  style={{ width: '100%', transform: `scaleX(${Math.max(0.01, Math.min(1, gaugePct / 100))})`, transformOrigin: 'left center' }}
+                  className={`h-full rounded-full will-change-transform ${
                     isBroken
                       ? 'bg-gradient-to-r from-[#F87171] to-[#EF4444]'
                       : 'bg-gradient-to-r from-[#22D3EE] to-[#34D399]'

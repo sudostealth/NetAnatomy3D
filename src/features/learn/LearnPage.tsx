@@ -324,19 +324,24 @@ export function LearnPage() {
     { id: 'glossary', label: t('tabsShort.glossary') },
   ];
 
-  // Progress bar fill animation
+  // Progress bar fill animation (GPU scaleX, zero layout reflow)
   useEffect(() => {
     const fill = progressFillRef.current;
     if (!fill) return;
+    const ratio = Math.max(0, Math.min(1, progressPct / 100));
+    fill.style.transformOrigin = 'left center';
     if (reducedMotion) {
-      fill.style.width = `${progressPct}%`;
+      fill.style.transform = `scaleX(${ratio})`;
       return;
     }
-    animate(fill, {
-      width: `${progressPct}%`,
+    const anim = animate(fill, {
+      scaleX: ratio,
       duration: 460,
       ease: ANIME_EASES.outExpo,
     });
+    return () => {
+      anim.pause();
+    };
   }, [progressPct, reducedMotion]);
 
   // Progress popover reveal
@@ -361,17 +366,22 @@ export function LearnPage() {
     if (!activeBtn) return;
     const x = activeBtn.offsetLeft;
     const w = activeBtn.offsetWidth;
+    const scaleX = Math.max(0.01, w / 100);
+    pill.style.width = '100px';
+    pill.style.transformOrigin = 'left center';
     if (reducedMotion) {
-      pill.style.width = `${w}px`;
-      pill.style.transform = `translateX(${x}px)`;
+      pill.style.transform = `translateX(${x}px) scaleX(${scaleX})`;
       return;
     }
-    animate(pill, {
+    const anim = animate(pill, {
       translateX: x,
-      width: w,
+      scaleX,
       duration: 280,
       ease: ANIME_EASES.springSnap,
     });
+    return () => {
+      anim.pause();
+    };
   }, [sectionTab, reducedMotion]);
 
   // Stage switch fade + slight slide
@@ -452,8 +462,8 @@ export function LearnPage() {
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
               <div
                 ref={progressFillRef}
-                style={{ width: `${progressPct}%` }}
-                className="h-full rounded-full bg-[#22D3EE]"
+                style={{ width: '100%', transform: `scaleX(${Math.max(0, Math.min(1, progressPct / 100))})`, transformOrigin: 'left center' }}
+                className="h-full rounded-full bg-[#22D3EE] will-change-transform"
               />
             </div>
           </div>

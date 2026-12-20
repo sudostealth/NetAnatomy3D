@@ -32,9 +32,10 @@ export function Stage({
       <mesh position={[0, floorY - 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow={!blueprintMode}>
         <circleGeometry args={[gridSpan * 0.9, 48]} />
         <meshStandardMaterial
-          color={blueprintMode ? '#061224' : '#0d1219'}
-          roughness={blueprintMode ? 0.95 : 0.85}
-          metalness={blueprintMode ? 0.05 : 0.15}
+          color={blueprintMode ? '#061224' : '#0a0e14'}
+          roughness={blueprintMode ? 0.95 : 0.94}
+          metalness={blueprintMode ? 0.04 : 0.06}
+          envMapIntensity={0.25}
         />
       </mesh>
 
