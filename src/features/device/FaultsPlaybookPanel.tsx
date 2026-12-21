@@ -45,7 +45,7 @@ export function FaultsPlaybookPanel({
               ? `ফিল্ড ফল্ট প্লেবুক (${n(faults.length)} টি দৃশ্যপট)`
               : `Field Faults Playbook (${faults.length} Scenarios)`}
           </h2>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[13px] text-slate-400">
             {isBn
               ? 'NOC কার্যপ্রণালি: লক্ষণ → কারণ → পরীক্ষা → সমাধান।'
               : 'Structured NOC workflow: Symptoms → Cause → Test → Fix.'}
@@ -58,7 +58,7 @@ export function FaultsPlaybookPanel({
               key={sev}
               type="button"
               onClick={() => setSeverityFilter(sev)}
-              className={`rounded px-2 py-1 text-[11px] font-medium capitalize transition-colors ${
+              className={`rounded px-2 py-1 text-[13px] font-medium capitalize transition-colors ${
                 severityFilter === sev
                   ? 'bg-cyan-400 text-slate-950 font-semibold'
                   : 'border border-white/10 bg-[#121822] text-slate-300 hover:border-white/25'
@@ -79,7 +79,7 @@ export function FaultsPlaybookPanel({
             <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
             {isBn ? `মডেল-নির্দিষ্ট নোট (${device.model})` : `Model-Specific Notes (${device.model})`}
           </div>
-          <ul className="list-disc space-y-1 pl-4 text-[11px] text-amber-100/90">
+          <ul className="list-disc space-y-1 pl-4 text-[13px] text-amber-100/90">
             {device.commonFaults.map((f, i) => (
               <li key={i}>
                 <GlossaryText text={f} maxHighlights={4} />
@@ -98,7 +98,7 @@ export function FaultsPlaybookPanel({
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="space-y-0.5">
-                <div className="flex items-center gap-2 text-[10px] font-mono">
+                <div className="flex items-center gap-2 text-[13px] font-mono">
                   <span
                     className={
                       flt.severity === 'critical' ? 'text-red-300 font-semibold' : 'text-amber-300 font-semibold'
@@ -106,7 +106,7 @@ export function FaultsPlaybookPanel({
                   >
                     {flt.severity.toUpperCase()}
                   </span>
-                  <span className="text-slate-500">·</span>
+                  <span className="text-[var(--text-muted)]">·</span>
                   <span className="text-slate-400">{flt.categoryTag}</span>
                 </div>
                 <h3 className="text-sm font-semibold text-slate-100">{flt.title}</h3>
@@ -114,7 +114,7 @@ export function FaultsPlaybookPanel({
               <SourceBadge provenance={flt.provenance} compact />
             </div>
 
-            <dl className="space-y-1.5 text-[11px] leading-relaxed">
+            <dl className="space-y-1.5 text-[13px] leading-relaxed">
               <div>
                 <dt className="inline font-semibold text-rose-300">{isBn ? 'লক্ষণ: ' : 'Symptoms: '}</dt>
                 <dd className="inline text-slate-300">
@@ -144,14 +144,14 @@ export function FaultsPlaybookPanel({
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2">
               {flt.cliCommand ? (
                 <div className="flex items-center gap-1.5 max-w-full overflow-x-auto">
-                  <code className="rounded border border-white/10 bg-[#060a11] px-2 py-1 font-mono text-[10.5px] text-emerald-300">
+                  <code className="rounded border border-white/10 bg-[#060a11] px-2 py-1 font-mono text-[13px] text-emerald-300">
                     {flt.cliCommand}
                   </code>
                   <button
                     type="button"
                     onClick={() => handleCopy(flt.id, flt.cliCommand!)}
                     aria-label={`Copy command for ${flt.title}`}
-                    className="inline-flex items-center gap-1 rounded border border-white/10 bg-[#131b28] px-1.5 py-1 text-[10px] text-slate-300 hover:text-cyan-200"
+                    className="inline-flex items-center gap-1 rounded border border-white/10 bg-[#131b28] px-1.5 py-1 text-[13px] text-slate-300 hover:text-cyan-200"
                   >
                     {copiedId === flt.id ? (
                       <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
@@ -168,7 +168,7 @@ export function FaultsPlaybookPanel({
                 <button
                   type="button"
                   onClick={() => onSimulateLed(flt.ledScenario!)}
-                  className="inline-flex items-center gap-1 rounded border border-cyan-400/35 bg-cyan-500/10 px-2 py-1 text-[10.5px] font-medium text-cyan-200 hover:bg-cyan-500/20 whitespace-nowrap"
+                  className="inline-flex items-center gap-1 rounded border border-cyan-400/35 bg-cyan-500/10 px-2 py-1 text-[13px] font-medium text-cyan-200 hover:bg-cyan-500/20 whitespace-nowrap"
                 >
                   <Activity className="h-3 w-3" aria-hidden="true" />
                   {isBn ? '৩ডি LED দেখুন' : 'Simulate 3D LED'}

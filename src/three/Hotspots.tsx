@@ -209,16 +209,16 @@ export function HotspotsOverlay({ hotspots, overlayRefs }: HotspotsProps) {
               }}
               onMouseEnter={() => handleHover(hotspot.id)}
               onMouseLeave={() => handleHover(null)}
-              className={`flex h-[18px] min-w-[18px] items-center justify-center rounded-full border px-1 font-mono text-[9px] font-bold leading-none transition-colors duration-150 select-none cursor-pointer ${pinClass}`}
+              className={`flex h-[18px] min-w-[18px] items-center justify-center rounded-full border px-1 font-mono text-[13px] font-bold leading-none transition-colors duration-150 select-none cursor-pointer ${pinClass}`}
             >
               {n(indexNumber)}
             </button>
 
             {(isHovered || isSelected) && (
               <div className="pointer-events-none absolute left-1/2 bottom-full mb-1 -translate-x-1/2 select-none flex flex-col items-center">
-                <div className="rounded border border-cyan-400/55 bg-[#070b14]/95 px-2.5 py-1 text-[11px] text-slate-100 shadow-lg whitespace-nowrap">
+                <div className="rounded border border-cyan-400/55 bg-[#070b14]/95 px-2.5 py-1 text-[13px] text-slate-100 shadow-lg whitespace-nowrap">
                   <div className="font-semibold text-cyan-300">{hotspot.label}</div>
-                  <div className="font-mono text-[9.5px] uppercase text-slate-400">
+                  <div className="font-mono text-[13px] text-slate-400">
                     #{n(indexNumber)} · {hotspot.kind}
                   </div>
                 </div>

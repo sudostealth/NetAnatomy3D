@@ -37,7 +37,7 @@ export function GitHubStarButton({
     ? `${starLabel} NetAnatomy3D (${formattedCount})`
     : `${starLabel} NetAnatomy3D`;
 
-  const displayClass = desktopOnly ? 'hidden md:inline-flex' : 'inline-flex';
+  const displayClass = desktopOnly ? 'hidden lg:inline-flex' : 'inline-flex';
 
   const onEnter = () => {
     if (reducedMotion || !starRef.current) return;
@@ -68,8 +68,8 @@ export function GitHubStarButton({
       aria-label={ariaLabel}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className={`group ${displayClass} h-8 items-center justify-center gap-1.5 rounded-full border border-white/[0.1] bg-[#111827]/78 px-3 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 transition-[border-color,background-color,box-shadow,color] duration-[220ms] ease-out hover:border-[#22D3EE]/50 hover:bg-[#172033] hover:text-white hover:shadow-[0_0_22px_-4px_rgba(34,211,238,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE] ${
-        fullWidth ? 'w-full h-11 text-sm gap-2' : ''
+      className={`group ${displayClass} h-9 items-center justify-center gap-1.5 rounded-full border border-white/[0.1] bg-[#111827]/88 px-3 text-[14px] font-medium text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-[border-color,background-color,box-shadow,color] duration-[220ms] ease-out hover:border-[#5EEAD4]/50 hover:bg-[#172033] hover:text-[#5EEAD4] hover:shadow-[0_0_22px_-4px_rgba(34,211,238,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4] ${
+        fullWidth ? 'w-full h-11 text-[15px] gap-2' : ''
       } ${className}`}
     >
       <span>{starLabel}</span>
@@ -82,8 +82,9 @@ export function GitHubStarButton({
       />
       {formattedCount && (
         <span
+          data-readout
           data-testid={`${testId}-count`}
-          className="border-l border-white/[0.1] pl-1.5 font-mono text-[11px] font-semibold text-slate-100 tabular-nums"
+          className="border-l border-white/[0.12] pl-1.5 font-mono text-[13px] font-semibold text-[var(--text-primary)] tabular-nums"
         >
           {formattedCount}
         </span>

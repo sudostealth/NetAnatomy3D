@@ -166,7 +166,7 @@ export function BrandScrollSection({ brands, devices }: BrandScrollSectionProps)
                   aria-hidden="true"
                 />
                 <span className="font-medium group-hover:text-slate-100">{brand.name}</span>
-                <span className="font-mono text-[11px] text-[#22D3EE] tabular-nums">
+                <span className="font-mono text-[13px] text-[#22D3EE] tabular-nums">
                   {count > 0 ? t('brands.modelsCount', { count: n(count) }) : t('brands.specsLabel')}
                 </span>
               </Link>

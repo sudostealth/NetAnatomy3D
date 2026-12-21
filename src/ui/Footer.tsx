@@ -43,7 +43,7 @@ function FooterCableLink({ to, href, children, trailing, testId }: CableLinkProp
   );
 
   const className =
-    'group inline-flex items-center gap-2.5 text-[15px] text-slate-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22D3EE] rounded-sm';
+    'group inline-flex items-center gap-2.5 text-[15px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5EEAD4] rounded-sm';
 
   if (href) {
     return (
@@ -270,15 +270,15 @@ export function Footer() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1440px] space-y-14 px-5 py-16 sm:px-6 lg:py-20">
-          <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start justify-between gap-10 rounded-[16px] bg-[#0B0F17]/84 p-5 sm:p-6 lg:flex-row lg:items-center">
             <div className="max-w-[54ch] space-y-4">
               <Link
                 to="/"
-                className="inline-block text-2xl font-semibold tracking-tight text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22D3EE]"
+                className="inline-block text-[24px] font-semibold tracking-tight text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5EEAD4]"
               >
                 {PROJECT_CONFIG.name}
               </Link>
-              <p className="text-base leading-relaxed text-slate-400">
+              <p className="text-[16px] leading-[1.6] text-[var(--text-secondary)]">
                 {t('footer:mission')}
               </p>
             </div>
@@ -288,9 +288,9 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid gap-10 border-t border-white/[0.06] pt-12 sm:grid-cols-3 lg:gap-12">
+          <div className="grid gap-10 rounded-[16px] border-t border-white/[0.08] bg-[#0B0F17]/84 px-5 pt-10 pb-6 sm:grid-cols-3 sm:px-6 lg:gap-12">
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-slate-200">
+              <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
                 {t('footer:columns.explore')}
               </h3>
               <ul className="space-y-3">
@@ -313,7 +313,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-slate-200">
+              <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
                 {t('footer:columns.learn')}
               </h3>
               <ul className="space-y-3">
@@ -333,7 +333,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-slate-200">
+              <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
                 {t('footer:columns.project')}
               </h3>
               <ul className="space-y-3">
@@ -351,9 +351,12 @@ export function Footer() {
                     href={SITE_PROFILE.repoUrl}
                     testId="footer-github-repo-link"
                     trailing={
-                      <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#111827]/90 px-2 py-0.5 text-xs font-mono text-slate-200 tabular-nums">
+                      <span
+                        data-readout
+                        className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-[#111827] px-2 py-0.5 text-[13px] font-mono text-[var(--text-primary)] tabular-nums"
+                      >
                         <Star
-                          className="h-3 w-3 fill-[#FBBF24]/30 text-[#FBBF24]"
+                          className="h-3.5 w-3.5 fill-[#FBBF24]/30 text-[#FBBF24]"
                           aria-hidden="true"
                         />
                         {starText && (
@@ -369,15 +372,15 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-5 border-t border-white/[0.06] pt-8 md:flex-row md:items-center md:justify-between">
-            <div className="space-y-1 text-sm text-slate-400">
-              <div className="tabular-nums text-slate-300">
+          <div className="flex flex-col gap-5 rounded-[16px] border-t border-white/[0.08] bg-[#0B0F17]/88 px-5 py-6 sm:px-6 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-1 text-[14px] text-[var(--text-secondary)]">
+              <div data-readout className="tabular-nums text-[var(--text-primary)]">
                 © {currentYear} {PROJECT_CONFIG.name} ·{' '}
-                <span className="font-mono text-xs text-slate-400">
+                <span className="font-mono text-[13px] text-[var(--text-muted)]">
                   v{PROJECT_CONFIG.version}
                 </span>
               </div>
-              <p className="text-xs text-slate-500">{t('footer:disclaimer')}</p>
+              <p className="text-[13px] text-[var(--text-muted)]">{t('footer:disclaimer')}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">

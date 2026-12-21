@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./ui/fonts.css";
 @import "./ui/tokens.css";
 
 @theme {
@@ -7,7 +8,12 @@
   --color-surface: #111827;
   --color-surface-elevated: #172033;
   --color-raised: #172033;
+  --color-text-primary: #E8ECF2;
+  --color-text-secondary: #A9B3C1;
+  --color-text-muted: #8794A6;
+  --color-text-disabled: #5C6778;
   --color-accent-cyan: #22D3EE;
+  --color-accent-teal: #5EEAD4;
   --color-accent-violet: #A78BFA;
   --color-status-green: #34D399;
   --color-status-amber: #FBBF24;
@@ -16,9 +22,25 @@
   --color-led-act: #FBBF24;
   --color-led-los: #F87171;
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, monospace;
+
+  /* Enforce 13px minimum readable caption scale for text-xs utilities */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.18;
 
   --radius-card: 16px;
   --radius-control: 12px;
@@ -35,9 +57,12 @@
     min-height: 100%;
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: var(--leading-body);
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -46,11 +71,43 @@
   h4,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--leading-h1);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-h1);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--leading-h2);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-h2);
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+    font-weight: var(--weight-semibold);
   }
 
   p {
-    line-height: 1.6;
+    line-height: var(--leading-body);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
   }
 
   code,
@@ -60,28 +117,67 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+
+  pre,
+  code {
+    font-size: var(--text-code);
+    line-height: var(--leading-code);
+  }
+
+  table {
+    width: 100%;
+    font-size: var(--text-table);
+    border-collapse: collapse;
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--surface-solid);
+    font-weight: var(--weight-semibold);
+    color: var(--text-secondary);
+    text-align: left;
+  }
+
+  tr {
+    min-height: 44px;
+  }
+
+  td,
+  th {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
 }
 
-/* Bangla typography: placed outside @layer base so line-height 1.7 prevents conjunct/vowel clipping over Tailwind text-* utilities */
-html[lang='bn'],
-html[lang='bn'] body {
-  font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Inter', system-ui, -apple-system, sans-serif;
-  line-height: 1.7;
+/* Global typography utilities */
+.ty-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--accent-primary);
+  line-height: 1.4;
 }
 
-html[lang='bn'] h1,
-html[lang='bn'] h2,
-html[lang='bn'] h3,
-html[lang='bn'] h4,
-html[lang='bn'] .font-display {
-  font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Inter', system-ui, -apple-system, sans-serif;
-  letter-spacing: 0;
-  line-height: 1.38;
+.ty-link {
+  color: var(--text-link);
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: color 180ms ease-out;
 }
 
-html[lang='bn'] p,
-html[lang='bn'] li {
-  line-height: 1.7;
+.ty-link:hover,
+.ty-link:focus-visible {
+  color: var(--text-link-hover);
+  text-decoration: underline;
+}
+
+[data-readout] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .tabular-nums {
@@ -89,7 +185,7 @@ html[lang='bn'] li {
 }
 
 .prose-measure {
-  max-width: 65ch;
+  max-width: var(--measure-body);
 }
 
 .calm-surface {
@@ -103,6 +199,53 @@ html[lang='bn'] li {
   background-color: var(--surface-raised);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-calm);
+}
+
+.overlay-backing {
+  background-color: var(--surface-overlay);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-caption);
+  color: var(--text-primary);
+}
+
+/* Bangla typography rules (placed outside @layer so conjunct height & spacing always win) */
+html[lang='bn'],
+html[lang='bn'] body {
+  font-family: var(--font-bn);
+  line-height: var(--leading-bn);
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+html[lang='bn'] h1,
+html[lang='bn'] h2,
+html[lang='bn'] h3,
+html[lang='bn'] h4,
+html[lang='bn'] .font-display {
+  font-family: var(--font-bn);
+  letter-spacing: 0;
+  line-height: 1.42;
+  font-style: normal;
+}
+
+html[lang='bn'] p,
+html[lang='bn'] li,
+html[lang='bn'] dd,
+html[lang='bn'] dt {
+  line-height: var(--leading-bn);
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+html[lang='bn'] .ty-eyebrow,
+html[lang='bn'] [class*='uppercase'] {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+html[lang='bn'] em,
+html[lang='bn'] i {
+  font-style: normal;
 }
 
 @keyframes ambient-blob-a {

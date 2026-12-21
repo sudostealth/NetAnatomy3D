@@ -4,6 +4,10 @@ import { useAppStore, type AppLanguage } from '../store/useAppStore';
 
 export type LocalizedText = string | { en: string; bn?: string };
 
+/** True Unicode minus sign (U+2212) and non-breaking space (U+00A0) */
+export const MINUS_SIGN = '\u2212';
+export const NBSP = '\u00A0';
+
 const BANGLA_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'] as const;
 const BANGLA_DIGIT_MAP: Record<string, string> = {
   '০': '0',
@@ -27,6 +31,13 @@ export function toLatinDigits(input: string): string {
 }
 
 /**
+ * Replaces ASCII hyphen minus before digits (e.g. "-16.14") with true Unicode minus (U+2212).
+ */
+export function formatTechnicalMinus(input: string): string {
+  return input.replace(/(^|[\s(])-(?=[0-9০-৯])/g, `$1${MINUS_SIGN}`);
+}
+
+/**
  * Formats numbers or strings containing numbers using Bangla digits
  * when `language === 'bn'` and `useBanglaDigits === true`.
  */
@@ -36,8 +47,27 @@ export function formatLocalizedDigits(
   useBanglaDigits: boolean,
 ): string {
   if (value === null || value === undefined) return '';
-  const text = String(value);
+  const text = formatTechnicalMinus(String(value));
   return language === 'bn' && useBanglaDigits ? toBanglaDigits(text) : toLatinDigits(text);
+}
+
+/**
+ * Formats a numeric value + unit with true minus sign (U+2212) and non-breaking space (U+00A0)
+ * so lines never split between a number and its unit (e.g., "−16.14\u00A0dBm").
+ */
+export function formatUnitValue(
+  value: number,
+  unit: string,
+  language: AppLanguage = 'en',
+  useBanglaDigits = false,
+  decimals?: number,
+  showPlus = false,
+): string {
+  const abs = Math.abs(value);
+  const numStr = decimals !== undefined ? abs.toFixed(decimals) : String(abs);
+  const sign = value < 0 ? MINUS_SIGN : showPlus && value > 0 ? '+' : '';
+  const formatted = `${sign}${numStr}${NBSP}${unit}`;
+  return language === 'bn' && useBanglaDigits ? toBanglaDigits(formatted) : formatted;
 }
 
 /**
@@ -63,7 +93,8 @@ export function resolveLocalized(
  * - `isBn`: boolean shortcut
  * - `useBanglaDigits`: digit script toggle
  * - `l(field)`: resolves `{ en, bn }` localized data fields with safe English fallback
- * - `n(value)`: formats digits according to language + digits toggle
+ * - `n(value)`: formats digits with true minus sign (U+2212)
+ * - `u(value, unit, decimals?, showPlus?)`: formats number + NBSP + unit
  */
 export function useLocale(ns?: string | string[]) {
   const { t, i18n } = useTranslation(ns);
@@ -83,6 +114,12 @@ export function useLocale(ns?: string | string[]) {
     [language, useBanglaDigits],
   );
 
+  const u = useCallback(
+    (value: number, unit: string, decimals?: number, showPlus = false) =>
+      formatUnitValue(value, unit, language, useBanglaDigits, decimals, showPlus),
+    [language, useBanglaDigits],
+  );
+
   return {
     t,
     i18n,
@@ -93,5 +130,6 @@ export function useLocale(ns?: string | string[]) {
     setUseBanglaDigits,
     l,
     n,
+    u,
   };
 }

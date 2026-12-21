@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export interface SectionHeaderProps {
-  /** Use only on primary page hero if needed (max 1 uppercase eyebrow per page). */
+  /** Use only on primary page hero if needed (max 1 eyebrow per page). */
   eyebrow?: string;
   /** Clean UI sans kicker for internal sections. */
   kicker?: string;
@@ -34,26 +34,24 @@ export function SectionHeader({
       }
     >
       <div className={containerClass}>
-        {eyebrow && (
-          <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#22D3EE] uppercase">
-            {eyebrow}
-          </p>
-        )}
+        {eyebrow && <p className="ty-eyebrow">{eyebrow}</p>}
         {!eyebrow && kicker && (
-          <p className="text-sm font-medium text-[#22D3EE]">{kicker}</p>
+          <p className="text-[14px] font-medium text-[#5EEAD4]">{kicker}</p>
         )}
         <HeadingTag
           className={
             as === 'h1'
-              ? 'text-[32px] leading-[1.15] font-semibold tracking-tight text-slate-100 sm:text-[40px]'
-              : 'text-[28px] leading-[1.2] font-semibold tracking-tight text-slate-100 sm:text-[32px]'
+              ? 'text-[var(--text-h1)] leading-[var(--leading-h1)] font-bold tracking-[var(--tracking-h1)] text-[var(--text-primary)]'
+              : 'text-[var(--text-h2)] leading-[var(--leading-h2)] font-semibold tracking-[var(--tracking-h2)] text-[var(--text-primary)]'
           }
           style={{ textWrap: 'balance' }}
         >
           {title}
         </HeadingTag>
         {description && (
-          <p className="max-w-[65ch] text-base leading-[1.6] text-slate-300">{description}</p>
+          <p className="max-w-[66ch] text-[16px] leading-[1.6] text-[var(--text-secondary)]">
+            {description}
+          </p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}

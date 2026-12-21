@@ -99,7 +99,7 @@ export function TiltTeaserCard({
       {variant === 'fault' && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#0B0F17]/85 px-2.5 py-0.5 font-mono text-[10px]"
+          className="pointer-events-none absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#0B0F17]/85 px-2.5 py-0.5 font-mono text-[13px]"
         >
           <span
             className={`h-2 w-2 rounded-full transition-colors duration-250 ${

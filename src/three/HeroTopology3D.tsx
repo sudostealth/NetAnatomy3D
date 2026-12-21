@@ -670,30 +670,30 @@ export function HeroTopology3D() {
           onClick={() => handleSelectRoute(TOPOLOGY_NODES.olt.route)}
           className="rounded-lg border border-cyan-400/35 bg-[#0d1627] p-3 text-left hover:border-cyan-400"
         >
-          <div className="font-mono text-[10px] text-cyan-300">POP · OLT</div>
+          <div className="font-mono text-[13px] text-cyan-300">POP · OLT</div>
           <div className="mt-0.5 font-semibold text-slate-100">V-SOL V1600D4</div>
-          <div className="mt-1 font-mono text-[10px] text-emerald-300">TX +3.5 dBm</div>
+          <div className="mt-1 font-mono text-[13px] text-emerald-300">TX +3.5 dBm</div>
         </button>
         <button
           type="button"
           onClick={() => handleSelectRoute(TOPOLOGY_NODES.splitter.route)}
           className="rounded-lg border border-violet-400/35 bg-[#0d1627] p-3 text-left hover:border-violet-400"
         >
-          <div className="font-mono text-[10px] text-violet-300">ODN · SPLITTER</div>
+          <div className="font-mono text-[13px] text-violet-300">ODN · SPLITTER</div>
           <div className="mt-0.5 font-semibold text-slate-100">1:4 PLC SC/APC</div>
-          <div className="mt-1 font-mono text-[10px] text-amber-300">-7.2 dB Split</div>
+          <div className="mt-1 font-mono text-[13px] text-amber-300">-7.2 dB Split</div>
         </button>
         <button
           type="button"
           onClick={() => handleSelectRoute(TOPOLOGY_NODES.onu1.route)}
           className="rounded-lg border border-emerald-400/35 bg-[#0d1627] p-3 text-left hover:border-emerald-400"
         >
-          <div className="font-mono text-[10px] text-emerald-300">CPE · 3× ONUs</div>
+          <div className="font-mono text-[13px] text-emerald-300">CPE · 3× ONUs</div>
           <div className="mt-0.5 font-semibold text-slate-100">HG8310M / V2801Q</div>
-          <div className="mt-1 font-mono text-[10px] text-emerald-300">RX -17.4 dBm</div>
+          <div className="mt-1 font-mono text-[13px] text-emerald-300">RX -17.4 dBm</div>
         </button>
       </div>
-      <p className="text-center font-mono text-[11px] text-slate-400">
+      <p className="text-center font-mono text-[13px] text-slate-400">
         {isBn
           ? 'ইন্টারঅ্যাক্টিভ FTTH স্কিম্যাটিক মোড (স্পেক দেখতে যেকোনো নোডে ক্লিক করুন)'
           : 'Interactive FTTH schematic mode (click any node to open full hardware specs)'}
@@ -741,7 +741,7 @@ export function HeroTopology3D() {
           triggerPing(e.clientX, e.clientY);
         }
       }}
-      className="relative flex h-[430px] w-full flex-col overflow-hidden rounded-[20px] border border-white/[0.06] bg-[#0B0F17]/70 shadow-[var(--shadow-calm)] sm:h-[490px]"
+      className="relative flex h-[430px] w-full flex-col overflow-hidden rounded-[20px] border border-white/[0.06] bg-[#0B0F17]/90 shadow-[var(--shadow-calm)] sm:h-[490px]"
     >
       {/* Interactive WebGL Viewport — no permanent label clutter */}
       <div className="relative flex-1">
@@ -815,7 +815,7 @@ export function HeroTopology3D() {
 
         {/* Whisper-quiet corner hint that fades away on interaction */}
         {!hoveredNodeId && !userInteracted && (
-          <div className="pointer-events-none absolute right-4 bottom-3.5 text-xs text-slate-500">
+          <div className="pointer-events-none absolute right-4 bottom-3.5 text-xs text-[var(--text-muted)]">
             {t('orbitHint')}
           </div>
         )}
@@ -827,8 +827,8 @@ export function HeroTopology3D() {
             style={{ left: tooltipPos.x, top: tooltipPos.y }}
             className="pointer-events-none absolute z-20 w-60 rounded-[12px] border border-white/[0.1] bg-[#111827]/95 p-3 shadow-[var(--shadow-calm)]"
           >
-            <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-              <span className="text-[#22D3EE] uppercase">
+            <div className="flex items-center justify-between gap-2 font-mono text-[13px]">
+              <span className="text-[#22D3EE]">
                 {TOPOLOGY_NODES[hoveredNodeId].role}
               </span>
               <span className="text-[#34D399] tabular-nums">
@@ -841,7 +841,7 @@ export function HeroTopology3D() {
             <div className="mt-0.5 text-xs leading-snug text-slate-400">
               {TOPOLOGY_NODES[hoveredNodeId].detail}
             </div>
-            <div className="mt-1.5 text-[11px] font-medium text-[#22D3EE]">
+            <div className="mt-1.5 text-[13px] font-medium text-[#22D3EE]">
               {isBn ? '3D ইন্সপেক্টর খুলতে ক্লিক করুন →' : 'Click to open 3D Inspector →'}
             </div>
           </div>

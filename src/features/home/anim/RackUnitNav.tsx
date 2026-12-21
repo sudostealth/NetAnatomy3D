@@ -68,7 +68,7 @@ export function RackUnitNav() {
             className="group flex items-center gap-2 py-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
           >
             <span
-              className={`pointer-events-none rounded-[6px] bg-[#111827]/90 px-2 py-0.5 text-[10px] tracking-wide whitespace-nowrap transition-[opacity,transform] duration-200 ${
+              className={`pointer-events-none rounded-[6px] bg-[#111827]/90 px-2 py-0.5 text-[13px] tracking-wide whitespace-nowrap transition-[opacity,transform] duration-200 ${
                 active
                   ? 'text-[#22D3EE] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
                   : 'text-slate-400 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100'

@@ -114,7 +114,7 @@ export function PartsLeaderOverlay({ tree }: PartsLeaderOverlayProps) {
     >
       {/* Subtle generic disclaimer chip when layout is illustrative */}
       {!tree.documentedLayout && (
-        <div className="pointer-events-none absolute top-3 left-3 rounded-full border border-[#FBBF24]/40 bg-[#0B0F17]/92 px-3 py-1 text-[11px] text-[#FDE68A]">
+        <div className="pointer-events-none absolute top-3 left-3 rounded-full border border-[#FBBF24]/40 bg-[#0B0F17]/92 px-3 py-1 text-[13px] text-[#FDE68A]">
           {isBn
             ? 'সাধারণ অভ্যন্তরীণ লেআউট (উদাহরণস্বরূপ)'
             : 'Generic internal layout (illustrative)'}
@@ -167,13 +167,13 @@ export function PartsLeaderOverlay({ tree }: PartsLeaderOverlayProps) {
                 onMouseLeave={() => setHoveredPartId(null)}
                 onClick={() => setSelectedPartId(selectedPartId === pt.id ? null : pt.id)}
                 style={{ top: `${ly}px`, transform: 'translateY(-50%)' }}
-                className={`pointer-events-auto absolute left-0 flex max-w-[198px] items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10.5px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`pointer-events-auto absolute left-0 flex max-w-[198px] items-center gap-1.5 rounded-full border px-2 py-0.5 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   isFocused
                     ? 'z-20 border-[#22D3EE] bg-[#0B0F17]/95 text-[#22D3EE]'
                     : 'border-white/15 bg-[#0B0F17]/88 text-slate-200 hover:border-[#22D3EE]/60'
                 }`}
               >
-                <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#22D3EE]/20 font-mono text-[9.5px] font-bold text-[#22D3EE] tabular-nums">
+                <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#22D3EE]/20 font-mono text-[13px] font-bold text-[#22D3EE] tabular-nums">
                   {n(pt.order)}
                 </span>
                 <span className="truncate">{label}</span>
@@ -204,13 +204,13 @@ export function PartsLeaderOverlay({ tree }: PartsLeaderOverlayProps) {
                 onMouseLeave={() => setHoveredPartId(null)}
                 onClick={() => setSelectedPartId(selectedPartId === pt.id ? null : pt.id)}
                 style={{ top: `${ly}px`, transform: 'translateY(-50%)' }}
-                className={`pointer-events-auto absolute right-0 flex max-w-[198px] items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10.5px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`pointer-events-auto absolute right-0 flex max-w-[198px] items-center gap-1.5 rounded-full border px-2 py-0.5 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   isFocused
                     ? 'z-20 border-[#22D3EE] bg-[#0B0F17]/95 text-[#22D3EE]'
                     : 'border-white/15 bg-[#0B0F17]/88 text-slate-200 hover:border-[#22D3EE]/60'
                 }`}
               >
-                <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#22D3EE]/20 font-mono text-[9.5px] font-bold text-[#22D3EE] tabular-nums">
+                <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#22D3EE]/20 font-mono text-[13px] font-bold text-[#22D3EE] tabular-nums">
                   {n(pt.order)}
                 </span>
                 <span className="truncate">{label}</span>
@@ -236,7 +236,7 @@ export function PartsLeaderOverlay({ tree }: PartsLeaderOverlayProps) {
               {n(activeFocusPart.assemblyOrder)}. {isBn ? activeFocusPart.name.bn : activeFocusPart.name.en}
             </div>
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-medium shrink-0 ${
+              className={`rounded-full px-2 py-0.5 text-[13px] font-medium shrink-0 ${
                 activeFocusPart.documented
                   ? 'bg-[#34D399]/15 text-[#34D399]'
                   : 'bg-[#FBBF24]/15 text-[#FDE68A]'
@@ -251,24 +251,24 @@ export function PartsLeaderOverlay({ tree }: PartsLeaderOverlayProps) {
                   : 'Generic'}
             </span>
           </div>
-          <p className="text-[11px] leading-relaxed text-slate-300">
+          <p className="text-[13px] leading-relaxed text-slate-300">
             {isBn ? activeFocusPart.function.bn : activeFocusPart.function.en}
           </p>
-          <dl className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-white/[0.08] pt-2 text-[10.5px]">
+          <dl className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-white/[0.08] pt-2 text-[13px]">
             <div>
-              <dt className="text-slate-500">{isBn ? 'স্পেক' : 'Spec'}</dt>
+              <dt className="text-[var(--text-muted)]">{isBn ? 'স্পেক' : 'Spec'}</dt>
               <dd className="font-mono text-slate-200 truncate">{activeFocusPart.keySpec}</dd>
             </div>
             <div>
-              <dt className="text-slate-500">{isBn ? 'উপাদান' : 'Material'}</dt>
+              <dt className="text-[var(--text-muted)]">{isBn ? 'উপাদান' : 'Material'}</dt>
               <dd className="text-slate-200 truncate">{activeFocusPart.material}</dd>
             </div>
             <div>
-              <dt className="text-slate-500">{isBn ? 'ফাস্টেনার' : 'Fasteners'}</dt>
+              <dt className="text-[var(--text-muted)]">{isBn ? 'ফাস্টেনার' : 'Fasteners'}</dt>
               <dd className="text-slate-200 truncate">{activeFocusPart.fasteners}</dd>
             </div>
             <div>
-              <dt className="text-slate-500">{isBn ? 'টুল' : 'Tool'}</dt>
+              <dt className="text-[var(--text-muted)]">{isBn ? 'টুল' : 'Tool'}</dt>
               <dd className="text-slate-200 truncate">{activeFocusPart.tool}</dd>
             </div>
           </dl>

@@ -92,7 +92,7 @@ function FaceContactCard({
         <span className="font-medium text-[#22D3EE]">
           {FACE_LABELS[face]}
         </span>
-        <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+        <span className="font-mono text-[13px] text-[var(--text-muted)] tabular-nums">
           {Math.round(w)}×{Math.round(h)} mm
         </span>
       </div>
@@ -189,14 +189,14 @@ function FaceContactCard({
         </svg>
       </div>
 
-      <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="mt-1.5 flex items-center justify-between text-[13px] text-slate-400">
         <span>
           {faceData.intentionallyEmpty
             ? 'Smooth rim'
             : `${faceData.elements.length} element${faceData.elements.length === 1 ? '' : 's'}`}
         </span>
         {faceData.material?.finish && (
-          <span className="truncate max-w-[90px] text-slate-500">
+          <span className="truncate max-w-[90px] text-[var(--text-muted)]">
             {faceData.material.finish}
           </span>
         )}
@@ -245,7 +245,7 @@ export function DevicesGalleryPage() {
     <main className="relative z-10 mx-auto max-w-[1440px] space-y-10 px-5 py-14 md:py-20 pb-24 sm:px-6">
       <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="space-y-3">
-          <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#22D3EE] uppercase">
+          <p className="ty-eyebrow">
             {t('labs:gallery.title')}
           </p>
           <h1 className="text-[36px] sm:text-[40px] leading-[1.15] font-bold tracking-tight text-slate-100">
@@ -277,7 +277,7 @@ export function DevicesGalleryPage() {
 
         <label className="relative block w-full sm:w-64">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
             aria-hidden="true"
           />
           <input
@@ -285,7 +285,7 @@ export function DevicesGalleryPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={isBn ? 'মডেল বা ব্র্যান্ড খুঁজুন...' : 'Filter model or brand...'}
-            className="w-full rounded-[12px] border border-white/[0.06] bg-[#0B0F17] py-2 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-[12px] border border-white/[0.06] bg-[#0B0F17] py-2 pr-3 pl-9 text-sm text-slate-100 placeholder:text-[var(--text-muted)] focus:border-[#22D3EE] focus:outline-none"
           />
         </label>
       </Card>

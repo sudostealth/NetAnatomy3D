@@ -113,7 +113,7 @@ function createFaceSilkscreenTextures(
       const cy = toCanvasY(el.position.y);
       const fontSize = Math.max(10, Math.min(24, Math.round(pxPerMm * 2.8)));
       ctx.fillStyle = inkColor;
-      ctx.font = `700 ${fontSize}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`;
+      ctx.font = `700 ${fontSize}px "Inter", system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(el.label, cx, cy);

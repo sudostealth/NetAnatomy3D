@@ -19,8 +19,8 @@ export function Card({
     variant === 'raised'
       ? 'bg-[#172033]'
       : variant === 'subtle'
-        ? 'bg-[#111827]/40'
-        : 'bg-[#111827]/60 backdrop-blur-[12px]';
+        ? 'bg-[#111827]/80'
+        : 'bg-[#111827]/86 backdrop-blur-[12px]';
 
   const borderClass = bordered ? 'border border-white/[0.06]' : '';
   const interactiveClass = interactive
@@ -99,7 +99,7 @@ export function Pill({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-medium whitespace-nowrap ${
         active ? activeStyle : idleStyle
       } ${className}`}
     >
@@ -117,15 +117,18 @@ export interface StatPillProps {
 export function StatPill({ label, value, accent = 'cyan' }: StatPillProps) {
   const accentText =
     accent === 'violet'
-      ? 'text-[#A78BFA]'
+      ? 'text-[#C4B5FD]'
       : accent === 'emerald'
         ? 'text-[#34D399]'
-        : 'text-[#22D3EE]';
+        : 'text-[#5EEAD4]';
 
   return (
-    <div className="rounded-[12px] bg-[#111827]/60 backdrop-blur-[12px] px-4 py-3">
-      <div className="text-xs text-slate-400">{label}</div>
-      <div className={`mt-0.5 font-mono text-xl font-semibold tabular-nums ${accentText}`}>
+    <div className="rounded-[12px] bg-[#111827]/86 backdrop-blur-[12px] px-4 py-3">
+      <div className="text-[13px] text-[var(--text-secondary)]">{label}</div>
+      <div
+        data-readout
+        className={`mt-0.5 font-mono text-[20px] font-semibold tabular-nums ${accentText}`}
+      >
         {value}
       </div>
     </div>
@@ -143,20 +146,20 @@ export interface BadgeProps {
 export function Badge({ tone = 'neutral', children, className = '' }: BadgeProps) {
   const toneClass =
     tone === 'cyan'
-      ? 'bg-[#22D3EE]/12 text-[#A5F3FC] border-[#22D3EE]/30'
+      ? 'bg-[#22D3EE]/14 text-[#A5F3FC] border-[#22D3EE]/32'
       : tone === 'violet'
-        ? 'bg-[#A78BFA]/14 text-[#DDD6FE] border-[#A78BFA]/30'
+        ? 'bg-[#A78BFA]/16 text-[#DDD6FE] border-[#A78BFA]/34'
         : tone === 'emerald' || tone === 'green'
-          ? 'bg-[#34D399]/12 text-[#A7F3D0] border-[#34D399]/30'
+          ? 'bg-[#34D399]/14 text-[#A7F3D0] border-[#34D399]/32'
           : tone === 'amber'
-            ? 'bg-[#FBBF24]/12 text-[#FDE68A] border-[#FBBF24]/30'
+            ? 'bg-[#FBBF24]/14 text-[#FDE68A] border-[#FBBF24]/34'
             : tone === 'red'
-              ? 'bg-[#F87171]/12 text-[#FECACA] border-[#F87171]/30'
-              : 'bg-white/[0.05] text-slate-300 border-white/[0.08]';
+              ? 'bg-[#F87171]/14 text-[#FECACA] border-[#F87171]/34'
+              : 'bg-white/[0.06] text-[var(--text-secondary)] border-white/[0.1]';
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${toneClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[13px] font-medium whitespace-nowrap ${toneClass} ${className}`}
     >
       {children}
     </span>
@@ -165,7 +168,7 @@ export function Badge({ tone = 'neutral', children, className = '' }: BadgeProps
 
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="inline-flex items-center rounded-[6px] border border-white/10 bg-[#0B0F17] px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-300">
+    <kbd className="inline-flex items-center rounded-[6px] border border-white/12 bg-[#0B0F17] px-1.5 py-0.5 font-mono text-[12px] font-medium text-[var(--text-secondary)]">
       {children}
     </kbd>
   );

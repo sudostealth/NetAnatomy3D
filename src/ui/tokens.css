@@ -1,32 +1,37 @@
-/* NetAnatomy 3D — Calm Design System Tokens */
+/* NetAnatomy 3D — Phase TY-1 Typography & Surface Design Tokens */
 
 :root {
   color-scheme: dark;
 
-  /* Background & Surfaces */
+  /* Background & Surfaces (80%+ backing on glass/blur & 3D overlays for contrast) */
   --bg-canvas: #0B0F17;
-  --surface-glass: rgba(17, 24, 39, 0.6);
+  --surface-glass: rgba(17, 24, 39, 0.86);
+  --surface-overlay: rgba(11, 15, 23, 0.92);
   --surface-solid: #111827;
   --surface-raised: #172033;
   --surface-blur: 12px;
 
   /* Borders & Shadow */
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-focus: rgba(34, 211, 238, 0.5);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-focus: #5EEAD4;
   --shadow-calm:
     0 1px 2px rgba(2, 6, 23, 0.45),
     0 18px 42px -18px rgba(2, 6, 23, 0.78);
 
-  /* Text Hierarchy (AA+ contrast on #0B0F17 / #111827) */
-  --text-primary: #F1F5F9;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
+  /* Text Hierarchy (WCAG AA/AAA verified on #0B0F17 and #111827) */
+  --text-primary: #E8ECF2;    /* ~15.9:1 on #0B0F17, ~14.4:1 on #111827 */
+  --text-secondary: #A9B3C1;  /* ~8.8:1 on #0B0F17, ~7.9:1 on #111827 */
+  --text-muted: #8794A6;      /* ~6.0:1 on #0B0F17, ~5.4:1 on #111827 */
+  --text-disabled: #5C6778;   /* Strictly for truly disabled controls */
+  --text-link: #5EEAD4;       /* ~11.8:1 on #0B0F17 */
+  --text-link-hover: #22D3EE; /* ~10.9:1 on #0B0F17 */
 
-  /* Accents (Strict Discipline) */
-  --accent-primary: #22D3EE;   /* Cyan — actions & active states */
-  --accent-secondary: #A78BFA; /* Soft Violet — highlights only */
+  /* Accents */
+  --accent-primary: #22D3EE;
+  --accent-secondary: #A78BFA;
 
-  /* Semantic Status (Status indicators ONLY) */
+  /* Semantic Status (always paired with icon or text label) */
   --status-green: #34D399;
   --status-amber: #FBBF24;
   --status-red: #F87171;
@@ -36,19 +41,56 @@
   --radius-control: 12px;
   --radius-pill: 999px;
 
-  /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Font Families */
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, monospace;
+  --font-bn: 'Noto Sans Bengali', 'Noto Sans Bengali Fallback', 'Inter', 'Inter Fallback', system-ui, sans-serif;
 
-  /* Type Scale (px) */
-  --text-12: 0.75rem;   /* 12px */
-  --text-14: 0.875rem;  /* 14px */
-  --text-16: 1rem;      /* 16px */
-  --text-20: 1.25rem;   /* 20px */
-  --text-28: 1.75rem;   /* 28px */
-  --text-40: 2.5rem;    /* 40px */
-  --text-56: 3.5rem;    /* 56px */
+  /* Fluid rem-based Type Scale */
+  --text-h1: clamp(2.25rem, 4vw + 1rem, 3.75rem);     /* 36px -> 60px */
+  --text-h2: clamp(1.75rem, 1.5vw + 1rem, 2.25rem);   /* 28px -> 36px */
+  --text-h3: clamp(1.25rem, 0.5vw + 1.05rem, 1.375rem); /* 20px -> 22px */
+  --text-body: 1rem;                                   /* 16px */
+  --text-body-lg: 1.0625rem;                           /* 17px */
+  --text-secondary-size: 0.9375rem;                    /* 15px */
+  --text-ui: 0.9375rem;                                /* 15px buttons/tabs */
+  --text-code: 0.875rem;                               /* 14px CLI/code blocks */
+  --text-table: 0.9375rem;                             /* 15px data tables */
+  --text-caption: 0.8125rem;                           /* 13px minimum readable text */
+  --text-eyebrow: 0.8125rem;                           /* 13px allowed eyebrow */
+
+  /* Backwards-compatible size aliases */
+  --text-12: 0.8125rem; /* Raised to 13px readable floor */
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-20: 1.25rem;
+  --text-28: 1.75rem;
+  --text-40: 2.5rem;
+  --text-56: 3.5rem;
+
+  /* Line Heights */
+  --leading-h1: 1.1;
+  --leading-h2: 1.2;
+  --leading-h3: 1.3;
+  --leading-body: 1.6;
+  --leading-secondary: 1.55;
+  --leading-code: 1.6;
+  --leading-bn: 1.75;
+
+  /* Tracking */
+  --tracking-h1: -0.02em;
+  --tracking-h2: -0.015em;
+  --tracking-eyebrow: 0.06em;
+
+  /* Weights (400-700 only; no thin/light weights on dark) */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Reading Measure */
+  --measure-body: 66ch;
 
   /* Spacing Scale (4 / 8 / 12 / 16 / 24 / 32 / 48 / 80) */
   --space-1: 4px;

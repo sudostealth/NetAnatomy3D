@@ -102,7 +102,7 @@ export function ViewCubeHud() {
                 onClick={() => setCameraPreset(side.face)}
                 aria-label={`Snap camera to ${side.face} face`}
                 style={{ transform: side.tr }}
-                className={`absolute inset-0 flex items-center justify-center border font-mono text-[9px] font-bold transition-colors ${
+                className={`absolute inset-0 flex items-center justify-center border font-mono text-[13px] font-bold transition-colors ${
                   cameraPreset === side.face
                     ? 'border-cyan-300 bg-cyan-500/35 text-cyan-100'
                     : 'border-slate-500/70 bg-slate-800/95 text-slate-300 hover:bg-slate-700'
@@ -125,14 +125,14 @@ export function ViewCubeHud() {
                 onClick={() => setCameraPreset(btn.id)}
                 title={`${btn.label} view (Key ${btn.keyHint})`}
                 aria-pressed={active}
-                className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
+                className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[13px] font-medium transition-colors whitespace-nowrap ${
                   active
                     ? 'bg-cyan-400 text-slate-950 font-semibold'
                     : 'border border-white/10 bg-[#141c28] text-slate-300 hover:bg-[#1a2433]'
                 }`}
               >
                 <span>{btn.label}</span>
-                <span className={`font-mono text-[9px] ${active ? 'text-slate-900' : 'text-slate-500'}`}>
+                <span className={`font-mono text-[13px] ${active ? 'text-slate-900' : 'text-[var(--text-muted)]'}`}>
                   {btn.keyHint}
                 </span>
               </button>
@@ -152,7 +152,7 @@ export function ViewCubeHud() {
             type="button"
             onClick={() => setRenderMode('photo')}
             aria-pressed={renderMode === 'photo'}
-            className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
+            className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[13px] font-medium transition-colors ${
               renderMode === 'photo'
                 ? 'bg-cyan-400 text-slate-950 font-semibold'
                 : 'text-slate-300 hover:text-white'
@@ -165,7 +165,7 @@ export function ViewCubeHud() {
             type="button"
             onClick={() => setRenderMode('blueprint')}
             aria-pressed={renderMode === 'blueprint'}
-            className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
+            className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[13px] font-medium transition-colors ${
               renderMode === 'blueprint'
                 ? 'bg-sky-400 text-slate-950 font-semibold'
                 : 'text-slate-300 hover:text-white'
@@ -180,7 +180,7 @@ export function ViewCubeHud() {
           type="button"
           onClick={() => setWalkAroundActive(!walkAroundActive)}
           aria-pressed={walkAroundActive}
-          className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition-colors ${
+          className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[13px] font-medium transition-colors ${
             walkAroundActive
               ? 'bg-cyan-400 text-slate-950 font-semibold'
               : 'border border-white/10 bg-[#141c28] text-slate-300 hover:bg-[#1a2433]'
@@ -194,7 +194,7 @@ export function ViewCubeHud() {
           type="button"
           onClick={() => setShowFaceLabels(!showFaceLabels)}
           aria-pressed={showFaceLabels}
-          className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition-colors ${
+          className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[13px] font-medium transition-colors ${
             showFaceLabels
               ? 'border border-cyan-400/50 bg-cyan-500/20 text-cyan-200'
               : 'border border-white/10 bg-[#141c28] text-slate-300 hover:bg-[#1a2433]'
@@ -208,7 +208,7 @@ export function ViewCubeHud() {
           type="button"
           onClick={() => setMeasureMode(!measureMode)}
           aria-pressed={measureMode}
-          className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition-colors ${
+          className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[13px] font-medium transition-colors ${
             measureMode
               ? 'border border-amber-400/55 bg-amber-500/20 text-amber-200'
               : 'border border-white/10 bg-[#141c28] text-slate-300 hover:bg-[#1a2433]'
@@ -223,7 +223,7 @@ export function ViewCubeHud() {
             type="button"
             onClick={() => setLayersOpen((o) => !o)}
             aria-expanded={layersOpen}
-            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition-colors ${
+            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[13px] font-medium transition-colors ${
               layersOpen
                 ? 'border border-violet-400/55 bg-violet-500/20 text-violet-200'
                 : 'border border-white/10 bg-[#141c28] text-slate-300 hover:bg-[#1a2433]'
@@ -235,7 +235,7 @@ export function ViewCubeHud() {
 
           {layersOpen && (
             <div className="absolute right-0 top-full mt-1.5 w-52 rounded-lg border border-white/15 bg-[#0c121b]/95 p-2.5 shadow-2xl space-y-1.5">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="text-[13px] font-semibold tracking-wider text-slate-400">
                 Visibility Layers
               </div>
               {LAYER_ITEMS.map((item) => (
@@ -259,7 +259,7 @@ export function ViewCubeHud() {
 
       {/* Live 2-point Measure HUD Readout */}
       {measureMode && (
-        <div className="pointer-events-auto flex items-center gap-2 rounded-md border border-amber-400/45 bg-[#0c121b]/95 px-2.5 py-1.5 font-mono text-[11px] text-amber-200 shadow-lg">
+        <div className="pointer-events-auto flex items-center gap-2 rounded-md border border-amber-400/45 bg-[#0c121b]/95 px-2.5 py-1.5 font-mono text-[13px] text-amber-200 shadow-lg">
           <span>
             {measurePointsMm.length === 0 && 'Click point 1 on chassis'}
             {measurePointsMm.length === 1 && 'Click point 2 to measure mm'}

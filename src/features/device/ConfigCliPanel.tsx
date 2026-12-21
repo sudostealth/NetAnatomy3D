@@ -42,7 +42,7 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
           <Terminal className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
           {t('config.title')}
         </h2>
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[13px] text-slate-400">
           {t('config.note')}
         </p>
       </div>
@@ -56,7 +56,7 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
               key={fam}
               type="button"
               onClick={() => setSelectedFamily(fam)}
-              className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
+              className={`rounded px-2.5 py-1 text-[13px] font-medium transition-colors whitespace-nowrap ${
                 active
                   ? 'bg-cyan-400 text-slate-950 font-semibold'
                   : 'border border-white/10 bg-[#121822] text-slate-300 hover:border-white/25'
@@ -77,7 +77,7 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[11px] font-semibold text-cyan-300">
+                <span className="font-mono text-[13px] font-semibold text-cyan-300">
                   {entry.tool}
                 </span>
                 <SourceBadge provenance={entry.provenance} compact />
@@ -86,7 +86,7 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
               <button
                 type="button"
                 onClick={() => handleCopy(entry.id, entry.command)}
-                className="inline-flex items-center gap-1 rounded border border-white/15 bg-[#131c2a] px-2 py-1 text-[11px] font-medium text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
+                className="inline-flex items-center gap-1 rounded border border-white/15 bg-[#131c2a] px-2 py-1 text-[13px] font-medium text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
               >
                 {copiedId === entry.id ? (
                   <>
@@ -102,28 +102,28 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
               </button>
             </div>
 
-            <pre className="overflow-x-auto rounded border border-emerald-500/25 bg-[#060a11] p-2.5 font-mono text-[11px] text-emerald-300">
+            <pre className="overflow-x-auto rounded border border-emerald-500/25 bg-[#060a11] p-2.5 font-mono text-[13px] text-emerald-300">
               {entry.command}
             </pre>
 
-            <p className="text-[11px] text-slate-300">
+            <p className="text-[13px] text-slate-300">
               <GlossaryText text={entry.purpose} maxHighlights={4} />
             </p>
 
             <div className="space-y-1">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="text-[13px] font-semibold tracking-wider text-slate-400">
                 {isBn ? 'প্রত্যাশিত আউটপুট' : 'What Output To Expect'}
               </div>
-              <pre className="overflow-x-auto rounded border border-white/10 bg-[#070b13] p-2.5 font-mono text-[10.5px] leading-relaxed text-slate-300">
+              <pre className="overflow-x-auto rounded border border-white/10 bg-[#070b13] p-2.5 font-mono text-[13px] leading-relaxed text-slate-300">
                 {entry.expectedOutput}
               </pre>
             </div>
 
             <div className="space-y-1 border-t border-white/10 pt-2">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-sky-300">
+              <div className="text-[13px] font-semibold tracking-wider text-sky-300">
                 {isBn ? 'কীভাবে পড়বেন' : 'How To Read It'}
               </div>
-              <ul className="list-disc space-y-1 pl-4 text-[11px] text-slate-300">
+              <ul className="list-disc space-y-1 pl-4 text-[13px] text-slate-300">
                 {entry.howToRead.map((line, idx) => (
                   <li key={idx}>
                     <GlossaryText text={line} maxHighlights={3} />

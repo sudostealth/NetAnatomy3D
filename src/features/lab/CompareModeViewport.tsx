@@ -108,7 +108,7 @@ export function CompareModeViewport({ lowQuality }: CompareModeViewportProps) {
             </button>
           ))}
         </div>
-        <span className="font-mono text-[11px] text-slate-400">{preset.scaleNote}</span>
+        <span className="font-mono text-[13px] text-slate-400">{preset.scaleNote}</span>
       </div>
 
       <div className="relative flex-1 min-h-[280px]">

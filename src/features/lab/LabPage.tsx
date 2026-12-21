@@ -251,6 +251,7 @@ export function LabPage() {
   const railRef = useRef<HTMLElement>(null);
   const variantGroupRef = useRef<HTMLDivElement>(null);
   const variantPillRef = useRef<HTMLSpanElement>(null);
+  const variantPillMountedRef = useRef(false);
   const reducedMotion = useMotionReduced();
 
   const qualityMode = useAppStore((s) => s.qualityMode);
@@ -430,7 +431,8 @@ export function LabPage() {
     const scaleX = Math.max(0.01, w / 100);
     pill.style.width = '100px';
     pill.style.transformOrigin = 'left center';
-    if (reducedMotion) {
+    if (reducedMotion || !variantPillMountedRef.current) {
+      variantPillMountedRef.current = true;
       pill.style.opacity = '1';
       pill.style.transform = `translateX(${x}px) scaleX(${scaleX})`;
       return;
@@ -468,7 +470,7 @@ export function LabPage() {
         aria-label={t('partsLab.title')}
         className="flex shrink-0 flex-row items-center gap-1 overflow-x-auto border-b border-white/[0.06] bg-[#0D131F] px-2.5 py-2 lg:w-[160px] lg:flex-col lg:items-stretch lg:overflow-x-visible lg:overflow-y-auto lg:border-r lg:border-b-0 lg:px-2 lg:py-3"
       >
-        <div className="hidden px-2 pb-2 text-[11px] font-medium text-slate-500 lg:block">
+        <div className="hidden px-2 pb-2 text-[13px] font-medium text-[var(--text-muted)] lg:block">
           {isBn ? 'যন্ত্রাংশ' : 'Components'}
         </div>
         {LAB_PARTS.map((p) => {
@@ -583,7 +585,7 @@ export function LabPage() {
               onClick={() => setQualityMode(qualityMode === 'high' ? 'low' : 'high')}
               title={qualityMode === 'low' ? 'Quality: Low' : 'Quality: High'}
               aria-label="Toggle rendering quality"
-              className={`rounded-full px-2 py-1 font-mono text-[10px] cursor-pointer ${
+              className={`rounded-full px-2 py-1 font-mono text-[13px] cursor-pointer ${
                 qualityMode === 'low' ? 'text-[#22D3EE]' : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -700,7 +702,7 @@ export function LabPage() {
                   {(partProps.bendRadiusMm ?? 35) < 30 && (
                     <p
                       role="status"
-                      className="rounded-[10px] border border-[#F87171]/40 bg-[#F87171]/12 px-2.5 py-1.5 text-[11px] text-[#FECACA]"
+                      className="rounded-[10px] border border-[#F87171]/40 bg-[#F87171]/12 px-2.5 py-1.5 text-[13px] text-[#FECACA]"
                     >
                       Macro-bend loss warning at 1490/1550 nm (&lt; 30 mm).
                     </p>
@@ -717,7 +719,7 @@ export function LabPage() {
                     onClick={() =>
                       updateProp('lightPathActive', !(partProps.lightPathActive ?? true))
                     }
-                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium cursor-pointer ${
+                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[13px] font-medium cursor-pointer ${
                       partProps.lightPathActive ?? true
                         ? 'bg-[#22D3EE]/16 text-[#67E8F9]'
                         : 'bg-[#172033] text-slate-400'
@@ -741,7 +743,7 @@ export function LabPage() {
                       key={lm.id}
                       type="button"
                       onClick={() => updateProp('lightMode', lm.id as LightPathMode)}
-                      className={`flex-1 rounded-[10px] border py-1.5 text-[11px] font-medium cursor-pointer ${
+                      className={`flex-1 rounded-[10px] border py-1.5 text-[13px] font-medium cursor-pointer ${
                         (partProps.lightMode ?? 'smf-bidi') === lm.id
                           ? 'border-[#22D3EE]/45 bg-[#22D3EE]/14 text-[#A5F3FC]'
                           : 'border-white/[0.06] bg-[#172033] text-slate-400 hover:text-white'
@@ -768,7 +770,7 @@ export function LabPage() {
                       key={ax}
                       type="button"
                       onClick={() => setSectionAxis(ax)}
-                      className={`rounded-[8px] border px-2 py-0.5 font-mono uppercase cursor-pointer ${
+                      className={`rounded-[8px] border px-2 py-0.5 font-mono cursor-pointer ${
                         sectionAxis === ax
                           ? 'border-[#FBBF24]/55 bg-[#FBBF24]/15 text-[#FDE68A]'
                           : 'border-white/[0.06] bg-[#172033] text-slate-400 hover:text-white'
@@ -814,7 +816,7 @@ export function LabPage() {
                     type="button"
                     onClick={handleInsertToggle}
                     data-testid="toggle-insert-sim"
-                    className={`rounded-full border px-3 py-1 text-[11px] font-medium cursor-pointer ${
+                    className={`rounded-full border px-3 py-1 text-[13px] font-medium cursor-pointer ${
                       partProps.inserted ?? true
                         ? 'border-[#34D399]/45 bg-[#34D399]/14 text-[#A7F3D0]'
                         : 'border-[#FBBF24]/45 bg-[#FBBF24]/14 text-[#FDE68A]'
@@ -831,7 +833,7 @@ export function LabPage() {
                   <button
                     type="button"
                     onClick={() => setWalkthroughActive((v) => !v)}
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium cursor-pointer ${
+                    className={`rounded-full px-2.5 py-0.5 text-[13px] font-medium cursor-pointer ${
                       walkthroughActive
                         ? 'bg-[#22D3EE] text-[#0B0F17]'
                         : 'bg-[#172033] text-slate-300 hover:text-white'
@@ -858,7 +860,7 @@ export function LabPage() {
                             setWalkthroughKind(wk.id);
                             setWalkthroughStep(0);
                           }}
-                          className={`flex-1 rounded-[8px] border py-1 text-[11px] font-medium cursor-pointer ${
+                          className={`flex-1 rounded-[8px] border py-1 text-[13px] font-medium cursor-pointer ${
                             walkthroughKind === wk.id
                               ? 'border-[#22D3EE]/45 bg-[#22D3EE]/14 text-[#A5F3FC]'
                               : 'border-white/[0.06] bg-[#172033] text-slate-400'
@@ -873,11 +875,11 @@ export function LabPage() {
                         <span className="font-semibold text-[#67E8F9]">
                           {walkthroughSteps[walkthroughStep].title}
                         </span>
-                        <span className="font-mono text-[10px] text-slate-400">
+                        <span className="font-mono text-[13px] text-slate-400">
                           {walkthroughStep + 1}/{walkthroughSteps.length}
                         </span>
                       </div>
-                      <p className="text-[11px] leading-relaxed text-slate-300">
+                      <p className="text-[13px] leading-relaxed text-slate-300">
                         {walkthroughSteps[walkthroughStep].detail}
                       </p>
                     </div>
@@ -886,7 +888,7 @@ export function LabPage() {
                         type="button"
                         disabled={walkthroughStep === 0}
                         onClick={() => setWalkthroughStep((s) => Math.max(0, s - 1))}
-                        className="inline-flex items-center gap-1 rounded-[8px] bg-[#172033] px-2.5 py-1 text-[11px] text-slate-200 disabled:opacity-40 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-[8px] bg-[#172033] px-2.5 py-1 text-[13px] text-slate-200 disabled:opacity-40 cursor-pointer"
                       >
                         <ChevronLeft className="h-3 w-3" /> Prev
                       </button>
@@ -896,7 +898,7 @@ export function LabPage() {
                         onClick={() =>
                           setWalkthroughStep((s) => Math.min(walkthroughSteps.length - 1, s + 1))
                         }
-                        className="inline-flex items-center gap-1 rounded-[8px] bg-[#22D3EE]/16 px-2.5 py-1 text-[11px] text-[#A5F3FC] disabled:opacity-40 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-[8px] bg-[#22D3EE]/16 px-2.5 py-1 text-[13px] text-[#A5F3FC] disabled:opacity-40 cursor-pointer"
                       >
                         Next Step <ChevronRight className="h-3 w-3" />
                       </button>
@@ -923,7 +925,7 @@ export function LabPage() {
                 <button
                   type="button"
                   onClick={() => setMeasurePointsMm([])}
-                  className="text-[11px] text-slate-400 hover:text-white cursor-pointer"
+                  className="text-[13px] text-slate-400 hover:text-white cursor-pointer"
                 >
                   {isBn ? 'মুছুন' : 'Clear'}
                 </button>
@@ -934,7 +936,7 @@ export function LabPage() {
                     key={sp.id}
                     type="button"
                     onClick={() => addMeasurePoint(sp.position)}
-                    className="rounded-full border border-white/[0.08] bg-[#172033] px-2.5 py-1 text-[11px] text-slate-200 hover:border-[#FBBF24]/50 cursor-pointer"
+                    className="rounded-full border border-white/[0.08] bg-[#172033] px-2.5 py-1 text-[13px] text-slate-200 hover:border-[#FBBF24]/50 cursor-pointer"
                   >
                     {sp.label}
                   </button>
@@ -971,7 +973,7 @@ export function LabPage() {
                         : 'text-slate-400 hover:text-slate-100'
                     }`}
                   >
-                    <span className="font-mono text-[10px] opacity-70">{n(idx + 1)}</span>
+                    <span className="font-mono text-[13px] opacity-70">{n(idx + 1)}</span>
                     {step.label}
                   </button>
                 );
@@ -1005,7 +1007,7 @@ export function LabPage() {
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                   {!(active && modePanelOpen) && (
-                    <span className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#1E293B] px-2 py-1 text-[11px] font-medium text-slate-100 opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#1E293B] px-2 py-1 text-[13px] font-medium text-slate-100 opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                       {m.label}
                     </span>
                   )}
@@ -1046,7 +1048,7 @@ export function LabPage() {
             <section className="space-y-3">
               {variantOptions.length > 0 && (
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-medium text-slate-400">{t('partsLab.variant')}</span>
+                  <span className="text-[13px] font-medium text-slate-400">{t('partsLab.variant')}</span>
                   <div
                     ref={variantGroupRef}
                     role="group"
@@ -1109,7 +1111,7 @@ export function LabPage() {
                         type="button"
                         disabled={disabled}
                         onClick={() => updateProp('polish', pol)}
-                        className={`rounded-full border px-3 py-1 text-[11px] font-medium disabled:opacity-35 cursor-pointer ${
+                        className={`rounded-full border px-3 py-1 text-[13px] font-medium disabled:opacity-35 cursor-pointer ${
                           active
                             ? pol === 'APC'
                               ? 'border-[#34D399]/50 bg-[#34D399]/14 text-[#A7F3D0]'
@@ -1128,7 +1130,7 @@ export function LabPage() {
                         <button
                           type="button"
                           onClick={() => updateProp('duplex', !partProps.duplex)}
-                          className={`rounded-full border px-2.5 py-1 text-[11px] cursor-pointer ${
+                          className={`rounded-full border px-2.5 py-1 text-[13px] cursor-pointer ${
                             partProps.duplex
                               ? 'border-[#22D3EE]/45 bg-[#22D3EE]/12 text-[#A5F3FC]'
                               : 'border-white/[0.06] bg-[#0B0F17] text-slate-400'
@@ -1140,7 +1142,7 @@ export function LabPage() {
                       <button
                         type="button"
                         onClick={() => updateProp('dustCap', !partProps.dustCap)}
-                        className={`rounded-full border px-2.5 py-1 text-[11px] cursor-pointer ${
+                        className={`rounded-full border px-2.5 py-1 text-[13px] cursor-pointer ${
                           partProps.dustCap
                             ? 'border-[#22D3EE]/45 bg-[#22D3EE]/12 text-[#A5F3FC]'
                             : 'border-white/[0.06] bg-[#0B0F17] text-slate-400'
@@ -1151,7 +1153,7 @@ export function LabPage() {
                       <button
                         type="button"
                         onClick={() => updateProp('showAdapter', !partProps.showAdapter)}
-                        className={`rounded-full border px-2.5 py-1 text-[11px] cursor-pointer ${
+                        className={`rounded-full border px-2.5 py-1 text-[13px] cursor-pointer ${
                           partProps.showAdapter
                             ? 'border-[#22D3EE]/45 bg-[#22D3EE]/12 text-[#A5F3FC]'
                             : 'border-white/[0.06] bg-[#0B0F17] text-slate-400'
@@ -1171,7 +1173,7 @@ export function LabPage() {
                       key={ratio}
                       type="button"
                       onClick={() => updateProp('splitRatio', ratio)}
-                      className={`rounded-full border px-2.5 py-1 font-mono text-[11px] tabular-nums cursor-pointer ${
+                      className={`rounded-full border px-2.5 py-1 font-mono text-[13px] tabular-nums cursor-pointer ${
                         partProps.splitRatio === ratio
                           ? 'border-[#22D3EE]/45 bg-[#22D3EE]/14 text-[#A5F3FC]'
                           : 'border-white/[0.06] bg-[#0B0F17] text-slate-400 hover:text-white'

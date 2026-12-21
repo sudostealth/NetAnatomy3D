@@ -511,16 +511,16 @@ export function LearnPage() {
                         className={`flex items-center gap-2 rounded-[10px] px-2.5 py-2 text-xs ${
                           unlocked
                             ? 'bg-[#34D399]/10 text-slate-100'
-                            : 'bg-[#0B0F17]/60 text-slate-500'
+                            : 'bg-[#0B0F17]/60 text-[var(--text-muted)]'
                         }`}
                       >
                         <Award
                           className={`h-3.5 w-3.5 shrink-0 ${
-                            unlocked ? 'text-[#34D399]' : 'text-slate-600'
+                            unlocked ? 'text-[#34D399]' : 'text-[var(--text-muted)]'
                           }`}
                         />
                         <span className="truncate font-medium">{b.title}</span>
-                        <span className="ml-auto font-mono text-[10px] opacity-75">
+                        <span className="ml-auto font-mono text-[13px] opacity-75">
                           {unlocked ? '✓' : b.group}
                         </span>
                       </div>
@@ -605,7 +605,7 @@ export function LearnPage() {
                       }`}
                     >
                       <span
-                        className={`relative z-10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-semibold transition-colors ${
+                        className={`relative z-10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[13px] font-semibold transition-colors ${
                           done
                             ? 'bg-[#34D399] text-[#0B0F17]'
                             : active
@@ -623,7 +623,7 @@ export function LearnPage() {
                         >
                           {lesson.title}
                         </div>
-                        <div className="mt-0.5 font-mono text-[11px] text-slate-500 tabular-nums">
+                        <div className="mt-0.5 font-mono text-[13px] text-[var(--text-muted)] tabular-nums">
                           {t('lesson.duration', { min: n(lesson.durationMin) })}
                           {done ? t('lesson.doneSuffix') : ''}
                         </div>
@@ -708,7 +708,7 @@ export function LearnPage() {
                         {activeLesson.title}
                       </h2>
                       <p className="text-sm leading-[1.65] text-slate-400">
-                        <GlossaryText text={activeLesson.summary} />
+                        <GlossaryText text={activeLesson.summary} expandFirstUse />
                       </p>
                     </div>
 
@@ -1027,7 +1027,7 @@ export function LearnPage() {
                         </div>
                       )}
 
-                      <p className="text-xs text-slate-500">{t('lesson.tipLabel')}: {activeLesson.tryIt.hint}</p>
+                      <p className="text-xs text-[var(--text-muted)]">{t('lesson.tipLabel')}: {activeLesson.tryIt.hint}</p>
                     </Card>
 
                     <div className="flex items-center justify-between">

@@ -36,7 +36,7 @@ function AppShell() {
     location.pathname === '/connect';
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#0B0F17] text-slate-100">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#0B0F17] text-slate-100">
       <AppPreloader />
       <RouteProgressBar />
       {!isFullViewport3D && <NetworkBackdrop />}

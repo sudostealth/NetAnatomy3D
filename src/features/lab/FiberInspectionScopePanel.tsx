@@ -125,7 +125,7 @@ export function FiberInspectionScopePanel({
           <div className="rounded-xl border border-white/10 bg-[#0d131d] p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-slate-300">250 µm Ferrule End-Face</span>
-              <span className="font-mono text-[11px] text-slate-400">SMF 9/125 µm</span>
+              <span className="font-mono text-[13px] text-slate-400">SMF 9/125 µm</span>
             </div>
 
             <div className="flex justify-center py-2">
@@ -241,13 +241,13 @@ export function FiberInspectionScopePanel({
                 )}
 
                 {/* Reticle Labels */}
-                <text x="140" y="24" textAnchor="middle" fill="#64748b" fontSize="9" fontFamily="monospace">
+                <text x="140" y="24" textAnchor="middle" fill="#64748b" fontSize="9" fontFamily="JetBrains Mono, ui-monospace, monospace">
                   D: Contact 130–250 µm
                 </text>
-                <text x="140" y="88" textAnchor="middle" fill="#38bdf8" fontSize="9" fontFamily="monospace">
+                <text x="140" y="88" textAnchor="middle" fill="#38bdf8" fontSize="9" fontFamily="JetBrains Mono, ui-monospace, monospace">
                   B: Cladding 25–120 µm
                 </text>
-                <text x="140" y="164" textAnchor="middle" fill="#22d3ee" fontSize="9" fontFamily="monospace">
+                <text x="140" y="164" textAnchor="middle" fill="#22d3ee" fontSize="9" fontFamily="JetBrains Mono, ui-monospace, monospace">
                   A: Core 0–25 µm
                 </text>
               </svg>
@@ -283,7 +283,7 @@ export function FiberInspectionScopePanel({
                       key={pol}
                       type="button"
                       onClick={() => setPolish(pol)}
-                      className={`rounded border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                      className={`rounded border px-2.5 py-0.5 font-mono text-[13px] font-semibold ${
                         polish === pol
                           ? pol === 'APC'
                             ? 'border-emerald-400 bg-emerald-500/15 text-emerald-300'
@@ -347,7 +347,7 @@ export function FiberInspectionScopePanel({
                       strokeWidth="2.2"
                       strokeDasharray="4 3"
                     />
-                    <text x="160" y="121" textAnchor="middle" fill="#34d399" fontSize="9.5" fontFamily="monospace">
+                    <text x="160" y="121" textAnchor="middle" fill="#34d399" fontSize="9.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
                       16° reflection escapes into cladding (&lt;= -60 dB)
                     </text>
                   </>
@@ -362,7 +362,7 @@ export function FiberInspectionScopePanel({
                       strokeWidth="2.2"
                       strokeDasharray="4 3"
                     />
-                    <text x="160" y="121" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontFamily="monospace">
+                    <text x="160" y="121" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
                       0° reflection travels back down core (-50 dB)
                     </text>
                   </>
@@ -371,11 +371,11 @@ export function FiberInspectionScopePanel({
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="rounded border border-white/10 bg-[#121925] p-2.5">
-                  <div className="text-[11px] text-slate-400">UPC Return Loss</div>
+                  <div className="text-[13px] text-slate-400">UPC Return Loss</div>
                   <div className="font-mono text-sm font-semibold text-sky-300">-50 dB (Blue 0°)</div>
                 </div>
                 <div className="rounded border border-white/10 bg-[#121925] p-2.5">
-                  <div className="text-[11px] text-slate-400">APC Return Loss</div>
+                  <div className="text-[13px] text-slate-400">APC Return Loss</div>
                   <div className="font-mono text-sm font-semibold text-emerald-300">-60 dB (Green 8°)</div>
                 </div>
               </div>
@@ -383,7 +383,7 @@ export function FiberInspectionScopePanel({
 
             {/* IEC Zone Breakdown */}
             <div className="rounded-xl border border-white/10 bg-[#0d131d] p-4 space-y-2.5">
-              <div className="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
+              <div className="grid grid-cols-3 gap-2 text-center font-mono text-[13px]">
                 <div className="rounded border border-white/10 bg-[#121925] p-2">
                   <div className="text-slate-400">Core 0–25 µm</div>
                   <div className={evalResult.coreStatus === 'PASS' ? 'text-emerald-300 font-bold' : 'text-red-400 font-bold'}>

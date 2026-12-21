@@ -46,9 +46,10 @@ function getGlossaryLookup(): GlossaryLookup {
 interface GlossaryTermProps {
   entry: GlossaryEntryData;
   label?: string;
+  expandFirstUse?: boolean;
 }
 
-export function GlossaryTerm({ entry, label }: GlossaryTermProps) {
+export function GlossaryTerm({ entry, label, expandFirstUse = false }: GlossaryTermProps) {
   const { t, language } = useLocale('glossary');
   const [open, setOpen] = useState(false);
   const tooltipId = useId();
@@ -56,7 +57,7 @@ export function GlossaryTerm({ entry, label }: GlossaryTermProps) {
 
   return (
     <span
-      className="relative inline-block"
+      className="relative inline"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onFocus={() => setOpen(true)}
@@ -66,31 +67,36 @@ export function GlossaryTerm({ entry, label }: GlossaryTermProps) {
         tabIndex={0}
         aria-describedby={open ? tooltipId : undefined}
         onClick={() => setOpen((o) => !o)}
-        className="cursor-help border-b border-dotted border-[#22D3EE]/55 text-slate-100 transition-colors hover:border-[#22D3EE] hover:text-[#A5F3FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
+        className="cursor-help border-b border-dotted border-[#5EEAD4]/60 text-[var(--text-primary)] transition-colors hover:border-[#22D3EE] hover:text-[#5EEAD4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]"
       >
         {label ?? localized.term}
       </span>
+      {expandFirstUse && (
+        <span className="text-[var(--text-secondary)] font-normal">
+          {' '}({localized.fullName})
+        </span>
+      )}
 
       {open && (
         <span
           id={tooltipId}
           role="tooltip"
-          className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-64 -translate-x-1/2 rounded-[12px] border border-white/[0.12] bg-[#1E293B] p-3 text-left shadow-[0_12px_28px_-10px_rgba(2,6,23,0.75)]"
+          className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-72 -translate-x-1/2 rounded-[12px] border border-white/[0.14] bg-[#111827] p-3.5 text-left shadow-[0_14px_32px_-10px_rgba(2,6,23,0.85)]"
         >
-          <span className="block text-[11px] font-medium text-[#67E8F9]">
+          <span className="block text-[13px] font-medium text-[#5EEAD4]">
             {localized.term}
-            <span className="text-slate-400 font-normal">
+            <span className="text-[var(--text-muted)] font-normal">
               {' '}
               · {t(`categories.${localized.category}`, { defaultValue: localized.category })}
             </span>
           </span>
-          <span className="mt-0.5 block text-xs font-semibold text-slate-100">
+          <span className="mt-0.5 block text-[14px] font-semibold text-[var(--text-primary)]">
             {localized.fullName}
           </span>
-          <span className="mt-1 block text-[11px] leading-relaxed text-slate-300">
+          <span className="mt-1 block text-[13px] leading-[1.5] text-[var(--text-secondary)]">
             {localized.definition}
           </span>
-          <span className="mt-1.5 block border-t border-white/[0.08] pt-1.5 text-[11px] leading-relaxed text-slate-400">
+          <span className="mt-1.5 block border-t border-white/[0.08] pt-1.5 text-[13px] leading-[1.5] text-[var(--text-muted)]">
             {localized.ispContext}
           </span>
         </span>
@@ -102,9 +108,10 @@ export function GlossaryTerm({ entry, label }: GlossaryTermProps) {
 interface GlossaryTextProps {
   text: string;
   maxHighlights?: number;
+  expandFirstUse?: boolean;
 }
 
-export function GlossaryText({ text, maxHighlights = 8 }: GlossaryTextProps) {
+export function GlossaryText({ text, maxHighlights = 8, expandFirstUse = false }: GlossaryTextProps) {
   const tokens = useMemo(() => {
     const { entriesByToken, pattern } = getGlossaryLookup();
     const parts: Array<{ kind: 'text'; value: string } | { kind: 'term'; value: string; entry: GlossaryEntryData }> = [];
@@ -144,7 +151,12 @@ export function GlossaryText({ text, maxHighlights = 8 }: GlossaryTextProps) {
     <>
       {tokens.map((tok, i) =>
         tok.kind === 'term' ? (
-          <GlossaryTerm key={`${tok.entry.id}-${i}`} entry={tok.entry} label={tok.value} />
+          <GlossaryTerm
+            key={`${tok.entry.id}-${i}`}
+            entry={tok.entry}
+            label={tok.value}
+            expandFirstUse={expandFirstUse}
+          />
         ) : (
           <Fragment key={i}>{tok.value}</Fragment>
         ),

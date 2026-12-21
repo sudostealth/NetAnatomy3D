@@ -9,6 +9,10 @@ interface LearnProgressState {
   inspectedFaultParts: Record<string, string[]>;
   solvedFaults: string[];
   earnedBadges: string[];
+  predictStreak: number;
+  predictBestStreak: number;
+  predictCorrectCount: number;
+  predictTotalCount: number;
   answerLessonQuestion: (
     lesson: LessonData,
     questionId: string,
@@ -17,6 +21,7 @@ interface LearnProgressState {
   markTryItDone: (lessonId: string) => void;
   markFaultPartInspected: (faultId: string, partId: string) => void;
   markFaultSolved: (faultId: string, badgeId: string) => void;
+  recordPrediction: (correct: boolean) => void;
   resetProgress: () => void;
 }
 
@@ -29,6 +34,10 @@ export const useLearnStore = create<LearnProgressState>()(
       inspectedFaultParts: {},
       solvedFaults: [],
       earnedBadges: [],
+      predictStreak: 0,
+      predictBestStreak: 0,
+      predictCorrectCount: 0,
+      predictTotalCount: 0,
 
       answerLessonQuestion: (lesson, questionId, optionIndex) =>
         set((state) => {
@@ -90,6 +99,17 @@ export const useLearnStore = create<LearnProgressState>()(
             : [...state.earnedBadges, badgeId],
         })),
 
+      recordPrediction: (correct) =>
+        set((state) => {
+          const nextStreak = correct ? state.predictStreak + 1 : 0;
+          return {
+            predictStreak: nextStreak,
+            predictBestStreak: Math.max(state.predictBestStreak, nextStreak),
+            predictCorrectCount: state.predictCorrectCount + (correct ? 1 : 0),
+            predictTotalCount: state.predictTotalCount + 1,
+          };
+        }),
+
       resetProgress: () =>
         set({
           lessonQuizAnswers: {},
@@ -98,6 +118,10 @@ export const useLearnStore = create<LearnProgressState>()(
           inspectedFaultParts: {},
           solvedFaults: [],
           earnedBadges: [],
+          predictStreak: 0,
+          predictBestStreak: 0,
+          predictCorrectCount: 0,
+          predictTotalCount: 0,
         }),
     }),
     {

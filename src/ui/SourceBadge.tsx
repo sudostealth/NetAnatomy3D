@@ -35,7 +35,7 @@ export function SourceBadge({ provenance, compact = false }: SourceBadgeProps) {
   const badgeBody = (
     <span
       title={provenance.note ?? provenance.sourceTitle ?? provenance.label}
-      className={`inline-flex items-center gap-1 rounded-full border font-mono text-[11px] leading-none whitespace-nowrap shrink-0 ${toneClass} ${
+      className={`inline-flex items-center gap-1 rounded-full border font-mono text-[13px] leading-none whitespace-nowrap shrink-0 ${toneClass} ${
         compact ? 'px-2 py-0.5' : 'px-2.5 py-1'
       }`}
     >
@@ -244,7 +244,7 @@ export function ReportWrongInfoButton({
                   placeholder="e.g. Rear PSU is 2x DC -48V terminal blocks, or port SFP+12 sits on right edge..."
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
+                  className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3 py-2 text-sm text-slate-100 placeholder:text-[var(--text-muted)] focus:border-[#22D3EE] focus:outline-none"
                 />
               </label>
 
@@ -255,7 +255,7 @@ export function ReportWrongInfoButton({
                   placeholder="https://vendor.com/datasheet.pdf"
                   value={referenceUrl}
                   onChange={(e) => setReferenceUrl(e.target.value)}
-                  className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
+                  className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] px-3 py-2 text-sm text-slate-100 placeholder:text-[var(--text-muted)] focus:border-[#22D3EE] focus:outline-none"
                 />
               </label>
 
@@ -314,7 +314,7 @@ export function ReportWrongInfoButton({
                         type="button"
                         onClick={() => handleDelete(rep.id)}
                         aria-label="Delete report note"
-                        className="rounded-[8px] p-1 text-slate-500 hover:bg-white/[0.06] hover:text-[#F87171] cursor-pointer"
+                        className="rounded-[8px] p-1 text-[var(--text-muted)] hover:bg-white/[0.06] hover:text-[#F87171] cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>

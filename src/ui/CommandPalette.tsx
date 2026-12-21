@@ -180,7 +180,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('palette.placeholder')}
-            className="w-full bg-transparent text-base text-slate-100 placeholder:text-slate-500 focus:outline-none"
+            className="w-full bg-transparent text-base text-slate-100 placeholder:text-[var(--text-muted)] focus:outline-none"
           />
           <button
             type="button"
@@ -233,7 +233,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                         <div className="truncate text-xs text-slate-400">{item.sublabel}</div>
                       </div>
                     </div>
-                    <span className="text-xs text-slate-500 shrink-0">
+                    <span className="text-xs text-[var(--text-muted)] shrink-0">
                       {kindLabel(item.kind)}
                     </span>
                   </button>

@@ -1091,13 +1091,13 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
         {showMacroScaleBar && (
           <div
             data-testid="viewer-scale-bar"
-            className="pointer-events-none flex items-center gap-2 rounded border border-cyan-400/35 bg-[#0b0f17]/88 px-2 py-1 font-mono text-[10px] text-cyan-200"
+            className="pointer-events-none flex items-center gap-2 rounded border border-cyan-400/35 bg-[#0b0f17]/88 px-2 py-1 font-mono text-[13px] text-cyan-200"
           >
             <div className="relative h-1.5 w-[100px] border-x border-b border-cyan-300" />
             <span className="tabular-nums">{scaleMmLabel}</span>
           </div>
         )}
-        <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0d121a]/92 px-2 py-1 text-[11px] text-slate-200 shadow-lg">
+        <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0d121a]/92 px-2 py-1 text-[13px] text-slate-200 shadow-lg">
           <button
             type="button"
             aria-label="Zoom out"
@@ -1132,7 +1132,7 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
             data-testid="viewer-zoom-pct"
             onClick={() => panApiRef.current?.setZoomPercent(100)}
             title="Reset zoom to 100%"
-            className="min-w-[42px] rounded-full px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-cyan-300 hover:bg-white/10 tabular-nums cursor-pointer"
+            className="min-w-[42px] rounded-full px-1.5 py-0.5 font-mono text-[13px] font-semibold text-cyan-300 hover:bg-white/10 tabular-nums cursor-pointer"
           >
             {zoomPct}%
           </button>
@@ -1151,13 +1151,13 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
 
       {!hideHud && (
         <>
-          <div className="pointer-events-none absolute top-3 left-3 rounded border border-white/10 bg-[#0d121a]/88 px-2.5 py-1 text-[11px] text-slate-400">
+          <div className="pointer-events-none absolute top-3 left-3 rounded border border-white/10 bg-[#0d121a]/88 px-2.5 py-1 text-[13px] text-slate-400">
             {isBlueprint
               ? 'Blueprint Ortho · Drag to orbit · Scroll to zoom · Keys 0–6 faces'
               : 'Drag to orbit · Scroll to zoom · Keys 0–6 faces · Double-click to reset'}
           </div>
           {isBlueprint && (
-            <div className="pointer-events-none absolute top-11 left-3 flex items-center gap-2 rounded border border-cyan-400/40 bg-[#071326]/90 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-cyan-200">
+            <div className="pointer-events-none absolute top-11 left-3 flex items-center gap-2 rounded border border-cyan-400/40 bg-[#071326]/90 px-2.5 py-1 font-mono text-[13px] font-semibold text-cyan-200">
               <span>W: {effectiveDims.width} mm</span>
               <span>·</span>
               <span>H: {effectiveDims.height} mm</span>

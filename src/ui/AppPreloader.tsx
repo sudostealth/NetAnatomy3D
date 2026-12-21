@@ -200,7 +200,7 @@ export function AppPreloader() {
             className="h-full rounded-full bg-gradient-to-r from-[#22D3EE] via-[#34D399] to-[#A78BFA] will-change-transform"
           />
         </div>
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div className="flex items-center justify-between gap-2 text-[13px] text-slate-400">
           <span className="truncate">{lines[statusIdx]}</span>
           <span className="font-mono text-[#22D3EE] tabular-nums">{progress}%</span>
         </div>

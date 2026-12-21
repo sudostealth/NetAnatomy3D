@@ -215,7 +215,7 @@ export function NocTerminalSection() {
                 {showTip && (
                   <span
                     role="tooltip"
-                    className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-64 rounded-[10px] border border-white/[0.12] bg-[#172033] px-3 py-2 font-sans text-[11px] leading-snug text-slate-200 shadow-[var(--shadow-calm)]"
+                    className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-64 rounded-[10px] border border-white/[0.12] bg-[#172033] px-3 py-2 font-sans text-[13px] leading-snug text-slate-200 shadow-[var(--shadow-calm)]"
                   >
                     {t(`terminal.tooltips.${activeTrace.id}`, {
                       defaultValue: activeTrace.tooltip,

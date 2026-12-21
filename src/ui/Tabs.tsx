@@ -88,16 +88,21 @@ export function Tabs<T extends string = string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`relative inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-[220ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE] ${
-              compact ? 'px-3 py-2 text-xs' : 'px-4 py-2.5 text-sm'
-            } font-medium ${
-              active ? 'text-[#22D3EE]' : 'text-slate-400 hover:text-slate-100'
+            className={`relative inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-[220ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4] ${
+              compact ? 'px-3 py-2 text-[14px]' : 'px-4 py-2.5 text-[15px]'
+            } ${
+              active
+                ? 'font-semibold text-[#5EEAD4]'
+                : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             {item.icon}
             <span>{item.label}</span>
             {item.badge !== undefined && (
-              <span className="font-mono text-xs text-slate-400 tabular-nums">
+              <span
+                data-readout
+                className="font-mono text-[13px] text-[var(--text-muted)] tabular-nums"
+              >
                 {item.badge}
               </span>
             )}

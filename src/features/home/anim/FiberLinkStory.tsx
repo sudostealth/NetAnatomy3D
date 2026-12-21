@@ -202,8 +202,8 @@ function StepDiagram({
             </div>
             <div className="relative flex items-center justify-between">
               <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[12px] border border-white/[0.12] bg-[#172033]">
-                <span className="font-mono text-[11px] font-semibold text-slate-200">NTTN</span>
-                <span className="font-mono text-[10px] text-[#34D399]">TX OK</span>
+                <span className="font-mono text-[13px] font-semibold text-slate-200">NTTN</span>
+                <span className="font-mono text-[13px] text-[#34D399]">TX OK</span>
               </div>
               <svg viewBox="0 0 220 28" className="mx-2 h-7 flex-1 overflow-visible" aria-hidden="true">
                 <path
@@ -223,8 +223,8 @@ function StepDiagram({
                 />
               </svg>
               <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[12px] border border-[#22D3EE]/45 bg-[#111827]">
-                <span className="font-mono text-[11px] font-semibold text-[#22D3EE]">POP</span>
-                <span className="font-mono text-[10px] text-slate-400">10G SFP+</span>
+                <span className="font-mono text-[13px] font-semibold text-[#22D3EE]">POP</span>
+                <span className="font-mono text-[13px] text-slate-400">10G SFP+</span>
               </div>
             </div>
             <div className="text-center font-mono text-xs text-slate-300">
@@ -302,10 +302,10 @@ function StepDiagram({
                 stroke="#A78BFA"
                 strokeWidth="1.5"
               />
-              <text x="171" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="11" fontFamily="monospace">
+              <text x="171" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="11" fontFamily="JetBrains Mono, ui-monospace, monospace">
                 PLC 1:4
               </text>
-              <text x="171" y="89" textAnchor="middle" fill="#A78BFA" fontSize="9.5" fontFamily="monospace">
+              <text x="171" y="89" textAnchor="middle" fill="#A78BFA" fontSize="9.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
                 -7.2 dB
               </text>
               {[24, 58, 92, 126].map((targetY, idx) => (
@@ -318,7 +318,7 @@ function StepDiagram({
                     strokeWidth="2"
                     strokeOpacity="0.82"
                   />
-                  <text x="324" y={targetY + 4} fill="#94a3b8" fontSize="10" fontFamily="monospace">
+                  <text x="324" y={targetY + 4} fill="#94a3b8" fontSize="10" fontFamily="JetBrains Mono, ui-monospace, monospace">
                     25% · -7.2 dB
                   </text>
                 </g>
@@ -355,7 +355,7 @@ function StepDiagram({
               <div className="font-mono text-xs font-semibold text-sky-300">
                 SC/UPC · 0° ↔ 8°
               </div>
-              <div className="text-[11px] text-slate-400">{n(t('story.upcSub'))}</div>
+              <div className="text-[13px] text-slate-400">{n(t('story.upcSub'))}</div>
             </div>
 
             <div className="rounded-[14px] border border-emerald-400/35 bg-[#111827]/80 p-4 space-y-2.5 text-center">
@@ -373,9 +373,9 @@ function StepDiagram({
               <div className="font-mono text-xs font-semibold text-[#34D399]">
                 SC/APC · 8° Angled
               </div>
-              <div className="text-[11px] text-slate-400">{n(t('story.apcSub'))}</div>
+              <div className="text-[13px] text-slate-400">{n(t('story.apcSub'))}</div>
             </div>
-            <div className="sm:col-span-2 text-center font-mono text-[11px] text-[#FBBF24]">
+            <div className="sm:col-span-2 text-center font-mono text-[13px] text-[#FBBF24]">
               {n(t('story.apcWarning'))}
             </div>
           </div>
@@ -386,7 +386,7 @@ function StepDiagram({
           <div className="w-full max-w-md space-y-5">
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <div className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
+                <div className="font-mono text-[13px] text-slate-400 tracking-wider">
                   {t('story.rxMeterLabel')}
                 </div>
                 <div
@@ -403,7 +403,7 @@ function StepDiagram({
               <div className="flex items-center gap-3 rounded-[12px] bg-[#111827] px-3.5 py-2.5 border border-white/[0.06]">
                 <div className="flex flex-col items-center gap-1">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]" />
-                  <span className="font-mono text-[9px] text-slate-400">PWR</span>
+                  <span className="font-mono text-[13px] text-slate-400">PWR</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
                   <span
@@ -411,7 +411,7 @@ function StepDiagram({
                       isBroken ? 'bg-slate-600' : 'bg-[#34D399] shadow-[0_0_8px_#34D399]'
                     }`}
                   />
-                  <span className="font-mono text-[9px] text-slate-400">PON</span>
+                  <span className="font-mono text-[13px] text-slate-400">PON</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
                   <span
@@ -421,7 +421,7 @@ function StepDiagram({
                       isBroken ? 'bg-[#F87171] shadow-[0_0_10px_#F87171]' : 'bg-slate-700'
                     }`}
                   />
-                  <span className="font-mono text-[9px] text-slate-400">LOS</span>
+                  <span className="font-mono text-[13px] text-slate-400">LOS</span>
                 </div>
               </div>
             </div>
@@ -438,7 +438,7 @@ function StepDiagram({
                   }`}
                 />
               </div>
-              <div className="flex justify-between font-mono text-[10px] text-slate-500 tabular-nums">
+              <div className="flex justify-between font-mono text-[13px] text-[var(--text-muted)] tabular-nums">
                 <span>{n('-40 dBm (LOS)')}</span>
                 <span>{n('-27 dBm min')}</span>
                 <span>{n('-8 dBm max')}</span>
@@ -609,7 +609,7 @@ export function FiberLinkStory() {
               data-testid={`fiber-static-card-${s.number}`}
               className="rounded-[16px] border border-white/[0.06] bg-[#111827]/72 p-5 space-y-2.5"
             >
-              <div className="font-mono text-[11px] text-[#22D3EE]">{n(s.eyebrow)}</div>
+              <div className="font-mono text-[13px] text-[#22D3EE]">{n(s.eyebrow)}</div>
               <h3 className="text-base font-semibold text-slate-100">{s.title}</h3>
               <p className="text-sm leading-relaxed text-slate-400">{s.caption}</p>
               <div className="pt-1 font-mono text-xs text-[#34D399]">{n(s.metric)}</div>
@@ -675,7 +675,7 @@ export function FiberLinkStory() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-6 lg:col-span-5">
             <div key={current.id} className="space-y-3">
-              <p className="font-mono text-xs font-medium tracking-[0.12em] text-[#22D3EE] uppercase">
+              <p className="ty-eyebrow">
                 {n(current.eyebrow)}
               </p>
               <h3 className="text-2xl sm:text-[26px] font-semibold leading-[1.2] text-slate-100">

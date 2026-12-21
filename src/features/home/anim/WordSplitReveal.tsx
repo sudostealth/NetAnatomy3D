@@ -66,7 +66,7 @@ export function WordSplitReveal({
   }, [delay, immediate, reduced, text]);
 
   return (
-    <Tag ref={ref} className={className} style={{ textWrap: 'balance' }} aria-label={text}>
+    <Tag key={text} ref={ref} className={className} style={{ textWrap: 'balance' }} aria-label={text}>
       {text}
     </Tag>
   );

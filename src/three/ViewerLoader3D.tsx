@@ -53,7 +53,7 @@ export function ViewerLoader3D({
               style={{ transform: `scaleX(${Math.max(0.08, pct / 100)})` }}
             />
           </div>
-          <div className="flex w-full items-center justify-between gap-3 font-mono text-[10.5px] text-slate-300">
+          <div className="flex w-full items-center justify-between gap-3 font-mono text-[13px] text-slate-300">
             <span className="truncate">{label || (item ? item.split('/').pop() : 'Preparing 3D')}</span>
             <span className="text-[#22D3EE] tabular-nums">{pct}%</span>
           </div>

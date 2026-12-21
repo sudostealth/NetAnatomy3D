@@ -162,7 +162,7 @@ export function ConnectPowerPanel({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-semibold text-slate-100">What Plugs Into This Port?</h2>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[13px] text-slate-400">
               Live compatibility audit across catalog devices and cables with reasons.
             </p>
           </div>
@@ -170,7 +170,7 @@ export function ConnectPowerPanel({
             <button
               type="button"
               onClick={() => onOpenAnalyzer(activeEndpoint.source)}
-              className="inline-flex items-center gap-1 rounded border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-200 hover:bg-sky-500/25"
+              className="inline-flex items-center gap-1 rounded border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 text-[13px] font-medium text-sky-200 hover:bg-sky-500/25"
             >
               <Network className="h-3 w-3" aria-hidden="true" />
               Full Matrix
@@ -196,7 +196,7 @@ export function ConnectPowerPanel({
             {scanReport.compatibleDevices.slice(0, 6).map((item) => (
               <div
                 key={item.id}
-                className="flex items-start gap-2 rounded border border-emerald-500/25 bg-emerald-500/5 p-2 text-[11px]"
+                className="flex items-start gap-2 rounded border border-emerald-500/25 bg-emerald-500/5 p-2 text-[13px]"
               >
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
                 <div>
@@ -210,7 +210,7 @@ export function ConnectPowerPanel({
             {scanReport.warningDevices.slice(0, 3).map((item) => (
               <div
                 key={item.id}
-                className="flex items-start gap-2 rounded border border-amber-500/30 bg-amber-500/5 p-2 text-[11px]"
+                className="flex items-start gap-2 rounded border border-amber-500/30 bg-amber-500/5 p-2 text-[13px]"
               >
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
                 <div>
@@ -224,14 +224,14 @@ export function ConnectPowerPanel({
             {scanReport.incompatibleDevices.slice(0, 3).map((item) => (
               <div
                 key={item.id}
-                className="flex items-start gap-2 rounded border border-white/10 bg-[#070b13] p-2 text-[11px]"
+                className="flex items-start gap-2 rounded border border-white/10 bg-[#070b13] p-2 text-[13px]"
               >
                 <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-400" aria-hidden="true" />
                 <div>
                   <div className="font-medium text-slate-300">
                     {item.deviceName} · {item.targetLabel}
                   </div>
-                  <div className="text-slate-500">{item.result.reason}</div>
+                  <div className="text-[var(--text-muted)]">{item.result.reason}</div>
                 </div>
               </div>
             ))}
@@ -252,7 +252,7 @@ export function ConnectPowerPanel({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-2 text-[11px]">
+        <div className="grid grid-cols-2 gap-2 text-[13px]">
           <label className="space-y-1">
             <span className="text-slate-400">Link Profile Preset</span>
             <select
@@ -336,7 +336,7 @@ export function ConnectPowerPanel({
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
+        <div className="flex flex-wrap items-center gap-3 text-[13px] text-slate-300">
           <label className="inline-flex items-center gap-1.5">
             <span>Connectors:</span>
             <input
@@ -393,12 +393,12 @@ export function ConnectPowerPanel({
             <span className="font-semibold text-slate-100">
               [{budget.status}] Estimated Rx: {budget.rxDbm} dBm
             </span>
-            <span className="text-[11px] text-slate-200 tabular-nums">
+            <span className="text-[13px] text-slate-200 tabular-nums">
               Total Loss: {budget.totalLossDb} dB · Margin: {budget.marginDb} dB
             </span>
           </div>
-          <p className="text-[11px] text-slate-200">{budget.reason}</p>
-          <p className="text-[11px] text-slate-300">Fix: {budget.fix}</p>
+          <p className="text-[13px] text-slate-200">{budget.reason}</p>
+          <p className="text-[13px] text-slate-300">Fix: {budget.fix}</p>
         </div>
       </div>
 
@@ -412,7 +412,7 @@ export function ConnectPowerPanel({
                 key={m}
                 type="button"
                 onClick={() => setPickerMedium(m)}
-                className={`rounded px-2 py-0.5 font-mono text-[10px] uppercase transition-colors ${
+                className={`rounded px-2 py-0.5 font-mono text-[13px] transition-colors ${
                   pickerMedium === m
                     ? 'bg-cyan-400 text-slate-950 font-semibold'
                     : 'border border-white/10 bg-[#121822] text-slate-300 hover:border-white/25'
@@ -437,7 +437,7 @@ export function ConnectPowerPanel({
                 key={top.id}
                 type="button"
                 onClick={() => setPickerTopology(top.id)}
-                className={`rounded px-2 py-1 text-[10.5px] transition-colors ${
+                className={`rounded px-2 py-1 text-[13px] transition-colors ${
                   pickerTopology === top.id
                     ? 'border border-violet-400/60 bg-violet-500/20 text-violet-200'
                     : 'border border-white/10 bg-[#121822] text-slate-400'
@@ -449,7 +449,7 @@ export function ConnectPowerPanel({
           </div>
         )}
 
-        <div className="rounded border border-white/10 bg-[#070b13] p-2.5 text-[11px] text-slate-300 space-y-1">
+        <div className="rounded border border-white/10 bg-[#070b13] p-2.5 text-[13px] text-slate-300 space-y-1">
           {pickerMedium === 'smf' && (
             <p>
               Recommended: <span className="text-yellow-300 font-semibold">Yellow OS2 / G.657A2 Single-Mode (9/125 µm)</span>.{' '}
@@ -480,9 +480,9 @@ export function ConnectPowerPanel({
         {recommendedCables.length > 0 && (
           <ul className="divide-y divide-white/10 rounded border border-white/10 bg-[#070b13]">
             {recommendedCables.slice(0, 4).map((cab) => (
-              <li key={cab.id} className="flex items-center justify-between gap-2 px-2.5 py-1.5 text-[11px]">
+              <li key={cab.id} className="flex items-center justify-between gap-2 px-2.5 py-1.5 text-[13px]">
                 <span className="text-slate-200">{cab.name}</span>
-                <span className="font-mono text-[10px] text-slate-400">
+                <span className="font-mono text-[13px] text-slate-400">
                   {cab.connectorA} ↔ {cab.connectorB} · {cab.jacketColor}
                 </span>
               </li>

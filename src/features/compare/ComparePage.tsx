@@ -84,20 +84,22 @@ export function ComparePage() {
         />
       ) : (
         <Card className="overflow-x-auto p-0">
-          <table className="w-full border-collapse text-left text-sm">
+          <table className="w-full border-collapse text-left text-[15px]">
             <thead>
-              <tr className="border-b border-white/[0.06] bg-[#172033]/65">
-                <th className="w-52 p-5 font-semibold text-slate-300">{isBn ? 'বৈশিষ্ট্য' : 'Specification'}</th>
+              <tr className="border-b border-white/[0.1] bg-[#172033]">
+                <th className="min-w-[200px] whitespace-nowrap px-5 py-3.5 font-semibold text-[var(--text-primary)]">
+                  {isBn ? 'বৈশিষ্ট্য' : 'Specification'}
+                </th>
                 {selectedDevices.map((dev) => (
-                  <th key={dev.id} className="min-w-[260px] p-5 align-top">
+                  <th key={dev.id} className="min-w-[260px] px-5 py-3.5 align-top bg-[#172033]">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-medium text-[#22D3EE]">
+                        <p className="text-[13px] font-medium text-[#5EEAD4]">
                           {brandMap.get(dev.brand) ?? dev.brand}
                         </p>
                         <Link
                           to={`/device/${dev.id}`}
-                          className="text-base font-semibold text-slate-100 hover:text-[#22D3EE]"
+                          className="ty-link text-[16px] font-semibold text-[var(--text-primary)]"
                         >
                           {dev.name}
                         </Link>
@@ -111,52 +113,76 @@ export function ComparePage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.06]">
-              <tr>
-                <td className="p-5 font-medium text-slate-400">{t('compare.specs.category')}</td>
+              <tr className="min-h-[44px]">
+                <td className="px-5 py-3 font-medium text-[var(--text-secondary)] whitespace-nowrap">
+                  {t('compare.specs.category')}
+                </td>
                 {selectedDevices.map((d) => (
-                  <td key={d.id} className="p-5 font-mono text-xs text-slate-100">
+                  <td key={d.id} className="px-5 py-3 font-mono text-[14px] text-[var(--text-primary)]">
                     {d.model} · {d.category}
                   </td>
                 ))}
               </tr>
-              <tr>
-                <td className="p-5 font-medium text-slate-400">{isBn ? 'ফর্ম ফ্যাক্টর' : 'Form Factor'}</td>
+              <tr className="min-h-[44px] bg-white/[0.02]">
+                <td className="px-5 py-3 font-medium text-[var(--text-secondary)] whitespace-nowrap">
+                  {isBn ? 'ফর্ম ফ্যাক্টর' : 'Form Factor'}
+                </td>
                 {selectedDevices.map((d) => (
-                  <td key={d.id} className="p-5 font-mono text-xs text-slate-100">
+                  <td key={d.id} className="px-5 py-3 font-mono text-[14px] text-[var(--text-primary)]">
                     {d.formFactor}
                   </td>
                 ))}
               </tr>
-              <tr>
-                <td className="p-5 font-medium text-slate-400">{t('compare.specs.dimensions')}</td>
+              <tr className="min-h-[44px]">
+                <td className="px-5 py-3 font-medium text-[var(--text-secondary)] whitespace-nowrap">
+                  {t('compare.specs.dimensions')}
+                </td>
                 {selectedDevices.map((d) => (
-                  <td key={d.id} className="p-5 font-mono text-xs text-slate-100 tabular-nums">
-                    {n(`${d.dimensionsMM.width} × ${d.dimensionsMM.height} × ${d.dimensionsMM.depth}`)} mm
+                  <td
+                    key={d.id}
+                    data-readout
+                    className="px-5 py-3 font-mono text-[14px] text-[var(--text-primary)] tabular-nums whitespace-nowrap"
+                  >
+                    {n(`${d.dimensionsMM.width} × ${d.dimensionsMM.height} × ${d.dimensionsMM.depth}`)}{'\u00A0'}mm
                   </td>
                 ))}
               </tr>
-              <tr>
-                <td className="p-5 font-medium text-slate-400">{isBn ? 'ওজন' : 'Weight'}</td>
+              <tr className="min-h-[44px] bg-white/[0.02]">
+                <td className="px-5 py-3 font-medium text-[var(--text-secondary)] whitespace-nowrap">
+                  {isBn ? 'ওজন' : 'Weight'}
+                </td>
                 {selectedDevices.map((d) => (
-                  <td key={d.id} className="p-5 font-mono text-xs text-slate-100 tabular-nums">
-                    {d.weightKg ? `${n(d.weightKg)} kg` : '—'}
+                  <td
+                    key={d.id}
+                    data-readout
+                    className="px-5 py-3 font-mono text-[14px] text-[var(--text-primary)] tabular-nums whitespace-nowrap"
+                  >
+                    {d.weightKg ? `${n(d.weightKg)}\u00A0kg` : '—'}
                   </td>
                 ))}
               </tr>
-              <tr>
-                <td className="p-5 font-medium text-slate-400">{t('compare.specs.power')}</td>
+              <tr className="min-h-[44px]">
+                <td className="px-5 py-3 font-medium text-[var(--text-secondary)] whitespace-nowrap">
+                  {t('compare.specs.power')}
+                </td>
                 {selectedDevices.map((d) => (
-                  <td key={d.id} className="p-5 font-mono text-xs text-slate-100 tabular-nums">
-                    {d.powerInput} ({n(d.powerW)} W)
+                  <td
+                    key={d.id}
+                    data-readout
+                    className="px-5 py-3 font-mono text-[14px] text-[var(--text-primary)] tabular-nums whitespace-nowrap"
+                  >
+                    {d.powerInput} ({n(d.powerW)}{'\u00A0'}W)
                   </td>
                 ))}
               </tr>
-              <tr>
-                <td className="p-5 font-medium text-slate-400">{t('compare.specs.portsCount')}</td>
+              <tr className="min-h-[44px] bg-white/[0.02]">
+                <td className="px-5 py-3 font-medium text-[var(--text-secondary)] whitespace-nowrap">
+                  {t('compare.specs.portsCount')}
+                </td>
                 {selectedDevices.map((d) => (
-                  <td key={d.id} className="p-5 text-slate-200 space-y-1">
+                  <td key={d.id} className="px-5 py-3 text-[var(--text-primary)] space-y-1">
                     {d.ports.map((p) => (
-                      <div key={p.id} className="font-mono text-xs">
+                      <div key={p.id} data-readout className="font-mono text-[13px] tabular-nums">
                         {p.label} ({p.speed.join('/')})
                       </div>
                     ))}
@@ -168,7 +194,7 @@ export function ComparePage() {
                 {selectedDevices.map((d) => (
                   <td key={d.id} className="p-5 text-slate-200 space-y-1">
                     {d.slots.length === 0 ? (
-                      <span className="text-sm text-slate-500">{isBn ? 'শুধু ফিক্সড পোর্ট' : 'Fixed ports only'}</span>
+                      <span className="text-sm text-[var(--text-muted)]">{isBn ? 'শুধু ফিক্সড পোর্ট' : 'Fixed ports only'}</span>
                     ) : (
                       d.slots.map((s) => (
                         <div key={s.id} className="font-mono text-xs">

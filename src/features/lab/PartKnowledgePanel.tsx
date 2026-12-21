@@ -60,7 +60,7 @@ export function PartKnowledgePanel({
         <section className="rounded-[14px] border border-[#22D3EE]/35 bg-[#22D3EE]/10 p-4 space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="font-mono text-[11px] text-[#67E8F9] tabular-nums">
+              <p className="font-mono text-[13px] text-[#67E8F9] tabular-nums">
                 Zoomed Feature · {selectedHotspot.dimensionLabelMm}
               </p>
               <h3 className="text-sm font-semibold text-slate-100">{selectedHotspot.label}</h3>
@@ -68,7 +68,7 @@ export function PartKnowledgePanel({
             <button
               type="button"
               onClick={() => onSelectHotspot(null)}
-              className="rounded-full border border-white/[0.1] bg-[#111827] px-2.5 py-0.5 text-[11px] text-slate-300 transition-colors hover:text-white cursor-pointer"
+              className="rounded-full border border-white/[0.1] bg-[#111827] px-2.5 py-0.5 text-[13px] text-slate-300 transition-colors hover:text-white cursor-pointer"
             >
               Esc Reset
             </button>
@@ -177,7 +177,7 @@ export function PartKnowledgePanel({
           )}
 
           {part.specs.some((s) => s.unverified) && (
-            <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <p className="flex items-center gap-1.5 text-[13px] text-[var(--text-muted)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FBBF24]" aria-hidden="true" />
               <span>{t('partsLab.inspector.unverified')}</span>
             </p>
@@ -216,7 +216,7 @@ export function PartKnowledgePanel({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-medium text-slate-100">{hotspot.label}</span>
-                      <span className="font-mono text-[11px] text-[#67E8F9] tabular-nums shrink-0">
+                      <span className="font-mono text-[13px] text-[#67E8F9] tabular-nums shrink-0">
                         {hotspot.dimensionLabelMm}
                       </span>
                     </div>
@@ -234,7 +234,7 @@ export function PartKnowledgePanel({
               {part.explodeSequence.map((s) => (
                 <li key={s.key} className="flex items-center justify-between">
                   <span>{s.label}</span>
-                  <span className="text-slate-500">{isBn ? `ধাপ ${n(s.order)}` : `step ${s.order}`}</span>
+                  <span className="text-[var(--text-muted)]">{isBn ? `ধাপ ${n(s.order)}` : `step ${s.order}`}</span>
                 </li>
               ))}
             </ol>

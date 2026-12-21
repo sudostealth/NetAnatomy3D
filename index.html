@@ -15,14 +15,30 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/inter-latin-400-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/inter-latin-600-normal.woff2"
+      crossorigin
+    />
     <style>
       html,
       body,
       #root {
         background-color: #0B0F17;
-        color: #F1F5F9;
+        color: #E8ECF2;
         min-height: 100%;
         margin: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
       #boot-preloader {
         position: fixed;
@@ -64,7 +80,7 @@
       }
     </style>
   </head>
-  <body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-100">
+  <body class="bg-[#0B0F17] text-[#E8ECF2] antialiased selection:bg-cyan-400/25 selection:text-cyan-100">
     <div id="boot-preloader" aria-hidden="true">
       <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
         <path d="M4 12 L9 5 L15 19 L20 12" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />

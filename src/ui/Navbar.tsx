@@ -287,7 +287,7 @@ export function Navbar() {
           {/* Center: 4 direct links + Labs dropdown + single morphing active pill */}
           <nav
             ref={navRef}
-            className="relative hidden md:flex items-center gap-6"
+            className="relative hidden lg:flex items-center gap-6"
             aria-label="Primary navigation"
           >
             <span
@@ -425,24 +425,24 @@ export function Navbar() {
                     }`}
                   >
                     <span>English</span>
-                    <span className="font-mono text-[10px]">EN</span>
+                    <span className="text-[13px] font-medium">EN</span>
                   </button>
                   <button
                     type="button"
                     role="menuitem"
                     onClick={() => selectLanguage('bn')}
-                    className={`flex w-full items-center justify-between rounded-[8px] px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`flex w-full items-center justify-between rounded-[8px] px-3 py-2 text-[14px] font-medium transition-colors cursor-pointer ${
                       language === 'bn'
-                        ? 'bg-[#22D3EE]/14 text-[#22D3EE]'
-                        : 'text-slate-300 hover:bg-[#172033] hover:text-slate-100'
+                        ? 'bg-[#22D3EE]/14 text-[#5EEAD4]'
+                        : 'text-[var(--text-secondary)] hover:bg-[#172033] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <span>বাংলা</span>
-                    <span className="font-mono text-[10px]">BN</span>
+                    <span className="text-[13px] font-medium">BN</span>
                   </button>
                   {language === 'bn' && (
-                    <div className="mt-1 border-t border-white/[0.06] pt-1.5 px-1">
-                      <div className="mb-1 px-2 text-[10px] font-medium text-slate-400">
+                    <div className="mt-1 border-t border-white/[0.08] pt-1.5 px-1">
+                      <div className="mb-1 px-2 text-[13px] font-medium text-[var(--text-muted)]">
                         {t('nav.digitsToggle')}
                       </div>
                       <div className="grid grid-cols-2 gap-1">
@@ -450,10 +450,10 @@ export function Navbar() {
                           type="button"
                           onClick={() => setUseBanglaDigits(true)}
                           data-testid="header-digits-bn"
-                          className={`rounded-[6px] py-1 text-[11px] font-medium cursor-pointer ${
+                          className={`rounded-[6px] py-1 text-[13px] font-medium cursor-pointer ${
                             useBanglaDigits
-                              ? 'bg-[#22D3EE]/16 text-[#22D3EE]'
-                              : 'text-slate-400 hover:bg-[#172033]'
+                              ? 'bg-[#22D3EE]/16 text-[#5EEAD4]'
+                              : 'text-[var(--text-secondary)] hover:bg-[#172033]'
                           }`}
                         >
                           {t('nav.digitsBangla')}
@@ -462,10 +462,10 @@ export function Navbar() {
                           type="button"
                           onClick={() => setUseBanglaDigits(false)}
                           data-testid="header-digits-latin"
-                          className={`rounded-[6px] py-1 text-[11px] font-mono font-medium cursor-pointer ${
+                          className={`rounded-[6px] py-1 text-[13px] font-medium cursor-pointer ${
                             !useBanglaDigits
-                              ? 'bg-[#22D3EE]/16 text-[#22D3EE]'
-                              : 'text-slate-400 hover:bg-[#172033]'
+                              ? 'bg-[#22D3EE]/16 text-[#5EEAD4]'
+                              : 'text-[var(--text-secondary)] hover:bg-[#172033]'
                           }`}
                         >
                           {t('nav.digitsLatin')}
@@ -481,7 +481,7 @@ export function Navbar() {
 
             <Link
               to="/catalog"
-              className="hidden sm:inline-flex items-center rounded-[12px] bg-[#22D3EE] px-3.5 py-2 text-xs font-semibold text-[#0B0F17] transition-[background-color,box-shadow,transform] duration-[220ms] ease-out hover:bg-[#38DFFA] hover:shadow-[0_0_20px_-4px_rgba(34,211,238,0.42)] active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
+              className="hidden lg:inline-flex items-center rounded-[12px] bg-[#22D3EE] px-3.5 py-2 text-[14px] font-semibold text-[#0B0F17] transition-[background-color,box-shadow,transform] duration-[220ms] ease-out hover:bg-[#38DFFA] hover:shadow-[0_0_20px_-4px_rgba(34,211,238,0.42)] active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
             >
               {t('nav.exploreHardware')}
             </Link>
@@ -491,7 +491,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-[12px] border border-white/[0.08] bg-[#111827]/70 text-slate-200 transition-colors hover:bg-[#172033] cursor-pointer"
+              className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-[12px] border border-white/[0.08] bg-[#111827]/70 text-slate-200 transition-colors hover:bg-[#172033] cursor-pointer"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -503,7 +503,7 @@ export function Navbar() {
       {/* Mobile Slide-In Navigation Drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 flex md:hidden"
+          className="fixed inset-0 z-50 flex lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation drawer"

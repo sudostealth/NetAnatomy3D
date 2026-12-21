@@ -54,7 +54,7 @@ export function InternalsPanel({
           <h2 className="font-semibold text-slate-100">
             {isBn ? 'অভ্যন্তরীণ গঠন ও ওপেন-কেস X-Ray' : 'Internal Architecture & Open-Case X-Ray'}
           </h2>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[13px] text-slate-400">
             {internals.architectureSummary}
           </p>
         </div>
@@ -85,7 +85,7 @@ export function InternalsPanel({
           <h3 className="font-semibold text-slate-200">
             {isBn ? 'হার্ডওয়্যার সাবসিস্টেম ব্লক ডায়াগ্রাম' : 'Hardware Subsystem Block Diagram'}
           </h3>
-          <span className="font-mono text-[10px] text-slate-400">
+          <span className="font-mono text-[13px] text-slate-400">
             {isBn ? 'অপ্রকাশিত চিপ আলাদাভাবে চিহ্নিত' : 'Undocumented silicon marked explicitly'}
           </span>
         </div>
@@ -118,7 +118,7 @@ export function InternalsPanel({
             <text x="53" y="43" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontWeight="600">
               Flash Storage
             </text>
-            <text x="53" y="59" textAnchor="middle" fill={flash?.documented ? '#7dd3fc' : '#fbbf24'} fontSize="7" fontFamily="monospace">
+            <text x="53" y="59" textAnchor="middle" fill={flash?.documented ? '#7dd3fc' : '#fbbf24'} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(flash, 'Not documented', 16)}
             </text>
 
@@ -136,7 +136,7 @@ export function InternalsPanel({
             <text x="53" y="121" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontWeight="600">
               System RAM
             </text>
-            <text x="53" y="137" textAnchor="middle" fill={ram?.documented ? '#7dd3fc' : '#fbbf24'} fontSize="7" fontFamily="monospace">
+            <text x="53" y="137" textAnchor="middle" fill={ram?.documented ? '#7dd3fc' : '#fbbf24'} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(ram, 'Not documented', 16)}
             </text>
 
@@ -155,7 +155,7 @@ export function InternalsPanel({
             <text x="218" y="41" textAnchor="middle" fill="#f1f5f9" fontSize="9.5" fontWeight="700">
               CPU / Control SoC
             </text>
-            <text x="218" y="58" textAnchor="middle" fill={cpu?.documented ? '#67e8f9' : '#fbbf24'} fontSize="7.2" fontFamily="monospace">
+            <text x="218" y="58" textAnchor="middle" fill={cpu?.documented ? '#67e8f9' : '#fbbf24'} fontSize="7.2" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(cpu, 'Not documented', 24)}
             </text>
 
@@ -173,7 +173,7 @@ export function InternalsPanel({
             <text x="218" y="127" textAnchor="middle" fill="#f1f5f9" fontSize="9" fontWeight="700">
               Switch / Forwarding ASIC
             </text>
-            <text x="218" y="144" textAnchor="middle" fill={sw?.documented ? '#7dd3fc' : '#fbbf24'} fontSize="7" fontFamily="monospace">
+            <text x="218" y="144" textAnchor="middle" fill={sw?.documented ? '#7dd3fc' : '#fbbf24'} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(sw, 'Not documented', 24)}
             </text>
 
@@ -182,10 +182,10 @@ export function InternalsPanel({
             <text x="378" y="39" textAnchor="middle" fill="#fde68a" fontSize="8.5" fontWeight="600">
               Power &amp; Thermal
             </text>
-            <text x="378" y="55" textAnchor="middle" fill="#e2e8f0" fontSize="7" fontFamily="monospace">
+            <text x="378" y="55" textAnchor="middle" fill="#e2e8f0" fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(psu, `${device.powerW} W`, 18)}
             </text>
-            <text x="378" y="70" textAnchor="middle" fill={fans?.documented ? '#94a3b8' : '#fbbf24'} fontSize="6.6" fontFamily="monospace">
+            <text x="378" y="70" textAnchor="middle" fill={fans?.documented ? '#94a3b8' : '#fbbf24'} fontSize="6.6" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(fans, 'Cooling', 18)}
             </text>
 
@@ -194,7 +194,7 @@ export function InternalsPanel({
             <text x="378" y="125" textAnchor="middle" fill="#86efac" fontSize="8.5" fontWeight="600">
               PHYs &amp; I/O Cages
             </text>
-            <text x="378" y="142" textAnchor="middle" fill="#e2e8f0" fontSize="7" fontFamily="monospace">
+            <text x="378" y="142" textAnchor="middle" fill="#e2e8f0" fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {`${device.ports.length} ports · ${device.slots.length} cages`}
             </text>
           </svg>
@@ -214,13 +214,13 @@ export function InternalsPanel({
                 <SourceBadge provenance={block.provenance} compact />
               </div>
               <div
-                className={`font-mono text-[11px] ${
+                className={`font-mono text-[13px] ${
                   block.documented ? 'text-cyan-300' : 'text-amber-300'
                 }`}
               >
                 {block.value}
               </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
+              <p className="text-[13px] text-slate-400 leading-relaxed">
                 <GlossaryText text={block.role} maxHighlights={3} />
               </p>
             </div>
@@ -242,9 +242,9 @@ export function InternalsPanel({
               <li key={part.id} className="flex items-center justify-between gap-3 px-3 py-2">
                 <div>
                   <div className="font-medium text-slate-100">{part.label}</div>
-                  <div className="text-[11px] text-slate-400">{part.role}</div>
+                  <div className="text-[13px] text-slate-400">{part.role}</div>
                 </div>
-                <span className="font-mono text-[10px] text-slate-400 shrink-0 tabular-nums">
+                <span className="font-mono text-[13px] text-slate-400 shrink-0 tabular-nums">
                   {n(part.size[0])}×{n(part.size[1])}×{n(part.size[2])} mm
                 </span>
               </li>

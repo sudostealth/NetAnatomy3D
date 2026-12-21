@@ -97,9 +97,18 @@ export function syncDocumentMeta(lang: AppLanguage): void {
   if (ogDesc) ogDesc.setAttribute('content', description);
 }
 
+let bnFontLoaded = false;
+
 export async function switchAppLanguage(lang: AppLanguage): Promise<void> {
   if (lang === 'bn') {
-    await loadAllBnNamespaces();
+    await Promise.all([
+      loadAllBnNamespaces(),
+      bnFontLoaded
+        ? Promise.resolve()
+        : import('../ui/fonts-bn.css').then(() => {
+            bnFontLoaded = true;
+          }),
+    ]);
   }
   await i18n.changeLanguage(lang);
   syncDocumentMeta(lang);

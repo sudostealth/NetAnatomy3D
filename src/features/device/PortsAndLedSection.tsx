@@ -154,7 +154,7 @@ export function PortsAndLedSection({
 
         <div className="relative">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
             aria-hidden="true"
           />
           <input
@@ -163,7 +163,7 @@ export function PortsAndLedSection({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={isBn ? 'পোর্ট খুঁজুন (যেমন sfp, eth1, pon)...' : 'Filter ports (e.g. sfp, eth1, console, pon)...'}
             aria-label={isBn ? 'ডিভাইস পোর্ট খুঁজুন' : 'Search device ports'}
-            className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] py-2 pr-9 pl-9 text-xs text-slate-100 placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-[12px] border border-white/[0.08] bg-[#0B0F17] py-2 pr-9 pl-9 text-xs text-slate-100 placeholder:text-[var(--text-muted)] focus:border-[#22D3EE] focus:outline-none"
           />
           {query && (
             <button
@@ -188,10 +188,10 @@ export function PortsAndLedSection({
           {groupedPorts.map(({ key, rows }) => (
             <div key={key} className="space-y-1.5">
               <div className="flex items-center justify-between px-1">
-                <h3 className="font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                <h3 className=" text-slate-400">
                   {key}
                 </h3>
-                <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                <span className="font-mono text-[13px] text-[var(--text-muted)] tabular-nums">
                   {n(rows.length)}
                 </span>
               </div>
@@ -218,7 +218,7 @@ export function PortsAndLedSection({
                           <span className="text-xs font-semibold text-slate-100 truncate">
                             {row.silkscreenLabel}
                           </span>
-                          <span className="font-mono text-[11px] text-[#22D3EE] truncate">
+                          <span className="font-mono text-[13px] text-[#22D3EE] truncate">
                             {row.osName}
                           </span>
                           {uncertain && (
@@ -229,7 +229,7 @@ export function PortsAndLedSection({
                             />
                           )}
                         </div>
-                        <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-400">
+                        <div className="flex flex-wrap items-center gap-x-2 text-[13px] text-slate-400">
                           <span>{row.connector}</span>
                           <span aria-hidden="true">·</span>
                           <span className="capitalize">{row.face}</span>
@@ -242,9 +242,9 @@ export function PortsAndLedSection({
                         </div>
                       </div>
 
-                      <div className="shrink-0 text-right font-mono text-[11px] text-slate-300 tabular-nums">
+                      <div className="shrink-0 text-right font-mono text-[13px] text-slate-300 tabular-nums">
                         <div>{row.speedList.slice(0, 2).join(' / ')}</div>
-                        <div className="text-[10px] text-slate-500 uppercase">
+                        <div className="text-[13px] text-[var(--text-muted)]">
                           {row.typicalUse}
                         </div>
                       </div>
@@ -269,7 +269,7 @@ export function PortsAndLedSection({
             <button
               type="button"
               onClick={() => onSetLedPowerOn(!ledPowerOn)}
-              className={`rounded-full px-3 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`rounded-full px-3 py-1 font-mono text-[13px] font-medium transition-colors cursor-pointer ${
                 ledPowerOn
                   ? 'bg-[#34D399]/15 text-[#A7F3D0]'
                   : 'bg-[#F87171]/15 text-[#FCA5A5]'
@@ -290,7 +290,7 @@ export function PortsAndLedSection({
                   type="button"
                   data-testid={`led-scenario-${meta.id}`}
                   onClick={() => onSetLedScenario(meta.id)}
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     active
                       ? meta.id === 'normal'
                         ? 'bg-[#34D399] text-[#0B0F17] font-semibold'
@@ -309,7 +309,7 @@ export function PortsAndLedSection({
           {/* LED Size Boost + Traffic Activity Controls */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-[12px] border border-white/[0.06] bg-[#0B0F17]/75 p-2.5">
             <div className="space-y-1">
-              <span className="text-[10.5px] font-medium text-slate-400">
+              <span className="text-[13px] font-medium text-slate-400">
                 {isBn ? 'LED আকার বৃদ্ধি' : 'LED size boost'}
               </span>
               <div className="flex items-center gap-1" role="group" aria-label="LED size boost">
@@ -319,7 +319,7 @@ export function PortsAndLedSection({
                     type="button"
                     data-testid={`led-boost-${opt}`}
                     onClick={() => setLedSizeBoost(opt)}
-                    className={`flex-1 rounded-[8px] py-1 font-mono text-[11px] font-medium cursor-pointer ${
+                    className={`flex-1 rounded-[8px] py-1 font-mono text-[13px] font-medium cursor-pointer ${
                       ledSizeBoost === opt
                         ? 'bg-[#22D3EE] text-[#0B0F17]'
                         : 'bg-[#172033] text-slate-300 hover:text-white'
@@ -332,7 +332,7 @@ export function PortsAndLedSection({
             </div>
 
             <div className="space-y-1">
-              <div className="flex items-center justify-between text-[10.5px]">
+              <div className="flex items-center justify-between text-[13px]">
                 <span className="font-medium text-slate-400">
                   {isBn ? 'ট্রাফিক লোড' : 'Traffic load'}
                 </span>
@@ -375,7 +375,7 @@ export function PortsAndLedSection({
                     ? 'text-[#FBBF24]'
                     : led.currentStateTone === 'fail'
                       ? 'text-[#F87171]'
-                      : 'text-slate-500';
+                      : 'text-[var(--text-muted)]';
               const isHovered = hoveredLedId === led.id || (led.hotspotId && hoveredLedId === led.hotspotId);
               return (
                 <div
@@ -412,17 +412,17 @@ export function PortsAndLedSection({
                       {led.isGeneric && (
                         <span
                           title={isBn ? 'সাধারণ কনভেনশন' : 'Generic behavior convention'}
-                          className="rounded-full bg-[#FBBF24]/15 px-1.5 py-0.5 font-sans text-[9.5px] font-medium text-[#FDE68A]"
+                          className="rounded-full bg-[#FBBF24]/15 px-1.5 py-0.5 font-sans text-[13px] font-medium text-[#FDE68A]"
                         >
                           {isBn ? 'জেনেরিক' : 'generic'}
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[13px] text-slate-400">
                       <GlossaryText text={led.solidMeaning} maxHighlights={2} />
                     </p>
                   </div>
-                  <span className={`font-mono text-[11px] font-medium shrink-0 ${tone}`}>
+                  <span className={`font-mono text-[13px] font-medium shrink-0 ${tone}`}>
                     {led.currentStateLabel}
                   </span>
                 </div>

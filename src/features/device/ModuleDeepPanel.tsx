@@ -111,7 +111,7 @@ export function ModuleDeepPanel({
     <div className="space-y-5 rounded-lg border border-white/15 bg-[#0f1622] p-4 text-xs">
       {/* Header */}
       <div className="space-y-1 border-b border-white/10 pb-3">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-sky-300">
+        <div className="flex items-center justify-between gap-2 text-[13px] font-mono text-sky-300">
           <span>{mod.type} · {mod.standard}</span>
           <span className="tabular-nums">{mod.speed}</span>
         </div>
@@ -155,7 +155,7 @@ export function ModuleDeepPanel({
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <h4 className="font-semibold text-slate-200">TX / RX Optical Direction Diagram</h4>
-          <span className="font-mono text-[10px] text-slate-400">
+          <span className="font-mono text-[13px] text-slate-400">
             {mod.bidi ? 'Single-Fiber WDM BiDi' : mod.medium === 'copper' ? 'Twisted-Pair Electrical' : '2-Fiber Duplex'}
           </span>
         </div>
@@ -172,10 +172,10 @@ export function ModuleDeepPanel({
             <text x="46" y="34" textAnchor="middle" fill="#e2e8f0" fontSize="10" fontWeight="600">
               Local Optic
             </text>
-            <text x="46" y="54" textAnchor="middle" fill="#38bdf8" fontSize="9" fontFamily="monospace">
+            <text x="46" y="54" textAnchor="middle" fill="#38bdf8" fontSize="9" fontFamily="JetBrains Mono, ui-monospace, monospace">
               TX: {txLabel}
             </text>
-            <text x="46" y="76" textAnchor="middle" fill="#22c55e" fontSize="9" fontFamily="monospace">
+            <text x="46" y="76" textAnchor="middle" fill="#22c55e" fontSize="9" fontFamily="JetBrains Mono, ui-monospace, monospace">
               RX: {rxLabel}
             </text>
 
@@ -184,10 +184,10 @@ export function ModuleDeepPanel({
             <text x="314" y="34" textAnchor="middle" fill="#e2e8f0" fontSize="10" fontWeight="600">
               Peer Optic
             </text>
-            <text x="314" y="54" textAnchor="middle" fill="#38bdf8" fontSize="9" fontFamily="monospace">
+            <text x="314" y="54" textAnchor="middle" fill="#38bdf8" fontSize="9" fontFamily="JetBrains Mono, ui-monospace, monospace">
               RX: {txLabel}
             </text>
-            <text x="314" y="76" textAnchor="middle" fill="#22c55e" fontSize="9" fontFamily="monospace">
+            <text x="314" y="76" textAnchor="middle" fill="#22c55e" fontSize="9" fontFamily="JetBrains Mono, ui-monospace, monospace">
               TX: {rxLabel}
             </text>
 
@@ -197,7 +197,7 @@ export function ModuleDeepPanel({
                 <line x1="84" y1="55" x2="276" y2="55" stroke="#eab308" strokeWidth="4" strokeOpacity="0.35" />
                 <line x1="84" y1="48" x2="276" y2="48" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="5 4" />
                 <line x1="276" y1="62" x2="84" y2="62" stroke="#22c55e" strokeWidth="1.5" strokeDasharray="5 4" />
-                <text x="180" y="39" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
+                <text x="180" y="39" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
                   1× Single-Mode Strand (WDM Split)
                 </text>
                 {!reducedMotion && (
@@ -217,10 +217,10 @@ export function ModuleDeepPanel({
                 <line x1="84" y1="46" x2="276" y2="46" stroke="#38bdf8" strokeWidth="2.5" strokeOpacity="0.6" />
                 {/* Bottom Rx Fiber */}
                 <line x1="84" y1="68" x2="276" y2="68" stroke="#22c55e" strokeWidth="2.5" strokeOpacity="0.6" />
-                <text x="180" y="38" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
+                <text x="180" y="38" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
                   Strand 1 (Tx → Rx)
                 </text>
-                <text x="180" y="84" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
+                <text x="180" y="84" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
                   Strand 2 (Rx ← Tx)
                 </text>
                 {!reducedMotion && (
@@ -243,7 +243,7 @@ export function ModuleDeepPanel({
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <h4 className="font-semibold text-slate-200">Reach vs Fiber / Media Type (km)</h4>
-          <span className="font-mono text-[10px] text-slate-400">Rated max {mod.reachKm} km</span>
+          <span className="font-mono text-[13px] text-slate-400">Rated max {mod.reachKm} km</span>
         </div>
         <div className="h-44 w-full rounded border border-white/10 bg-[#0a0e14] p-2">
           <ResponsiveContainer width="100%" height="100%">
@@ -322,14 +322,14 @@ export function ModuleDeepPanel({
             />
           </div>
 
-          <div className="flex justify-between font-mono text-[10px] text-slate-400 tabular-nums">
+          <div className="flex justify-between font-mono text-[13px] text-slate-400 tabular-nums">
             <span>LOS &lt;{rxSens} dBm</span>
             <span>Ideal Window</span>
             <span>Overload &gt;{overload} dBm</span>
           </div>
 
           <label className="block space-y-1 pt-1">
-            <div className="flex justify-between text-[11px]">
+            <div className="flex justify-between text-[13px]">
               <span className="text-slate-400">Simulated Path / Splitter Loss</span>
               <span className="font-mono text-sky-300 tabular-nums">{simulatedLossDb.toFixed(1)} dB</span>
             </div>
@@ -352,7 +352,7 @@ export function ModuleDeepPanel({
           <Info className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
           DDM / DOM Telemetry (SFF-8472)
         </h4>
-        <p className="text-[11px] leading-relaxed text-slate-300">
+        <p className="text-[13px] leading-relaxed text-slate-300">
           {mod.ddm
             ? 'Reads 5 real-time optical health registers over I²C EEPROM: Transceiver Temp (°C), Vcc Supply (3.3 V), Laser Bias Current (mA), Tx Output Power (dBm), and Rx Optical Input (dBm). Watch Tx bias climbing >60 mA or Rx dropping below sensitivity.'
             : 'This passive/legacy module has no digital diagnostic microcontroller; use an external Optical Power Meter (OPM) to measure line loss.'}
@@ -368,7 +368,7 @@ export function ModuleDeepPanel({
           {hostMatrix.accepted.map(({ device, matchingSlots }) => (
             <div
               key={device.id}
-              className={`flex items-start gap-2 rounded border px-2.5 py-1.5 text-[11px] ${
+              className={`flex items-start gap-2 rounded border px-2.5 py-1.5 text-[13px] ${
                 device.id === currentDeviceId
                   ? 'border-sky-400/50 bg-sky-500/10'
                   : 'border-emerald-500/25 bg-emerald-500/5'
@@ -384,12 +384,12 @@ export function ModuleDeepPanel({
           {hostMatrix.rejected.slice(0, 8).map(({ device, reason }) => (
             <div
               key={device.id}
-              className="flex items-start gap-2 rounded border border-white/10 bg-[#0b1018] px-2.5 py-1.5 text-[11px]"
+              className="flex items-start gap-2 rounded border border-white/10 bg-[#0b1018] px-2.5 py-1.5 text-[13px]"
             >
               <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-400" aria-hidden="true" />
               <div>
                 <div className="font-medium text-slate-300">{device.name}</div>
-                <div className="text-slate-500">{reason}</div>
+                <div className="text-[var(--text-muted)]">{reason}</div>
               </div>
             </div>
           ))}

@@ -125,10 +125,10 @@ export function ExposureDiagnosticOverlay({
       )}
       <div
         data-testid="exposure-diagnostic-overlay"
-        className="absolute top-12 left-3 z-20 w-56 rounded-[12px] border border-white/15 bg-[#0b0f17]/92 p-3 text-[11px] text-slate-200 shadow-lg"
+        className="absolute top-12 left-3 z-20 w-56 rounded-[12px] border border-white/15 bg-[#0b0f17]/92 p-3 text-[13px] text-slate-200 shadow-lg"
       >
         <div className="flex items-center justify-between gap-2 pb-2">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+          <span className=" text-cyan-300">
             Luminance / Clip
           </span>
           <button
@@ -153,7 +153,7 @@ export function ExposureDiagnosticOverlay({
           ))}
         </div>
 
-        <div className="mt-2 grid grid-cols-2 gap-1 font-mono text-[10px] tabular-nums">
+        <div className="mt-2 grid grid-cols-2 gap-1 font-mono text-[13px] tabular-nums">
           <span className="text-slate-400">Clipped 255:</span>
           <span className={`text-right font-semibold ${pass ? 'text-emerald-400' : 'text-rose-400'}`}>
             {stats ? `${stats.clippedPct}%` : '—'}
@@ -171,7 +171,7 @@ export function ExposureDiagnosticOverlay({
         <button
           type="button"
           onClick={() => setShowFalseColor((v) => !v)}
-          className={`mt-2 w-full rounded-[8px] border px-2 py-1 text-[10px] font-medium cursor-pointer ${
+          className={`mt-2 w-full rounded-[8px] border px-2 py-1 text-[13px] font-medium cursor-pointer ${
             showFalseColor
               ? 'border-rose-400/50 bg-rose-500/15 text-rose-200'
               : 'border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10'

@@ -53,14 +53,34 @@
     }
   },
   "connect": {
-    "title": "3D Port-to-Port Compatibility Lab",
-    "subtitle": "Select two ports, pick optics and patch cable, and validate optical power budget live.",
+    "title": "Port-to-Port Check",
+    "subtitle": "Pick two ports and a cable to see why a link works, warns, or fails layer by layer.",
+    "budgetTitle": "Fiber Link Budget",
+    "budgetSubtitle": "Measure optical power from OLT transmit to ONU receive across fiber, splitters, and faults.",
+    "tabPortToPort": "Port-to-Port Check",
+    "tabBudget": "Fiber Link Budget",
+    "modeLearn": "Learn",
+    "modeTest": "Test",
+    "modeAria": "Workspace mode",
+    "step1": "Device A",
+    "step2": "Device B",
+    "step3": "Cable / Optics",
+    "step4": "Result",
+    "edit": "Edit",
+    "continueTo": "Continue",
+    "swapAB": "Swap A ↔ B",
+    "shareLink": "Share link",
+    "copied": "Copied",
+    "inspect3d": "Inspect 3D",
     "endpointA": "Endpoint A",
     "endpointB": "Endpoint B",
     "device": "Device",
     "port": "Port",
+    "portOrCage": "Port or Pluggable Cage",
     "module": "Optical Module",
+    "emptyCageOption": "Empty cage (no module)",
     "cable": "Cable / Patch Cord",
+    "directMateOption": "Direct Mate / Auto-evaluate ports",
     "distance": "Fiber Distance (km)",
     "splitterRatio": "PLC Splitter",
     "splices": "Fusion Splices",
@@ -69,10 +89,401 @@
     "passLabel": "PASS — Link Compatible",
     "failLabel": "FAIL — Incompatible Link",
     "warnLabel": "WARN — Check Carefully",
+    "oneSentence": "In one sentence",
+    "realLife": "What happens in real life",
+    "whyTechnical": "Why (technical)",
     "reason": "Reason",
     "whyItMatters": "Why it matters",
     "fix": "How to fix",
-    "powerBudget": "Optical Power Budget",
+    "openLesson": "Open lesson",
+    "openPart": "Inspect part",
+    "whatCanConnect": "What can connect to this port?",
+    "predictToggle": "Predict first",
+    "predictPrompt": "Before looking at the verdict, what do you expect?",
+    "predictCorrect": "Spot on! You predicted {{verdict}}.",
+    "predictWrong": "Good try — actual verdict is {{verdict}}.",
+    "predictStreak": "Streak",
+    "predictScore": "Accuracy",
+    "predictReset": "Try another",
+    "scenariosTitle": "Guided Scenarios",
+    "tryIt": "Try it",
+    "allThemes": "All",
+    "themes": {
+      "Copper": "Copper",
+      "Optics/BiDi": "Optics / BiDi",
+      "PON": "PON",
+      "Polish": "Polish"
+    },
+    "difficulty": {
+      "Basic": "Basic",
+      "Intermediate": "Intermediate",
+      "Advanced": "Advanced"
+    },
+    "stage": {
+      "dragHint": "Drag between ports to patch · Scroll to zoom · Double-click to fit",
+      "resetCamera": "Fit view",
+      "bendWarning": "Tight bend radius warning",
+      "noEntry": "Incompatible port",
+      "linkSpeed": "Link speed",
+      "errorCounter": "CRC / errors",
+      "portInspector": "Port Inspector (Macro)",
+      "ferruleAngle": "Ferrule",
+      "contacts": "Contacts",
+      "mismatchGhost": "Plug does not match jack"
+    },
+    "layers": {
+      "heading": "7-Layer Check",
+      "whyToggle": "Why?",
+      "notEvaluated": "Not evaluated (stopped at earlier failure).",
+      "statusPass": "Pass",
+      "statusWarn": "Warn",
+      "statusFail": "Fail",
+      "statusNa": "N/A",
+      "statusSkipped": "Skipped",
+      "connector": {
+        "title": "Connector fits",
+        "pass": "Plug shape and cage match mechanically.",
+        "why": "Connectors and optical cages must physically mate without forcing ferrules or contacts."
+      },
+      "medium": {
+        "title": "Medium matches",
+        "pass": "Both sides and cable share {{mediumA}} signaling.",
+        "why": "Copper voltage pairs, 9 µm single-mode fiber, and 50 µm multi-mode fiber cannot interchange."
+      },
+      "speed": {
+        "title": "Speed negotiation",
+        "pass": "Both sides support {{speed}} Gbps.",
+        "why": "Optical SFPs run fixed symbol rates and must match; copper negotiates down if cable limits bandwidth."
+      },
+      "wavelength": {
+        "title": "Optics & wavelength",
+        "pass": "Tx/Rx wavelengths and framing pair cleanly.",
+        "naCopper": "Not applicable on copper links.",
+        "why": "Every laser transmitter must point at a matching receiver wavelength on the same protocol."
+      },
+      "polish": {
+        "title": "Polish & return loss",
+        "pass": "End-face polish matches ({{polishA}}).",
+        "naCopper": "Not applicable on copper links.",
+        "why": "Mixing 8° angled APC with flat 0° UPC leaves an air gap that causes 3–5 dB loss and back-reflection."
+      },
+      "poe": {
+        "title": "PoE / power",
+        "pass": "PoE voltage and budget are compatible.",
+        "na": "No PoE requested on this link.",
+        "why": "Active 48 V IEEE 802.3af/at/bt and passive 24 V PoE are incompatible and can damage hardware."
+      },
+      "budget": {
+        "title": "Optical power budget",
+        "pass": "Within PON power and reach limits.",
+        "na": "Not a passive PON link.",
+        "why": "OLT lasers must be attenuated by a splitter so ONU receives safely between overload and LOS limits."
+      }
+    },
+    "actions": {
+      "insertOpticA": "Insert optic on A",
+      "insertOpticB": "Insert optic on B",
+      "switchCat6a": "Switch to Cat6a",
+      "switchCat6": "Switch to Cat6",
+      "switchSmfCable": "Use OS2 SMF fiber",
+      "switchOm4Cable": "Use OM4 MMF fiber",
+      "switchScCable": "Use SC/APC patch",
+      "switchLcCable": "Use LC duplex patch",
+      "switchDuplexLc": "Use 2-fiber duplex",
+      "autoCable": "Auto-match cable",
+      "match1gOpticA": "Match 1G SFP on A",
+      "match10gOpticB": "Match 10G SFP+ on B",
+      "pairBidiB": "Pair opposite BiDi",
+      "switchMcBidiB": "Use BiDi-B converter",
+      "switchGponOlt": "Use matching GPON ONU",
+      "insertGponSfp": "Insert GPON C+ SFP",
+      "switchApcCable": "Use SC/APC patch",
+      "openPonBudget": "Open Fiber Link Budget",
+      "findCompatible": "See compatible ports"
+    },
+    "reasons": {
+      "missing-endpoint": {
+        "oneSentence": "Pick a port on both Device A and Device B.",
+        "realLife": "Nothing is plugged in yet, so no link can be tested.",
+        "why": "A link needs two physical interfaces to validate shape, medium, speed, wavelength, and power.",
+        "fix": "Select a port or slot on both sides."
+      },
+      "slot-module-unsupported": {
+        "oneSentence": "This transceiver module is not supported by the cage.",
+        "realLife": "The switch rejects the optic and leaves the port disabled.",
+        "why": "Host cages enforce electrical SerDes lane rates and protocol framing (e.g., 1G SFP vs 10G SFP+).",
+        "fix": "Install a transceiver listed as accepted by this slot."
+      },
+      "special-port-mismatch": {
+        "oneSentence": "Serial console, power, or USB cannot link to Ethernet.",
+        "realLife": "No link light comes up, and ±12 V RS-232 can harm transceivers.",
+        "why": "Console RJ45 ports carry UART serial signals, not Ethernet differential pairs.",
+        "fix": "Connect Ethernet ports only to Ethernet ports."
+      },
+      "special-port-utility": {
+        "oneSentence": "These are management or power ports, not traffic links.",
+        "realLife": "Devices connect for CLI setup or power, not packet forwarding.",
+        "why": "Serial console, USB, and DC ports do not carry Ethernet or IP frames.",
+        "fix": "Use an RJ45 Ethernet or optical SFP/SFP+ port for network traffic."
+      },
+      "dac-wrong-port": {
+        "oneSentence": "A Twinax DAC cable only fits empty SFP or QSFP cages.",
+        "realLife": "The bonded DAC head cannot physically enter an RJ45 or fiber jack.",
+        "why": "DAC cables integrate permanent SFP+/QSFP+ housings on both ends.",
+        "fix": "Pick open SFP+/SFP28 cages or switch to UTP or fiber patch cable."
+      },
+      "dac-module-installed": {
+        "oneSentence": "Remove the optical transceiver before inserting a DAC cable.",
+        "realLife": "Both items compete for the exact same cage bay.",
+        "why": "DAC assemblies replace the pluggable transceiver rather than plugging into it.",
+        "fix": "Empty the cage first or switch to an LC fiber patch cord."
+      },
+      "dac-reach-exceeded": {
+        "oneSentence": "Passive DAC length exceeds the 5 m reliable limit.",
+        "realLife": "High-frequency copper loss causes link drops or constant CRC errors.",
+        "why": "Passive twinax suffers strong skin-effect attenuation beyond 5 m at 10G/25G.",
+        "fix": "Keep passive DAC runs at 5 m or shorter, or use optical fiber."
+      },
+      "dac-ok": {
+        "oneSentence": "Compatible Twinax DAC rack link ready at {{speed}} Gbps.",
+        "realLife": "Low-latency, low-power copper link comes up cleanly inside the rack.",
+        "why": "Matching cages and short twinax length stay well inside electrical signal budgets.",
+        "fix": "Force matching manual speed if auto-negotiation stalls."
+      },
+      "empty-cage": {
+        "oneSentence": "One transceiver cage is empty with no optic inserted.",
+        "realLife": "A bare cage has no laser or photodiode, so fiber cannot latch.",
+        "why": "Optical SFPs provide the laser, receiver, and LC/SC bulkhead adapter.",
+        "fix": "Insert a matching transceiver module or use a DAC cable."
+      },
+      "medium-mismatch": {
+        "oneSentence": "{{mediumA}} cannot connect directly to {{mediumB}}.",
+        "realLife": "The plug either refuses to fit or passes zero usable signal.",
+        "why": "Copper pairs, 9 µm SMF glass, and 50 µm MMF glass use incompatible physics.",
+        "fix": "Match the same medium on both ends or bridge with a media converter."
+      },
+      "copper-wrong-cable": {
+        "oneSentence": "Copper RJ45 ports need twisted-pair cable, not fiber.",
+        "realLife": "A fiber plug cannot mate with an RJ45 copper jack.",
+        "why": "RJ45 carries electrical voltage pairs, not optical light pulses.",
+        "fix": "Choose a Cat5e, Cat6, or Cat6a patch cable."
+      },
+      "smf-wrong-cable": {
+        "oneSentence": "Single-mode optics need OS2 fiber, not multi-mode cable.",
+        "realLife": "Severe packet loss and intermittent flaps hit the link.",
+        "why": "Launching a 1310 nm laser into a 50 µm core excites Differential Mode Delay.",
+        "fix": "Switch to yellow OS2 single-mode fiber."
+      },
+      "mmf-wrong-cable": {
+        "oneSentence": "Multi-mode optics need OM3/OM4 fiber, not single-mode cable.",
+        "realLife": "Optical power drops 15–20 dB and the link stays down.",
+        "why": "An 850 nm VCSEL beam overfills a narrow 9 µm single-mode core.",
+        "fix": "Switch to aqua OM3 or OM4 multi-mode fiber."
+      },
+      "connector-cable-mismatch": {
+        "oneSentence": "Cable plug shape does not match both port sockets.",
+        "realLife": "One or both ends refuse to latch and can damage sleeves.",
+        "why": "SC (2.5 mm ferrule), LC (1.25 mm), and RJ45 have incompatible housings.",
+        "fix": "Choose a patch cord whose ends match both ports."
+      },
+      "connector-rj45-optical": {
+        "oneSentence": "An RJ45 copper jack cannot mate with an optical port.",
+        "realLife": "There is no mechanical or electrical way to join them directly.",
+        "why": "Copper RJ45 and fiber ferrules share zero geometry or signaling.",
+        "fix": "Use a media converter or match copper-to-copper / fiber-to-fiber."
+      },
+      "speed-mismatch": {
+        "oneSentence": "Both optical ports run fixed speeds with no overlap.",
+        "realLife": "Both lasers glow, yet the link stays stubbornly down.",
+        "why": "1G SFP and 10G SFP+ optics use fixed symbol rates and do not auto-negotiate.",
+        "fix": "Use matching optic speeds on both ends."
+      },
+      "speed-target-unsupported": {
+        "oneSentence": "Requested speed is unsupported by at least one endpoint.",
+        "realLife": "The port refuses to train at the forced rate.",
+        "why": "Both transceivers and host cages must share the target speed.",
+        "fix": "Run at a common supported speed or upgrade the slower side."
+      },
+      "cable-distance-exceeded": {
+        "oneSentence": "Run length exceeds this cable's rated distance.",
+        "realLife": "CRC errors climb, frames drop, and the link flaps.",
+        "why": "Excess attenuation and dispersion erode signal-to-noise margin.",
+        "fix": "Shorten the run or upgrade to a higher-reach cable or fiber."
+      },
+      "cat5e-speed-cap-warn": {
+        "oneSentence": "Link works, but Cat5e caps speed below port capability.",
+        "realLife": "Ports fall back to 1G instead of running at full multi-gig speed.",
+        "why": "Cat5e (100 MHz) lacks the bandwidth required for 10GBASE-T.",
+        "fix": "Upgrade to Cat6a (500 MHz) for full 10GBASE-T up to 100 m."
+      },
+      "cat5e-speed-fail": {
+        "oneSentence": "This copper cable cannot carry the requested speed.",
+        "realLife": "Severe crosstalk prevents the link from staying stable.",
+        "why": "Higher Ethernet rates need Cat6a shielding and 500 MHz bandwidth.",
+        "fix": "Replace Cat5e with Cat6a S/FTP for 10G copper."
+      },
+      "cat6-10g-distance": {
+        "oneSentence": "Unshielded Cat6 only handles 10G up to 55 m.",
+        "realLife": "Beyond 55 m, alien crosstalk destabilizes 10GBASE-T.",
+        "why": "Cat6 lacks Cat6a's 500 MHz crosstalk margin past 55 m.",
+        "fix": "Use Cat6a S/FTP for 10G copper runs between 55 m and 100 m."
+      },
+      "duplex-on-simplex": {
+        "oneSentence": "Duplex optics need 2 fibers, not a 1-fiber simplex cord.",
+        "realLife": "Only one direction attaches, so no link can come up.",
+        "why": "Non-BiDi transceivers use separate Tx and Rx ferrules at the same wavelength.",
+        "fix": "Switch to a duplex 2-fiber cord or paired BiDi optics."
+      },
+      "bidi-collision": {
+        "oneSentence": "Both BiDi ends transmit on the exact same wavelength.",
+        "realLife": "Lasers shine into each other's transmitters and link stays down.",
+        "why": "Single-fiber WDM requires Side A Tx to equal Side B Rx and vice versa.",
+        "fix": "Replace one end with the complementary BiDi wavelength pair."
+      },
+      "duplex-vs-bidi": {
+        "oneSentence": "Duplex optics cannot pair with single-fiber BiDi optics.",
+        "realLife": "Internal optical filters block the incoming signal completely.",
+        "why": "BiDi splits two wavelengths; duplex uses one wavelength per fiber.",
+        "fix": "Use matching BiDi pairs or matching duplex optics on both ends."
+      },
+      "wavelength-mismatch": {
+        "oneSentence": "Transmit and receive wavelengths do not align.",
+        "realLife": "Each receiver filters out the other side's laser.",
+        "why": "TxA must equal RxB and RxA must equal TxB.",
+        "fix": "Swap one optic for its complementary wavelength partner."
+      },
+      "pon-protocol-mismatch": {
+        "oneSentence": "{{ponA}} OLT cannot register a {{ponB}} ONU.",
+        "realLife": "Optical power arrives, yet the ONU never authenticates.",
+        "why": "GPON (G.984/OMCI), EPON (802.3ah/OAM), and XGS-PON use incompatible framing.",
+        "fix": "Match OLT and ONU PON standards or use a dual-mode XPON ONU."
+      },
+      "pigtail-bare-end": {
+        "oneSentence": "A pigtail has one bare fiber end that needs splicing.",
+        "realLife": "It cannot plug directly into two ports without a splice.",
+        "why": "Pigtails terminate 250/900 µm bare glass inside an ODF or TJ box.",
+        "fix": "Use a factory patch cord with connectors on both ends."
+      },
+      "connector-hybrid-needed": {
+        "oneSentence": "{{typeA}} and {{typeB}} differ — use a hybrid patch cord.",
+        "realLife": "Direct mating fails because ferrule sizes differ (1.25 vs 2.5 mm).",
+        "why": "LC and SC use different sleeves; a hybrid LC-to-SC cord bridges them cleanly.",
+        "fix": "Select a matching hybrid patch cord."
+      },
+      "polish-mismatch-cable": {
+        "oneSentence": "APC and UPC polish mismatch creates 3–5 dB loss.",
+        "realLife": "The link may come up with high reflections and unstable drops.",
+        "why": "An 8° angled green APC ferrule leaves an air gap against flat 0° blue UPC.",
+        "fix": "Match polish on every plug and port or use an APC-to-UPC hybrid cord."
+      },
+      "polish-mismatch-direct": {
+        "oneSentence": "Green APC and blue UPC ferrules should not mate directly.",
+        "realLife": "Air gap causes 3–5 dB loss, back-reflection, and chipped ceramic.",
+        "why": "Angled 8° APC end faces cannot seat flush against flat 0° UPC.",
+        "fix": "Use matching polish on both ends or a hybrid patch cord."
+      },
+      "poe-voltage-mismatch": {
+        "oneSentence": "24 V passive PoE conflicts with 48 V IEEE active PoE.",
+        "realLife": "The device stays dead or risks permanent power damage.",
+        "why": "Passive PoE forces continuous DC voltage with no IEEE detection handshake.",
+        "fix": "Use a matching 802.3af/at switch or an inline voltage converter."
+      },
+      "poe-missing-pse": {
+        "oneSentence": "This device needs PoE, but the switch supplies none.",
+        "realLife": "Data pairs connect, yet the remote unit never powers on.",
+        "why": "A powered device requires an active PSE port or local DC adapter.",
+        "fix": "Move to a PoE port or insert an inline PoE injector."
+      },
+      "poe-class-deficit": {
+        "oneSentence": "Switch PoE wattage is below what this device requires.",
+        "realLife": "The AP may bootloop or disable radios under load.",
+        "why": "Higher-class 802.3at/bt devices exceed 15.4 W 802.3af port limits.",
+        "fix": "Move to a PoE+ (802.3at) or PoE++ (802.3bt) port."
+      },
+      "poe-budget-exceeded": {
+        "oneSentence": "Not enough total PoE budget left on this switch.",
+        "realLife": "The switch shuts down lower-priority PoE ports.",
+        "why": "Combined draw exceeds the switch power supply rating.",
+        "fix": "Offload devices to another PoE switch or injector."
+      },
+      "pon-direct-overload-warn": {
+        "oneSentence": "Direct OLT-to-ONU patch risks receiver overload.",
+        "realLife": "Unattenuated OLT light saturates or damages the ONU photodiode.",
+        "why": "OLT optics launch +1.5 to +7 dBm; ONUs overload above -8 dBm.",
+        "fix": "Add a PLC splitter (1:8–1:64) or check the Fiber Link Budget tab."
+      },
+      "pon-reach-exceeded": {
+        "oneSentence": "Fiber exceeds the 20 km logical GPON/EPON reach limit.",
+        "realLife": "ONU fails ranging regardless of remaining optical power.",
+        "why": "TDMA timing windows cap standard GPON/EPON distance at 20 km.",
+        "fix": "Keep total distance at 20 km or less, or deploy a repeater POP."
+      },
+      "pon-overload-fail": {
+        "oneSentence": "Rx power is too hot and overloads the ONU receiver.",
+        "realLife": "Strong laser signal saturates the receiver and causes errors or damage.",
+        "why": "Received dBm exceeds the optic class overload ceiling.",
+        "fix": "Add a PLC splitter or inline optical attenuator."
+      },
+      "pon-los-fail": {
+        "oneSentence": "Rx signal is too weak — ONU triggers LOS alarm.",
+        "realLife": "Subscriber drops offline with a blinking red LOS light.",
+        "why": "Total loss exceeds the class budget or sensitivity threshold.",
+        "fix": "Reduce split ratio, upgrade to Class C+, or clean/repair splices."
+      },
+      "pon-budget-warn": {
+        "oneSentence": "Low optical margin (< 3 dB) risks flapping on aging fiber.",
+        "realLife": "Links work today but fail on dust, heat, or minor drop bends.",
+        "why": "Less than 3 dB headroom leaves no safety buffer.",
+        "fix": "Aim for at least 3 dB margin using fewer splits or cleaner ferrules."
+      },
+      "pon-ok": {
+        "oneSentence": "Compatible PON link with healthy optical power margin.",
+        "realLife": "ONU registers cleanly with steady PON LED and room to age.",
+        "why": "Protocol, polish, reach, and dB budget are all within safe limits.",
+        "fix": "Keep ferrules clean and respect minimum bend radius."
+      },
+      "compatible-ok": {
+        "oneSentence": "All checks pass — compatible {{mediumA}} link at {{speed}} Gbps.",
+        "realLife": "Link LEDs come up solid and traffic passes cleanly.",
+        "why": "Connector shape, medium, speed, optics, polish, and power all align.",
+        "fix": "Clean ferrules before mating and confirm link status once powered."
+      }
+    },
+    "scenarios": {
+      "cat5e10g": {
+        "title": "Cat5e Copper Patch",
+        "lesson": "Verify RJ45 speed caps when pairing multi-gig ports with Cat5e."
+      },
+      "consoleVsEth": {
+        "title": "Console vs Ethernet",
+        "lesson": "Why an RJ45 shape does not always mean Ethernet."
+      },
+      "bidiMatch": {
+        "title": "BiDi 1310 / 1550 Pair",
+        "lesson": "Opposite wavelengths share one fiber strand cleanly."
+      },
+      "bidiCollision": {
+        "title": "BiDi Same-End Collision",
+        "lesson": "Connecting two A-side BiDi units blinds both receivers."
+      },
+      "sfpMismatch": {
+        "title": "10G LR vs 1G LX",
+        "lesson": "Optical transceivers do not auto-negotiate down like copper."
+      },
+      "gponEpon": {
+        "title": "EPON OLT vs GPON ONU",
+        "lesson": "Same SC connector, incompatible PON protocol."
+      },
+      "oltOnuDirect": {
+        "title": "Direct OLT to ONU",
+        "lesson": "Why you need a splitter or attenuator between OLT and ONU."
+      },
+      "apcUpcMismatch": {
+        "title": "APC vs UPC Polish",
+        "lesson": "Green 8° meets blue 0°: reflection and 3–5 dB loss."
+      }
+    },
+    "powerBudget": "Fiber Link Budget",
     "txPower": "Tx Power",
     "totalLoss": "Total ODN Loss",
     "rxPower": "Estimated Rx Power",
@@ -82,7 +493,81 @@
     "budgetWarn": "WARN — Low margin, risk of flapping",
     "budgetFail": "FAIL — Below Rx sensitivity (LOS alarm)",
     "overload": "FAIL — Receiver overload (> -8 dBm)",
-    "openDrawer": "Details"
+    "openDrawer": "Details",
+    "budget": {
+      "presetsTitle": "Bangladesh FTTH Presets",
+      "waterfallTitle": "Optical Power Waterfall",
+      "gaugeTitle": "Receiver Power Zone",
+      "marginSentence": "You can lose {{margin}}\u00A0dB more before the ONU goes LOS.",
+      "marginSentenceNegative": "Signal is {{deficit}}\u00A0dB too weak — the ONU is in LOS.",
+      "marginSentenceOverload": "Signal is {{excess}}\u00A0dB above overload — add attenuation or a splitter.",
+      "zoneOverload": "Overload",
+      "zoneHealthy": "Healthy",
+      "zoneLowMargin": "Low margin",
+      "zoneLos": "LOS",
+      "faultsTitle": "Inject Field Faults",
+      "dirtyConnector": "Dirty connector",
+      "dirtyConnectorNote": "+1.5\u00A0dB typical loss",
+      "macroBend": "Macro-bend (< 15 mm)",
+      "macroBendNote": "+2.5\u00A0dB typical loss",
+      "apcMismatch": "APC ↔ UPC mismatch",
+      "apcMismatchNote": "+3.5\u00A0dB typical loss",
+      "explainTitle": "Explain the numbers",
+      "formulaLabel": "Formula",
+      "formulaText": "Rx (dBm) = Tx − Fiber − Splitters − Connectors − Splices − Fault penalties",
+      "sourceDatasheet": "from datasheet",
+      "sourceTypical": "typical",
+      "srcClassBudget": "Class {{cls}} ODN budget, sensitivity ({{sens}}\u00A0dBm) & overload ({{over}}\u00A0dBm)",
+      "srcAtten": "SMF fiber attenuation at {{wl}}\u00A0nm: {{rate}}\u00A0dB/km",
+      "srcConnector": "Mated connector insertion loss: 0.3\u00A0dB each",
+      "srcSplice": "Fusion splice loss: 0.1\u00A0dB each",
+      "srcFaults": "Dirty ferrule (+1.5\u00A0dB), macro-bend (+2.5\u00A0dB), APC/UPC (+3.5\u00A0dB)",
+      "presets": {
+        "healthyCplus": {
+          "title": "Dhaka Metro 1:32 C+",
+          "lesson": "Standard urban tree with strong headroom."
+        },
+        "cascadeFttb": {
+          "title": "Cascade 1:8 + 1:8",
+          "lesson": "Two-stage split equals 1:64 total loss."
+        },
+        "overloadNoSplit": {
+          "title": "No Splitter Overload",
+          "lesson": "Direct launch slams the ONU receiver."
+        },
+        "over20km": {
+          "title": "> 20 km Fail",
+          "lesson": "Exceeds GPON/EPON timing window."
+        },
+        "losRisk": {
+          "title": "LOS Risk",
+          "lesson": "1:64 split plus APC/UPC fault drops signal."
+        }
+      },
+      "labels": {
+        "tx": "OLT Tx",
+        "feeder": "Feeder",
+        "splitter1": "PLC 1",
+        "splitter2": "PLC 2",
+        "drop": "Drop",
+        "connectors": "Connectors",
+        "splices": "Splices",
+        "faults": "Faults",
+        "rx": "ONU Rx",
+        "oltClass": "OLT Optic Class",
+        "wavelength": "Wavelength",
+        "txLaunch": "OLT Tx Launch Power",
+        "feederDist": "Feeder Trunk Distance",
+        "dropDist": "Subscriber Drop Cable",
+        "stage1": "Stage 1 Splitter",
+        "stage2": "Stage 2 Cascade",
+        "connCount": "Connectors",
+        "spliceCount": "Fusion Splices",
+        "totalDist": "Total Distance",
+        "totalLoss": "Total Loss",
+        "margin": "Margin"
+      }
+    }
   },
   "compare": {
     "title": "Compare Hardware Side by Side",

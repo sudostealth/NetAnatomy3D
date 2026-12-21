@@ -386,7 +386,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
       <HotspotsOverlay hotspots={activeHotspots} overlayRefs={hotspotOverlayRefs} />
 
       {/* Top Hint Tag */}
-      <div className="pointer-events-none absolute top-3 left-3 z-20 max-w-[85%] rounded-full border border-white/[0.08] bg-[#111827]/95 px-3 py-1 text-[11px] text-slate-300">
+      <div className="pointer-events-none absolute top-3 left-3 z-20 max-w-[85%] rounded-full border border-white/[0.08] bg-[#111827]/95 px-3 py-1 text-[13px] text-slate-300">
         {hintBanner}
       </div>
 
@@ -395,7 +395,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
         <button
           type="button"
           onClick={() => setDockOpen((o) => !o)}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-[#111827]/95 px-3 py-1 text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer"
+          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-[#111827]/95 px-3 py-1 text-[13px] font-medium text-slate-300 hover:text-white cursor-pointer"
           aria-expanded={dockOpen}
         >
           <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
@@ -412,7 +412,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
             <button
               type="button"
               onClick={() => setQualityMode(qualityMode === 'high' ? 'low' : 'high')}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 qualityMode === 'low'
                   ? 'bg-[#22D3EE]/16 text-[#67E8F9]'
                   : 'text-slate-300 hover:bg-[#172033] hover:text-white'
@@ -423,7 +423,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:bg-[#172033] whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-medium text-slate-200 hover:bg-[#172033] whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               {t('viewport.resetView')}
@@ -431,7 +431,7 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
             <button
               type="button"
               onClick={() => screenshotRef.current?.()}
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:bg-[#172033] whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-medium text-slate-200 hover:bg-[#172033] whitespace-nowrap cursor-pointer"
             >
               <Camera className="h-3 w-3" aria-hidden="true" />
               {t('viewport.shot')}

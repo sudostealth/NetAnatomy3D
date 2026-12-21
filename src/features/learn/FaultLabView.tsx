@@ -242,8 +242,8 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
                     <GlossaryText text={activePart.observation} />
                   </p>
                   {activePart.cliCommand && (
-                    <div className="flex items-start gap-2 pt-1 font-mono text-[11px] text-[#34D399]">
-                      <Terminal className="mt-0.5 h-3 w-3 shrink-0 text-slate-500" />
+                    <div className="flex items-start gap-2 pt-1 font-mono text-[13px] text-[#34D399]">
+                      <Terminal className="mt-0.5 h-3 w-3 shrink-0 text-[var(--text-muted)]" />
                       <span>{activePart.cliCommand}</span>
                     </div>
                   )}
@@ -260,7 +260,7 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-slate-100">{t('questionPrompt')}</h3>
                 {!readyToDiagnose && !isSolved && (
-                  <span className="text-[11px] text-[#FBBF24] tabular-nums">
+                  <span className="text-[13px] text-[#FBBF24] tabular-nums">
                     {t('moreProbes', { count: n(minRequiredInspections - inspectedIds.length) })}
                   </span>
                 )}
@@ -273,7 +273,7 @@ export function FaultLabView({ faults }: FaultLabViewProps) {
                     'bg-[#0B0F17]/75 text-slate-200 border border-white/[0.08] hover:bg-[#172033] cursor-pointer';
                   if (!readyToDiagnose && !isSolved) {
                     style =
-                      'bg-[#0B0F17]/40 text-slate-500 border border-white/[0.04] cursor-not-allowed';
+                      'bg-[#0B0F17]/40 text-[var(--text-muted)] border border-white/[0.04] cursor-not-allowed';
                   } else if (isChosen && choice.isCorrect) {
                     style =
                       'bg-[#34D399]/15 text-[#A7F3D0] border border-[#34D399]/50 cursor-pointer';

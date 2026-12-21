@@ -204,7 +204,7 @@ export function AnimLabPage() {
     <main className="relative z-10 mx-auto max-w-[1200px] px-5 py-12 md:py-16 sm:px-6 space-y-12">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-white/[0.06] pb-6">
         <div className="space-y-2">
-          <p className="font-mono text-xs tracking-[0.14em] text-[#22D3EE] uppercase">
+          <p className="ty-eyebrow">
             Anime.js v5 · Motion Sandbox
           </p>
           <h1 className="text-[32px] sm:text-[42px] leading-[1.1] font-bold tracking-tight text-slate-100">
@@ -266,7 +266,7 @@ export function AnimLabPage() {
           />
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="space-y-2 rounded-[12px] bg-[#0B0F17] p-4 border border-white/[0.06]">
-              <div className="text-[11px] font-mono text-slate-500">EN · splitText + scrambleText</div>
+              <div className="text-[13px] font-mono text-[var(--text-muted)]">EN · splitText + scrambleText</div>
               <h2 ref={enWordRef} className="text-xl font-semibold text-slate-100">
                 Precision Optical Architecture
               </h2>
@@ -275,7 +275,7 @@ export function AnimLabPage() {
               </p>
             </div>
             <div className="space-y-2 rounded-[12px] bg-[#0B0F17] p-4 border border-white/[0.06]">
-              <div className="text-[11px] font-mono text-slate-500">BN · safe words + fade-up</div>
+              <div className="text-[13px] font-mono text-[var(--text-muted)]">BN · safe words + fade-up</div>
               <h2 ref={bnWordRef} className="text-xl font-semibold text-slate-100 leading-[1.6]">
                 নির্ভুল অপটিক্যাল নেটওয়ার্ক
               </h2>

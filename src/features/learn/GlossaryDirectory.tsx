@@ -73,7 +73,7 @@ export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('searchPlaceholder')}
             aria-label={t('title')}
-            className="w-full rounded-full border border-white/[0.08] bg-[#111827]/80 py-2.5 pr-9 pl-10 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:border-[#22D3EE] focus:outline-none"
+            className="w-full rounded-full border border-white/[0.08] bg-[#111827]/80 py-2.5 pr-9 pl-10 text-sm text-slate-100 placeholder:text-[var(--text-muted)] transition-colors focus:border-[#22D3EE] focus:outline-none"
           />
           {query && (
             <button
@@ -116,7 +116,7 @@ export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
               className={`h-7 min-w-[28px] rounded-[8px] font-mono text-xs transition-colors ${
                 hasEntries
                   ? 'text-slate-200 hover:bg-[#22D3EE]/16 hover:text-[#67E8F9] cursor-pointer'
-                  : 'text-slate-600 cursor-default'
+                  : 'text-[var(--text-muted)] cursor-default'
               }`}
             >
               {letter}
@@ -160,13 +160,13 @@ export function GlossaryDirectory({ entries }: GlossaryDirectoryProps) {
                   <Card key={entry.id} className="p-4 space-y-1.5">
                     <div className="flex items-baseline justify-between gap-2">
                       <h4 className="text-base font-semibold text-slate-100">{entry.term}</h4>
-                      <span className="font-mono text-[11px] text-slate-500">
+                      <span className="font-mono text-[13px] text-[var(--text-muted)]">
                         {t(`categories.${entry.category}`, { defaultValue: entry.category })}
                       </span>
                     </div>
                     <div className="text-xs font-medium text-slate-300">{entry.fullName}</div>
                     <p className="text-xs leading-[1.6] text-slate-400">{entry.definition}</p>
-                    <p className="pt-1.5 text-[11px] leading-relaxed text-slate-400 border-t border-white/[0.05]">
+                    <p className="pt-1.5 text-[13px] leading-relaxed text-slate-400 border-t border-white/[0.05]">
                       <span className="font-medium text-slate-300">{t('ispContextLabel')}: </span>
                       {entry.ispContext}
                     </p>

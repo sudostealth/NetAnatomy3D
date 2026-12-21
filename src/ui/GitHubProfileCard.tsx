@@ -324,7 +324,7 @@ export function GitHubProfileCard() {
                 <span className="truncate text-base font-semibold text-slate-100">
                   {SITE_PROFILE.displayName}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#34D399]/12 px-2 py-0.5 text-[11px] font-medium text-[#34D399]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#34D399]/12 px-2 py-0.5 text-[13px] font-medium text-[#34D399]">
                   {t('profile.online')}
                 </span>
               </div>

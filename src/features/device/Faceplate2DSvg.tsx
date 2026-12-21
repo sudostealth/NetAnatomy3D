@@ -112,7 +112,7 @@ export function Faceplate2DSvg({
           <div className="text-xs font-semibold text-slate-200">
             2D Faceplate · {FACE_LABELS[activeFace]}
           </div>
-          <p className="font-mono text-[10px] text-slate-400 tabular-nums">
+          <p className="font-mono text-[13px] text-slate-400 tabular-nums">
             {faceW.toFixed(1)} × {faceH.toFixed(1)} mm · Click a callout to focus 3D
           </p>
         </div>
@@ -126,11 +126,11 @@ export function Faceplate2DSvg({
                 key={face}
                 type="button"
                 onClick={() => onSelectFace(face)}
-                className={`rounded-[6px] px-1.5 py-0.5 font-mono text-[10px] transition-colors cursor-pointer ${
+                className={`rounded-[6px] px-1.5 py-0.5 font-mono text-[13px] transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#22D3EE] text-[#0B0F17] font-semibold'
                     : missing
-                      ? 'bg-[#172033]/60 text-slate-500 hover:text-slate-300'
+                      ? 'bg-[#172033]/60 text-[var(--text-muted)] hover:text-slate-300'
                       : 'bg-[#172033] text-slate-300 hover:text-white'
                 }`}
               >
@@ -146,7 +146,7 @@ export function Faceplate2DSvg({
           <p className="text-xs font-medium text-slate-300">
             Reference photo needed ({FACE_LABELS[activeFace]} face)
           </p>
-          <p className="max-w-[36ch] text-[11px] text-slate-500">
+          <p className="max-w-[36ch] text-[13px] text-[var(--text-muted)]">
             This face is kept blank until verified datasheet art or a field photo is supplied.
           </p>
           {onRequestReport && (
@@ -209,7 +209,7 @@ export function Faceplate2DSvg({
             textAnchor="middle"
             fill="#7dd3fc"
             fontSize="6.2"
-            fontFamily="monospace"
+            fontFamily="JetBrains Mono, ui-monospace, monospace"
           >
             {faceW.toFixed(0)} mm
           </text>
@@ -230,7 +230,7 @@ export function Faceplate2DSvg({
             textAnchor="end"
             fill="#7dd3fc"
             fontSize="5.6"
-            fontFamily="monospace"
+            fontFamily="JetBrains Mono, ui-monospace, monospace"
           >
             {faceH.toFixed(0)}
           </text>
@@ -454,7 +454,7 @@ export function Faceplate2DSvg({
                         textAnchor="middle"
                         fill="#94a3b8"
                         fontSize="3.8"
-                        fontFamily="monospace"
+                        fontFamily="JetBrains Mono, ui-monospace, monospace"
                       >
                         {el.label.slice(0, 12)}
                       </text>
@@ -501,7 +501,7 @@ export function Faceplate2DSvg({
                       fill={selected ? '#070b14' : '#e0f2fe'}
                       fontSize={radius * 0.95}
                       fontWeight="700"
-                      fontFamily="monospace"
+                      fontFamily="JetBrains Mono, ui-monospace, monospace"
                     >
                       {c.indexNumber}
                     </text>

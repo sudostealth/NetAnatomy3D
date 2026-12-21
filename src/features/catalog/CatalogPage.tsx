@@ -87,7 +87,7 @@ function DeviceThumbnail({ device, openLabel }: { device: DeviceData; openLabel:
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </span>
 
-      <span className="pointer-events-none absolute top-2.5 right-2.5 rounded-full bg-[#111827]/85 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
+      <span className="pointer-events-none absolute top-2.5 right-2.5 rounded-full bg-[#111827]/85 px-2.5 py-0.5 font-mono text-[13px] text-slate-300">
         {device.formFactor}
       </span>
     </div>
@@ -451,7 +451,7 @@ export function CatalogPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('searchPlaceholder')}
                 aria-label={t('searchPlaceholder')}
-                className="h-13 w-full rounded-full border border-white/[0.1] bg-[#111827]/80 pr-10 pl-12 text-base text-slate-100 placeholder:text-slate-500 shadow-[var(--shadow-calm)] backdrop-blur-[12px] transition-colors focus:border-[#22D3EE] focus:outline-none"
+                className="h-13 w-full rounded-full border border-white/[0.1] bg-[#111827]/80 pr-10 pl-12 text-base text-slate-100 placeholder:text-[var(--text-muted)] shadow-[var(--shadow-calm)] backdrop-blur-[12px] transition-colors focus:border-[#22D3EE] focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -479,7 +479,7 @@ export function CatalogPage() {
                 <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden sm:inline">{t('filtersButton')}</span>
                 {drawerFilterCount > 0 && (
-                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#22D3EE] px-1.5 font-mono text-[11px] font-semibold text-[#0B0F17] tabular-nums">
+                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#22D3EE] px-1.5 font-mono text-[13px] font-semibold text-[#0B0F17] tabular-nums">
                     {n(drawerFilterCount)}
                   </span>
                 )}
@@ -515,8 +515,8 @@ export function CatalogPage() {
                 >
                   <span className="relative z-10">{item.label}</span>
                   <span
-                    className={`relative z-10 hidden sm:inline font-mono text-[11px] tabular-nums ${
-                      active ? 'text-[#0B0F17]/75' : 'text-slate-500'
+                    className={`relative z-10 hidden sm:inline font-mono text-[13px] tabular-nums ${
+                      active ? 'text-[#0B0F17]/75' : 'text-[var(--text-muted)]'
                     }`}
                   >
                     {n(item.count)}
@@ -548,7 +548,7 @@ export function CatalogPage() {
                 }`}
               >
                 <span>{t('allBrands')}</span>
-                <span className="font-mono text-[11px] opacity-75 tabular-nums">
+                <span className="font-mono text-[13px] opacity-75 tabular-nums">
                   {n(devices.length)}
                 </span>
               </button>
@@ -570,7 +570,7 @@ export function CatalogPage() {
                     }`}
                   >
                     <span>{brand.name}</span>
-                    <span className="font-mono text-[11px] opacity-70 tabular-nums">{n(count)}</span>
+                    <span className="font-mono text-[13px] opacity-70 tabular-nums">{n(count)}</span>
                   </button>
                 );
               })}

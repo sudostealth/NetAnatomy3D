@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PROJECT_CONFIG } from '../config/project';
 import { getDevices, getModules } from '../data/loader';
+import { CodeBlock } from './CodeBlock';
 import { Accordion, Badge, Button, Card, SectionHeader } from './primitives';
 
 const DEVICE_SCHEMA_SAMPLE = `{
@@ -71,13 +72,11 @@ export function ResourcesPage() {
   return (
     <main className="relative z-10 mx-auto max-w-[1200px] space-y-20 px-5 py-14 md:py-24 sm:px-6">
       <header className="space-y-4">
-        <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#22D3EE] uppercase">
-          Open Hardware Specs
-        </p>
-        <h1 className="text-[40px] leading-[1.1] font-bold tracking-tight text-slate-100">
+        <p className="ty-eyebrow">Open hardware specs</p>
+        <h1 className="text-[var(--text-h1)] leading-[var(--leading-h1)] font-bold tracking-[var(--tracking-h1)] text-[var(--text-primary)]">
           Project Resources, Contributions &amp; Verification
         </h1>
-        <p className="max-w-[65ch] text-base leading-[1.6] text-slate-300">
+        <p className="max-w-[66ch] text-[16px] leading-[1.6] text-[var(--text-secondary)]">
           Add new routers, OLTs, or transceivers via Zod-validated JSON schemas, review specs
           marked unverified, or prepare a spec correction report.
         </p>
@@ -116,9 +115,10 @@ export function ResourcesPage() {
               </Button>
             </div>
 
-            <pre className="overflow-x-auto rounded-[12px] bg-[#0B0F17] p-4 font-mono text-xs leading-relaxed text-slate-300">
-              {DEVICE_SCHEMA_SAMPLE}
-            </pre>
+            <CodeBlock
+              code={DEVICE_SCHEMA_SAMPLE}
+              label="src/data/devices/<vendor>.json"
+            />
 
             <p className="text-sm text-slate-400">
               After appending a device entry, run{' '}
@@ -224,18 +224,18 @@ export function ResourcesPage() {
                 value={suggestedFix}
                 onChange={(e) => setSuggestedFix(e.target.value)}
                 placeholder="Example: SFP+ port 11 supports 25G SFP28 per official datasheet rev 3..."
-                className="w-full rounded-[12px] border border-white/[0.06] bg-[#0B0F17] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
+                className="w-full rounded-[12px] border border-white/[0.1] bg-[#0B0F17] px-3.5 py-2.5 text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#5EEAD4] focus:outline-none"
               />
             </label>
 
-            <label className="space-y-2 text-sm text-slate-300 sm:col-span-2">
+            <label className="space-y-2 text-[15px] text-[var(--text-secondary)] sm:col-span-2">
               <span>Datasheet Reference URL (optional)</span>
               <input
                 type="url"
                 value={sourceUrl}
                 onChange={(e) => setSourceUrl(e.target.value)}
                 placeholder="https://vendor.example/datasheet.pdf"
-                className="w-full rounded-[12px] border border-white/[0.06] bg-[#0B0F17] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
+                className="w-full rounded-[12px] border border-white/[0.1] bg-[#0B0F17] px-3.5 py-2.5 text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#5EEAD4] focus:outline-none"
               />
             </label>
 
