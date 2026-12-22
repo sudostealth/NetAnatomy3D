@@ -287,21 +287,38 @@ export function PortInteriorMeshes({
 
           {(subtype === 'usbA' || subtype === 'usbC') && (
             <group>
-              <mesh position={[0, 0, mm(0.3)]} material={mats.nickelPlated}>
-                <boxGeometry
-                  args={[mm(subtype === 'usbC' ? 9.2 : 13.5), mm(subtype === 'usbC' ? 3.4 : 6.2), mm(1.8)]}
-                />
-              </mesh>
-              <mesh position={[0, 0, mm(0.5)]} material={mats.cavityDark}>
-                <boxGeometry
-                  args={[mm(subtype === 'usbC' ? 8.2 : 12.2), mm(subtype === 'usbC' ? 2.4 : 5.0), mm(2.0)]}
-                />
-              </mesh>
-              <mesh position={[0, mm(0.6), mm(0.9)]} material={mats.lcBlueHousing}>
-                <boxGeometry
-                  args={[mm(subtype === 'usbC' ? 6.5 : 10.6), mm(1.4), mm(1.6)]}
-                />
-              </mesh>
+              {subtype === 'usbC' ? (
+                <>
+                  <mesh position={[0, 0, mm(0.35)]} material={mats.nickelPlated} rotation={[0, 0, Math.PI / 2]}>
+                    <capsuleGeometry args={[mm(1.55), mm(5.6), 4, 12]} />
+                  </mesh>
+                  <mesh position={[0, 0, mm(0.75)]} material={mats.cavityDark} rotation={[0, 0, Math.PI / 2]}>
+                    <capsuleGeometry args={[mm(1.15), mm(5.4), 4, 12]} />
+                  </mesh>
+                  <mesh position={[0, 0, mm(1.05)]} material={mats.darkAbsMatte}>
+                    <boxGeometry args={[mm(6.4), mm(0.7), mm(1.2)]} />
+                  </mesh>
+                </>
+              ) : (
+                <>
+                  <mesh position={[0, 0, mm(0.3)]} material={mats.nickelPlated}>
+                    <boxGeometry args={[mm(13.5), mm(6.2), mm(1.8)]} />
+                  </mesh>
+                  <mesh position={[0, 0, mm(0.5)]} material={mats.cavityDark}>
+                    <boxGeometry args={[mm(12.2), mm(5.0), mm(2.0)]} />
+                  </mesh>
+                  <mesh
+                    position={[0, mm(0.75), mm(0.9)]}
+                    material={
+                      (props.labelText ?? '').toUpperCase().includes('3.')
+                        ? mats.lcBlueHousing
+                        : mats.darkAbsMatte
+                    }
+                  >
+                    <boxGeometry args={[mm(10.6), mm(1.4), mm(1.6)]} />
+                  </mesh>
+                </>
+              )}
             </group>
           )}
 
@@ -380,11 +397,27 @@ export function PortInteriorMeshes({
 
           {subtype === 'coax' && (
             <group>
-              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(2.5)]} material={mats.brassTerminal}>
-                <cylinderGeometry args={[mm(4.5), mm(4.5), mm(5.5), 16]} />
+              {/* Rear hexagonal mounting nut */}
+              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(1.1)]} material={mats.nickelPlated}>
+                <cylinderGeometry args={[mm(6.0), mm(6.0), mm(2.2), 6]} />
               </mesh>
-              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(3.2)]} material={mats.zirconiaFerruleWhite}>
-                <cylinderGeometry args={[mm(2.4), mm(2.4), mm(4.6), 14]} />
+              {/* Threaded 3/8-32 UNEF F-type barrel */}
+              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(4.2)]} material={mats.nickelPlated}>
+                <cylinderGeometry args={[mm(4.75), mm(4.75), mm(6.2), 20]} />
+              </mesh>
+              {/* Subtle thread ridges */}
+              {[mm(2.8), mm(4.1), mm(5.4), mm(6.6)].map((tz, i) => (
+                <mesh key={i} position={[0, 0, tz]} material={mats.brushedAluminium}>
+                  <torusGeometry args={[mm(4.76), mm(0.22), 6, 20]} />
+                </mesh>
+              ))}
+              {/* White PTFE dielectric core */}
+              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(5.8)]} material={mats.zirconiaFerruleWhite}>
+                <cylinderGeometry args={[mm(3.4), mm(3.4), mm(3.4), 16]} />
+              </mesh>
+              {/* Center conductor receptacle pin */}
+              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(6.2)]} material={mats.goldPlatedContact}>
+                <cylinderGeometry args={[mm(0.65), mm(0.65), mm(3.2), 10]} />
               </mesh>
             </group>
           )}

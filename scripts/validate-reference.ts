@@ -42,7 +42,7 @@ function main() {
   const refFiles = new Set(
     fs
       .readdirSync(REFERENCE_DIR)
-      .filter((f) => f.endsWith('.json'))
+      .filter((f) => f.endsWith('.json') && !f.endsWith('.parts.json'))
       .map((f) => f.replace(/\.json$/, '')),
   );
 

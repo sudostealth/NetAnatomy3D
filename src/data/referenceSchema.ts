@@ -21,6 +21,8 @@ export const ReferenceElementKindSchema = z.enum([
   'reset',
   'sticker',
   'logo-area',
+  'lcd',
+  'blank-panel',
 ]);
 export type ReferenceElementKind = z.infer<typeof ReferenceElementKindSchema>;
 

@@ -387,7 +387,34 @@ export function PsuBayMesh({
         <boxGeometry args={[mm(2.2), mm(2.2), mm(0.8)]} />
       </mesh>
       {/* Power inlet inside PSU module */}
-      {psuType === 'dc-48v' ? (
+      {psuType === 'dual-ac-dc' ? (
+        <group>
+          {/* Vertical divider seam between redundant A/B modules */}
+          <mesh position={[0, 0, mm(1.35)]} material={mats.cavityDark}>
+            <boxGeometry args={[mm(1.6), bh * 0.94, mm(1.2)]} />
+          </mesh>
+          {/* Left & Right redundant module bays */}
+          {[-bw * 0.25, bw * 0.25].map((bx, idx) => (
+            <group key={idx} position={[bx, 0, mm(1.45)]}>
+              <mesh position={[bw * 0.14, 0, mm(1.2)]} material={mats.lcBlueHousing} castShadow>
+                <boxGeometry args={[mm(4.2), bh * 0.58, mm(3.0)]} />
+              </mesh>
+              <mesh
+                position={[-bw * 0.16, bh * 0.28, 0]}
+                material={getLedMaterial('green', ledPowerOn)}
+              >
+                <boxGeometry args={[mm(2.2), mm(2.2), mm(0.8)]} />
+              </mesh>
+              <mesh position={[-bw * 0.04, 0, 0]} material={mats.darkAbsMatte}>
+                <boxGeometry args={[Math.min(bw * 0.28, mm(25)), Math.min(bh * 0.52, mm(17.5)), mm(1.6)]} />
+              </mesh>
+              <mesh position={[-bw * 0.04, 0, mm(0.4)]} material={mats.cavityDark}>
+                <boxGeometry args={[Math.min(bw * 0.23, mm(21)), Math.min(bh * 0.42, mm(13.5)), mm(1.8)]} />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      ) : psuType === 'dc-48v' ? (
         <group position={[-bw * 0.1, 0, mm(1.6)]}>
           <mesh material={mats.scGreenHousing}>
             <boxGeometry args={[mm(18), mm(10), mm(2.4)]} />
@@ -421,6 +448,106 @@ export function PsuBayMesh({
   );
 }
 
+export function BlankPanelMesh({ element }: { element: FaceElementData }) {
+  const mats = useMemo(() => getPbrMaterialLibrary(), []);
+  const bw = mm(element.w ?? 180);
+  const bh = mm(element.h ?? 36);
+  const isVertical = element.props?.orientation === 'vertical' || bh > bw * 1.4;
+  const screwOffset = isVertical ? bh * 0.42 : bw * 0.44;
+
+  return (
+    <group>
+      {/* Filler plate body */}
+      <mesh position={[0, 0, mm(0.35)]} material={mats.slatePowderCoat} castShadow>
+        <boxGeometry args={[bw, bh, mm(1.6)]} />
+      </mesh>
+      {/* Recessed inner framing seam */}
+      <mesh position={[0, 0, mm(1.0)]} material={mats.cavityDark}>
+        <boxGeometry args={[bw * 0.9, bh * 0.86, mm(0.4)]} />
+      </mesh>
+      <mesh position={[0, 0, mm(1.22)]} material={mats.brushedAluminium}>
+        <boxGeometry args={[bw * 0.86, bh * 0.8, mm(0.45)]} />
+      </mesh>
+      {/* Captive knurled thumbscrews */}
+      {[-1, 1].map((sign) => (
+        <mesh
+          key={sign}
+          position={isVertical ? [0, sign * screwOffset, mm(1.9)] : [sign * screwOffset, 0, mm(1.9)]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={mats.nickelPlated}
+        >
+          <cylinderGeometry args={[mm(2.6), mm(2.6), mm(2.4), 12]} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+export function LcdPanelMesh({
+  element,
+  ledPowerOn,
+}: {
+  element: FaceElementData;
+  ledPowerOn: boolean;
+}) {
+  const mats = useMemo(() => getPbrMaterialLibrary(), []);
+  const bw = mm(element.w ?? 64);
+  const bh = mm(element.h ?? 22);
+  const linesKey = Array.isArray(element.props?.lcdLines)
+    ? element.props.lcdLines.join('\n')
+    : 'SYS OK\nTEMP 34C';
+
+  const screenTex = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 96;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = ledPowerOn ? '#0c242b' : '#0b0f13';
+      ctx.fillRect(0, 0, 256, 96);
+      if (ledPowerOn) {
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(4, 4, 248, 88);
+        const lines = linesKey.split('\n').slice(0, 2);
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = '600 22px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'middle';
+        lines.forEach((line, idx) => {
+          ctx.fillText(line.slice(0, 18), 16, lines.length === 1 ? 48 : idx === 0 ? 33 : 65);
+        });
+      }
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    return tex;
+  }, [ledPowerOn, linesKey]);
+
+  useEffect(() => () => screenTex.dispose(), [screenTex]);
+
+  return (
+    <group>
+      {/* Matte dark bezel frame */}
+      <mesh position={[0, 0, mm(0.4)]} material={mats.darkAbsMatte} castShadow>
+        <boxGeometry args={[bw, bh, mm(1.6)]} />
+      </mesh>
+      {/* Recessed backlit LCD viewport (controlled muted brightness to avoid bloom wash) */}
+      <mesh position={[0, 0, mm(1.26)]}>
+        <planeGeometry args={[bw * 0.88, bh * 0.78]} />
+        <meshStandardMaterial
+          map={screenTex}
+          emissive={ledPowerOn ? '#38bdf8' : '#000000'}
+          emissiveMap={screenTex}
+          emissiveIntensity={ledPowerOn ? 0.62 : 0}
+          roughness={0.28}
+          metalness={0.05}
+        />
+      </mesh>
+    </group>
+  );
+}
+
 export function LineCardSlotMesh({
   element,
   ledPowerOn,
@@ -431,29 +558,56 @@ export function LineCardSlotMesh({
   const mats = useMemo(() => getPbrMaterialLibrary(), []);
   const bw = mm(element.w ?? 180);
   const bh = mm(element.h ?? 36);
+  const isVertical = element.props?.orientation === 'vertical' || bh > bw * 1.4;
+  const isBlank = Boolean(element.props?.isBlank);
+
+  if (isBlank) {
+    return <BlankPanelMesh element={element} />;
+  }
 
   return (
     <group>
       <mesh position={[0, 0, mm(0.3)]} material={mats.brushedAluminium}>
         <boxGeometry args={[bw, bh, mm(1.4)]} />
       </mesh>
-      {/* Left & Right card ejector levers */}
-      {[-bw * 0.47, bw * 0.47].map((ex, idx) => (
-        <group key={idx} position={[ex, 0, mm(1.6)]}>
+      {/* Top & bottom (or left & right) card ejector levers */}
+      {[-1, 1].map((sign) => (
+        <group
+          key={sign}
+          position={
+            isVertical
+              ? [0, sign * bh * 0.45, mm(1.6)]
+              : [sign * bw * 0.47, 0, mm(1.6)]
+          }
+        >
           <mesh material={mats.darkAbsMatte} castShadow>
-            <boxGeometry args={[mm(4.5), bh * 0.72, mm(2.8)]} />
+            <boxGeometry
+              args={
+                isVertical
+                  ? [bw * 0.74, mm(5.2), mm(2.8)]
+                  : [mm(4.5), bh * 0.72, mm(2.8)]
+              }
+            />
           </mesh>
-          <mesh position={[0, bh * 0.34, mm(0.9)]} material={mats.nickelPlated}>
-            <cylinderGeometry args={[mm(1.6), mm(1.6), mm(1.2), 10]} />
+          <mesh
+            position={isVertical ? [bw * 0.28, 0, mm(0.9)] : [0, bh * 0.34, mm(0.9)]}
+            rotation={[Math.PI / 2, 0, 0]}
+            material={mats.nickelPlated}
+          >
+            <cylinderGeometry args={[mm(1.8), mm(1.8), mm(1.2), 10]} />
           </mesh>
         </group>
       ))}
+      {/* Inner divider vents / card face recess */}
+      <mesh position={[0, 0, mm(0.98)]} material={mats.cavityDark}>
+        <boxGeometry args={[isVertical ? bw * 0.62 : bw * 0.78, isVertical ? bh * 0.72 : bh * 0.56, mm(0.4)]} />
+      </mesh>
       {/* Card RUN LED */}
       <mesh
-        position={[-bw * 0.42, bh * 0.25, mm(1.2)]}
+        position={isVertical ? [-bw * 0.22, bh * 0.39, mm(1.25)] : [-bw * 0.42, bh * 0.25, mm(1.25)]}
         material={getLedMaterial('green', ledPowerOn)}
       >
-        <boxGeometry args={[mm(2.0), mm(2.0), mm(0.6)]} />
+        <boxGeometry args={[mm(2.2), mm(2.2), mm(0.7)]} />
       </mesh>
     </group>
   );
@@ -563,6 +717,7 @@ export function AntennaMesh({ element }: { element: FaceElementData }) {
   const len = mm(rawLength);
   const w = mm(element.w ?? 11);
   const angleRad = THREE.MathUtils.degToRad(props.angleDeg ?? 18);
+  const bladeMat = props.antennaColor === 'dark' ? mats.darkAbsMatte : mats.whiteAbsMatte;
 
   return (
     <group rotation={[angleRad, 0, 0]}>
@@ -571,7 +726,7 @@ export function AntennaMesh({ element }: { element: FaceElementData }) {
         <cylinderGeometry args={[mm(4.5), mm(4.5), mm(9), 14]} />
       </mesh>
       {/* Articulated 5 dBi dipole paddle */}
-      <mesh position={[0, len / 2, mm(7)]} material={mats.whiteAbsMatte} castShadow>
+      <mesh position={[0, len / 2, mm(7)]} material={bladeMat} castShadow>
         <boxGeometry args={[w, len, mm(4.2)]} />
       </mesh>
     </group>

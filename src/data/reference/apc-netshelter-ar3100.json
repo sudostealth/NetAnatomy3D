@@ -1,0 +1,130 @@
+{
+  "deviceId": "apc-netshelter-ar3100",
+  "brand": "apc",
+  "model": "AR3100",
+  "name": "APC NetShelter SX 42U 19-Inch Rack Cabinet",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 600,
+    "height": 1991,
+    "depth": 1070
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "APC NetShelter SX 42U AR3100 Datasheet",
+      "url": "https://www.apc.com/us/en/product/AR3100/",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (1991×600×1070 mm) and 125.1 kg net weight match APC NetShelter SX AR3100 datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 600,
+      "heightMM": 1991,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "1 physical element(s) placed from datasheet.",
+      "elements": [
+        {
+          "id": "front-mesh",
+          "kind": "button",
+          "label": "42U PERF DOOR",
+          "position": {
+            "x": 300,
+            "y": 996,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 560,
+            "heightMM": 1920
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rack-door"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 600,
+      "heightMM": 1991,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "1 physical element(s) placed from datasheet.",
+      "elements": [
+        {
+          "id": "rear-mesh",
+          "kind": "button",
+          "label": "SPLIT REAR DOOR",
+          "position": {
+            "x": 300,
+            "y": 996,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 560,
+            "heightMM": 1920
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rack-door"
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 1070,
+      "heightMM": 1991,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 1070,
+      "heightMM": 1991,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 600,
+      "heightMM": 1070,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 600,
+      "heightMM": 1070,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    }
+  }
+}

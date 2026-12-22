@@ -20,10 +20,12 @@ import { getFaceSilkscreenTexture } from './SilkscreenTexture';
 import { PortInteriorMeshes } from './PortInteriorMeshes';
 import {
   AntennaMesh,
+  BlankPanelMesh,
   ButtonElementMesh,
   FanElementMesh,
   FootMesh,
   GroundStudMesh,
+  LcdPanelMesh,
   LedElementMesh,
   LineCardSlotMesh,
   PsuBayMesh,
@@ -44,6 +46,8 @@ const LABELABLE_KINDS = new Set([
   'fan',
   'psu-bay',
   'line-card-slot',
+  'blank-panel',
+  'lcd',
   'groundStud',
   'antenna',
   'rackEar',
@@ -73,6 +77,8 @@ function getCalloutTitle(el: FaceElementData): string {
   if (txt) return txt;
   if (el.kind === 'psu-bay') return 'PSU Bay';
   if (el.kind === 'line-card-slot') return 'Line Card Slot';
+  if (el.kind === 'blank-panel') return 'Blank Filler Panel';
+  if (el.kind === 'lcd') return 'LCD Status Panel';
   if (el.kind === 'fan') return 'Cooling Fan';
   if (el.kind === 'rackEar') return 'Rack Ear';
   if (el.kind === 'wallBracket') return el.props?.isCeilingRing ? 'Ceiling Mount' : 'Wall Mount';
@@ -355,6 +361,8 @@ export function ChassisBuilder({ device }: ChassisBuilderProps) {
                       {el.kind === 'line-card-slot' && (
                         <LineCardSlotMesh element={el} ledPowerOn={ledPowerOn} />
                       )}
+                      {el.kind === 'blank-panel' && <BlankPanelMesh element={el} />}
+                      {el.kind === 'lcd' && <LcdPanelMesh element={el} ledPowerOn={ledPowerOn} />}
                       {el.kind === 'rackEar' && <RackEarMesh element={el} />}
                       {el.kind === 'wallBracket' && <WallBracketMesh element={el} />}
                       {el.kind === 'foot' && <FootMesh element={el} />}

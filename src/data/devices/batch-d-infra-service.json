@@ -1,0 +1,1549 @@
+[
+  {
+    "id": "apc-netshelter-ar3100",
+    "brand": "apc",
+    "model": "AR3100",
+    "name": "APC NetShelter SX 42U 19-Inch Rack Cabinet",
+    "category": "rack",
+    "formFactor": "rack",
+    "ruSize": "42U",
+    "railType": "rack",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 600,
+      "height": 1991,
+      "depth": 1070
+    },
+    "weightKg": 125.1,
+    "powerInput": "Passive Enclosure (Fits PDUs & UPS)",
+    "powerW": 0,
+    "typicalIspRole": "42U 19-Inch Data Center / ISP POP Server Rack Cabinet",
+    "datasheetNote": "1991 × 600 × 1070 mm (H×W×D), 125.1 kg net, 1701 kg static load rating per APC AR3100 datasheet.",
+    "whatIsIt": "A standard 42U 19-inch enclosed server cabinet with perforated front/rear doors supporting front-to-back hot/cold aisle airflow, vertical 0U PDU mounting brackets, and heavy-duty casters/leveling feet.",
+    "useCases": [
+      "Housing ISP OLTs, core routers, aggregation switches, ODFs, servers, PDUs, and UPS units",
+      "Enforcing hot-aisle/cold-aisle cooling separation in NOC/POP rooms"
+    ],
+    "commonFaults": [
+      "Blocking empty U spaces without blanking panels recirculates hot exhaust air into cold intake.",
+      "Mounting heavy UPS units near the top of the rack risks tipping—always place batteries at the bottom (U1–U6)."
+    ],
+    "unverified": false,
+    "ports": [],
+    "slots": [],
+    "leds": [],
+    "quiz": [
+      {
+        "id": "apc-netshelter-ar3100-q1",
+        "question": "Where should the heaviest equipment (like 2U/3U UPS batteries) always be mounted in a 42U rack?",
+        "options": [
+          "At the very bottom (U1–U6)",
+          "At the very top (U38–U42)",
+          "Sideways on the door",
+          "On the roof"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bottom mounting lowers the center of gravity and prevents rack tip-over."
+      },
+      {
+        "id": "apc-netshelter-ar3100-q2",
+        "question": "Why is 1 rack unit (1U) standardized to 44.45 mm (1.75 in)?",
+        "options": [
+          "So routers, switches, ODFs, and servers from any vendor mount interchangeably",
+          "For Wi-Fi resonance",
+          "To fit AA batteries",
+          "No standard exists"
+        ],
+        "correctIndex": 0,
+        "explanation": "EIA-310 defines 19-inch mounting width and 1.75 in (44.45 mm) vertical pitch."
+      },
+      {
+        "id": "apc-netshelter-ar3100-q3",
+        "question": "Why should empty rack spaces be covered with blanking panels?",
+        "options": [
+          "To prevent hot exhaust air from recirculating back to the cold intake",
+          "For RF shielding",
+          "To increase weight",
+          "Required by SNMP"
+        ],
+        "correctIndex": 0,
+        "explanation": "Blanking panels isolate cold intake air from hot rear exhaust airflow."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 600,
+        "heightMM": 1991,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f131a"
+        },
+        "elements": [
+          {
+            "id": "front-mesh",
+            "kind": "button",
+            "x": 300,
+            "y": 995,
+            "w": 560,
+            "h": 1920,
+            "props": {
+              "buttonTag": "rack-door",
+              "labelText": "42U PERF DOOR"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 600,
+        "heightMM": 1991,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f131a"
+        },
+        "elements": [
+          {
+            "id": "rear-mesh",
+            "kind": "button",
+            "x": 300,
+            "y": 995,
+            "w": 560,
+            "h": 1920,
+            "props": {
+              "buttonTag": "rack-door",
+              "labelText": "SPLIT REAR DOOR"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 1070,
+        "heightMM": 1991,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f131a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 1070,
+        "heightMM": 1991,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f131a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 600,
+        "heightMM": 1070,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f131a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 600,
+        "heightMM": 1070,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f131a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "apc-ap9565-pdu",
+    "brand": "apc",
+    "model": "AP9565",
+    "name": "APC Basic 1U 12-Outlet Rack PDU (AP9565)",
+    "category": "pdu",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 447,
+      "height": 44,
+      "depth": 57
+    },
+    "weightKg": 2.05,
+    "powerInput": "200–230V AC · 16A (3680 VA) IEC C20",
+    "powerW": 0,
+    "typicalIspRole": "1U Horizontal Rack Power Distribution Unit (12× IEC C13)",
+    "datasheetNote": "44 × 447 × 57 mm (1U), 2.05 kg, 12× IEC 320 C13 outlets, 1× IEC 320 C20 inlet (16A / 3680 VA) per APC AP9565 datasheet.",
+    "whatIsIt": "A 1U horizontal rack Power Distribution Unit (PDU) that splits a single 16A/230V IEC C20 feed into 12 IEC C13 sockets for routers, switches, OLTs, and patch appliances inside a 19-inch cabinet.",
+    "useCases": [
+      "Distributing A-feed and B-feed redundant UPS power inside ISP POP racks",
+      "Replacing messy household power strips with locking rackmount distribution"
+    ],
+    "commonFaults": [
+      "Plugging BOTH dual PSUs of a core router into the same single PDU creates a single point of failure (always wire PSU-A to PDU-A and PSU-B to PDU-B).",
+      "Overloading total draw past 80% of 16A trips upstream breaker."
+    ],
+    "unverified": false,
+    "ports": [],
+    "slots": [],
+    "leds": [],
+    "quiz": [
+      {
+        "id": "apc-ap9565-pdu-q1",
+        "question": "In a dual-PDU cabinet, how should you cable a router that has two redundant AC power supplies?",
+        "options": [
+          "PSU 1 to PDU A (UPS A), PSU 2 to PDU B (UPS B)",
+          "Both PSUs to PDU A",
+          "Only plug in PSU 1",
+          "Series daisy-chain"
+        ],
+        "correctIndex": 0,
+        "explanation": "Splitting A/B feeds keeps equipment alive if either PDU or UPS fails or undergoes maintenance."
+      },
+      {
+        "id": "apc-ap9565-pdu-q2",
+        "question": "Which outlet connector type does the APC AP9565 provide 12× across the front?",
+        "options": [
+          "IEC 320 C13",
+          "RJ45",
+          "SC/APC",
+          "NEMA L6-30"
+        ],
+        "correctIndex": 0,
+        "explanation": "Twelve standard IEC C13 outlets connect C14 server/switch power cords cleanly."
+      },
+      {
+        "id": "apc-ap9565-pdu-q3",
+        "question": "What is the maximum continuous load rating of the APC AP9565 at 230V?",
+        "options": [
+          "16A / 3680 VA",
+          "1A / 100 W",
+          "100A / 23 kW",
+          "5V USB"
+        ],
+        "correctIndex": 0,
+        "explanation": "The C20 input supports up to 16A single-phase (3680 VA at 230V)."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 447,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 456,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "c13-1",
+            "kind": "button",
+            "x": 42,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "1"
+            }
+          },
+          {
+            "id": "c13-2",
+            "kind": "button",
+            "x": 75,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "2"
+            }
+          },
+          {
+            "id": "c13-3",
+            "kind": "button",
+            "x": 108,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "3"
+            }
+          },
+          {
+            "id": "c13-4",
+            "kind": "button",
+            "x": 141,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "4"
+            }
+          },
+          {
+            "id": "c13-5",
+            "kind": "button",
+            "x": 174,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "5"
+            }
+          },
+          {
+            "id": "c13-6",
+            "kind": "button",
+            "x": 207,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "6"
+            }
+          },
+          {
+            "id": "c13-7",
+            "kind": "button",
+            "x": 240,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "7"
+            }
+          },
+          {
+            "id": "c13-8",
+            "kind": "button",
+            "x": 273,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "8"
+            }
+          },
+          {
+            "id": "c13-9",
+            "kind": "button",
+            "x": 306,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "9"
+            }
+          },
+          {
+            "id": "c13-10",
+            "kind": "button",
+            "x": 339,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "10"
+            }
+          },
+          {
+            "id": "c13-11",
+            "kind": "button",
+            "x": 372,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "11"
+            }
+          },
+          {
+            "id": "c13-12",
+            "kind": "button",
+            "x": 405,
+            "y": 22,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "12"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 447,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "c20-in",
+            "kind": "psu-bay",
+            "x": 52,
+            "y": 22,
+            "w": 36,
+            "h": 24,
+            "props": {
+              "labelText": "IEC C20 IN"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 57,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 57,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 447,
+        "heightMM": 57,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 447,
+        "heightMM": 57,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "apc-srt3000rmxli-ups",
+    "brand": "apc",
+    "model": "SRT3000RMXLI",
+    "name": "APC Smart-UPS On-Line 3000VA 2U (SRT3000RMXLI)",
+    "category": "ups",
+    "formFactor": "2U",
+    "ruSize": "2U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 432,
+      "height": 85,
+      "depth": 635
+    },
+    "weightKg": 31.3,
+    "powerInput": "230V AC Online Double-Conversion (3000 VA / 2700 W)",
+    "powerW": 2700,
+    "typicalIspRole": "2U Online Double-Conversion Rackmount UPS (Zero Transfer Time)",
+    "datasheetNote": "85 × 432 × 635 mm (2U), 31.3 kg net, 3000 VA / 2700 W online double-conversion topology per APC SRT3000RMXLI datasheet.",
+    "whatIsIt": "A 2U online double-conversion UPS that continuously rectifies AC to DC and inverts back to pure sine-wave AC—delivering zero-millisecond failover during utility blackouts and complete isolation from grid sags and surges.",
+    "useCases": [
+      "Protecting ISP core routers, OLTs, and DNS/RADIUS servers against blackouts and brownouts",
+      "Monitoring battery health and load remotely via SNMP Network Management Card (NMC)"
+    ],
+    "commonFaults": [
+      "Swollen VRLA batteries in hot POP rooms (>30 °C) lose capacity in 18–24 months.",
+      "Plugging laser printers into UPS outlets causes instant overload bypass."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "mgmt-1",
+        "label": "NMC Management RJ45",
+        "type": "RJ45",
+        "position": [
+          -44,
+          0.5,
+          -318
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Optional SNMP/Web Network Management Card.",
+        "unverified": false
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-on",
+        "label": "ONLINE",
+        "color": "green",
+        "position": [
+          -28,
+          14.5,
+          318
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = pure sine-wave online inverter active.",
+        "faultMeaning": "Off = bypass or fault."
+      },
+      {
+        "id": "led-batt",
+        "label": "ON BATT",
+        "color": "amber",
+        "position": [
+          -28,
+          -11.5,
+          318
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Amber = utility failed, running on internal batteries.",
+        "faultMeaning": "Red = replace battery / overload."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "apc-srt3000rmxli-ups-q1",
+        "question": "What is the key advantage of Online Double-Conversion UPS over line-interactive UPS?",
+        "options": [
+          "Zero-millisecond transfer time and clean regenerated sine-wave output",
+          "Lower cost",
+          "No batteries required",
+          "Built-in Wi-Fi"
+        ],
+        "correctIndex": 0,
+        "explanation": "Online UPS constantly runs off its inverter so blackouts cause zero glitch to sensitive OLTs and routers."
+      },
+      {
+        "id": "apc-srt3000rmxli-ups-q2",
+        "question": "Which environmental factor shortens VRLA UPS battery life most dramatically?",
+        "options": [
+          "High ambient temperature (>30 °C)",
+          "Cool air (20 °C)",
+          "Fiber cables",
+          "Humidity at 40%"
+        ],
+        "correctIndex": 0,
+        "explanation": "Every ~10 °C rise above 25 °C roughly halves lead-acid battery service life."
+      },
+      {
+        "id": "apc-srt3000rmxli-ups-q3",
+        "question": "How much real power (Watts) does the SRT3000RMXLI deliver at 3000 VA?",
+        "options": [
+          "2700 W (0.9 power factor)",
+          "300 W",
+          "10,000 W",
+          "50 W"
+        ],
+        "correctIndex": 0,
+        "explanation": "Its 2700 W rating supports 0.9 PF modern switching power supplies cleanly."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 432,
+        "heightMM": 85,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 42.5,
+            "w": 20,
+            "h": 83
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 441,
+            "y": 42.5,
+            "w": 20,
+            "h": 83
+          },
+          {
+            "id": "ups-lcd",
+            "kind": "lcd",
+            "x": 108,
+            "y": 42,
+            "w": 120,
+            "h": 46,
+            "props": {
+              "screenMode": "ups",
+              "labelText": "UPS TELEMETRY"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-on",
+            "x": 188,
+            "y": 28,
+            "w": 6,
+            "h": 6,
+            "props": {
+              "ledColor": "green",
+              "labelText": "ONLINE"
+            }
+          },
+          {
+            "id": "bat-led",
+            "kind": "led",
+            "portId": "led-batt",
+            "x": 188,
+            "y": 54,
+            "w": 6,
+            "h": 6,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "ON BATT"
+            }
+          },
+          {
+            "id": "btn-nav",
+            "kind": "button",
+            "x": 224,
+            "y": 42,
+            "w": 32,
+            "h": 28,
+            "props": {
+              "labelText": "MENU"
+            }
+          },
+          {
+            "id": "vent-l",
+            "kind": "vent",
+            "x": 332,
+            "y": 42,
+            "w": 140,
+            "h": 52
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 432,
+        "heightMM": 85,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "out-1",
+            "kind": "button",
+            "x": 70,
+            "y": 28,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "C13-1"
+            }
+          },
+          {
+            "id": "out-2",
+            "kind": "button",
+            "x": 102,
+            "y": 28,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "C13-2"
+            }
+          },
+          {
+            "id": "out-3",
+            "kind": "button",
+            "x": 134,
+            "y": 28,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "C13-3"
+            }
+          },
+          {
+            "id": "out-4",
+            "kind": "button",
+            "x": 166,
+            "y": 28,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "C13-4"
+            }
+          },
+          {
+            "id": "out-5",
+            "kind": "button",
+            "x": 70,
+            "y": 56,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "C13-5"
+            }
+          },
+          {
+            "id": "out-6",
+            "kind": "button",
+            "x": 102,
+            "y": 56,
+            "w": 24,
+            "h": 20,
+            "props": {
+              "buttonTag": "iec-c13",
+              "labelText": "C13-6"
+            }
+          },
+          {
+            "id": "ups-in",
+            "kind": "psu-bay",
+            "x": 360,
+            "y": 42,
+            "w": 50,
+            "h": 32,
+            "props": {
+              "labelText": "AC IN C20"
+            }
+          },
+          {
+            "id": "nmc-rj45",
+            "kind": "port",
+            "portId": "mgmt-1",
+            "x": 260,
+            "y": 42,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "NMC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 635,
+        "heightMM": 85,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 635,
+        "heightMM": 85,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 432,
+        "heightMM": 635,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 432,
+        "heightMM": 635,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-fan-tray-1u-4f",
+    "brand": "netanatomy-lab",
+    "model": "REF-FAN-1U4",
+    "name": "Generic 1U 4-Fan Rack Cooling Tray",
+    "category": "fan-tray",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 482.6,
+      "height": 44.45,
+      "depth": 200
+    },
+    "weightKg": 3.6,
+    "powerInput": "230V AC 50/60 Hz (4× 120 mm / 80 mm Axial)",
+    "powerW": 58,
+    "typicalIspRole": "1U Active Exhaust / Rack Cabinet Fan Tray",
+    "datasheetNote": "Generic 1U reference design: 482.6 × 44.45 × 200 mm, 4× ball-bearing fans pulling warm air upward or out of shallow POP cabinets.",
+    "whatIsIt": "A 1U rack-mounted cooling fan tray holding four axial ball-bearing fans to force convection airflow across densely stacked OLTs, switches, and servers inside enclosed cabinets.",
+    "useCases": [
+      "Relieving hot spots directly above high-power chassis routers or OLTs",
+      "Exhausting warm air inside wall-mounted 6U/9U POP boxes"
+    ],
+    "commonFaults": [
+      "Clogged dust intake filters choke airflow and shorten fan bearings.",
+      "Blowing exhaust downward fights natural thermal convection."
+    ],
+    "unverified": true,
+    "ports": [],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "RUN",
+        "color": "green",
+        "position": [
+          -195.3,
+          0.23,
+          100.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = all fans spinning.",
+        "faultMeaning": "Off = power lost."
+      },
+      {
+        "id": "led-alm",
+        "label": "ALM",
+        "color": "red",
+        "position": [
+          -167.3,
+          0.23,
+          100.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Off = healthy.",
+        "faultMeaning": "Red = fan stall or overheat."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-fan-tray-1u-4f-q1",
+        "question": "Which direction should a horizontal rack fan tray exhaust hot air?",
+        "options": [
+          "Upward / out the rear (following natural convection)",
+          "Straight down into the floor",
+          "Sideways into blanking panels",
+          "Blocked off"
+        ],
+        "correctIndex": 0,
+        "explanation": "Warm air rises naturally—working with convection maximizes cooling efficiency."
+      },
+      {
+        "id": "generic-fan-tray-1u-4f-q2",
+        "question": "What is the #1 maintenance task for rack fan trays in dusty POP rooms?",
+        "options": [
+          "Regularly cleaning dust filters and listening for worn bearings",
+          "Painting the blades",
+          "Turning off 2 fans",
+          "Spraying water"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dust buildup silently raises internal chassis temperatures by 10–15 °C."
+      },
+      {
+        "id": "generic-fan-tray-1u-4f-q3",
+        "question": "Why are dual ball-bearing fans preferred over cheap sleeve bearings?",
+        "options": [
+          "Longer MTBF (50,000+ hrs) at elevated 24/7 temperatures",
+          "Lower noise at 0 RPM",
+          "Zero power draw",
+          "Blue color"
+        ],
+        "correctIndex": 0,
+        "explanation": "Telecom POPs run 24/7/365; ball bearings resist heat drying."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 482.6,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22.225,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 491.6,
+            "y": 22.225,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 46,
+            "y": 22,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "RUN"
+            }
+          },
+          {
+            "id": "alm-led",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 74,
+            "y": 22,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "red",
+              "labelText": "ALM"
+            }
+          },
+          {
+            "id": "vent-f",
+            "kind": "vent",
+            "x": 260,
+            "y": 22,
+            "w": 300,
+            "h": 28
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 482.6,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "ac-in",
+            "kind": "psu-bay",
+            "x": 64,
+            "y": 22,
+            "w": 42,
+            "h": 26,
+            "props": {
+              "labelText": "AC IN"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 200,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 200,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 482.6,
+        "heightMM": 200,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 90,
+            "y": 100,
+            "w": 80,
+            "h": 80,
+            "props": {
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 190,
+            "y": 100,
+            "w": 80,
+            "h": 80,
+            "props": {
+              "labelText": "FAN 2"
+            }
+          },
+          {
+            "id": "fan-3",
+            "kind": "fan",
+            "x": 290,
+            "y": 100,
+            "w": 80,
+            "h": 80,
+            "props": {
+              "labelText": "FAN 3"
+            }
+          },
+          {
+            "id": "fan-4",
+            "kind": "fan",
+            "x": 390,
+            "y": 100,
+            "w": 80,
+            "h": 80,
+            "props": {
+              "labelText": "FAN 4"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 482.6,
+        "heightMM": 200,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-brush-panel-1u",
+    "brand": "netanatomy-lab",
+    "model": "REF-BRUSH-1U",
+    "name": "Generic 1U Brush Strip Cable Management Panel",
+    "category": "cable-management",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 482.6,
+      "height": 44.45,
+      "depth": 12
+    },
+    "weightKg": 0.35,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "1U Horizontal Brush Cable Management & Airflow Seal Panel",
+    "datasheetNote": "Generic 1U reference design: 482.6 × 44.45 × 12 mm steel frame with dense split nylon bristles.",
+    "whatIsIt": "A 1U horizontal pass-through panel filled with dense black nylon bristles that lets patch cords route cleanly front-to-back inside a 19-inch rack while blocking dust and hot-air recirculation.",
+    "useCases": [
+      "Routing Cat6 and LC/SC fiber jumpers cleanly behind patch panels and switches",
+      "Maintaining hot/cold aisle airflow separation where cables enter the rack"
+    ],
+    "commonFaults": [
+      "Pulling fiber jumpers too tightly around bare steel edges causes microbend loss (always respect min bend radius)."
+    ],
+    "unverified": true,
+    "ports": [],
+    "slots": [],
+    "leds": [],
+    "quiz": [
+      {
+        "id": "generic-brush-panel-1u-q1",
+        "question": "What dual purpose do the nylon bristles on a 1U brush panel serve?",
+        "options": [
+          "Clean front-to-back cable pass-through AND airflow/dust sealing",
+          "Power distribution",
+          "Optical amplification",
+          "PoE grounding"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bristles hug around cables so cold intake air does not leak into the rear hot aisle."
+      },
+      {
+        "id": "generic-brush-panel-1u-q2",
+        "question": "Can fiber patch cords pass through a brush panel safely?",
+        "options": [
+          "Yes — bristles cushion the jacket without crushing bend radius",
+          "No, only copper",
+          "Only power cords",
+          "Requires cutting the bristles"
+        ],
+        "correctIndex": 0,
+        "explanation": "Soft nylon bristles protect both fiber and copper jackets while keeping racks tidy."
+      },
+      {
+        "id": "generic-brush-panel-1u-q3",
+        "question": "How much vertical rack space does a standard horizontal brush panel occupy?",
+        "options": [
+          "1U (44.45 mm)",
+          "4U",
+          "10U",
+          "0U"
+        ],
+        "correctIndex": 0,
+        "explanation": "Standard horizontal organizers mount in 1U or 2U EIA-310 rack slots."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 482.6,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22.225,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 491.6,
+            "y": 22.225,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "brush",
+            "kind": "button",
+            "x": 241.3,
+            "y": 22.2,
+            "w": 432,
+            "h": 32,
+            "props": {
+              "buttonTag": "brush-strip",
+              "labelText": "BRUSH PANEL"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 482.6,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 12,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 12,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 482.6,
+        "heightMM": 12,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 482.6,
+        "heightMM": 12,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "rakwireless-rak7289v2",
+    "brand": "rakwireless",
+    "model": "RAK7289V2",
+    "name": "RAKwireless WisGate Edge Pro (RAK7289V2) LoRaWAN Gateway",
+    "category": "iot-gateway",
+    "formFactor": "outdoor",
+    "ruSize": "0U",
+    "railType": "pole",
+    "powerSource": "PoE",
+    "dimensionsMM": {
+      "width": 240,
+      "height": 240,
+      "depth": 89.5
+    },
+    "weightKg": 4.6,
+    "powerInput": "IEEE 802.3at PoE+ / 12V DC / Solar",
+    "powerW": 12,
+    "typicalIspRole": "Outdoor IP67 LoRaWAN IoT Backhaul Gateway (8/16-Ch)",
+    "datasheetNote": "240 × 240 × 89.5 mm, 4.6 kg (gateway only), IP67 aluminum/plastic enclosure per RAKwireless RAK7289V2 datasheet.",
+    "whatIsIt": "An industrial IP67 outdoor LoRaWAN gateway that bridges thousands of long-range battery IoT sensors (water/power meters, weather, smart city) back over Ethernet PoE+, Wi-Fi, or optional LTE backhaul.",
+    "useCases": [
+      "Deploying municipal smart utility metering across kilometers from an ISP tower",
+      "Solar-powered remote agriculture & environmental monitoring"
+    ],
+    "commonFaults": [
+      "Operating LoRa N-type radio ports without an antenna attached damages the RF front-end.",
+      "Forgetting weatherproof tape/gland sealing around the outdoor PoE cable lets rainwater wick in."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "eth-1",
+        "label": "PoE+ Ethernet (IP67 Gland)",
+        "type": "RJ45",
+        "position": [
+          -40,
+          -120.5,
+          -0.25
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "passive": false,
+        "poe": "at",
+        "notes": "Waterproof Ethernet backhaul + 802.3at PoE+ input.",
+        "unverified": false
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -20,
+          -85,
+          45.25
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = gateway booted.",
+        "faultMeaning": "Off = no PoE/DC power."
+      },
+      {
+        "id": "led-lora",
+        "label": "LoRa",
+        "color": "blue",
+        "position": [
+          20,
+          -85,
+          45.25
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Blue = LoRa packet concentrator active.",
+        "faultMeaning": "Red = radio init error."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "rakwireless-rak7289v2-q1",
+        "question": "What IP rating protects the RAK7289V2 enclosure outdoors on telecom towers?",
+        "options": [
+          "IP67 (dust-tight & water immersion protected)",
+          "IP20 indoor",
+          "IP00 open",
+          "IPX1 drip"
+        ],
+        "correctIndex": 0,
+        "explanation": "IP67 aluminum+PC enclosures withstand monsoon rain, dust, and UV exposure."
+      },
+      {
+        "id": "rakwireless-rak7289v2-q2",
+        "question": "What happens if you power up a LoRaWAN gateway WITHOUT an antenna screwed into the RF port?",
+        "options": [
+          "Reflected RF energy can burn out the transmit amplifier",
+          "Faster speed",
+          "Longer range",
+          "Auto-switches to fiber"
+        ],
+        "correctIndex": 0,
+        "explanation": "Never transmit into an open unloaded N-type RF connector."
+      },
+      {
+        "id": "rakwireless-rak7289v2-q3",
+        "question": "How does the WisGate Edge Pro typically receive both power and network backhaul?",
+        "options": [
+          "A single weatherproof 802.3at PoE+ Ethernet cable",
+          "SC/APC fiber only",
+          "USB 2.0",
+          "HDMI"
+        ],
+        "correctIndex": 0,
+        "explanation": "PoE+ simplifies tower installation with one surge-protected outdoor Cat6 run."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 240,
+        "heightMM": 240,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": [
+          {
+            "id": "lbl",
+            "kind": "label",
+            "x": 120,
+            "y": 120,
+            "w": 140,
+            "h": 28,
+            "props": {
+              "labelText": "WisGate Edge Pro"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 100,
+            "y": 205,
+            "w": 6,
+            "h": 6,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "lora-led",
+            "kind": "led",
+            "portId": "led-lora",
+            "x": 140,
+            "y": 205,
+            "w": 6,
+            "h": 6,
+            "props": {
+              "ledColor": "blue",
+              "labelText": "LoRa"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 240,
+        "heightMM": 240,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 89.5,
+        "heightMM": 240,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 89.5,
+        "heightMM": 240,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 240,
+        "heightMM": 89.5,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": [
+          {
+            "id": "ant-lora-1",
+            "kind": "antenna",
+            "x": 60,
+            "y": 45,
+            "w": 18,
+            "h": 18,
+            "props": {
+              "labelText": "LoRa 1"
+            }
+          },
+          {
+            "id": "ant-lora-2",
+            "kind": "antenna",
+            "x": 180,
+            "y": 45,
+            "w": 18,
+            "h": 18,
+            "props": {
+              "labelText": "LoRa 2"
+            }
+          },
+          {
+            "id": "ant-gps",
+            "kind": "antenna",
+            "x": 120,
+            "y": 45,
+            "w": 16,
+            "h": 16,
+            "props": {
+              "labelText": "GPS"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 240,
+        "heightMM": 89.5,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": [
+          {
+            "id": "eth-poe",
+            "kind": "port",
+            "portId": "eth-1",
+            "x": 80,
+            "y": 45,
+            "w": 18,
+            "h": 18,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "PoE ETH"
+            }
+          },
+          {
+            "id": "gland-dc",
+            "kind": "groundStud",
+            "x": 160,
+            "y": 45,
+            "w": 20,
+            "h": 20,
+            "props": {
+              "gland": true,
+              "labelText": "12V/GLAND"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 12
+    }
+  }
+]

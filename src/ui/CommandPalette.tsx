@@ -8,6 +8,10 @@ import {
   getFaultScenarios,
   getLessons,
 } from '../data/loader';
+import {
+  ALL_DEVICE_CATEGORIES,
+  CATALOG_GROUPS,
+} from '../data/categories';
 import { localizeFaultScenario, localizeLesson } from '../data/i18n';
 import { useAppStore } from '../store/useAppStore';
 import { animate, ANIME_DURATIONS, ANIME_EASES, stagger, useMotionReduced } from '../anim';
@@ -17,7 +21,8 @@ interface CommandItem {
   id: string;
   label: string;
   sublabel: string;
-  kind: 'device' | 'brand' | 'lesson' | 'fault';
+  keywords?: string;
+  kind: 'device' | 'category' | 'brand' | 'lesson' | 'fault';
   to: string;
 }
 
@@ -28,6 +33,7 @@ interface CommandPaletteProps {
 
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const { t } = useTranslation('common');
+  const { t: tCat } = useTranslation('catalog');
   const language = useAppStore((s) => s.language);
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
@@ -37,10 +43,29 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const modalRef = useRef<HTMLDivElement>(null);
 
   const allItems = useMemo<CommandItem[]>(() => {
+    const groups: CommandItem[] = CATALOG_GROUPS.map((g) => ({
+      id: `grp-${g.id}`,
+      label: tCat(g.i18nKey),
+      sublabel: g.categories.map((c) => tCat(`categories.${c}`)).slice(0, 4).join(' · '),
+      keywords: g.keywords.join(' '),
+      kind: 'category' as const,
+      to: `/catalog?group=${encodeURIComponent(g.id)}`,
+    }));
+    const categories: CommandItem[] = ALL_DEVICE_CATEGORIES.filter((c) => c !== 'calibration').map(
+      (cat) => ({
+        id: `cat-${cat}`,
+        label: tCat(`categories.${cat}`),
+        sublabel: tCat('title'),
+        keywords: cat,
+        kind: 'category' as const,
+        to: `/catalog?category=${encodeURIComponent(cat)}`,
+      }),
+    );
     const devices = getDevices().map((d) => ({
       id: `dev-${d.id}`,
       label: d.name,
-      sublabel: `${d.model} · ${d.category.toUpperCase()}`,
+      sublabel: `${d.model} · ${tCat(`categories.${d.category}`, { defaultValue: d.category })}`,
+      keywords: `${d.category} ${d.brand} ${d.typicalIspRole}`,
       kind: 'device' as const,
       to: `/device/${d.id}`,
     }));
@@ -72,8 +97,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       };
     });
 
-    return [...devices, ...brands, ...lessons, ...faults];
-  }, [language]);
+    return [...devices, ...groups, ...categories, ...brands, ...lessons, ...faults];
+  }, [language, tCat]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -82,7 +107,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       .filter(
         (item) =>
           item.label.toLowerCase().includes(q) ||
-          item.sublabel.toLowerCase().includes(q),
+          item.sublabel.toLowerCase().includes(q) ||
+          (item.keywords?.toLowerCase().includes(q) ?? false),
       )
       .slice(0, 14);
   }, [allItems, query]);
@@ -151,6 +177,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   const kindLabel = (kind: CommandItem['kind']) => {
     if (kind === 'device') return t('palette.groupDevices');
+    if (kind === 'category') return t('palette.groupCategories');
     if (kind === 'brand') return t('nav.catalog');
     if (kind === 'lesson') return t('nav.learn');
     return t('nav.labs');

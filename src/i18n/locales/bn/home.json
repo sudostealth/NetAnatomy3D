@@ -10,7 +10,12 @@
     "devices": "ডিভাইস",
     "ports": "পোর্ট",
     "modules": "মডিউল",
-    "rules": "নিয়ম"
+    "rules": "নিয়ম",
+    "active": "অ্যাক্টিভ",
+    "passive": "প্যাসিভ ও কেবলিং",
+    "test": "টেস্ট ও পরিমাপ",
+    "infrastructure": "র‍্যাক ও পাওয়ার",
+    "service": "সার্ভিস নোড"
   },
   "rackNav": {
     "ariaLabel": "হোম সেকশন",

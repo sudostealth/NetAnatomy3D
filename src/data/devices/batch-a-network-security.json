@@ -1,0 +1,6968 @@
+[
+  {
+    "id": "generic-hub-8p-100m",
+    "brand": "netanatomy-lab",
+    "model": "REF-HUB-8P100",
+    "name": "Generic 8-Port 10/100 Ethernet Hub",
+    "category": "hub-repeater-bridge",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 175,
+      "height": 30,
+      "depth": 102
+    },
+    "weightKg": 0.42,
+    "powerInput": "External 9V DC Adapter",
+    "powerW": 5,
+    "typicalIspRole": "Legacy Layer-1 Ethernet Hub (Shared Collision Domain)",
+    "datasheetNote": "Reference design: 8× 10BASE-T/100BASE-TX half-duplex ports repeating every frame out all other ports.",
+    "whatIsIt": "A generic Layer-1 Ethernet hub reference design that electrically regenerates and floods every incoming bit to all 7 other ports, placing all attached hosts in one shared collision domain.",
+    "useCases": [
+      "Teaching CSMA/CD collisions and why switches replaced hubs",
+      "Legacy passive inline traffic tapping in lab training environments"
+    ],
+    "commonFaults": [
+      "Excessive COL LED flashing when more than 3–4 hosts transmit simultaneously.",
+      "Duplex mismatch if connected to a switch port forced to 100M full-duplex.",
+      "No VLAN, MAC learning, or PoE capability — broadcasts flood every port."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "eth1",
+        "label": "Port 1 · 10/100M Shared",
+        "type": "RJ45",
+        "position": [
+          -51.5,
+          -1.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Half-duplex Layer-1 repeater port; all 8 ports share a single collision domain.",
+        "unverified": true
+      },
+      {
+        "id": "eth2",
+        "label": "Port 2 · 10/100M Shared",
+        "type": "RJ45",
+        "position": [
+          -34,
+          -1.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Half-duplex Layer-1 repeater port; all 8 ports share a single collision domain.",
+        "unverified": true
+      },
+      {
+        "id": "eth3",
+        "label": "Port 3 · 10/100M Shared",
+        "type": "RJ45",
+        "position": [
+          -16.5,
+          -1.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Half-duplex Layer-1 repeater port; all 8 ports share a single collision domain.",
+        "unverified": true
+      },
+      {
+        "id": "eth4",
+        "label": "Port 4 · 10/100M Shared",
+        "type": "RJ45",
+        "position": [
+          1,
+          -1.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Half-duplex Layer-1 repeater port; all 8 ports share a single collision domain.",
+        "unverified": true
+      },
+      {
+        "id": "eth5",
+        "label": "Port 5 · 10/100M Shared",
+        "type": "RJ45",
+        "position": [
+          18.5,
+          -1.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Half-duplex Layer-1 repeater port; all 8 ports share a single collision domain.",
+        "unverified": true
+      },
+      {
+        "id": "eth6",
+        "label": "Port 6 · 10/100M Shared",
+        "type": "RJ45",
+        "position": [
+          36,
+          -1.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Half-duplex Layer-1 repeater port; all 8 ports share a single collision domain.",
+        "unverified": true
+      },
+      {
+        "id": "eth7",
+        "label": "Port 7 · 10/100M Shared",
+        "type": "RJ45",
+        "position": [
+          53.5,
+          -1.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Half-duplex Layer-1 repeater port; all 8 ports share a single collision domain.",
+        "unverified": true
+      },
+      {
+        "id": "eth8",
+        "label": "Port 8 · 10/100M Shared",
+        "type": "RJ45",
+        "position": [
+          71,
+          -1.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Half-duplex Layer-1 repeater port; all 8 ports share a single collision domain.",
+        "unverified": true
+      },
+      {
+        "id": "dc-in",
+        "label": "DC Power Input (9V)",
+        "type": "DC",
+        "position": [
+          63.5,
+          0,
+          -51.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "Power"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "role": "power",
+        "notes": "External 9V DC adapter barrel jack.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -73.5,
+          5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green when DC power is nominal.",
+        "faultMeaning": "Off indicates failed adapter."
+      },
+      {
+        "id": "led-col",
+        "label": "COL (Collision)",
+        "color": "amber",
+        "position": [
+          -73.5,
+          -5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Flashes amber whenever CSMA/CD packet collisions occur on the shared bus.",
+        "faultMeaning": "Rapid amber indicates duplex mismatch or broadcast storm."
+      },
+      {
+        "id": "led-eth1",
+        "label": "LINK 1",
+        "color": "green",
+        "position": [
+          -51.5,
+          8.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid when connected; flickers on shared bus frames."
+      },
+      {
+        "id": "led-eth2",
+        "label": "LINK 2",
+        "color": "green",
+        "position": [
+          -34,
+          8.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid when connected; flickers on shared bus frames."
+      },
+      {
+        "id": "led-eth3",
+        "label": "LINK 3",
+        "color": "green",
+        "position": [
+          -16.5,
+          8.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid when connected; flickers on shared bus frames."
+      },
+      {
+        "id": "led-eth4",
+        "label": "LINK 4",
+        "color": "green",
+        "position": [
+          1,
+          8.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid when connected; flickers on shared bus frames."
+      },
+      {
+        "id": "led-eth5",
+        "label": "LINK 5",
+        "color": "green",
+        "position": [
+          18.5,
+          8.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid when connected; flickers on shared bus frames."
+      },
+      {
+        "id": "led-eth6",
+        "label": "LINK 6",
+        "color": "green",
+        "position": [
+          36,
+          8.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid when connected; flickers on shared bus frames."
+      },
+      {
+        "id": "led-eth7",
+        "label": "LINK 7",
+        "color": "green",
+        "position": [
+          53.5,
+          8.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid when connected; flickers on shared bus frames."
+      },
+      {
+        "id": "led-eth8",
+        "label": "LINK 8",
+        "color": "green",
+        "position": [
+          71,
+          8.5,
+          51.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid when connected; flickers on shared bus frames."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-hub-8p-100m-q1",
+        "question": "How many collision domains exist on an 8-port Ethernet hub?",
+        "options": [
+          "1 shared collision domain",
+          "8 separate collision domains",
+          "2 collision domains",
+          "0"
+        ],
+        "correctIndex": 0,
+        "explanation": "A hub operates at Layer 1 and repeats electrical signals to all ports simultaneously."
+      },
+      {
+        "id": "generic-hub-8p-100m-q2",
+        "question": "What does the amber COL LED indicate?",
+        "options": [
+          "Normal 1G link",
+          "CSMA/CD collision detected",
+          "PoE delivery",
+          "VLAN trunk active"
+        ],
+        "correctIndex": 1,
+        "explanation": "Simultaneous transmissions cause signal collisions reported by the COL indicator."
+      },
+      {
+        "id": "generic-hub-8p-100m-q3",
+        "question": "What modern device replaced hubs in production networks?",
+        "options": [
+          "Layer-2 Ethernet switch",
+          "Passive splitter",
+          "Coax tap",
+          "Repeater"
+        ],
+        "correctIndex": 0,
+        "explanation": "Switches learn MAC addresses and isolate each port into its own collision domain."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 175,
+        "heightMM": 30,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 14,
+            "y": 10,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-col",
+            "kind": "led",
+            "portId": "led-col",
+            "x": 14,
+            "y": 20,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "amber",
+              "ledRole": "alm",
+              "labelText": "COL"
+            }
+          },
+          {
+            "id": "eth1",
+            "kind": "port",
+            "portId": "eth1",
+            "x": 36,
+            "y": 16.5,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "1"
+            }
+          },
+          {
+            "id": "led-eth1",
+            "kind": "led",
+            "portId": "led-eth1",
+            "x": 36,
+            "y": 6.5,
+            "w": 2.6,
+            "h": 2.6,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "L1"
+            }
+          },
+          {
+            "id": "eth2",
+            "kind": "port",
+            "portId": "eth2",
+            "x": 53.5,
+            "y": 16.5,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "2"
+            }
+          },
+          {
+            "id": "led-eth2",
+            "kind": "led",
+            "portId": "led-eth2",
+            "x": 53.5,
+            "y": 6.5,
+            "w": 2.6,
+            "h": 2.6,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "L2"
+            }
+          },
+          {
+            "id": "eth3",
+            "kind": "port",
+            "portId": "eth3",
+            "x": 71,
+            "y": 16.5,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "3"
+            }
+          },
+          {
+            "id": "led-eth3",
+            "kind": "led",
+            "portId": "led-eth3",
+            "x": 71,
+            "y": 6.5,
+            "w": 2.6,
+            "h": 2.6,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "L3"
+            }
+          },
+          {
+            "id": "eth4",
+            "kind": "port",
+            "portId": "eth4",
+            "x": 88.5,
+            "y": 16.5,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "4"
+            }
+          },
+          {
+            "id": "led-eth4",
+            "kind": "led",
+            "portId": "led-eth4",
+            "x": 88.5,
+            "y": 6.5,
+            "w": 2.6,
+            "h": 2.6,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "L4"
+            }
+          },
+          {
+            "id": "eth5",
+            "kind": "port",
+            "portId": "eth5",
+            "x": 106,
+            "y": 16.5,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "5"
+            }
+          },
+          {
+            "id": "led-eth5",
+            "kind": "led",
+            "portId": "led-eth5",
+            "x": 106,
+            "y": 6.5,
+            "w": 2.6,
+            "h": 2.6,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "L5"
+            }
+          },
+          {
+            "id": "eth6",
+            "kind": "port",
+            "portId": "eth6",
+            "x": 123.5,
+            "y": 16.5,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "6"
+            }
+          },
+          {
+            "id": "led-eth6",
+            "kind": "led",
+            "portId": "led-eth6",
+            "x": 123.5,
+            "y": 6.5,
+            "w": 2.6,
+            "h": 2.6,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "L6"
+            }
+          },
+          {
+            "id": "eth7",
+            "kind": "port",
+            "portId": "eth7",
+            "x": 141,
+            "y": 16.5,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "7"
+            }
+          },
+          {
+            "id": "led-eth7",
+            "kind": "led",
+            "portId": "led-eth7",
+            "x": 141,
+            "y": 6.5,
+            "w": 2.6,
+            "h": 2.6,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "L7"
+            }
+          },
+          {
+            "id": "eth8",
+            "kind": "port",
+            "portId": "eth8",
+            "x": 158.5,
+            "y": 16.5,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "8"
+            }
+          },
+          {
+            "id": "led-eth8",
+            "kind": "led",
+            "portId": "led-eth8",
+            "x": 158.5,
+            "y": 6.5,
+            "w": 2.6,
+            "h": 2.6,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "L8"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 175,
+        "heightMM": 30,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "dc-in",
+            "kind": "port",
+            "portId": "dc-in",
+            "x": 24,
+            "y": 15,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "9V DC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 102,
+        "heightMM": 30,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "vent-l",
+            "kind": "vent",
+            "x": 51,
+            "y": 15,
+            "w": 68,
+            "h": 12,
+            "props": {
+              "ventPattern": "slots",
+              "rows": 1,
+              "cols": 10
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 102,
+        "heightMM": 30,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "vent-r",
+            "kind": "vent",
+            "x": 51,
+            "y": 15,
+            "w": 68,
+            "h": 12,
+            "props": {
+              "ventPattern": "slots",
+              "rows": 1,
+              "cols": 10
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 175,
+        "heightMM": 102,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "label-top",
+            "kind": "label",
+            "x": 87.5,
+            "y": 51,
+            "w": 110,
+            "h": 20,
+            "props": {
+              "labelText": "8-PORT 10/100 HUB"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 175,
+        "heightMM": 102,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "foot-fl",
+            "kind": "foot",
+            "x": 18,
+            "y": 16.32,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "foot-fr",
+            "kind": "foot",
+            "x": 157,
+            "y": 16.32,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "foot-rl",
+            "kind": "foot",
+            "x": 18,
+            "y": 85.68,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "foot-rr",
+            "kind": "foot",
+            "x": 157,
+            "y": 85.68,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "serial-sticker",
+            "kind": "stickerArea",
+            "x": 87.5,
+            "y": 51,
+            "w": 78.75,
+            "h": 36.72,
+            "props": {
+              "labelText": "S/N · MAC"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-copper-repeater-2p",
+    "brand": "netanatomy-lab",
+    "model": "REF-RPT-CU2",
+    "name": "Generic 2-Port Inline Copper Repeater",
+    "category": "hub-repeater-bridge",
+    "formFactor": "compact",
+    "ruSize": "0U",
+    "railType": "wall",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 98,
+      "height": 26,
+      "depth": 62
+    },
+    "weightKg": 0.18,
+    "powerInput": "External 12V DC / Inline PoE Pass-Through",
+    "powerW": 4,
+    "typicalIspRole": "Inline Ethernet Copper Repeater / Extender",
+    "datasheetNote": "Generic reference design extending Cat5e/Cat6 runs past the 100 m IEEE 802.3 copper limit.",
+    "whatIsIt": "A compact 2-port inline copper repeater that re-times and amplifies Ethernet electrical signals to bridge two 100 m copper segments into a 200 m run.",
+    "useCases": [
+      "Extending CCTV/AP copper drops beyond 100 m in warehouses or long corridors",
+      "Layer-1 signal regeneration training model"
+    ],
+    "commonFaults": [
+      "Exceeding 100 m on either side of the repeater causes CRC errors and link drops.",
+      "High attenuation on CCA (copper-clad aluminum) cable prevents gigabit sync.",
+      "Missing moisture protection when placed in outdoor junction boxes."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "eth-in",
+        "label": "IN · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -49.5,
+          0,
+          0
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "Upstream segment input (max 100 m).",
+        "unverified": true
+      },
+      {
+        "id": "eth-out",
+        "label": "OUT · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          49.5,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Regenerated downstream segment (max 100 m).",
+        "unverified": true
+      },
+      {
+        "id": "dc-in",
+        "label": "12V DC Input",
+        "type": "DC",
+        "position": [
+          0,
+          0,
+          -31.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "Power"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "role": "power",
+        "notes": "Local 12V DC supply barrel jack.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -25,
+          0,
+          31.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green when powered."
+      },
+      {
+        "id": "led-in",
+        "label": "LINK IN",
+        "color": "green",
+        "position": [
+          -1,
+          0,
+          31.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Upstream copper carrier locked."
+      },
+      {
+        "id": "led-out",
+        "label": "LINK OUT",
+        "color": "green",
+        "position": [
+          23,
+          0,
+          31.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Downstream copper carrier locked."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-copper-repeater-2p-q1",
+        "question": "Why is a copper repeater placed at ~100 m on a 180 m Cat6 run?",
+        "options": [
+          "To assign IP addresses",
+          "To overcome the 100 m IEEE 802.3 attenuation limit",
+          "To add fiber optics",
+          "To block ARP"
+        ],
+        "correctIndex": 1,
+        "explanation": "Twisted-pair Ethernet limits passive copper channels to 100 m per segment."
+      },
+      {
+        "id": "generic-copper-repeater-2p-q2",
+        "question": "Which OSI layer does a pure repeater operate at?",
+        "options": [
+          "Layer 1 (Physical)",
+          "Layer 2 (Data Link)",
+          "Layer 3 (Network)",
+          "Layer 4 (Transport)"
+        ],
+        "correctIndex": 0,
+        "explanation": "Repeaters regenerate signals without inspecting MAC or IP headers."
+      },
+      {
+        "id": "generic-copper-repeater-2p-q3",
+        "question": "What cable type can cut gigabit repeater reach prematurely?",
+        "options": [
+          "Solid pure copper Cat6",
+          "Copper-clad aluminum (CCA)",
+          "Shielded Cat6A",
+          "OS2 SMF"
+        ],
+        "correctIndex": 1,
+        "explanation": "CCA has higher DC resistance and attenuation than solid bare copper."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 98,
+        "heightMM": 26,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 24,
+            "y": 13,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-in",
+            "kind": "led",
+            "portId": "led-in",
+            "x": 48,
+            "y": 13,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "IN"
+            }
+          },
+          {
+            "id": "led-out",
+            "kind": "led",
+            "portId": "led-out",
+            "x": 72,
+            "y": 13,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "OUT"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 98,
+        "heightMM": 26,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "dc-in",
+            "kind": "port",
+            "portId": "dc-in",
+            "x": 49,
+            "y": 13,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V DC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 62,
+        "heightMM": 26,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "eth-in",
+            "kind": "port",
+            "portId": "eth-in",
+            "x": 31,
+            "y": 13,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "IN"
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 62,
+        "heightMM": 26,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "eth-out",
+            "kind": "port",
+            "portId": "eth-out",
+            "x": 31,
+            "y": 13,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "OUT"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 98,
+        "heightMM": 62,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "label-top",
+            "kind": "label",
+            "x": 49,
+            "y": 31,
+            "w": 72,
+            "h": 16,
+            "props": {
+              "labelText": "COPPER REPEATER"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 98,
+        "heightMM": 62,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "foot-fl",
+            "kind": "foot",
+            "x": 13.72,
+            "y": 9.92,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-fr",
+            "kind": "foot",
+            "x": 84.28,
+            "y": 9.92,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-rl",
+            "kind": "foot",
+            "x": 13.72,
+            "y": 52.08,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-rr",
+            "kind": "foot",
+            "x": 84.28,
+            "y": 52.08,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "serial-sticker",
+            "kind": "stickerArea",
+            "x": 49,
+            "y": 31,
+            "w": 44.1,
+            "h": 22.32,
+            "props": {
+              "labelText": "S/N · MAC"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 4
+    }
+  },
+  {
+    "id": "generic-optical-regenerator-2p",
+    "brand": "netanatomy-lab",
+    "model": "REF-OEO-3R",
+    "name": "Generic 2-Port Optical 3R Regenerator",
+    "category": "hub-repeater-bridge",
+    "formFactor": "compact",
+    "ruSize": "0U",
+    "railType": "wall",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 110,
+      "height": 26,
+      "depth": 74
+    },
+    "weightKg": 0.24,
+    "powerInput": "External 5V/12V DC Adapter",
+    "powerW": 6,
+    "typicalIspRole": "Inline Optical Repeater / O-E-O 3R Regenerator",
+    "datasheetNote": "Generic reference design with 2× SFP/SFP+ cages performing Re-amplification, Re-shaping, and Re-timing (3R).",
+    "whatIsIt": "An Optical-Electrical-Optical (O-E-O) 3R regenerator that accepts weak optical signals in cage FX1, cleans jitter and noise electronically, and re-transmits at full laser launch power out FX2.",
+    "useCases": [
+      "Extending long-haul metro fiber spans beyond 40–80 km transceiver budgets",
+      "Wavelength or connector conversion between CWDM/DWDM/BiDi trunks"
+    ],
+    "commonFaults": [
+      "Rx overload if plugged directly into a high-power ZR/80 km optic without an attenuator.",
+      "LOS alarm triggered by contaminated LC ferrules or mismatched BiDi Tx/Rx wavelengths.",
+      "Rate mismatch when inserting a 1G SFP alongside a 10G SFP+ transceiver."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "dc-in",
+        "label": "DC Power Input",
+        "type": "DC",
+        "position": [
+          29,
+          0,
+          -37.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "Power"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "role": "power",
+        "notes": "Regulated external DC power input.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp-rx",
+        "label": "FX1 · SFP/SFP+ Optical In/Out",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          -29,
+          0,
+          37.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "Primary optical line cage."
+      },
+      {
+        "id": "sfp-tx",
+        "label": "FX2 · SFP/SFP+ Optical In/Out",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          -9,
+          0,
+          37.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "Regenerated optical span cage."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          15,
+          0,
+          37.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green when DC rail is healthy."
+      },
+      {
+        "id": "led-fx1",
+        "label": "FX1",
+        "color": "green",
+        "position": [
+          25,
+          0,
+          37.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Optical carrier locked on FX1."
+      },
+      {
+        "id": "led-fx2",
+        "label": "FX2",
+        "color": "green",
+        "position": [
+          35,
+          0,
+          37.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Optical carrier locked on FX2."
+      },
+      {
+        "id": "led-los",
+        "label": "LOS",
+        "color": "red",
+        "position": [
+          45,
+          0,
+          37.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Loss of optical signal on FX1 or FX2.",
+        "faultMeaning": "Clean ferrules or check upstream laser power."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-optical-regenerator-2p-q1",
+        "question": "What do the 3 R’s in a 3R optical regenerator stand for?",
+        "options": [
+          "Re-route, Re-address, Re-encrypt",
+          "Re-amplify, Re-shape, Re-time",
+          "Repeat, Restore, Reset",
+          "Receive, Reflect, Relay"
+        ],
+        "correctIndex": 1,
+        "explanation": "3R O-E-O regeneration cleans dispersion, attenuation, and timing jitter."
+      },
+      {
+        "id": "generic-optical-regenerator-2p-q2",
+        "question": "What hazard occurs if a high-power long-haul optic is connected across a short patch cord?",
+        "options": [
+          "Optical receiver overload",
+          "VLAN loop",
+          "PoE short",
+          "Duplex mismatch"
+        ],
+        "correctIndex": 0,
+        "explanation": "Short spans with high-launch lasers need optical attenuators to protect the Rx photodiode."
+      },
+      {
+        "id": "generic-optical-regenerator-2p-q3",
+        "question": "Which LED turns red on a broken fiber splice feeding FX1?",
+        "options": [
+          "PWR",
+          "LOS",
+          "FX2 only",
+          "SYS"
+        ],
+        "correctIndex": 1,
+        "explanation": "LOS indicates loss of incoming optical signal."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 110,
+        "heightMM": 26,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "sfp-rx",
+            "kind": "port",
+            "portId": "sfp-rx",
+            "x": 26,
+            "y": 13,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "FX1"
+            }
+          },
+          {
+            "id": "sfp-tx",
+            "kind": "port",
+            "portId": "sfp-tx",
+            "x": 46,
+            "y": 13,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "FX2"
+            }
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 70,
+            "y": 13,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-fx1",
+            "kind": "led",
+            "portId": "led-fx1",
+            "x": 80,
+            "y": 13,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "FX1"
+            }
+          },
+          {
+            "id": "led-fx2",
+            "kind": "led",
+            "portId": "led-fx2",
+            "x": 90,
+            "y": 13,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "FX2"
+            }
+          },
+          {
+            "id": "led-los",
+            "kind": "led",
+            "portId": "led-los",
+            "x": 100,
+            "y": 13,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "red",
+              "ledRole": "los",
+              "labelText": "LOS"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 110,
+        "heightMM": 26,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "dc-in",
+            "kind": "port",
+            "portId": "dc-in",
+            "x": 26,
+            "y": 13,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "5V DC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 74,
+        "heightMM": 26,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "vent-l",
+            "kind": "vent",
+            "x": 37,
+            "y": 13,
+            "w": 46,
+            "h": 10,
+            "props": {
+              "ventPattern": "slots",
+              "rows": 1,
+              "cols": 7
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 74,
+        "heightMM": 26,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "vent-r",
+            "kind": "vent",
+            "x": 37,
+            "y": 13,
+            "w": 46,
+            "h": 10,
+            "props": {
+              "ventPattern": "slots",
+              "rows": 1,
+              "cols": 7
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 110,
+        "heightMM": 74,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 110,
+        "heightMM": 74,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "foot-fl",
+            "kind": "foot",
+            "x": 15.400000000000002,
+            "y": 11.84,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-fr",
+            "kind": "foot",
+            "x": 94.6,
+            "y": 11.84,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-rl",
+            "kind": "foot",
+            "x": 15.400000000000002,
+            "y": 62.16,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-rr",
+            "kind": "foot",
+            "x": 94.6,
+            "y": 62.16,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "serial-sticker",
+            "kind": "stickerArea",
+            "x": 55,
+            "y": 37,
+            "w": 49.5,
+            "h": 26.64,
+            "props": {
+              "labelText": "S/N · MAC"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-l2-bridge-2p",
+    "brand": "netanatomy-lab",
+    "model": "REF-BRG-L2",
+    "name": "Generic 2-Port L2 Ethernet Bridge",
+    "category": "hub-repeater-bridge",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 124,
+      "height": 28,
+      "depth": 84
+    },
+    "weightKg": 0.28,
+    "powerInput": "External 12V DC Adapter",
+    "powerW": 5,
+    "typicalIspRole": "Transparent Layer-2 Bridge (Collision-Domain Separator)",
+    "datasheetNote": "Generic reference design learning source MAC addresses to segment Layer-2 traffic into 2 collision domains.",
+    "whatIsIt": "A transparent 2-port Layer-2 bridge reference design that builds a MAC forwarding table, keeping local traffic inside Segment A or Segment B while forwarding broadcasts across both.",
+    "useCases": [
+      "Demonstrating how Layer-2 bridges split collision domains vs hubs",
+      "Connecting legacy industrial or lab segments transparently with USB-C console monitoring"
+    ],
+    "commonFaults": [
+      "Broadcast storms still cross a bridge because it creates only one broadcast domain.",
+      "Spanning-tree (STP) loop if two parallel bridges connect the same two segments.",
+      "MAC table aging issues when hosts move rapidly across segments."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "eth1",
+        "label": "SEG A · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -36,
+          -1,
+          42.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Collision domain A.",
+        "unverified": true
+      },
+      {
+        "id": "eth2",
+        "label": "SEG B · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -14,
+          -1,
+          42.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Collision domain B.",
+        "unverified": true
+      },
+      {
+        "id": "console",
+        "label": "Console · USB-C",
+        "type": "console",
+        "position": [
+          8,
+          -1,
+          42.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "115200 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "role": "console",
+        "notes": "Serial console management port (USB-C).",
+        "unverified": true
+      },
+      {
+        "id": "dc-in",
+        "label": "12V DC Input",
+        "type": "DC",
+        "position": [
+          38,
+          0,
+          -42.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "Power"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "role": "power",
+        "notes": "External 12V DC power adapter.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          30,
+          4,
+          42.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Power rail active."
+      },
+      {
+        "id": "led-sys",
+        "label": "SYS",
+        "color": "blue",
+        "position": [
+          42,
+          4,
+          42.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Bridge learning engine running."
+      },
+      {
+        "id": "led-a",
+        "label": "SEG A",
+        "color": "green",
+        "position": [
+          30,
+          -5,
+          42.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Segment A link active."
+      },
+      {
+        "id": "led-b",
+        "label": "SEG B",
+        "color": "green",
+        "position": [
+          42,
+          -5,
+          42.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Segment B link active."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-l2-bridge-2p-q1",
+        "question": "How many collision domains and broadcast domains does a 2-port L2 bridge create?",
+        "options": [
+          "2 collision, 1 broadcast",
+          "1 collision, 2 broadcast",
+          "2 collision, 2 broadcast",
+          "1 collision, 1 broadcast"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bridges separate collision domains per port but forward broadcasts across all ports."
+      },
+      {
+        "id": "generic-l2-bridge-2p-q2",
+        "question": "What address does a bridge inspect to decide whether to filter or forward a frame?",
+        "options": [
+          "IPv4 address",
+          "Destination MAC address",
+          "TCP port",
+          "DNS name"
+        ],
+        "correctIndex": 1,
+        "explanation": "Layer-2 forwarding tables map MAC addresses to bridge ports."
+      },
+      {
+        "id": "generic-l2-bridge-2p-q3",
+        "question": "Which protocol prevents loops when two bridges link the same segments?",
+        "options": [
+          "BGP",
+          "OSPF",
+          "STP (Spanning Tree)",
+          "DHCP"
+        ],
+        "correctIndex": 2,
+        "explanation": "STP blocks redundant Layer-2 paths to eliminate broadcast loops."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 124,
+        "heightMM": 28,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "eth1",
+            "kind": "port",
+            "portId": "eth1",
+            "x": 26,
+            "y": 15,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "SEG A"
+            }
+          },
+          {
+            "id": "eth2",
+            "kind": "port",
+            "portId": "eth2",
+            "x": 48,
+            "y": 15,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "SEG B"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 70,
+            "y": 15,
+            "w": 10,
+            "h": 4.5,
+            "props": {
+              "subtype": "usbC",
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 92,
+            "y": 10,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-sys",
+            "kind": "led",
+            "portId": "led-sys",
+            "x": 104,
+            "y": 10,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "blue",
+              "ledRole": "sys",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "led-a",
+            "kind": "led",
+            "portId": "led-a",
+            "x": 92,
+            "y": 19,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "A"
+            }
+          },
+          {
+            "id": "led-b",
+            "kind": "led",
+            "portId": "led-b",
+            "x": 104,
+            "y": 19,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "B"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 124,
+        "heightMM": 28,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "dc-in",
+            "kind": "port",
+            "portId": "dc-in",
+            "x": 24,
+            "y": 14,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V DC"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 84,
+        "heightMM": 28,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 84,
+        "heightMM": 28,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 124,
+        "heightMM": 84,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "label-top",
+            "kind": "label",
+            "x": 62,
+            "y": 42,
+            "w": 78,
+            "h": 18,
+            "props": {
+              "labelText": "L2 BRIDGE · 2P"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 124,
+        "heightMM": 84,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "foot-fl",
+            "kind": "foot",
+            "x": 17.360000000000003,
+            "y": 13.44,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-fr",
+            "kind": "foot",
+            "x": 106.64,
+            "y": 13.44,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-rl",
+            "kind": "foot",
+            "x": 17.360000000000003,
+            "y": 70.56,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-rr",
+            "kind": "foot",
+            "x": 106.64,
+            "y": 70.56,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "serial-sticker",
+            "kind": "stickerArea",
+            "x": 62,
+            "y": 42,
+            "w": 55.800000000000004,
+            "h": 30.24,
+            "props": {
+              "labelText": "S/N · MAC"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-sme-gateway",
+    "brand": "netanatomy-lab",
+    "model": "REF-GW-SME",
+    "name": "Generic Residential / SME Gigabit Gateway",
+    "category": "router",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 200,
+      "height": 36,
+      "depth": 132
+    },
+    "weightKg": 0.45,
+    "powerInput": "External 12V DC 1.5A Adapter",
+    "powerW": 15,
+    "typicalIspRole": "Residential / SME Edge Gateway (NAT + DHCP + Wi-Fi)",
+    "datasheetNote": "Generic reference gateway: 1× GE WAN, 4× GE LAN, 1× USB 3.0, dual external dipole antennas.",
+    "whatIsIt": "A standard residential and small-office broadband gateway combining NAT routing, DHCP, basic stateful firewalling, 4-port gigabit switching, and dual-band Wi-Fi.",
+    "useCases": [
+      "Home or small office broadband CPE behind an SFU ONU or cable/DSL modem",
+      "PPPoE client terminating subscriber IPv4/IPv6 sessions with NAT"
+    ],
+    "commonFaults": [
+      "Double-NAT issues when plugged behind an ISP router ONU already performing NAT.",
+      "Overheating inside closed cabinets without top vent clearance.",
+      "Incorrect PPPoE MTU (>1492) causing web pages to stall while ping works."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "dc-in",
+        "label": "12V DC Input",
+        "type": "DC",
+        "position": [
+          66,
+          0,
+          -66.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "Power"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "role": "power",
+        "notes": "12V DC barrel adapter.",
+        "unverified": true
+      },
+      {
+        "id": "usb1",
+        "label": "USB 3.0 Type-A",
+        "type": "USB",
+        "position": [
+          44,
+          0,
+          -66.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "5G"
+        ],
+        "medium": "usb",
+        "polish": "N/A",
+        "role": "usb",
+        "notes": "4G/5G failover dongle or local storage.",
+        "unverified": true
+      },
+      {
+        "id": "wan",
+        "label": "WAN · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          20,
+          0,
+          -66.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "ISP PPPoE/DHCP Ethernet WAN uplink.",
+        "unverified": true
+      },
+      {
+        "id": "lan1",
+        "label": "LAN 1 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -4,
+          0,
+          -66.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Switched gigabit LAN access port.",
+        "unverified": true
+      },
+      {
+        "id": "lan2",
+        "label": "LAN 2 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -22,
+          0,
+          -66.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Switched gigabit LAN access port.",
+        "unverified": true
+      },
+      {
+        "id": "lan3",
+        "label": "LAN 3 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -40,
+          0,
+          -66.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Switched gigabit LAN access port.",
+        "unverified": true
+      },
+      {
+        "id": "lan4",
+        "label": "LAN 4 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -58,
+          0,
+          -66.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Switched gigabit LAN access port.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -60,
+          0,
+          66.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "PWR indicator."
+      },
+      {
+        "id": "led-inet",
+        "label": "INET",
+        "color": "green",
+        "position": [
+          -42,
+          0,
+          66.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "INET indicator."
+      },
+      {
+        "id": "led-wlan",
+        "label": "WIFI",
+        "color": "blue",
+        "position": [
+          -24,
+          0,
+          66.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "WIFI indicator."
+      },
+      {
+        "id": "led-lan",
+        "label": "LAN",
+        "color": "green",
+        "position": [
+          -6,
+          0,
+          66.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "LAN indicator."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-sme-gateway-q1",
+        "question": "What problem occurs when a gateway runs NAT behind another NAT router?",
+        "options": [
+          "Double NAT breaking inbound port-forwards/gaming",
+          "Zero Wi-Fi range",
+          "100M copper fallback",
+          "LOS alarm"
+        ],
+        "correctIndex": 0,
+        "explanation": "Two consecutive NAT layers prevent straightforward inbound session mapping."
+      },
+      {
+        "id": "generic-sme-gateway-q2",
+        "question": "What MTU is typical for standard PPPoE over Ethernet?",
+        "options": [
+          "1500 bytes",
+          "1492 bytes",
+          "9000 bytes",
+          "576 bytes"
+        ],
+        "correctIndex": 1,
+        "explanation": "PPPoE adds an 8-byte header inside the 1500-byte Ethernet payload."
+      },
+      {
+        "id": "generic-sme-gateway-q3",
+        "question": "Which port connects to the upstream ISP bridge ONU?",
+        "options": [
+          "LAN 1",
+          "USB 3.0",
+          "WAN",
+          "DC"
+        ],
+        "correctIndex": 2,
+        "explanation": "The WAN port faces the untrusted ISP uplink and terminates PPPoE/DHCP."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 200,
+        "heightMM": 36,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 40,
+            "y": 18,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-inet",
+            "kind": "led",
+            "portId": "led-inet",
+            "x": 58,
+            "y": 18,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "sys",
+              "labelText": "INET"
+            }
+          },
+          {
+            "id": "led-wlan",
+            "kind": "led",
+            "portId": "led-wlan",
+            "x": 76,
+            "y": 18,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "blue",
+              "ledRole": "wlan",
+              "labelText": "WIFI"
+            }
+          },
+          {
+            "id": "led-lan",
+            "kind": "led",
+            "portId": "led-lan",
+            "x": 94,
+            "y": 18,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "LAN"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 200,
+        "heightMM": 36,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "ant-l",
+            "kind": "antenna",
+            "x": 14,
+            "y": 18,
+            "w": 11,
+            "h": 12,
+            "props": {
+              "lengthMM": 135,
+              "angleDeg": 14,
+              "antennaColor": "dark",
+              "labelText": "ANT1"
+            }
+          },
+          {
+            "id": "ant-r",
+            "kind": "antenna",
+            "x": 186,
+            "y": 18,
+            "w": 11,
+            "h": 12,
+            "props": {
+              "lengthMM": 135,
+              "angleDeg": 14,
+              "antennaColor": "dark",
+              "labelText": "ANT2"
+            }
+          },
+          {
+            "id": "dc-in",
+            "kind": "port",
+            "portId": "dc-in",
+            "x": 34,
+            "y": 18,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "usb1",
+            "kind": "port",
+            "portId": "usb1",
+            "x": 56,
+            "y": 18,
+            "w": 14,
+            "h": 7,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB 3.0"
+            }
+          },
+          {
+            "id": "wan",
+            "kind": "port",
+            "portId": "wan",
+            "x": 80,
+            "y": 18,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "WAN"
+            }
+          },
+          {
+            "id": "lan1",
+            "kind": "port",
+            "portId": "lan1",
+            "x": 104,
+            "y": 18,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L1"
+            }
+          },
+          {
+            "id": "lan2",
+            "kind": "port",
+            "portId": "lan2",
+            "x": 122,
+            "y": 18,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L2"
+            }
+          },
+          {
+            "id": "lan3",
+            "kind": "port",
+            "portId": "lan3",
+            "x": 140,
+            "y": 18,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L3"
+            }
+          },
+          {
+            "id": "lan4",
+            "kind": "port",
+            "portId": "lan4",
+            "x": 158,
+            "y": 18,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L4"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 132,
+        "heightMM": 36,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 132,
+        "heightMM": 36,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 200,
+        "heightMM": 132,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "vent-t",
+            "kind": "vent",
+            "x": 100,
+            "y": 66,
+            "w": 130,
+            "h": 48,
+            "props": {
+              "ventPattern": "slots",
+              "rows": 2,
+              "cols": 12
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 200,
+        "heightMM": 132,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "foot-fl",
+            "kind": "foot",
+            "x": 18,
+            "y": 18,
+            "w": 10,
+            "h": 10
+          },
+          {
+            "id": "foot-fr",
+            "kind": "foot",
+            "x": 182,
+            "y": 18,
+            "w": 10,
+            "h": 10
+          },
+          {
+            "id": "foot-rl",
+            "kind": "foot",
+            "x": 18,
+            "y": 114,
+            "w": 10,
+            "h": 10
+          },
+          {
+            "id": "foot-rr",
+            "kind": "foot",
+            "x": 182,
+            "y": 114,
+            "w": 10,
+            "h": 10
+          },
+          {
+            "id": "serial-sticker",
+            "kind": "stickerArea",
+            "x": 100,
+            "y": 66,
+            "w": 82,
+            "h": 42,
+            "props": {
+              "labelText": "S/N · MAC"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    }
+  },
+  {
+    "id": "fortinet-fortigate-60f",
+    "brand": "fortinet",
+    "model": "FortiGate 60F",
+    "name": "Fortinet FortiGate 60F",
+    "category": "firewall",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 216,
+      "height": 38.5,
+      "depth": 160
+    },
+    "weightKg": 1.01,
+    "powerInput": "External 12V DC 3A (100–240V AC Adapter)",
+    "powerW": 18.5,
+    "typicalIspRole": "Branch / Enterprise Next-Generation Firewall (NGFW) & SD-WAN Edge",
+    "datasheetNote": "216 × 38.5 × 160 mm, 1.01 kg, 10× GE RJ45 (WAN1/WAN2, DMZ, A/B FortiLink, Internal 1–5), 1× USB, 1× RJ45 Console, fanless chassis, 18.5 W max.",
+    "whatIsIt": "A compact fanless desktop Next-Generation Firewall powered by Fortinet SoC4 security ASIC, featuring 10 Gigabit RJ45 ports for dual-WAN SD-WAN failover, DMZ isolation, FortiLink switch control, and internal LAN.",
+    "useCases": [
+      "Corporate bank/branch WAN firewall terminating ISP fiber/copper handoffs with IPsec VPN",
+      "Dual-WAN SD-WAN appliance balancing primary and backup ISP circuits",
+      "DMZ segmentation for public-facing mail or web servers"
+    ],
+    "commonFaults": [
+      "Forgetting an outbound NAT policy rule prevents LAN subnets from reaching WAN1/WAN2.",
+      "Plugging an unshielded passive PoE cable into non-PoE RJ45 ports damages the PHY.",
+      "Console appears blank if terminal baud rate is set to 115200 instead of FortiOS default 9600."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "dc-in",
+        "label": "12V DC Power (3A)",
+        "type": "DC",
+        "position": [
+          94,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "Power"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "role": "power",
+        "notes": "External 12V DC 3A adapter (12.43–17.0 W avg, 18.5 W max)."
+      },
+      {
+        "id": "usb1",
+        "label": "USB-A Management/Modem",
+        "type": "USB",
+        "position": [
+          79,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "480M"
+        ],
+        "medium": "usb",
+        "polish": "N/A",
+        "role": "usb",
+        "notes": "USB port for config backup or 3G/4G WAN backup."
+      },
+      {
+        "id": "console",
+        "label": "CONSOLE · RJ45 Serial",
+        "type": "console",
+        "position": [
+          62,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "role": "console",
+        "notes": "RS-232 serial console port (9600 8N1)."
+      },
+      {
+        "id": "dmz",
+        "label": "DMZ · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          42,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "FortiGate 60F gigabit Ethernet interface (DMZ)."
+      },
+      {
+        "id": "wan1",
+        "label": "WAN1 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          26,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "FortiGate 60F gigabit Ethernet interface (WAN1)."
+      },
+      {
+        "id": "wan2",
+        "label": "WAN2 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          10,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "FortiGate 60F gigabit Ethernet interface (WAN2)."
+      },
+      {
+        "id": "fortilink-a",
+        "label": "A (FortiLink) · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -6,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "FortiGate 60F gigabit Ethernet interface (A (FortiLink))."
+      },
+      {
+        "id": "fortilink-b",
+        "label": "B (FortiLink) · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -22,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "FortiGate 60F gigabit Ethernet interface (B (FortiLink))."
+      },
+      {
+        "id": "internal1",
+        "label": "1 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -38,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "FortiGate 60F gigabit Ethernet interface (1)."
+      },
+      {
+        "id": "internal2",
+        "label": "2 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -54,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "FortiGate 60F gigabit Ethernet interface (2)."
+      },
+      {
+        "id": "internal3",
+        "label": "3 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -70,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "FortiGate 60F gigabit Ethernet interface (3)."
+      },
+      {
+        "id": "internal4",
+        "label": "4 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -86,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "FortiGate 60F gigabit Ethernet interface (4)."
+      },
+      {
+        "id": "internal5",
+        "label": "5 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -100,
+          -0.75,
+          -80.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "FortiGate 60F gigabit Ethernet interface (5)."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -74,
+          0.25,
+          80.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "PWR indicator per Fortinet FortiGate 60F quick start."
+      },
+      {
+        "id": "led-status",
+        "label": "STATUS",
+        "color": "green",
+        "position": [
+          -50,
+          0.25,
+          80.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "STATUS indicator per Fortinet FortiGate 60F quick start."
+      },
+      {
+        "id": "led-ha",
+        "label": "HA",
+        "color": "green",
+        "position": [
+          -26,
+          0.25,
+          80.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "HA indicator per Fortinet FortiGate 60F quick start."
+      },
+      {
+        "id": "led-alarm",
+        "label": "ALARM",
+        "color": "red",
+        "position": [
+          -2,
+          0.25,
+          80.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "ALARM indicator per Fortinet FortiGate 60F quick start."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fortinet-fortigate-60f-q1",
+        "question": "How many GE RJ45 Ethernet ports are on the FortiGate 60F rear panel?",
+        "options": [
+          "5",
+          "8",
+          "10",
+          "16"
+        ],
+        "correctIndex": 2,
+        "explanation": "FortiGate 60F provides 10× GE RJ45: WAN1, WAN2, DMZ, A/B FortiLink, and Internal 1–5."
+      },
+      {
+        "id": "fortinet-fortigate-60f-q2",
+        "question": "What is the default serial console baud rate for FortiGate 60F?",
+        "options": [
+          "9600 bps",
+          "19200 bps",
+          "38400 bps",
+          "115200 bps"
+        ],
+        "correctIndex": 0,
+        "explanation": "FortiOS serial consoles default to 9600 8N1."
+      },
+      {
+        "id": "fortinet-fortigate-60f-q3",
+        "question": "Which ports are pre-designated for managing downstream switches via FortiLink?",
+        "options": [
+          "WAN1 & WAN2",
+          "A & B",
+          "DMZ & Console",
+          "USB"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ports A and B are labeled as FortiLink switch-controller ports."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 216,
+        "heightMM": 38.5,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#e5e7eb"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 34,
+            "y": 19,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-status",
+            "kind": "led",
+            "portId": "led-status",
+            "x": 58,
+            "y": 19,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "sys",
+              "labelText": "STATUS"
+            }
+          },
+          {
+            "id": "led-ha",
+            "kind": "led",
+            "portId": "led-ha",
+            "x": 82,
+            "y": 19,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "usr",
+              "labelText": "HA"
+            }
+          },
+          {
+            "id": "led-alarm",
+            "kind": "led",
+            "portId": "led-alarm",
+            "x": 106,
+            "y": 19,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "red",
+              "ledRole": "alm",
+              "labelText": "ALARM"
+            }
+          },
+          {
+            "id": "fg-label",
+            "kind": "label",
+            "x": 160,
+            "y": 19,
+            "w": 80,
+            "h": 12,
+            "props": {
+              "labelText": "FORTIGATE 60F"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 216,
+        "heightMM": 38.5,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#e5e7eb"
+        },
+        "elements": [
+          {
+            "id": "dc-in",
+            "kind": "port",
+            "portId": "dc-in",
+            "x": 14,
+            "y": 20,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          },
+          {
+            "id": "usb1",
+            "kind": "port",
+            "portId": "usb1",
+            "x": 29,
+            "y": 20,
+            "w": 13.5,
+            "h": 6.5,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 46,
+            "y": 20,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "console-rj45",
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "dmz",
+            "kind": "port",
+            "portId": "dmz",
+            "x": 66,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "DMZ"
+            }
+          },
+          {
+            "id": "wan1",
+            "kind": "port",
+            "portId": "wan1",
+            "x": 82,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "WAN1"
+            }
+          },
+          {
+            "id": "wan2",
+            "kind": "port",
+            "portId": "wan2",
+            "x": 98,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "WAN2"
+            }
+          },
+          {
+            "id": "fortilink-a",
+            "kind": "port",
+            "portId": "fortilink-a",
+            "x": 114,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "A"
+            }
+          },
+          {
+            "id": "fortilink-b",
+            "kind": "port",
+            "portId": "fortilink-b",
+            "x": 130,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "B"
+            }
+          },
+          {
+            "id": "internal1",
+            "kind": "port",
+            "portId": "internal1",
+            "x": 146,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "1"
+            }
+          },
+          {
+            "id": "internal2",
+            "kind": "port",
+            "portId": "internal2",
+            "x": 162,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "2"
+            }
+          },
+          {
+            "id": "internal3",
+            "kind": "port",
+            "portId": "internal3",
+            "x": 178,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "3"
+            }
+          },
+          {
+            "id": "internal4",
+            "kind": "port",
+            "portId": "internal4",
+            "x": 194,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "4"
+            }
+          },
+          {
+            "id": "internal5",
+            "kind": "port",
+            "portId": "internal5",
+            "x": 208,
+            "y": 20,
+            "w": 14,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "5"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 160,
+        "heightMM": 38.5,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#e5e7eb"
+        },
+        "elements": [
+          {
+            "id": "vent-l",
+            "kind": "vent",
+            "x": 80,
+            "y": 19,
+            "w": 100,
+            "h": 14,
+            "props": {
+              "ventPattern": "slots",
+              "rows": 1,
+              "cols": 14
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 160,
+        "heightMM": 38.5,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#e5e7eb"
+        },
+        "elements": [
+          {
+            "id": "vent-r",
+            "kind": "vent",
+            "x": 80,
+            "y": 19,
+            "w": 100,
+            "h": 14,
+            "props": {
+              "ventPattern": "slots",
+              "rows": 1,
+              "cols": 14
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 216,
+        "heightMM": 160,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#e5e7eb"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 216,
+        "heightMM": 160,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#e5e7eb"
+        },
+        "elements": [
+          {
+            "id": "foot-fl",
+            "kind": "foot",
+            "x": 18,
+            "y": 18,
+            "w": 10,
+            "h": 10
+          },
+          {
+            "id": "foot-fr",
+            "kind": "foot",
+            "x": 198,
+            "y": 18,
+            "w": 10,
+            "h": 10
+          },
+          {
+            "id": "foot-rl",
+            "kind": "foot",
+            "x": 18,
+            "y": 142,
+            "w": 10,
+            "h": 10
+          },
+          {
+            "id": "foot-rr",
+            "kind": "foot",
+            "x": 198,
+            "y": 142,
+            "w": 10,
+            "h": 10
+          },
+          {
+            "id": "serial-sticker",
+            "kind": "stickerArea",
+            "x": 108,
+            "y": 80,
+            "w": 82,
+            "h": 42,
+            "props": {
+              "labelText": "S/N · MAC"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "huawei-me60-x8",
+    "brand": "huawei",
+    "model": "ME60-X8",
+    "name": "Huawei ME60-X8 (BRAS/BNG)",
+    "category": "bras",
+    "formFactor": "rack",
+    "ruSize": "14U",
+    "railType": "rack",
+    "powerSource": "DC -48V",
+    "dimensionsMM": {
+      "width": 442,
+      "height": 620,
+      "depth": 650,
+      "rackUnits": 14
+    },
+    "weightKg": 43.2,
+    "powerInput": "2+2 Redundant -48V DC Power Modules",
+    "powerW": 2340,
+    "typicalIspRole": "Carrier BRAS / BNG Chassis (PPPoE / IPoE Subscriber Termination)",
+    "datasheetNote": "442 × 620 × 650 mm (14U), empty chassis ~43.2 kg, 11 vertical slots (8× LPU + 2× SRU + 1× SFU), 2+2 redundant -48V DC power.",
+    "whatIsIt": "A 14U modular multi-service control gateway (BRAS/BNG) chassis hosting 8 line-processing unit (LPU) slots, dual active/standby SRU control boards, a switch fabric unit (SFU), and redundant -48V DC power shelves.",
+    "useCases": [
+      "Terminating tens of thousands of PPPoE/IPoE FTTH subscribers with RADIUS AAA accounting",
+      "Nationwide/tier-1 ISP BNG aggregation upstream of OLTs",
+      "Carrier-grade QoS policing, HQoS shaping, and CGNAT edge"
+    ],
+    "commonFaults": [
+      "Removing blank filler panels leaves open vertical slots, disrupting chassis cooling airflow.",
+      "Single-feed -48V DC breaker trips cause PSU redundancy alarms on the LCD/ALM LED.",
+      "SRU active/standby mismatch during hitless ISSU software upgrades."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "mgmt-eth",
+        "label": "MGMT · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          69,
+          268,
+          325.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "notes": "Out-of-band management interface on active SRU."
+      },
+      {
+        "id": "con-rj45",
+        "label": "CONSOLE · RJ45 Serial",
+        "type": "console",
+        "position": [
+          97,
+          268,
+          325.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "9600 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "role": "console",
+        "notes": "RS-232 serial console port."
+      }
+    ],
+    "slots": [],
+    "cardSlots": [
+      {
+        "id": "lpu-1",
+        "label": "LPU Slot 1",
+        "acceptedCardTypes": [
+          "LPU",
+          "BSUF"
+        ],
+        "position": [
+          -179,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "installedCardId": "LPU-1",
+        "notes": "Active LPU-1 modular board."
+      },
+      {
+        "id": "lpu-2",
+        "label": "LPU Slot 2",
+        "acceptedCardTypes": [
+          "LPU",
+          "BSUF"
+        ],
+        "position": [
+          -143,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "installedCardId": "LPU-2",
+        "notes": "Active LPU-2 modular board."
+      },
+      {
+        "id": "lpu-3",
+        "label": "LPU Slot 3",
+        "acceptedCardTypes": [
+          "LPU",
+          "BSUF"
+        ],
+        "position": [
+          -107,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "installedCardId": "LPU-3",
+        "notes": "Active LPU-3 modular board."
+      },
+      {
+        "id": "lpu-4",
+        "label": "LPU Slot 4",
+        "acceptedCardTypes": [
+          "LPU",
+          "BSUF"
+        ],
+        "position": [
+          -71,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "notes": "Empty slot fitted with blank filler panel for airflow integrity."
+      },
+      {
+        "id": "sru-9",
+        "label": "SRU Slot 9",
+        "acceptedCardTypes": [
+          "SRU"
+        ],
+        "position": [
+          -35,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "installedCardId": "SRUA",
+        "notes": "Active SRUA modular board."
+      },
+      {
+        "id": "sfu-11",
+        "label": "SFU Slot 11",
+        "acceptedCardTypes": [
+          "SFU"
+        ],
+        "position": [
+          1,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "installedCardId": "SFU",
+        "notes": "Active SFU modular board."
+      },
+      {
+        "id": "sru-10",
+        "label": "SRU Slot 10",
+        "acceptedCardTypes": [
+          "SRU"
+        ],
+        "position": [
+          37,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "installedCardId": "SRUB",
+        "notes": "Active SRUB modular board."
+      },
+      {
+        "id": "lpu-5",
+        "label": "LPU Slot 5",
+        "acceptedCardTypes": [
+          "LPU",
+          "BSUF"
+        ],
+        "position": [
+          73,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "installedCardId": "LPU-5",
+        "notes": "Active LPU-5 modular board."
+      },
+      {
+        "id": "lpu-6",
+        "label": "LPU Slot 6",
+        "acceptedCardTypes": [
+          "LPU",
+          "BSUF"
+        ],
+        "position": [
+          109,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "installedCardId": "LPU-6",
+        "notes": "Active LPU-6 modular board."
+      },
+      {
+        "id": "lpu-7",
+        "label": "LPU Slot 7",
+        "acceptedCardTypes": [
+          "LPU",
+          "BSUF"
+        ],
+        "position": [
+          145,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "notes": "Empty slot fitted with blank filler panel for airflow integrity."
+      },
+      {
+        "id": "lpu-8",
+        "label": "LPU Slot 8",
+        "acceptedCardTypes": [
+          "LPU",
+          "BSUF"
+        ],
+        "position": [
+          181,
+          2,
+          325.5
+        ],
+        "sizeMm": [
+          31,
+          415,
+          380
+        ],
+        "notes": "Empty slot fitted with blank filler panel for airflow integrity."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -35,
+          276,
+          325.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Redundant -48V DC power modules healthy."
+      },
+      {
+        "id": "led-run",
+        "label": "RUN",
+        "color": "green",
+        "position": [
+          -15,
+          276,
+          325.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "System control plane running normally."
+      },
+      {
+        "id": "led-alm",
+        "label": "ALM",
+        "color": "red",
+        "position": [
+          5,
+          276,
+          325.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Major/critical chassis fault alarm."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "huawei-me60-x8-q1",
+        "question": "How many total vertical card slots does the Huawei ME60-X8 provide?",
+        "options": [
+          "4",
+          "8",
+          "11 (8 LPU + 2 SRU + 1 SFU)",
+          "16"
+        ],
+        "correctIndex": 2,
+        "explanation": "The ME60-X8 uses 8 LPU slots, 2 SRU control slots, and 1 SFU switch-fabric slot."
+      },
+      {
+        "id": "huawei-me60-x8-q2",
+        "question": "Why must unused LPU slots be covered with blank filler panels?",
+        "options": [
+          "Decoration",
+          "To preserve forced-air cooling pressure across populated cards",
+          "To block Wi-Fi",
+          "To lower voltage"
+        ],
+        "correctIndex": 1,
+        "explanation": "Open slots short-circuit airflow so active line cards overheat."
+      },
+      {
+        "id": "huawei-me60-x8-q3",
+        "question": "What power feed type is standard on carrier ME60-X8 deployments?",
+        "options": [
+          "-48V DC (2+2 redundant)",
+          "12V DC barrel",
+          "PoE+",
+          "USB-C"
+        ],
+        "correctIndex": 0,
+        "explanation": "Telecom CO racks feed dual redundant -48V DC battery plants into carrier BNG chassis."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 442,
+        "heightMM": 620,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#cbd5e1"
+        },
+        "elements": [
+          {
+            "id": "me60-lcd",
+            "kind": "lcd",
+            "x": 96,
+            "y": 42,
+            "w": 120,
+            "h": 34,
+            "props": {
+              "hasLcd": true,
+              "lcdLines": [
+                "ME60-X8 BNG",
+                "TEMP 36C · OK"
+              ],
+              "labelText": "LCD"
+            }
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 186,
+            "y": 34,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-run",
+            "kind": "led",
+            "portId": "led-run",
+            "x": 206,
+            "y": 34,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "sys",
+              "labelText": "RUN"
+            }
+          },
+          {
+            "id": "led-alm",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 226,
+            "y": 34,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "red",
+              "ledRole": "alm",
+              "labelText": "ALM"
+            }
+          },
+          {
+            "id": "mgmt-eth",
+            "kind": "port",
+            "portId": "mgmt-eth",
+            "x": 290,
+            "y": 42,
+            "w": 16,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "con-rj45",
+            "kind": "port",
+            "portId": "con-rj45",
+            "x": 318,
+            "y": 42,
+            "w": 16,
+            "h": 13,
+            "props": {
+              "subtype": "console-rj45",
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "lpu-1",
+            "kind": "line-card-slot",
+            "x": 42,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "cardCode": "LPU-1",
+              "labelText": "LPU-1"
+            }
+          },
+          {
+            "id": "lpu-2",
+            "kind": "line-card-slot",
+            "x": 78,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "cardCode": "LPU-2",
+              "labelText": "LPU-2"
+            }
+          },
+          {
+            "id": "lpu-3",
+            "kind": "line-card-slot",
+            "x": 114,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "cardCode": "LPU-3",
+              "labelText": "LPU-3"
+            }
+          },
+          {
+            "id": "lpu-4",
+            "kind": "blank-panel",
+            "x": 150,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "isBlank": true,
+              "labelText": "BLANK-4"
+            }
+          },
+          {
+            "id": "sru-9",
+            "kind": "line-card-slot",
+            "x": 186,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "cardCode": "SRUA",
+              "labelText": "SRUA"
+            }
+          },
+          {
+            "id": "sfu-11",
+            "kind": "line-card-slot",
+            "x": 222,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "cardCode": "SFU",
+              "labelText": "SFU"
+            }
+          },
+          {
+            "id": "sru-10",
+            "kind": "line-card-slot",
+            "x": 258,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "cardCode": "SRUB",
+              "labelText": "SRUB"
+            }
+          },
+          {
+            "id": "lpu-5",
+            "kind": "line-card-slot",
+            "x": 294,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "cardCode": "LPU-5",
+              "labelText": "LPU-5"
+            }
+          },
+          {
+            "id": "lpu-6",
+            "kind": "line-card-slot",
+            "x": 330,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "cardCode": "LPU-6",
+              "labelText": "LPU-6"
+            }
+          },
+          {
+            "id": "lpu-7",
+            "kind": "blank-panel",
+            "x": 366,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "isBlank": true,
+              "labelText": "BLANK-7"
+            }
+          },
+          {
+            "id": "lpu-8",
+            "kind": "blank-panel",
+            "x": 402,
+            "y": 308,
+            "w": 31,
+            "h": 415,
+            "props": {
+              "orientation": "vertical",
+              "isBlank": true,
+              "labelText": "BLANK-8"
+            }
+          },
+          {
+            "id": "psu-bay-ab",
+            "kind": "psu-bay",
+            "x": 140,
+            "y": 568,
+            "w": 196,
+            "h": 66,
+            "props": {
+              "psuType": "dual-ac-dc",
+              "labelText": "PSU A/B -48V"
+            }
+          },
+          {
+            "id": "psu-bay-cd",
+            "kind": "psu-bay",
+            "x": 344,
+            "y": 568,
+            "w": 164,
+            "h": 66,
+            "props": {
+              "psuType": "dc-48v",
+              "labelText": "PSU C/D -48V"
+            }
+          },
+          {
+            "id": "gnd-stud",
+            "kind": "groundStud",
+            "x": 40,
+            "y": 568,
+            "w": 12,
+            "h": 12,
+            "props": {
+              "labelText": "GND"
+            }
+          },
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 310,
+            "w": 20,
+            "h": 130
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 451,
+            "y": 310,
+            "w": 20,
+            "h": 130
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 442,
+        "heightMM": 620,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#cbd5e1"
+        },
+        "elements": [
+          {
+            "id": "fan-tray-1",
+            "kind": "fan",
+            "x": 132,
+            "y": 240,
+            "w": 110,
+            "h": 110,
+            "props": {
+              "diameterMM": 108,
+              "bladeCount": 7,
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-tray-2",
+            "kind": "fan",
+            "x": 310,
+            "y": 240,
+            "w": 110,
+            "h": 110,
+            "props": {
+              "diameterMM": 108,
+              "bladeCount": 7,
+              "labelText": "FAN 2"
+            }
+          },
+          {
+            "id": "vent-rear",
+            "kind": "vent",
+            "x": 221,
+            "y": 460,
+            "w": 320,
+            "h": 130,
+            "props": {
+              "ventPattern": "honeycomb",
+              "rows": 4,
+              "cols": 12
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 650,
+        "heightMM": 620,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#cbd5e1"
+        },
+        "elements": [
+          {
+            "id": "vent-l",
+            "kind": "vent",
+            "x": 325,
+            "y": 310,
+            "w": 420,
+            "h": 360,
+            "props": {
+              "ventPattern": "honeycomb",
+              "rows": 6,
+              "cols": 12
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 650,
+        "heightMM": 620,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#cbd5e1"
+        },
+        "elements": [
+          {
+            "id": "vent-r",
+            "kind": "vent",
+            "x": 325,
+            "y": 310,
+            "w": 420,
+            "h": 360,
+            "props": {
+              "ventPattern": "honeycomb",
+              "rows": 6,
+              "cols": 12
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 442,
+        "heightMM": 650,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 442,
+        "heightMM": 650,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "tp-link-omada-oc200",
+    "brand": "tp-link",
+    "model": "Omada OC200",
+    "name": "TP-Link Omada OC200 (WLC)",
+    "category": "wlc",
+    "formFactor": "compact",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "PoE",
+    "dimensionsMM": {
+      "width": 100,
+      "height": 25,
+      "depth": 98
+    },
+    "weightKg": 0.25,
+    "powerInput": "802.3af/at PoE (ETH1) or 5V/1A USB",
+    "powerW": 11.3,
+    "typicalIspRole": "Hardware Wireless LAN Controller (WLC) for Managed APs",
+    "datasheetNote": "100 × 25 × 98 mm, 2× 10/100 RJ45 (PoE-in on ETH1), 1× USB 2.0 Type-A (backup), 5V/1A USB backup power, 11.3 W max w/ USB.",
+    "whatIsIt": "A compact metal-cased hardware wireless controller (WLC) providing centralized provisioning, roaming, captive portal, and firmware orchestration for up to 100 Omada EAP access points.",
+    "useCases": [
+      "Centralized Wi-Fi controller for hotels, campuses, cafes, and managed ISP hotspots",
+      "Zero-touch provisioning and fast roaming (802.11k/v/r) across multi-floor APs"
+    ],
+    "commonFaults": [
+      "Connecting a non-PoE switch port without supplying 5V USB power leaves the controller dead.",
+      "Controller unreachable across VLANs without DHCP Option 138 or inform URL.",
+      "Database corruption after abrupt power cuts without USB autobackup drive installed."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "eth1",
+        "label": "ETH1 · 10/100 PoE In",
+        "type": "RJ45",
+        "position": [
+          2,
+          0,
+          49.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "poe": "af",
+        "role": "uplink",
+        "notes": "Accepts IEEE 802.3af/at PoE power."
+      },
+      {
+        "id": "eth2",
+        "label": "ETH2 · 10/100 RJ45",
+        "type": "RJ45",
+        "position": [
+          20,
+          0,
+          49.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Secondary Ethernet port."
+      },
+      {
+        "id": "usb1",
+        "label": "USB 2.0 Type-A",
+        "type": "USB",
+        "position": [
+          38,
+          0,
+          49.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "480M"
+        ],
+        "medium": "usb",
+        "polish": "N/A",
+        "role": "usb",
+        "notes": "Automatic backup storage port."
+      },
+      {
+        "id": "micro-usb",
+        "label": "5V/1A USB Power",
+        "type": "DC",
+        "position": [
+          20,
+          0,
+          -49.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "Power"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "role": "power",
+        "notes": "Alternative 5V/1A Micro-USB power inlet (drawn as compact recessed USB shell)."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -34,
+          0,
+          49.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green when powered via PoE or 5V USB."
+      },
+      {
+        "id": "led-cloud",
+        "label": "CLOUD",
+        "color": "blue",
+        "position": [
+          -20,
+          0,
+          49.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Blinking/solid when cloud management link is active."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "tp-link-omada-oc200-q1",
+        "question": "Which Ethernet port on the Omada OC200 accepts 802.3af PoE power?",
+        "options": [
+          "ETH1",
+          "ETH2",
+          "USB 2.0",
+          "Reset"
+        ],
+        "correctIndex": 0,
+        "explanation": "ETH1 is the PoE-in uplink port."
+      },
+      {
+        "id": "tp-link-omada-oc200-q2",
+        "question": "What is the maximum power draw when powering a USB backup device?",
+        "options": [
+          "2.1 W",
+          "4.3 W",
+          "11.3 W",
+          "65 W"
+        ],
+        "correctIndex": 2,
+        "explanation": "Datasheet rates 11.3 W max with USB load via PoE (4.3 W without)."
+      },
+      {
+        "id": "tp-link-omada-oc200-q3",
+        "question": "What is the primary role of a WLC in an ISP campus Wi-Fi deployment?",
+        "options": [
+          "Optic splicing",
+          "Centralized AP provisioning & roaming control",
+          "Coax splitting",
+          "AC/DC conversion"
+        ],
+        "correctIndex": 1,
+        "explanation": "A WLC manages SSIDs, VLANs, firmware, and roaming across many APs."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 100,
+        "heightMM": 25,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 16,
+            "y": 12.5,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-cloud",
+            "kind": "led",
+            "portId": "led-cloud",
+            "x": 30,
+            "y": 12.5,
+            "w": 3,
+            "h": 3,
+            "props": {
+              "ledColor": "blue",
+              "ledRole": "sys",
+              "labelText": "CLOUD"
+            }
+          },
+          {
+            "id": "eth1",
+            "kind": "port",
+            "portId": "eth1",
+            "x": 52,
+            "y": 12.5,
+            "w": 14.5,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "ETH1 PoE"
+            }
+          },
+          {
+            "id": "eth2",
+            "kind": "port",
+            "portId": "eth2",
+            "x": 70,
+            "y": 12.5,
+            "w": 14.5,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "ETH2"
+            }
+          },
+          {
+            "id": "usb1",
+            "kind": "port",
+            "portId": "usb1",
+            "x": 88,
+            "y": 12.5,
+            "w": 13,
+            "h": 6.2,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB 2.0"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 100,
+        "heightMM": 25,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "micro-usb",
+            "kind": "port",
+            "portId": "micro-usb",
+            "x": 30,
+            "y": 12.5,
+            "w": 9.5,
+            "h": 4.2,
+            "props": {
+              "subtype": "usbC",
+              "labelText": "5V IN"
+            }
+          },
+          {
+            "id": "rst-btn",
+            "kind": "button",
+            "x": 52,
+            "y": 12.5,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "buttonStyle": "recessed-pinhole",
+              "labelText": "RST"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 98,
+        "heightMM": 25,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 98,
+        "heightMM": 25,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 100,
+        "heightMM": 98,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "label-top",
+            "kind": "label",
+            "x": 50,
+            "y": 49,
+            "w": 68,
+            "h": 16,
+            "props": {
+              "labelText": "OMADA OC200"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 100,
+        "heightMM": 98,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "foot-fl",
+            "kind": "foot",
+            "x": 14.000000000000002,
+            "y": 15.68,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-fr",
+            "kind": "foot",
+            "x": 86,
+            "y": 15.68,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-rl",
+            "kind": "foot",
+            "x": 14.000000000000002,
+            "y": 82.32,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "foot-rr",
+            "kind": "foot",
+            "x": 86,
+            "y": 82.32,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "id": "serial-sticker",
+            "kind": "stickerArea",
+            "x": 50,
+            "y": 49,
+            "w": 45,
+            "h": 35.28,
+            "props": {
+              "labelText": "S/N · MAC"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "f5-bigip-r2600",
+    "brand": "f5",
+    "model": "BIG-IP r2600",
+    "name": "F5 BIG-IP rSeries r2600 (Load Balancer)",
+    "category": "load-balancer",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 434,
+      "height": 43.7,
+      "depth": 429,
+      "rackUnits": 1
+    },
+    "weightKg": 6.4,
+    "powerInput": "250W AC PSU (~85 W typical)",
+    "powerW": 85,
+    "typicalIspRole": "Hardware Application Delivery Controller (L4–L7 Load Balancer)",
+    "datasheetNote": "434 × 43.7 × 429 mm (1U), 4× 10G/1G RJ45, 4× 25G/10G/1G SFP28, 1× GE Mgmt, 1× RJ45 Console, 1× USB 3.0, LCD panel, 250W AC PSU.",
+    "whatIsIt": "A 1U carrier-grade Application Delivery Controller (ADC) and load balancer performing L4–L7 traffic distribution, TLS/SSL hardware offload, health checks, and DDoS mitigation.",
+    "useCases": [
+      "Load-balancing banking, DNS, RADIUS, and telecom web portals across redundant servers",
+      "Hardware SSL/TLS termination and reverse-proxy WAF protection"
+    ],
+    "commonFaults": [
+      "SFP28 port link-down when mixing 25G FEC settings across switches.",
+      "Asymmetric routing breaks stateful load balancing if SNAT automap is omitted.",
+      "Exhaust fan failures trigger amber ALARM and thermal throttling."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "usb1",
+        "label": "USB 3.0 Type-A",
+        "type": "USB",
+        "position": [
+          -71,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "5G"
+        ],
+        "medium": "usb",
+        "polish": "N/A",
+        "role": "usb",
+        "notes": "Front USB 3.0 diagnostic/recovery port."
+      },
+      {
+        "id": "console",
+        "label": "CONSOLE · RJ45 Serial",
+        "type": "console",
+        "position": [
+          -47,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "115200 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "role": "console",
+        "notes": "RS-232 serial console port."
+      },
+      {
+        "id": "mgmt",
+        "label": "MGMT · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          -23,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "notes": "Out-of-band F5OS / TMOS management port."
+      },
+      {
+        "id": "eth10g-1",
+        "label": "Interface 1.1 · 10G/1G RJ45",
+        "type": "RJ45",
+        "position": [
+          15,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "10GBASE-T high-speed copper ADC data-plane interface."
+      },
+      {
+        "id": "eth10g-2",
+        "label": "Interface 1.2 · 10G/1G RJ45",
+        "type": "RJ45",
+        "position": [
+          37,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "10GBASE-T high-speed copper ADC data-plane interface."
+      },
+      {
+        "id": "eth10g-3",
+        "label": "Interface 1.3 · 10G/1G RJ45",
+        "type": "RJ45",
+        "position": [
+          59,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "10GBASE-T high-speed copper ADC data-plane interface."
+      },
+      {
+        "id": "eth10g-4",
+        "label": "Interface 1.4 · 10G/1G RJ45",
+        "type": "RJ45",
+        "position": [
+          81,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "10GBASE-T high-speed copper ADC data-plane interface."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp28-1",
+        "label": "Interface 2.1 · 25G SFP28",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+",
+          "SFP28"
+        ],
+        "position": [
+          119,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "25G/10G/1G pluggable optical cage."
+      },
+      {
+        "id": "sfp28-2",
+        "label": "Interface 2.2 · 25G SFP28",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+",
+          "SFP28"
+        ],
+        "position": [
+          141,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "25G/10G/1G pluggable optical cage."
+      },
+      {
+        "id": "sfp28-3",
+        "label": "Interface 2.3 · 25G SFP28",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+",
+          "SFP28"
+        ],
+        "position": [
+          163,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "25G/10G/1G pluggable optical cage."
+      },
+      {
+        "id": "sfp28-4",
+        "label": "Interface 2.4 · 25G SFP28",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+",
+          "SFP28"
+        ],
+        "position": [
+          185,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "25G/10G/1G pluggable optical cage."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -111,
+          6.85,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green when AC PSU rail is nominal."
+      },
+      {
+        "id": "led-status",
+        "label": "STATUS",
+        "color": "green",
+        "position": [
+          -111,
+          -6.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "HA active appliance healthy."
+      },
+      {
+        "id": "led-alm",
+        "label": "ALARM",
+        "color": "amber",
+        "position": [
+          -97,
+          -0.15,
+          215
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Fan, PSU, or HA failover warning."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "f5-bigip-r2600-q1",
+        "question": "What optical cage standard provides the four 25G data ports on the BIG-IP r2600?",
+        "options": [
+          "SFP",
+          "SFP28",
+          "SC/APC",
+          "QSFP28"
+        ],
+        "correctIndex": 1,
+        "explanation": "r2600 includes 4× 25G/10G/1G SFP28 cages alongside 4× 10G RJ45 ports."
+      },
+      {
+        "id": "f5-bigip-r2600-q2",
+        "question": "What is the purpose of the front LCD status panel?",
+        "options": [
+          "Displays system status, HA mode & alerts",
+          "Configures Wi-Fi",
+          "Measures fiber dBm",
+          "Outputs PoE"
+        ],
+        "correctIndex": 0,
+        "explanation": "The front LCD reports appliance health, HA active/standby status, and alarms."
+      },
+      {
+        "id": "f5-bigip-r2600-q3",
+        "question": "Why is SNAT commonly enabled on L7 load balancers?",
+        "options": [
+          "To prevent asymmetric return paths bypassing the ADC",
+          "To increase SFP28 speed",
+          "To lower power draw",
+          "To replace DNS"
+        ],
+        "correctIndex": 0,
+        "explanation": "SNAT forces backend servers to send return traffic back through the BIG-IP."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 434,
+        "heightMM": 43.7,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": [
+          {
+            "id": "f5-lcd",
+            "kind": "lcd",
+            "x": 56,
+            "y": 22,
+            "w": 68,
+            "h": 22,
+            "props": {
+              "hasLcd": true,
+              "lcdLines": [
+                "BIG-IP r2600",
+                "ACTIVE · 100%"
+              ],
+              "labelText": "LCD"
+            }
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 106,
+            "y": 15,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-status",
+            "kind": "led",
+            "portId": "led-status",
+            "x": 106,
+            "y": 28,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "sys",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "led-alm",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 120,
+            "y": 22,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "amber",
+              "ledRole": "alm",
+              "labelText": "ALM"
+            }
+          },
+          {
+            "id": "usb1",
+            "kind": "port",
+            "portId": "usb1",
+            "x": 146,
+            "y": 22,
+            "w": 14,
+            "h": 7,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB 3.0"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 170,
+            "y": 22,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "console-rj45",
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt",
+            "x": 194,
+            "y": 22,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "eth10g-1",
+            "kind": "port",
+            "portId": "eth10g-1",
+            "x": 232,
+            "y": 22,
+            "w": 16,
+            "h": 12.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "1.1"
+            }
+          },
+          {
+            "id": "eth10g-2",
+            "kind": "port",
+            "portId": "eth10g-2",
+            "x": 254,
+            "y": 22,
+            "w": 16,
+            "h": 12.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "1.2"
+            }
+          },
+          {
+            "id": "eth10g-3",
+            "kind": "port",
+            "portId": "eth10g-3",
+            "x": 276,
+            "y": 22,
+            "w": 16,
+            "h": 12.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "1.3"
+            }
+          },
+          {
+            "id": "eth10g-4",
+            "kind": "port",
+            "portId": "eth10g-4",
+            "x": 298,
+            "y": 22,
+            "w": 16,
+            "h": 12.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "1.4"
+            }
+          },
+          {
+            "id": "sfp28-1",
+            "kind": "port",
+            "portId": "sfp28-1",
+            "x": 336,
+            "y": 22,
+            "w": 14.5,
+            "h": 11,
+            "props": {
+              "subtype": "sfp28",
+              "labelText": "2.1"
+            }
+          },
+          {
+            "id": "sfp28-2",
+            "kind": "port",
+            "portId": "sfp28-2",
+            "x": 358,
+            "y": 22,
+            "w": 14.5,
+            "h": 11,
+            "props": {
+              "subtype": "sfp28",
+              "labelText": "2.2"
+            }
+          },
+          {
+            "id": "sfp28-3",
+            "kind": "port",
+            "portId": "sfp28-3",
+            "x": 380,
+            "y": 22,
+            "w": 14.5,
+            "h": 11,
+            "props": {
+              "subtype": "sfp28",
+              "labelText": "2.3"
+            }
+          },
+          {
+            "id": "sfp28-4",
+            "kind": "port",
+            "portId": "sfp28-4",
+            "x": 402,
+            "y": 22,
+            "w": 14.5,
+            "h": 11,
+            "props": {
+              "subtype": "sfp28",
+              "labelText": "2.4"
+            }
+          },
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 21.85,
+            "w": 20,
+            "h": 41.7
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 443,
+            "y": 21.85,
+            "w": 20,
+            "h": 41.7
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 434,
+        "heightMM": 43.7,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": [
+          {
+            "id": "psu-bay",
+            "kind": "psu-bay",
+            "x": 356,
+            "y": 22,
+            "w": 86,
+            "h": 32,
+            "props": {
+              "psuType": "ac-iec",
+              "labelText": "PSU 250W AC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 80,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "diameterMM": 30,
+              "bladeCount": 7,
+              "labelText": "FAN1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 130,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "diameterMM": 30,
+              "bladeCount": 7,
+              "labelText": "FAN2"
+            }
+          },
+          {
+            "id": "fan-3",
+            "kind": "fan",
+            "x": 180,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "diameterMM": 30,
+              "bladeCount": 7,
+              "labelText": "FAN3"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 429,
+        "heightMM": 43.7,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 429,
+        "heightMM": 43.7,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 434,
+        "heightMM": 429,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 434,
+        "heightMM": 429,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-vdsl2-modem",
+    "brand": "netanatomy-lab",
+    "model": "REF-VDSL2-CPE",
+    "name": "Generic VDSL2+ DSL Modem (RJ11)",
+    "category": "modem",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 168,
+      "height": 32,
+      "depth": 118
+    },
+    "weightKg": 0.29,
+    "powerInput": "External 12V DC 1A Adapter",
+    "powerW": 9,
+    "typicalIspRole": "Legacy Copper Broadband VDSL2+ Modem / Bridge CPE",
+    "datasheetNote": "Generic reference design: 1× RJ11 (6P2C/6P4C) DSL line port, 1× GE RJ45 LAN, 1× USB-A, 12V DC.",
+    "whatIsIt": "A generic VDSL2+ customer modem that demodulates high-frequency DSL signals carried over existing copper telephone twisted-pair lines (RJ11) and bridges them to Gigabit Ethernet.",
+    "useCases": [
+      "Legacy telco FTTC (Fiber-to-the-Cabinet) last-mile copper delivery",
+      "Teaching RJ11 vs RJ45 pinouts and DSL line attenuation/SNR margins"
+    ],
+    "commonFaults": [
+      "Missing micro-filter splitter on analog voice phones causes DSL retrains when ringing.",
+      "Oxidized copper wall jacks reduce SNR margin below 6 dB.",
+      "Plugging an RJ11 patch cord centered inside an RJ45 port damages outer pins 1 and 8."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "dsl-line",
+        "label": "DSL · RJ11 (6P4C)",
+        "type": "RJ11",
+        "position": [
+          50,
+          0,
+          -59.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M VDSL2"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "Analog twisted-pair DSL subscriber loop input.",
+        "unverified": true
+      },
+      {
+        "id": "lan1",
+        "label": "LAN · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          20,
+          0,
+          -59.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Bridged or routed Ethernet output to subscriber router.",
+        "unverified": true
+      },
+      {
+        "id": "usb1",
+        "label": "USB-A Service Port",
+        "type": "USB",
+        "position": [
+          -8,
+          0,
+          -59.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "480M"
+        ],
+        "medium": "usb",
+        "polish": "N/A",
+        "role": "usb",
+        "notes": "Optional diagnostic or cellular backup port.",
+        "unverified": true
+      },
+      {
+        "id": "dc-in",
+        "label": "12V DC Input",
+        "type": "DC",
+        "position": [
+          -50,
+          0,
+          -59.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "Power"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "role": "power",
+        "notes": "12V DC external adapter.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -46,
+          0,
+          59.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "PWR status indicator."
+      },
+      {
+        "id": "led-dsl",
+        "label": "DSL",
+        "color": "green",
+        "position": [
+          -16,
+          0,
+          59.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "DSL status indicator."
+      },
+      {
+        "id": "led-inet",
+        "label": "INET",
+        "color": "green",
+        "position": [
+          14,
+          0,
+          59.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "INET status indicator."
+      },
+      {
+        "id": "led-lan",
+        "label": "LAN",
+        "color": "green",
+        "position": [
+          44,
+          0,
+          59.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "LAN status indicator."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-vdsl2-modem-q1",
+        "question": "Which connector carries the upstream VDSL2 telephone loop into the modem?",
+        "options": [
+          "RJ45",
+          "RJ11",
+          "SC/APC",
+          "F-type coax"
+        ],
+        "correctIndex": 1,
+        "explanation": "DSL uses compact 6-position RJ11 copper telephone jacks."
+      },
+      {
+        "id": "generic-vdsl2-modem-q2",
+        "question": "What happens if an analog landline phone shares the line without a DSL filter?",
+        "options": [
+          "Higher speed",
+          "DSL link drops when the phone rings",
+          "PoE outage",
+          "Nothing"
+        ],
+        "correctIndex": 1,
+        "explanation": "Voice/ringing voltage spikes interfere with high-frequency DSL carriers unless filtered."
+      },
+      {
+        "id": "generic-vdsl2-modem-q3",
+        "question": "Why should you never jam an RJ11 plug repeatedly into an RJ45 jack?",
+        "options": [
+          "It bends the outer pins 1 and 8 of the RJ45 socket",
+          "It melts fiber",
+          "It erases firmware",
+          "It disables DHCP"
+        ],
+        "correctIndex": 0,
+        "explanation": "The narrower RJ11 body pushes down and deforms outer RJ45 gold contacts."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 168,
+        "heightMM": 32,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#f1f5f9"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 38,
+            "y": 16,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-dsl",
+            "kind": "led",
+            "portId": "led-dsl",
+            "x": 68,
+            "y": 16,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pon",
+              "labelText": "DSL"
+            }
+          },
+          {
+            "id": "led-inet",
+            "kind": "led",
+            "portId": "led-inet",
+            "x": 98,
+            "y": 16,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "sys",
+              "labelText": "INET"
+            }
+          },
+          {
+            "id": "led-lan",
+            "kind": "led",
+            "portId": "led-lan",
+            "x": 128,
+            "y": 16,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "link",
+              "labelText": "LAN"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 168,
+        "heightMM": 32,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#f1f5f9"
+        },
+        "elements": [
+          {
+            "id": "dsl-line",
+            "kind": "port",
+            "portId": "dsl-line",
+            "x": 34,
+            "y": 16,
+            "w": 11,
+            "h": 11,
+            "props": {
+              "subtype": "pots-rj11",
+              "labelText": "DSL"
+            }
+          },
+          {
+            "id": "lan1",
+            "kind": "port",
+            "portId": "lan1",
+            "x": 64,
+            "y": 16,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "LAN"
+            }
+          },
+          {
+            "id": "usb1",
+            "kind": "port",
+            "portId": "usb1",
+            "x": 92,
+            "y": 16,
+            "w": 13.5,
+            "h": 6.5,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB"
+            }
+          },
+          {
+            "id": "dc-in",
+            "kind": "port",
+            "portId": "dc-in",
+            "x": 134,
+            "y": 16,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 118,
+        "heightMM": 32,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#f1f5f9"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 118,
+        "heightMM": 32,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#f1f5f9"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 168,
+        "heightMM": 118,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#f1f5f9"
+        },
+        "elements": [
+          {
+            "id": "vent-t",
+            "kind": "vent",
+            "x": 84,
+            "y": 59,
+            "w": 110,
+            "h": 42,
+            "props": {
+              "ventPattern": "slots",
+              "rows": 2,
+              "cols": 10
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 168,
+        "heightMM": 118,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#f1f5f9"
+        },
+        "elements": [
+          {
+            "id": "foot-fl",
+            "kind": "foot",
+            "x": 18,
+            "y": 18,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "foot-fr",
+            "kind": "foot",
+            "x": 150,
+            "y": 18,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "foot-rl",
+            "kind": "foot",
+            "x": 18,
+            "y": 100,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "foot-rr",
+            "kind": "foot",
+            "x": 150,
+            "y": 100,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "serial-sticker",
+            "kind": "stickerArea",
+            "x": 84,
+            "y": 59,
+            "w": 75.60000000000001,
+            "h": 42,
+            "props": {
+              "labelText": "S/N · MAC"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 5
+    }
+  },
+  {
+    "id": "generic-docsis31-modem",
+    "brand": "netanatomy-lab",
+    "model": "REF-DOCSIS31",
+    "name": "Generic DOCSIS 3.1 Cable Modem (Coax)",
+    "category": "modem",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 68,
+      "height": 186,
+      "depth": 155
+    },
+    "weightKg": 0.48,
+    "powerInput": "External 12V DC 2A Adapter",
+    "powerW": 16,
+    "typicalIspRole": "HFC Coaxial Cable Broadband Modem (DOCSIS 3.1)",
+    "datasheetNote": "Generic reference design: 1× 75Ω F-type threaded coaxial port, 1× 2.5GE RJ45, 1× 1GE RJ45, 12V DC.",
+    "whatIsIt": "An upright DOCSIS 3.1 cable modem connecting a 75-ohm hybrid fiber-coax (HFC) cable TV drop via a threaded F-type connector to a 2.5 Gigabit Ethernet subscriber router handoff.",
+    "useCases": [
+      "Residential/SME HFC broadband service over RG6 coaxial drops",
+      "Teaching F-type RF connectors, downstream/upstream bonding, and coax splitters"
+    ],
+    "commonFaults": [
+      "Loose F-connector barrel allows ingress noise, causing upstream timeouts.",
+      "Excessive daisy-chained coax splitters attenuate signal below DOCSIS lock threshold.",
+      "Unbonded coax ground block causes hum-bar interference and surge damage."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "coax-rf",
+        "label": "RF IN · F-Type Coax (75Ω)",
+        "type": "coax",
+        "position": [
+          0,
+          -19,
+          -78
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G+ DOCSIS 3.1"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "notes": "Threaded 3/8-32 UNEF F-connector coaxial cable input.",
+        "unverified": true
+      },
+      {
+        "id": "eth-25g",
+        "label": "LAN · 2.5G RJ45",
+        "type": "RJ45",
+        "position": [
+          0,
+          47,
+          -78
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Primary multi-gigabit handoff to customer router.",
+        "unverified": true
+      },
+      {
+        "id": "eth-1g",
+        "label": "LAN · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          0,
+          19,
+          -78
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Secondary Ethernet port.",
+        "unverified": true
+      },
+      {
+        "id": "dc-in",
+        "label": "12V DC Input",
+        "type": "DC",
+        "position": [
+          0,
+          -53,
+          -78
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "Power"
+        ],
+        "medium": "power",
+        "polish": "N/A",
+        "role": "power",
+        "notes": "External 12V DC 2A supply.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          0,
+          55,
+          78
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "PWR DOCSIS 3.1 channel lock indicator."
+      },
+      {
+        "id": "led-ds",
+        "label": "DS",
+        "color": "blue",
+        "position": [
+          0,
+          31,
+          78
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "DS DOCSIS 3.1 channel lock indicator."
+      },
+      {
+        "id": "led-us",
+        "label": "US",
+        "color": "blue",
+        "position": [
+          0,
+          7,
+          78
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "US DOCSIS 3.1 channel lock indicator."
+      },
+      {
+        "id": "led-online",
+        "label": "ONLINE",
+        "color": "green",
+        "position": [
+          0,
+          -17,
+          78
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "ONLINE DOCSIS 3.1 channel lock indicator."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-docsis31-modem-q1",
+        "question": "What impedance and connector style are used on DOCSIS 3.1 cable modems?",
+        "options": [
+          "50Ω BNC",
+          "75Ω threaded F-connector",
+          "RJ11",
+          "SC/APC"
+        ],
+        "correctIndex": 1,
+        "explanation": "Cable broadband uses 75-ohm RG6 coaxial drops terminated with F-type connectors."
+      },
+      {
+        "id": "generic-docsis31-modem-q2",
+        "question": "What do the DS and US LEDs signify?",
+        "options": [
+          "Downstream & Upstream channel lock",
+          "Disk & USB",
+          "DHCP & SSH",
+          "Dual Supply"
+        ],
+        "correctIndex": 0,
+        "explanation": "Both downstream (DS) and upstream (US) channels must bond before ONLINE turns green."
+      },
+      {
+        "id": "generic-docsis31-modem-q3",
+        "question": "How do excessive passive coax splitters affect a cable modem?",
+        "options": [
+          "Increase attenuation and lower SNR",
+          "Double bandwidth",
+          "Enable PoE",
+          "Fix noise"
+        ],
+        "correctIndex": 0,
+        "explanation": "Each 2-way splitter adds ~3.5 dB insertion loss."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 68,
+        "heightMM": 186,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#18181b"
+        },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 34,
+            "y": 38,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-ds",
+            "kind": "led",
+            "portId": "led-ds",
+            "x": 34,
+            "y": 62,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "ledColor": "blue",
+              "ledRole": "pon",
+              "labelText": "DS"
+            }
+          },
+          {
+            "id": "led-us",
+            "kind": "led",
+            "portId": "led-us",
+            "x": 34,
+            "y": 86,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "ledColor": "blue",
+              "ledRole": "link",
+              "labelText": "US"
+            }
+          },
+          {
+            "id": "led-online",
+            "kind": "led",
+            "portId": "led-online",
+            "x": 34,
+            "y": 110,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "sys",
+              "labelText": "ONLINE"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 68,
+        "heightMM": 186,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#18181b"
+        },
+        "elements": [
+          {
+            "id": "eth-25g",
+            "kind": "port",
+            "portId": "eth-25g",
+            "x": 34,
+            "y": 46,
+            "w": 16,
+            "h": 12.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "2.5G"
+            }
+          },
+          {
+            "id": "eth-1g",
+            "kind": "port",
+            "portId": "eth-1g",
+            "x": 34,
+            "y": 74,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "1G"
+            }
+          },
+          {
+            "id": "coax-rf",
+            "kind": "port",
+            "portId": "coax-rf",
+            "x": 34,
+            "y": 112,
+            "w": 13,
+            "h": 13,
+            "props": {
+              "subtype": "coax",
+              "labelText": "RF IN"
+            }
+          },
+          {
+            "id": "dc-in",
+            "kind": "port",
+            "portId": "dc-in",
+            "x": 34,
+            "y": 146,
+            "w": 10,
+            "h": 10,
+            "props": {
+              "subtype": "dc-barrel",
+              "labelText": "12V"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 155,
+        "heightMM": 186,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#18181b"
+        },
+        "elements": [
+          {
+            "id": "vent-l",
+            "kind": "vent",
+            "x": 77.5,
+            "y": 93,
+            "w": 92,
+            "h": 110,
+            "props": {
+              "ventPattern": "honeycomb",
+              "rows": 5,
+              "cols": 8
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 155,
+        "heightMM": 186,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#18181b"
+        },
+        "elements": [
+          {
+            "id": "vent-r",
+            "kind": "vent",
+            "x": 77.5,
+            "y": 93,
+            "w": 92,
+            "h": 110,
+            "props": {
+              "ventPattern": "honeycomb",
+              "rows": 5,
+              "cols": 8
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 68,
+        "heightMM": 155,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#18181b"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 68,
+        "heightMM": 155,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#18181b"
+        },
+        "elements": [
+          {
+            "id": "foot-fl",
+            "kind": "foot",
+            "x": 9.520000000000001,
+            "y": 18,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "foot-fr",
+            "kind": "foot",
+            "x": 58.48,
+            "y": 18,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "foot-rl",
+            "kind": "foot",
+            "x": 9.520000000000001,
+            "y": 137,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "foot-rr",
+            "kind": "foot",
+            "x": 58.48,
+            "y": 137,
+            "w": 9,
+            "h": 9
+          },
+          {
+            "id": "serial-sticker",
+            "kind": "stickerArea",
+            "x": 34,
+            "y": 77.5,
+            "w": 30.6,
+            "h": 42,
+            "props": {
+              "labelText": "S/N · MAC"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 8
+    }
+  },
+  {
+    "id": "generic-sdn-controller-1u",
+    "brand": "netanatomy-lab",
+    "model": "REF-SDN-1U",
+    "name": "Generic 1U SDN Controller Appliance",
+    "category": "sdn-controller",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 438,
+      "height": 44,
+      "depth": 450,
+      "rackUnits": 1
+    },
+    "weightKg": 7.2,
+    "powerInput": "Dual Redundant AC 100–240V",
+    "powerW": 120,
+    "typicalIspRole": "1U SDN Controller & Network Automation Appliance",
+    "datasheetNote": "Generic reference 1U server appliance: IPMI/BMC, 2× GE, 2× 10G SFP+, Console, USB 3.0, LCD, dual redundant AC PSUs.",
+    "whatIsIt": "A generic 1U rackmount server appliance dedicated to Software-Defined Networking (SDN) control, running OpenFlow/NETCONF/gNMI telemetry, automated path computation, and multi-vendor orchestration.",
+    "useCases": [
+      "Centralized SDN control plane steering carrier MPLS/SRv6 traffic engineering",
+      "Automated config backup, telemetry collection, and zero-touch provisioning"
+    ],
+    "commonFaults": [
+      "Split-brain cluster quorum if GE1/GE2 cluster heartbeat latency spikes.",
+      "IPMI/BMC left on default credentials or exposed outside management VRF.",
+      "Single AC PSU feed triggers redundant PSU alarm on ALM LED."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ipmi",
+        "label": "IPMI / BMC · 1G RJ45",
+        "type": "mgmt",
+        "position": [
+          -77,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "notes": "Dedicated out-of-band server BMC management port.",
+        "unverified": true
+      },
+      {
+        "id": "eth1",
+        "label": "GE1 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -55,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Control-plane cluster heartbeat link.",
+        "unverified": true
+      },
+      {
+        "id": "eth2",
+        "label": "GE2 · 1G RJ45",
+        "type": "RJ45",
+        "position": [
+          -33,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "notes": "Secondary management/telemetry link.",
+        "unverified": true
+      },
+      {
+        "id": "console",
+        "label": "CONSOLE · RJ45 Serial",
+        "type": "console",
+        "position": [
+          43,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "115200 bps"
+        ],
+        "medium": "serial",
+        "polish": "N/A",
+        "role": "console",
+        "notes": "RS-232 serial console.",
+        "unverified": true
+      },
+      {
+        "id": "usb1",
+        "label": "USB 3.0 Type-A",
+        "type": "USB",
+        "position": [
+          67,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "5G"
+        ],
+        "medium": "usb",
+        "polish": "N/A",
+        "role": "usb",
+        "notes": "OS install / diagnostics.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp1",
+        "label": "SFP+1 · 10G Telemetry",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          -5,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "Primary SDN southbound/OpenFlow/gNMI link."
+      },
+      {
+        "id": "sfp2",
+        "label": "SFP+2 · 10G Telemetry",
+        "acceptedModuleTypes": [
+          "SFP",
+          "SFP+"
+        ],
+        "position": [
+          17,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "defaultModuleId": "sfp-plus-10g-lr",
+        "notes": "Redundant SDN southbound link."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -117,
+          7,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Dual PSU rails nominal."
+      },
+      {
+        "id": "led-sys",
+        "label": "SYS",
+        "color": "blue",
+        "position": [
+          -117,
+          -7,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "SDN controller cluster synchronized."
+      },
+      {
+        "id": "led-alm",
+        "label": "ALM",
+        "color": "red",
+        "position": [
+          -103,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "PSU, fan, or cluster quorum alert."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-sdn-controller-1u-q1",
+        "question": "What is the purpose of the dedicated IPMI / BMC Ethernet port?",
+        "options": [
+          "Subscriber PPPoE traffic",
+          "Out-of-band power, BIOS, and console management",
+          "RF coax input",
+          "PoE output"
+        ],
+        "correctIndex": 1,
+        "explanation": "IPMI/BMC allows admins to reboot or view BIOS even when the host OS is down."
+      },
+      {
+        "id": "generic-sdn-controller-1u-q2",
+        "question": "Why do SDN controllers commonly deploy in 3-node clusters?",
+        "options": [
+          "To maintain consensus quorum during single-node failures",
+          "To double optical power",
+          "To replace switches",
+          "To avoid using TCP"
+        ],
+        "correctIndex": 0,
+        "explanation": "An odd-number cluster (3 or 5 nodes) prevents split-brain decisions."
+      },
+      {
+        "id": "generic-sdn-controller-1u-q3",
+        "question": "Which interfaces carry high-rate telemetry/southbound flows to core routers?",
+        "options": [
+          "USB 3.0",
+          "10G SFP+ cages",
+          "Console",
+          "Ground stud"
+        ],
+        "correctIndex": 1,
+        "explanation": "The dual 10G SFP+ links carry streaming telemetry and controller protocols."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 438,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "sdn-lcd",
+            "kind": "lcd",
+            "x": 54,
+            "y": 22,
+            "w": 68,
+            "h": 22,
+            "props": {
+              "hasLcd": true,
+              "lcdLines": [
+                "SDN CTRL 1U",
+                "CLUSTER: OK"
+              ],
+              "labelText": "LCD"
+            }
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 102,
+            "y": 15,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "green",
+              "ledRole": "pwr",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "led-sys",
+            "kind": "led",
+            "portId": "led-sys",
+            "x": 102,
+            "y": 29,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "blue",
+              "ledRole": "sys",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "led-alm",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 116,
+            "y": 22,
+            "w": 3.2,
+            "h": 3.2,
+            "props": {
+              "ledColor": "red",
+              "ledRole": "alm",
+              "labelText": "ALM"
+            }
+          },
+          {
+            "id": "ipmi",
+            "kind": "port",
+            "portId": "ipmi",
+            "x": 142,
+            "y": 22,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "IPMI"
+            }
+          },
+          {
+            "id": "eth1",
+            "kind": "port",
+            "portId": "eth1",
+            "x": 164,
+            "y": 22,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "GE1"
+            }
+          },
+          {
+            "id": "eth2",
+            "kind": "port",
+            "portId": "eth2",
+            "x": 186,
+            "y": 22,
+            "w": 15,
+            "h": 12,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "GE2"
+            }
+          },
+          {
+            "id": "sfp1",
+            "kind": "port",
+            "portId": "sfp1",
+            "x": 214,
+            "y": 22,
+            "w": 14.5,
+            "h": 11,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "SFP+1"
+            }
+          },
+          {
+            "id": "sfp2",
+            "kind": "port",
+            "portId": "sfp2",
+            "x": 236,
+            "y": 22,
+            "w": 14.5,
+            "h": 11,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "SFP+2"
+            }
+          },
+          {
+            "id": "console",
+            "kind": "port",
+            "portId": "console",
+            "x": 262,
+            "y": 22,
+            "w": 14.5,
+            "h": 12,
+            "props": {
+              "subtype": "console-rj45",
+              "labelText": "CON"
+            }
+          },
+          {
+            "id": "usb1",
+            "kind": "port",
+            "portId": "usb1",
+            "x": 286,
+            "y": 22,
+            "w": 14,
+            "h": 7,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB 3.0"
+            }
+          },
+          {
+            "id": "exp-blank",
+            "kind": "blank-panel",
+            "x": 368,
+            "y": 22,
+            "w": 108,
+            "h": 30,
+            "props": {
+              "isBlank": true,
+              "labelText": "NIC BAY"
+            }
+          },
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 447,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 438,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "psu-dual",
+            "kind": "psu-bay",
+            "x": 344,
+            "y": 22,
+            "w": 152,
+            "h": 34,
+            "props": {
+              "psuType": "dual-ac-dc",
+              "labelText": "DUAL PSU A/B"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 64,
+            "y": 22,
+            "w": 34,
+            "h": 34,
+            "props": {
+              "diameterMM": 32,
+              "bladeCount": 7,
+              "labelText": "FAN1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 112,
+            "y": 22,
+            "w": 34,
+            "h": 34,
+            "props": {
+              "diameterMM": 32,
+              "bladeCount": 7,
+              "labelText": "FAN2"
+            }
+          },
+          {
+            "id": "fan-3",
+            "kind": "fan",
+            "x": 160,
+            "y": 22,
+            "w": 34,
+            "h": 34,
+            "props": {
+              "diameterMM": 32,
+              "bladeCount": 7,
+              "labelText": "FAN3"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 450,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 450,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 438,
+        "heightMM": 450,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 438,
+        "heightMM": 450,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  }
+]

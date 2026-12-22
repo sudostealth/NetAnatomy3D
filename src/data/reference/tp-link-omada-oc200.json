@@ -1,0 +1,361 @@
+{
+  "deviceId": "tp-link-omada-oc200",
+  "brand": "tp-link",
+  "model": "Omada OC200",
+  "name": "TP-Link Omada OC200 (WLC)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 100,
+    "height": 25,
+    "depth": 98
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "TP-Link Omada OC200 Product Page",
+      "url": "https://www.tp-link.com/en/business-networking/omada-sdn-controller/oc200/",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "product-page"
+    }
+  ],
+  "notes": "Dimensions (100 × 25 × 98 mm), ports (2× 10/100 RJ45, USB 2.0, Micro-USB power), and 11.3 W max power match TP-Link OC200 product page.",
+  "faces": {
+    "front": {
+      "widthMM": 100,
+      "heightMM": 25,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 16,
+            "y": 12.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3,
+            "heightMM": 3
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-pwr\""
+        },
+        {
+          "id": "led-cloud",
+          "kind": "led",
+          "label": "CLOUD",
+          "position": {
+            "x": 30,
+            "y": 12.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3,
+            "heightMM": 3
+          },
+          "shape": "round",
+          "color": "Translucent blue",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-cloud\""
+        },
+        {
+          "id": "eth1",
+          "kind": "port",
+          "label": "ETH1 PoE",
+          "position": {
+            "x": 52,
+            "y": 12.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"eth1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "eth2",
+          "kind": "port",
+          "label": "ETH2",
+          "position": {
+            "x": 70,
+            "y": 12.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"eth2\"; Interface subtype: rj45"
+        },
+        {
+          "id": "usb1",
+          "kind": "usb",
+          "label": "USB 2.0",
+          "position": {
+            "x": 88,
+            "y": 12.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13,
+            "heightMM": 6.2
+          },
+          "shape": "rect",
+          "color": "Silver shield + black/blue tongue",
+          "material": "Stainless steel shield + PBT",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"usb1\"; Interface subtype: usbA"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 100,
+      "heightMM": 25,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "micro-usb",
+          "kind": "usb",
+          "label": "5V IN",
+          "position": {
+            "x": 30,
+            "y": 12.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 4.2
+          },
+          "shape": "rect",
+          "color": "Silver shield + black/blue tongue",
+          "material": "Stainless steel shield + PBT",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"micro-usb\"; Interface subtype: usbC"
+        },
+        {
+          "id": "rst-btn",
+          "kind": "reset",
+          "label": "RST",
+          "position": {
+            "x": 52,
+            "y": 12.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Matte dark grey",
+          "material": "ABS tactile actuator",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element positioned on rear face."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 98,
+      "heightMM": 25,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 98,
+      "heightMM": 25,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 100,
+      "heightMM": 98,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "label-top",
+          "kind": "label",
+          "label": "OMADA OC200",
+          "position": {
+            "x": 50,
+            "y": 49,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 68,
+            "heightMM": 16
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum / dark slate",
+          "material": "Anodized aluminum or powder-coated steel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "label element positioned on top face."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 100,
+      "heightMM": 98,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "foot-fl",
+          "kind": "mounting-hole",
+          "label": "FOOT-FL",
+          "position": {
+            "x": 14,
+            "y": 82.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": true,
+          "confidence": "high",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-fr",
+          "kind": "mounting-hole",
+          "label": "FOOT-FR",
+          "position": {
+            "x": 86,
+            "y": 82.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": true,
+          "confidence": "high",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rl",
+          "kind": "mounting-hole",
+          "label": "FOOT-RL",
+          "position": {
+            "x": 14,
+            "y": 15.68,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": true,
+          "confidence": "high",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rr",
+          "kind": "mounting-hole",
+          "label": "FOOT-RR",
+          "position": {
+            "x": 86,
+            "y": 15.68,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": true,
+          "confidence": "high",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "serial-sticker",
+          "kind": "sticker",
+          "label": "S/N · MAC",
+          "position": {
+            "x": 50,
+            "y": 49,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 45,
+            "heightMM": 35.28
+          },
+          "shape": "rect",
+          "color": "Off-white label area",
+          "material": "Thermal-transfer polyester label",
+          "verified": true,
+          "confidence": "high",
+          "notes": "stickerArea element positioned on bottom face."
+        }
+      ]
+    }
+  }
+}

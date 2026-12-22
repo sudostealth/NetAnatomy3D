@@ -323,6 +323,8 @@ function mapSubtypeToConnector(subtype: ParsedReferenceElement['subtype']): stri
       return '2-Pin DC Terminal';
     case 'iec-c14':
       return 'IEC C14 AC Inlet';
+    case 'coax':
+      return 'F-Type Coax (75Ω)';
     case 'sim-microsd':
       return 'microSD / SIM Slot';
     case 'kensington':

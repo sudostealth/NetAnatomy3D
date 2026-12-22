@@ -1,0 +1,167 @@
+{
+  "deviceId": "generic-fdb-nap-16p",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Illustrative passive internal assembly (splice trays, cassettes, or RF PCB).",
+    "bn": "উদাহরণস্বরূপ প্যাসিভ অভ্যন্তরীণ লেআউট (স্প্লাইস ট্রে, ক্যাসেট বা RF PCB)।"
+  },
+  "sourceSummary": "Outdoor IP65 16P FDB/NAP box",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Wall/Pole Rear Enclosure Box",
+        "bn": "ওয়াল/পোল পেছনের বক্স"
+      },
+      "function": {
+        "en": "Structural lower housing providing protection and cable anchoring.",
+        "bn": "সুরক্ষা ও কেবল অ্যাঙ্করিংয়ের জন্য নিচের মূল কাঠামো।"
+      },
+      "keySpec": "260 × 92 × 310 mm",
+      "material": "UV-stabilized PC/ABS or die-cast zinc",
+      "fasteners": "Integrated ribs / bosses",
+      "tool": "None",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        258,
+        8,
+        90
+      ],
+      "offsetMm": [
+        0,
+        -130.2,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -139.5,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": false,
+      "source": "Outdoor IP65 16P FDB/NAP box",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "1×16 PLC Splitter & Flip Tray",
+        "bn": "১×১৬ PLC স্প্লিটার ও ট্রে"
+      },
+      "function": {
+        "en": "Passive optical splice tray, filter bank, or RF splitting network.",
+        "bn": "প্যাসিভ স্প্লাইস ট্রে, ফিল্টার ব্যাংক বা RF স্প্লিটিং নেটওয়ার্ক।"
+      },
+      "keySpec": "1×16 PLC (~13.8 dB) + splice slots",
+      "material": "ABS tray / optical glass / RF PCB",
+      "fasteners": "Clips or center screw",
+      "tool": "None",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        218.4,
+        12,
+        66.24
+      ],
+      "offsetMm": [
+        0,
+        -24.8,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        55.8,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": false,
+      "source": "Outdoor IP65 16P FDB/NAP box",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "16× SC/APC Drop Exit Plate",
+        "bn": "১৬× SC/APC ড্রপ প্লেট"
+      },
+      "function": {
+        "en": "Holds bulkhead adapters, F-connectors, or sealing cable glands in exact pitch.",
+        "bn": "নির্দিষ্ট দূরত্বে অ্যাডাপ্টার, F-কানেক্টর বা কেবল গ্ল্যান্ড ধারণ করে।"
+      },
+      "keySpec": "260 × 310 mm adapter plate",
+      "material": "Molded PC/ABS",
+      "fasteners": "Captive latches / screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        260,
+        80,
+        8
+      ],
+      "offsetMm": [
+        0,
+        0,
+        44.16
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        36.800000000000004
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "IP65 Hinged Door + Dual Latches",
+        "bn": "IP65 কব্জাযুক্ত দরজা ও ল্যাচ"
+      },
+      "function": {
+        "en": "Protects passive fiber/copper terminations from dust, bend abuse, and moisture.",
+        "bn": "ধুলাবালি, আর্দ্রতা ও বাঁকানো চাপ থেকে সংযোগ রক্ষা করে।"
+      },
+      "keySpec": "260 × 92 mm cover",
+      "material": "Sealed PC/ABS dome or cover",
+      "fasteners": "Slide latch / clamp ring",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        258,
+        8,
+        90
+      ],
+      "offsetMm": [
+        0,
+        130.2,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        170.5,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

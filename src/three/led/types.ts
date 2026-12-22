@@ -15,7 +15,22 @@ export type LedDeviceType =
   | 'olt'
   | 'onu'
   | 'media-converter'
-  | 'access-point';
+  | 'access-point'
+  | 'firewall'
+  | 'bras'
+  | 'wlc'
+  | 'load-balancer'
+  | 'modem'
+  | 'hub-repeater-bridge'
+  | 'sdn-controller'
+  | 'test-instrument'
+  | 'rack'
+  | 'pdu'
+  | 'ups'
+  | 'fan-tray'
+  | 'cable-management'
+  | 'iot-gateway'
+  | 'server-appliance';
 
 export type LedScenarioId =
   | 'normal'

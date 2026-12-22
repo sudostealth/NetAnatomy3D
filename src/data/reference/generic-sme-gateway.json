@@ -1,0 +1,487 @@
+{
+  "deviceId": "generic-sme-gateway",
+  "brand": "netanatomy-lab",
+  "model": "REF-GW-SME",
+  "name": "Generic Residential / SME Gigabit Gateway",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 200,
+    "height": 36,
+    "depth": 132
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Residential Gateway Architecture Reference",
+      "url": "https://www.broadband-forum.org/technical/download/TR-181.pdf",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic reference design (unverified dimensions/layout) for a residential/SME gigabit gateway.",
+  "faces": {
+    "front": {
+      "widthMM": 200,
+      "heightMM": 36,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 40,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\""
+        },
+        {
+          "id": "led-inet",
+          "kind": "led",
+          "label": "INET",
+          "position": {
+            "x": 58,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-inet\""
+        },
+        {
+          "id": "led-wlan",
+          "kind": "led",
+          "label": "WIFI",
+          "position": {
+            "x": 76,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent blue",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-wlan\""
+        },
+        {
+          "id": "led-lan",
+          "kind": "led",
+          "label": "LAN",
+          "position": {
+            "x": 94,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-lan\""
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 200,
+      "heightMM": 36,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "ant-l",
+          "kind": "antenna",
+          "label": "ANT1",
+          "position": {
+            "x": 14,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Matte black ABS",
+          "material": "ABS dipole radome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "antenna element positioned on rear face."
+        },
+        {
+          "id": "ant-r",
+          "kind": "antenna",
+          "label": "ANT2",
+          "position": {
+            "x": 186,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Matte black ABS",
+          "material": "ABS dipole radome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "antenna element positioned on rear face."
+        },
+        {
+          "id": "dc-in",
+          "kind": "dc-jack",
+          "label": "12V",
+          "position": {
+            "x": 34,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Black ABS / brass contacts",
+          "material": "PA66 nylon / brass pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dc-in\"; Interface subtype: dc-barrel"
+        },
+        {
+          "id": "usb1",
+          "kind": "usb",
+          "label": "USB 3.0",
+          "position": {
+            "x": 56,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 7
+          },
+          "shape": "rect",
+          "color": "Silver shield + black/blue tongue",
+          "material": "Stainless steel shield + PBT",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"usb1\"; Interface subtype: usbA"
+        },
+        {
+          "id": "wan",
+          "kind": "port",
+          "label": "WAN",
+          "position": {
+            "x": 80,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"wan\"; Interface subtype: rj45"
+        },
+        {
+          "id": "lan1",
+          "kind": "port",
+          "label": "L1",
+          "position": {
+            "x": 104,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lan1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "lan2",
+          "kind": "port",
+          "label": "L2",
+          "position": {
+            "x": 122,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lan2\"; Interface subtype: rj45"
+        },
+        {
+          "id": "lan3",
+          "kind": "port",
+          "label": "L3",
+          "position": {
+            "x": 140,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lan3\"; Interface subtype: rj45"
+        },
+        {
+          "id": "lan4",
+          "kind": "port",
+          "label": "L4",
+          "position": {
+            "x": 158,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lan4\"; Interface subtype: rj45"
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 132,
+      "heightMM": 36,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 132,
+      "heightMM": 36,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 200,
+      "heightMM": 132,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-t",
+          "kind": "vent",
+          "label": "VENT-T",
+          "position": {
+            "x": 100,
+            "y": 66,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 130,
+            "heightMM": 48
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element positioned on top face."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 200,
+      "heightMM": 132,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "foot-fl",
+          "kind": "mounting-hole",
+          "label": "FOOT-FL",
+          "position": {
+            "x": 18,
+            "y": 114,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-fr",
+          "kind": "mounting-hole",
+          "label": "FOOT-FR",
+          "position": {
+            "x": 182,
+            "y": 114,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rl",
+          "kind": "mounting-hole",
+          "label": "FOOT-RL",
+          "position": {
+            "x": 18,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rr",
+          "kind": "mounting-hole",
+          "label": "FOOT-RR",
+          "position": {
+            "x": 182,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "serial-sticker",
+          "kind": "sticker",
+          "label": "S/N · MAC",
+          "position": {
+            "x": 100,
+            "y": 66,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 82,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Off-white label area",
+          "material": "Thermal-transfer polyester label",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "stickerArea element positioned on bottom face."
+        }
+      ]
+    }
+  }
+}

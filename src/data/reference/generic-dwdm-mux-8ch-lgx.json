@@ -1,0 +1,277 @@
+{
+  "deviceId": "generic-dwdm-mux-8ch-lgx",
+  "brand": "netanatomy-lab",
+  "model": "REF-DWDM-8CH-LGX",
+  "name": "Generic 8-Ch DWDM Mux/Demux (LGX Cassette)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 130,
+    "height": 29,
+    "depth": 100
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "ITU-T G.694.1 DWDM Spectral Grid",
+      "url": "https://www.itu.int/rec/T-REC-G.694.1",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic compact LGX 8-ch DWDM Mux/Demux cassette reference design.",
+  "faces": {
+    "front": {
+      "widthMM": 130,
+      "heightMM": 29,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "dwdm-c21",
+          "kind": "port",
+          "label": "C21",
+          "position": {
+            "x": 14,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 8.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dwdm-c21\"; Interface subtype: lc"
+        },
+        {
+          "id": "dwdm-c22",
+          "kind": "port",
+          "label": "C22",
+          "position": {
+            "x": 26,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 8.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dwdm-c22\"; Interface subtype: lc"
+        },
+        {
+          "id": "dwdm-c23",
+          "kind": "port",
+          "label": "C23",
+          "position": {
+            "x": 38,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 8.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dwdm-c23\"; Interface subtype: lc"
+        },
+        {
+          "id": "dwdm-c24",
+          "kind": "port",
+          "label": "C24",
+          "position": {
+            "x": 50,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 8.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dwdm-c24\"; Interface subtype: lc"
+        },
+        {
+          "id": "dwdm-c25",
+          "kind": "port",
+          "label": "C25",
+          "position": {
+            "x": 62,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 8.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dwdm-c25\"; Interface subtype: lc"
+        },
+        {
+          "id": "dwdm-c26",
+          "kind": "port",
+          "label": "C26",
+          "position": {
+            "x": 74,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 8.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dwdm-c26\"; Interface subtype: lc"
+        },
+        {
+          "id": "dwdm-c27",
+          "kind": "port",
+          "label": "C27",
+          "position": {
+            "x": 86,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 8.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dwdm-c27\"; Interface subtype: lc"
+        },
+        {
+          "id": "dwdm-c28",
+          "kind": "port",
+          "label": "C28",
+          "position": {
+            "x": 98,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 8.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dwdm-c28\"; Interface subtype: lc"
+        },
+        {
+          "id": "com",
+          "kind": "port",
+          "label": "COM",
+          "position": {
+            "x": 116,
+            "y": 14.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.5,
+            "heightMM": 8.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"com\"; Interface subtype: lc"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 130,
+      "heightMM": 29,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 100,
+      "heightMM": 29,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 100,
+      "heightMM": 29,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 130,
+      "heightMM": 100,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 130,
+      "heightMM": 100,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    }
+  }
+}

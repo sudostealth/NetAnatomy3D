@@ -1,0 +1,247 @@
+{
+  "deviceId": "fortinet-fortigate-60f",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Illustrative internal assembly layout based on published hardware specs. Screw positions and PCB routing are generic.",
+    "bn": "প্রকাশিত স্পেসিফিকেশনের ওপর ভিত্তি করে উদাহরণস্বরূপ অভ্যন্তরীণ লেআউট। স্ক্রু ও PCB রাউটিং সাধারণীকৃত।"
+  },
+  "sourceSummary": "Fortinet FortiGate 60F datasheet (SoC4, 10× GE RJ45, fanless 18.5 W)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Fanless Metal Lower Tray",
+        "bn": "ফ্যানলেস মেটাল বেস ট্রে"
+      },
+      "function": {
+        "en": "Structural lower enclosure supporting PCB standoffs, grounding, and EMI shielding.",
+        "bn": "PCB স্ট্যান্ডঅফ, গ্রাউন্ডিং এবং EMI শিল্ডিংয়ের জন্য নিচের মূল কাঠামো।"
+      },
+      "keySpec": "216 × 160 × 38.5 mm",
+      "material": "ABS / stamped steel base",
+      "fasteners": "M3 standoffs",
+      "tool": "ESD Wrist Strap",
+      "connections": [
+        "pcb",
+        "psu"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        212,
+        3.08,
+        156
+      ],
+      "offsetMm": [
+        0,
+        -17.325,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -26,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": false,
+      "source": "Fortinet FortiGate 60F datasheet (SoC4, 10× GE RJ45, fanless 18.5 W)",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "FortiSoC4 Mainboard PCB",
+        "bn": "FortiSoC4 মেইনবোর্ড PCB"
+      },
+      "function": {
+        "en": "Main multi-layer circuit board integrating switching/routing logic, PHYs, and power regulation.",
+        "bn": "সুইচিং/রাউটিং লজিক, PHY এবং পাওয়ার রেগুলেশন ধারণকারী মূল সার্কিট বোর্ড।"
+      },
+      "keySpec": "Fortinet SoC4 ASIC · fanless",
+      "material": "FR-4 multi-layer PCB",
+      "fasteners": "M3 mounting screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate",
+        "soc-heatsink",
+        "psu"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        190.08,
+        1.925,
+        128
+      ],
+      "offsetMm": [
+        0,
+        -7.7,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        8,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": false,
+      "source": "Fortinet FortiGate 60F datasheet (SoC4, 10× GE RJ45, fanless 18.5 W)",
+      "qty": 1
+    },
+    {
+      "id": "soc-heatsink",
+      "order": 3,
+      "name": {
+        "en": "Main Processor & Heatsink",
+        "bn": "মূল প্রসেসর ও হিটসিঙ্ক"
+      },
+      "function": {
+        "en": "Extruded aluminum cooling block dissipating heat from the control/forwarding silicon.",
+        "bn": "প্রসেসর ও ফরওয়ার্ডিং চিপের তাপ নির্গমনের জন্য অ্যালুমিনিয়াম হিটসিঙ্ক।"
+      },
+      "keySpec": "Fortinet SoC4 ASIC · fanless",
+      "material": "Extruded aluminum 6063",
+      "fasteners": "Spring clips / thermal pad",
+      "tool": "ESD Tweezers",
+      "connections": [
+        "pcb"
+      ],
+      "kind": "soc-heatsink",
+      "sizeMm": [
+        56.160000000000004,
+        13.86,
+        54.400000000000006
+      ],
+      "offsetMm": [
+        -30.240000000000002,
+        0,
+        -8
+      ],
+      "explodeVectorMm": [
+        -21.6,
+        36,
+        0
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "psu",
+      "order": 4,
+      "name": {
+        "en": "12V DC Power Input Stage",
+        "bn": "১২V DC পাওয়ার স্টেজ"
+      },
+      "function": {
+        "en": "Converts incoming mains/DC power into regulated internal voltage rails.",
+        "bn": "ইনপুট AC/DC পাওয়ারকে অভ্যন্তরীণ নিয়ন্ত্রিত ভোল্টেজে রূপান্তর করে।"
+      },
+      "keySpec": "12V DC 3A · 18.5 W max",
+      "material": "Galvanized steel cage / SMPS PCB",
+      "fasteners": "Captive latch or screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate",
+        "pcb"
+      ],
+      "kind": "psu",
+      "sizeMm": [
+        60.480000000000004,
+        21.175,
+        83.2
+      ],
+      "offsetMm": [
+        60.480000000000004,
+        -3.85,
+        -28.799999999999997
+      ],
+      "explodeVectorMm": [
+        47.52,
+        18,
+        -32
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "source": "Fortinet FortiGate 60F datasheet (SoC4, 10× GE RJ45, fanless 18.5 W)",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 5,
+      "name": {
+        "en": "Front Silkscreen Faceplate",
+        "bn": "সামনের ফেসপ্লেট"
+      },
+      "function": {
+        "en": "Provides port labeling, LED light pipes, and EMI front bezel framing.",
+        "bn": "পোর্ট লেবেল, LED লাইট পাইপ এবং সামনের EMI ফ্রেম।"
+      },
+      "keySpec": "216 × 38.5 mm front bezel",
+      "material": "ABS bezel",
+      "fasteners": "Clip tabs / side screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        216,
+        36.5,
+        4.5
+      ],
+      "offsetMm": [
+        0,
+        0,
+        80
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        56
+      ],
+      "assemblyOrder": 5,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 6,
+      "name": {
+        "en": "Top Enclosure Lid",
+        "bn": "উপরের ঢাকনা"
+      },
+      "function": {
+        "en": "Protects internal electronics from dust/ESD and directs cooling airflow.",
+        "bn": "ভেতরের যন্ত্রাংশকে ধুলাবালি ও ESD থেকে রক্ষা করে।"
+      },
+      "keySpec": "216 × 160 mm vented lid",
+      "material": "Matte ABS shell",
+      "fasteners": "M3 perimeter screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        212,
+        3.08,
+        156
+      ],
+      "offsetMm": [
+        0,
+        17.325,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        48,
+        0
+      ],
+      "assemblyOrder": 6,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

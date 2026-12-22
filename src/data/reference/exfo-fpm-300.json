@@ -1,0 +1,298 @@
+{
+  "deviceId": "exfo-fpm-300",
+  "brand": "exfo",
+  "model": "FPM-300",
+  "name": "EXFO FPM-300 Optical Power Meter (OPM)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 100,
+    "height": 185,
+    "depth": 55
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "EXFO FPM-300 Optical Power Meter Datasheet",
+      "url": "https://www.exfo.com/en/products/field-network-testing/optical-loss-test-sets/fpm-300/",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (185×100×55 mm), weight (0.4 kg), and 10 calibrated wavelengths match EXFO FPM-300 datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 100,
+      "heightMM": 185,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "8 physical element(s) placed from datasheet/guide.",
+      "elements": [
+        {
+          "id": "opm-lcd",
+          "kind": "lcd",
+          "label": "OPM DISPLAY",
+          "position": {
+            "x": 50,
+            "y": 123,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 76,
+            "heightMM": 52
+          },
+          "shape": "rect",
+          "color": "Backlit instrument LCD display",
+          "material": "Glass LCD + dark ABS bezel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screen:opm"
+        },
+        {
+          "id": "pwr-led",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 20,
+            "y": 83,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; LED color: green"
+        },
+        {
+          "id": "ref-led",
+          "kind": "led",
+          "label": "REF",
+          "position": {
+            "x": 80,
+            "y": 83,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "amber status LED",
+          "material": "Translucent epoxy dome",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-ref\"; LED color: amber"
+        },
+        {
+          "id": "btn-pwr",
+          "kind": "button",
+          "label": "PWR",
+          "position": {
+            "x": 24,
+            "y": 53,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        },
+        {
+          "id": "btn-lam",
+          "kind": "button",
+          "label": "λ",
+          "position": {
+            "x": 50,
+            "y": 53,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        },
+        {
+          "id": "btn-ref",
+          "kind": "button",
+          "label": "dB/REF",
+          "position": {
+            "x": 76,
+            "y": 53,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        },
+        {
+          "id": "btn-dbm",
+          "kind": "button",
+          "label": "dBm/W",
+          "position": {
+            "x": 35,
+            "y": 31,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        },
+        {
+          "id": "btn-zero",
+          "kind": "button",
+          "label": "ZERO",
+          "position": {
+            "x": 65,
+            "y": 31,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 100,
+      "heightMM": 185,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 55,
+      "heightMM": 185,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 55,
+      "heightMM": 185,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "1 physical element(s) placed from datasheet/guide.",
+      "elements": [
+        {
+          "id": "usb-port",
+          "kind": "usb",
+          "label": "USB",
+          "position": {
+            "x": 28,
+            "y": 35,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 8
+          },
+          "shape": "rect",
+          "color": "Silver USB shell",
+          "material": "Nickel-plated steel shell",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"usb-data\"; Interface subtype: usbA"
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 100,
+      "heightMM": 55,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "1 physical element(s) placed from datasheet/guide.",
+      "elements": [
+        {
+          "id": "opm-in",
+          "kind": "port",
+          "label": "OPTICAL IN",
+          "position": {
+            "x": 50,
+            "y": 28,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 18,
+            "heightMM": 18
+          },
+          "shape": "rect",
+          "color": "Green SC/APC test adapter",
+          "material": "PBT green housing + zirconia ferrule sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"opm-in\"; Interface subtype: scApc"
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 100,
+      "heightMM": 55,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    }
+  }
+}

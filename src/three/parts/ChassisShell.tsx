@@ -90,6 +90,68 @@ export function createExactChassisBodyGeometry(
   return geo;
 }
 
+export function createDomeClosureGeometry(diameterMm: number, heightMm: number): THREE.BufferGeometry {
+  const R = mm(diameterMm / 2);
+  const H = mm(heightMm);
+  const halfH = H / 2;
+  const bodyTopY = halfH - R;
+
+  const pts: THREE.Vector2[] = [
+    new THREE.Vector2(0, -halfH),
+    new THREE.Vector2(R * 0.94, -halfH),
+    new THREE.Vector2(R * 0.98, -halfH + mm(24)),
+    // Clamp collar bulge near base
+    new THREE.Vector2(R * 1.12, -halfH + mm(34)),
+    new THREE.Vector2(R * 1.12, -halfH + mm(66)),
+    new THREE.Vector2(R * 1.0, -halfH + mm(74)),
+    // Main vertical ribbed barrel
+    new THREE.Vector2(R * 1.0, bodyTopY),
+  ];
+
+  // Smooth hemispherical dome cap
+  const steps = 12;
+  for (let i = 1; i <= steps; i++) {
+    const theta = (i / steps) * (Math.PI / 2);
+    pts.push(new THREE.Vector2(Math.max(0, Math.cos(theta) * R), bodyTopY + Math.sin(theta) * R));
+  }
+
+  const geo = new THREE.LatheGeometry(pts, 32);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+export function createVflPenGeometry(diameterMm: number, heightMm: number): THREE.BufferGeometry {
+  const R = mm(diameterMm / 2);
+  const H = mm(heightMm);
+  const halfH = H / 2;
+
+  const pts: THREE.Vector2[] = [
+    new THREE.Vector2(0, -halfH),
+    new THREE.Vector2(R * 0.85, -halfH),
+    new THREE.Vector2(R * 0.96, -halfH + mm(4)),
+    // Rear tail cap
+    new THREE.Vector2(R * 0.96, -halfH + mm(18)),
+    new THREE.Vector2(R * 0.88, -halfH + mm(20)),
+    // Main knurled barrel
+    new THREE.Vector2(R * 1.0, -halfH + mm(24)),
+    new THREE.Vector2(R * 1.0, halfH - mm(42)),
+    // Grip rings near top
+    new THREE.Vector2(R * 0.92, halfH - mm(38)),
+    new THREE.Vector2(R * 1.02, halfH - mm(34)),
+    new THREE.Vector2(R * 0.92, halfH - mm(30)),
+    new THREE.Vector2(R * 1.02, halfH - mm(26)),
+    // Tapered aluminum emitter head
+    new THREE.Vector2(R * 0.88, halfH - mm(18)),
+    new THREE.Vector2(R * 0.62, halfH - mm(4)),
+    new THREE.Vector2(R * 0.52, halfH),
+    new THREE.Vector2(0, halfH),
+  ];
+
+  const geo = new THREE.LatheGeometry(pts, 28);
+  geo.computeVertexNormals();
+  return geo;
+}
+
 export function createDiscApChassisGeometry(diameterMm: number, heightMm: number): THREE.BufferGeometry {
   const R = mm(diameterMm / 2);
   const H = mm(heightMm);
@@ -347,8 +409,20 @@ export function ChassisShell({
   const D = mm(dims.depth);
 
   const profile = useMemo(() => deriveChassisShapeProfile(reference, device), [device, reference]);
+  const isDome = device.category === 'splice-closure';
+  const isPen =
+    device.category === 'test-instrument' &&
+    dims.width <= 32 &&
+    dims.depth <= 32 &&
+    dims.height >= 120;
 
   const bodyGeometry = useMemo(() => {
+    if (isDome) {
+      return createDomeClosureGeometry(Math.min(dims.width, dims.depth), dims.height);
+    }
+    if (isPen) {
+      return createVflPenGeometry(Math.min(dims.width, dims.depth), dims.height);
+    }
     if (profile.isDisc) {
       return createDiscApChassisGeometry(dims.width, dims.height);
     }
@@ -359,7 +433,7 @@ export function ChassisShell({
       profile.cornerRadiusMM,
       profile.bevelMM,
     );
-  }, [dims.depth, dims.height, dims.width, profile]);
+  }, [device.category, dims.depth, dims.height, dims.width, isDome, isPen, profile]);
 
   useEffect(() => () => bodyGeometry.dispose(), [bodyGeometry]);
 
@@ -536,7 +610,7 @@ export function ChassisShell({
           )}
 
           {/* Distinct front anodized faceplate collar for metal/rack enclosures */}
-          {!profile.isDisc && !xrayMode && !blueprintMode && (
+          {!profile.isDisc && !isDome && !isPen && !xrayMode && !blueprintMode && (
             <mesh
               position={[0, 0, D / 2 - mm(0.6)]}
               material={frontTrimMaterial}
@@ -548,8 +622,8 @@ export function ChassisShell({
             </mesh>
           )}
 
-          {/* Top cover seam lines (non-disc) — lifted 0.35 mm above shell to eliminate z-fighting */}
-          {!profile.isDisc && !xrayMode && (
+          {/* Top cover seam lines (non-disc, non-dome, non-pen) — lifted 0.35 mm above shell to eliminate z-fighting */}
+          {!profile.isDisc && !isDome && !isPen && !xrayMode && (
             <group ref={topCoverRef}>
               <mesh
                 position={[0, H / 2 + mm(0.35), 0]}

@@ -1,0 +1,655 @@
+{
+  "deviceId": "generic-hub-8p-100m",
+  "brand": "netanatomy-lab",
+  "model": "REF-HUB-8P100",
+  "name": "Generic 8-Port 10/100 Ethernet Hub",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 175,
+    "height": 30,
+    "depth": 102
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "IEEE 802.3 Ethernet Repeater Reference",
+      "url": "https://standards.ieee.org/ieee/802.3/10422/",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic reference design (unverified dimensions/layout). Illustrates legacy Layer-1 8-port 10/100 hub hardware.",
+  "faces": {
+    "front": {
+      "widthMM": 175,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 14,
+            "y": 20,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3,
+            "heightMM": 3
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\""
+        },
+        {
+          "id": "led-col",
+          "kind": "led",
+          "label": "COL",
+          "position": {
+            "x": 14,
+            "y": 10,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3,
+            "heightMM": 3
+          },
+          "shape": "round",
+          "color": "Translucent amber",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-col\""
+        },
+        {
+          "id": "eth1",
+          "kind": "port",
+          "label": "1",
+          "position": {
+            "x": 36,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "led-eth1",
+          "kind": "led",
+          "label": "L1",
+          "position": {
+            "x": 36,
+            "y": 23.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.6,
+            "heightMM": 2.6
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-eth1\""
+        },
+        {
+          "id": "eth2",
+          "kind": "port",
+          "label": "2",
+          "position": {
+            "x": 53.5,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth2\"; Interface subtype: rj45"
+        },
+        {
+          "id": "led-eth2",
+          "kind": "led",
+          "label": "L2",
+          "position": {
+            "x": 53.5,
+            "y": 23.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.6,
+            "heightMM": 2.6
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-eth2\""
+        },
+        {
+          "id": "eth3",
+          "kind": "port",
+          "label": "3",
+          "position": {
+            "x": 71,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth3\"; Interface subtype: rj45"
+        },
+        {
+          "id": "led-eth3",
+          "kind": "led",
+          "label": "L3",
+          "position": {
+            "x": 71,
+            "y": 23.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.6,
+            "heightMM": 2.6
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-eth3\""
+        },
+        {
+          "id": "eth4",
+          "kind": "port",
+          "label": "4",
+          "position": {
+            "x": 88.5,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth4\"; Interface subtype: rj45"
+        },
+        {
+          "id": "led-eth4",
+          "kind": "led",
+          "label": "L4",
+          "position": {
+            "x": 88.5,
+            "y": 23.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.6,
+            "heightMM": 2.6
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-eth4\""
+        },
+        {
+          "id": "eth5",
+          "kind": "port",
+          "label": "5",
+          "position": {
+            "x": 106,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth5\"; Interface subtype: rj45"
+        },
+        {
+          "id": "led-eth5",
+          "kind": "led",
+          "label": "L5",
+          "position": {
+            "x": 106,
+            "y": 23.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.6,
+            "heightMM": 2.6
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-eth5\""
+        },
+        {
+          "id": "eth6",
+          "kind": "port",
+          "label": "6",
+          "position": {
+            "x": 123.5,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth6\"; Interface subtype: rj45"
+        },
+        {
+          "id": "led-eth6",
+          "kind": "led",
+          "label": "L6",
+          "position": {
+            "x": 123.5,
+            "y": 23.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.6,
+            "heightMM": 2.6
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-eth6\""
+        },
+        {
+          "id": "eth7",
+          "kind": "port",
+          "label": "7",
+          "position": {
+            "x": 141,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth7\"; Interface subtype: rj45"
+        },
+        {
+          "id": "led-eth7",
+          "kind": "led",
+          "label": "L7",
+          "position": {
+            "x": 141,
+            "y": 23.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.6,
+            "heightMM": 2.6
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-eth7\""
+        },
+        {
+          "id": "eth8",
+          "kind": "port",
+          "label": "8",
+          "position": {
+            "x": 158.5,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth8\"; Interface subtype: rj45"
+        },
+        {
+          "id": "led-eth8",
+          "kind": "led",
+          "label": "L8",
+          "position": {
+            "x": 158.5,
+            "y": 23.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.6,
+            "heightMM": 2.6
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-eth8\""
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 175,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "dc-in",
+          "kind": "dc-jack",
+          "label": "9V DC",
+          "position": {
+            "x": 24,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Black ABS / brass contacts",
+          "material": "PA66 nylon / brass pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dc-in\"; Interface subtype: dc-barrel"
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 102,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-l",
+          "kind": "vent",
+          "label": "VENT-L",
+          "position": {
+            "x": 51,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 68,
+            "heightMM": 12
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element positioned on left face."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 102,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-r",
+          "kind": "vent",
+          "label": "VENT-R",
+          "position": {
+            "x": 51,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 68,
+            "heightMM": 12
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element positioned on right face."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 175,
+      "heightMM": 102,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "label-top",
+          "kind": "label",
+          "label": "8-PORT 10/100 HUB",
+          "position": {
+            "x": 87.5,
+            "y": 51,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 110,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum / dark slate",
+          "material": "Anodized aluminum or powder-coated steel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label element positioned on top face."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 175,
+      "heightMM": 102,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "foot-fl",
+          "kind": "mounting-hole",
+          "label": "FOOT-FL",
+          "position": {
+            "x": 18,
+            "y": 85.68,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-fr",
+          "kind": "mounting-hole",
+          "label": "FOOT-FR",
+          "position": {
+            "x": 157,
+            "y": 85.68,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rl",
+          "kind": "mounting-hole",
+          "label": "FOOT-RL",
+          "position": {
+            "x": 18,
+            "y": 16.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rr",
+          "kind": "mounting-hole",
+          "label": "FOOT-RR",
+          "position": {
+            "x": 157,
+            "y": 16.32,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "serial-sticker",
+          "kind": "sticker",
+          "label": "S/N · MAC",
+          "position": {
+            "x": 87.5,
+            "y": 51,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 78.75,
+            "heightMM": 36.72
+          },
+          "shape": "rect",
+          "color": "Off-white label area",
+          "material": "Thermal-transfer polyester label",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "stickerArea element positioned on bottom face."
+        }
+      ]
+    }
+  }
+}

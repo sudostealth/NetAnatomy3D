@@ -263,6 +263,10 @@ export function DeviceInspectorPage() {
   const [explodeOpen, setExplodeOpen] = useState(false);
   const [statusOpen, setStatusOpen] = useState(false);
   const [toolbarVisible, setToolbarVisible] = useState(true);
+  const [vnfOverlayOpen, setVnfOverlayOpen] = useState(true);
+
+  const hasLogicalLayer =
+    (device.virtualFunctions?.length ?? 0) > 0 || (device.logicalInterfaces?.length ?? 0) > 0;
 
   const anyPopoverOpen = viewMenuOpen || toolsMenuOpen || explodeOpen;
 
@@ -488,6 +492,94 @@ export function DeviceInspectorPage() {
         className="relative min-h-[340px] flex-1 lg:w-[65%] lg:flex-none"
       >
         <Viewer ref={viewerRef} device={device} hideHud />
+
+        {/* 5G Core Logical Layer Overlay (VNF badges + N2/N3/N4/N6 — NOT physical ports) */}
+        {hasLogicalLayer && (
+          <div className="pointer-events-auto absolute top-4 right-4 z-20 flex flex-col items-end gap-2 max-w-[540px]">
+            <button
+              type="button"
+              data-testid="vnf-overlay-toggle"
+              onClick={() => setVnfOverlayOpen((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#22D3EE]/40 bg-[#0B1220]/95 px-3.5 py-1.5 text-[13px] font-medium text-[#5EEAD4] shadow-[var(--shadow-calm)] hover:border-[#22D3EE]/70 cursor-pointer"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#22D3EE]" aria-hidden="true" />
+              <span>{vnfOverlayOpen ? t('vnf.hide') : t('vnf.toggle')}</span>
+            </button>
+
+            {vnfOverlayOpen && (
+              <div
+                data-testid="vnf-logical-overlay"
+                className="w-full rounded-[14px] border border-[#22D3EE]/35 bg-[#0B1220]/95 p-3 shadow-[var(--shadow-calm)] space-y-2"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-[13px] font-semibold text-[#E8ECF2] leading-snug">
+                      {t('vnf.title')}
+                    </div>
+                    <p className="text-[12px] leading-snug text-[#A9B3C1]">
+                      {t('vnf.note')}
+                    </p>
+                  </div>
+                  {(device.virtualFunctions?.length ?? 0) > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {device.virtualFunctions!.map((vf) => {
+                        const tone =
+                          vf.plane === 'user'
+                            ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-300'
+                            : vf.plane === 'management'
+                              ? 'border-amber-400/40 bg-amber-500/12 text-amber-300'
+                              : 'border-cyan-400/40 bg-cyan-500/12 text-cyan-200';
+                        const planeLabel =
+                          vf.plane === 'user'
+                            ? t('vnf.userPlane')
+                            : vf.plane === 'management'
+                              ? t('vnf.mgmtPlane')
+                              : t('vnf.controlPlane');
+                        return (
+                          <div
+                            key={vf.code}
+                            title={vf.description}
+                            className={`rounded-md border px-2 py-0.5 text-[12px] leading-tight ${tone}`}
+                          >
+                            <span className="font-mono font-semibold">{vf.code}</span>
+                            <span className="ml-1 opacity-80">{planeLabel}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                {(device.logicalInterfaces?.length ?? 0) > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 border-t border-white/[0.08] pt-2">
+                    {device.logicalInterfaces!.map((li) => (
+                      <div
+                        key={li.name}
+                        className="flex items-center justify-between gap-2 rounded-md border border-white/[0.07] bg-[#111827] px-2 py-1 text-[12px]"
+                      >
+                        <div className="min-w-0 truncate">
+                          <span
+                            className={`font-mono font-semibold ${
+                              li.plane === 'user' ? 'text-emerald-300' : 'text-cyan-300'
+                            }`}
+                          >
+                            {li.name}
+                          </span>
+                          <span className="ml-1 text-[#A9B3C1]">
+                            {li.from}→{li.to}
+                          </span>
+                        </div>
+                        <span className="shrink-0 font-mono text-[12px] text-[#8794A6]">
+                          {li.protocol}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Guided Tour Floating Callout (Solid — no backdrop-blur over WebGL) */}
         {activeTourStop && (

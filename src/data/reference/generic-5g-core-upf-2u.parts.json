@@ -1,0 +1,313 @@
+{
+  "deviceId": "generic-5g-core-upf-2u",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Illustrative generic internal layout — exact vendor PCB/backplane CAD not published.",
+    "bn": "ধারণামূলক অভ্যন্তরীণ লেআউট — ভেন্ডরের প্রকৃত PCB CAD প্রকাশিত নয়।"
+  },
+  "sourceSummary": "Generic 2U 5G Core Appliance (AMF / SMF / UPF) (2U)",
+  "parts": [
+    {
+      "id": "generic-5g-core-upf-2u-chassis-base",
+      "order": 1,
+      "assemblyOrder": 1,
+      "kind": "chassis-frame",
+      "name": {
+        "en": "2U Rackmount Steel Chassis Base",
+        "bn": "2U র‍্যাকমাউন্ট স্টিল চ্যাসিস বেস"
+      },
+      "function": {
+        "en": "Structural EIA-310 steel enclosure with rail studs and airflow baffles",
+        "bn": "রেল স্টাড ও এয়ারফ্লো বাফলসহ স্টিল কাঠামো"
+      },
+      "keySpec": "438×87×680 mm",
+      "material": "SGCC galvanized steel",
+      "fasteners": "Integrated rivets + rack ears",
+      "tool": "Phillips #2",
+      "connections": [],
+      "sizeMm": [
+        438,
+        12.180000000000001,
+        680
+      ],
+      "offsetMm": [
+        0,
+        -36.54,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -69.60000000000001,
+        0
+      ],
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "generic-5g-core-upf-2u-mainboard",
+      "order": 2,
+      "assemblyOrder": 2,
+      "kind": "pcb",
+      "name": {
+        "en": "Telco Cloud Dual-Socket Board + SmartNIC/SyncE",
+        "bn": "টেলকো ক্লাউড বোর্ড ও SmartNIC"
+      },
+      "function": {
+        "en": "Dual-channel compute board hosting CPUs, ECC DDR5 RAM, and BMC/IPMI chip",
+        "bn": "CPU, ECC RAM এবং BMC/IPMI চিপসমৃদ্ধ মাদারবোর্ড"
+      },
+      "keySpec": "DPDK/SR-IOV · GPU/DPU · 6× NVMe · IPMI",
+      "material": "Multi-layer FR-4 PCB + copper planes",
+      "fasteners": "9× M3 standoff screws",
+      "tool": "Phillips #2 + ESD strap",
+      "connections": [
+        "generic-5g-core-upf-2u-chassis-base"
+      ],
+      "sizeMm": [
+        341.64,
+        15.66,
+        421.6
+      ],
+      "offsetMm": [
+        0,
+        -10.44,
+        -27.2
+      ],
+      "explodeVectorMm": [
+        0,
+        13.049999999999999,
+        0
+      ],
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "generic-5g-core-upf-2u-psu-redundant",
+      "order": 3,
+      "assemblyOrder": 3,
+      "kind": "psu",
+      "name": {
+        "en": "Dual Redundant Hot-Swap PSU (IEC C14)",
+        "bn": "ডুয়াল রিডান্ডেন্ট হট-সোয়াপ PSU (IEC C14)"
+      },
+      "function": {
+        "en": "1+1 AC-DC power supply modules with pull-latch handles and C14 inlets",
+        "bn": "হ্যান্ডেল ও C14 ইনলেটসহ ১+১ ব্যাকআপ পাওয়ার সাপ্লাই"
+      },
+      "keySpec": "2× 800W 80+ Platinum",
+      "material": "Stamped steel + nylon C14 shroud",
+      "fasteners": "Tool-less snap latch",
+      "tool": "None (hot-swap)",
+      "connections": [
+        "generic-5g-core-upf-2u-mainboard"
+      ],
+      "sizeMm": [
+        105.11999999999999,
+        62.64,
+        204
+      ],
+      "offsetMm": [
+        -140.16,
+        0,
+        -204
+      ],
+      "explodeVectorMm": [
+        -52.559999999999995,
+        0,
+        -108.8
+      ],
+      "documented": false,
+      "qty": 2
+    },
+    {
+      "id": "generic-5g-core-upf-2u-fan-wall",
+      "order": 4,
+      "assemblyOrder": 4,
+      "kind": "fan",
+      "name": {
+        "en": "Hot-Swap Mid-Chassis Cooling Fan Bank",
+        "bn": "হট-সোয়াপ মিড-চ্যাসিস কুলিং ফ্যান ব্যাংক"
+      },
+      "function": {
+        "en": "Counter-rotating PWM fans driving front-to-rear high-static-pressure airflow",
+        "bn": "সামনে থেকে পেছনে উচ্চচাপের বাতাস প্রবাহকারী ফ্যান"
+      },
+      "keySpec": "4× 80 mm PWM Fans",
+      "material": "PBT fiberglass frame",
+      "fasteners": "Tool-less carrier latch",
+      "tool": "None (hot-swap)",
+      "connections": [
+        "generic-5g-core-upf-2u-mainboard"
+      ],
+      "sizeMm": [
+        359.15999999999997,
+        56.550000000000004,
+        34
+      ],
+      "offsetMm": [
+        0,
+        0,
+        108.8
+      ],
+      "explodeVectorMm": [
+        0,
+        60.9,
+        40.8
+      ],
+      "documented": false,
+      "qty": 4
+    },
+    {
+      "id": "generic-5g-core-upf-2u-pcie-card",
+      "order": 5,
+      "assemblyOrder": 5,
+      "kind": "soc-heatsink",
+      "name": {
+        "en": "PCIe Riser + GPU/DPU & 25G NIC Cards",
+        "bn": "PCIe রাইজার + GPU/DPU ও 25G NIC কার্ড"
+      },
+      "function": {
+        "en": "Hardware packet/AI acceleration card plus dual-port SFP28 optical NIC",
+        "bn": "হার্ডওয়্যার অ্যাক্সিলারেটর ও ডুয়াল SFP28 অপটিক্যাল NIC"
+      },
+      "keySpec": "PCIe Gen4 x16 GPU + 2× 25G SFP28",
+      "material": "Anodized aluminum heatsink + stainless bracket",
+      "fasteners": "Thumbscrew + riser clip",
+      "tool": "Phillips #1",
+      "connections": [
+        "generic-5g-core-upf-2u-mainboard"
+      ],
+      "sizeMm": [
+        122.64000000000001,
+        48.720000000000006,
+        204
+      ],
+      "offsetMm": [
+        96.36,
+        0,
+        -190.4
+      ],
+      "explodeVectorMm": [
+        43.800000000000004,
+        0,
+        -108.8
+      ],
+      "documented": false,
+      "qty": 2
+    },
+    {
+      "id": "generic-5g-core-upf-2u-drive-caddies",
+      "order": 6,
+      "assemblyOrder": 6,
+      "kind": "sfp-cages",
+      "name": {
+        "en": "6× Hot-Swap NVMe/SSD Drive Caddies",
+        "bn": "6× হট-সোয়াপ NVMe/SSD ড্রাইভ ক্যাডি"
+      },
+      "function": {
+        "en": "Front-accessible tool-less storage trays with activity/fault LEDs",
+        "bn": "LED-সহ সামনে থেকে খোলা যায় এমন ড্রাইভ ট্রে"
+      },
+      "keySpec": "6× 2.5\" U.2/NVMe",
+      "material": "Aluminum rail + ABS latch",
+      "fasteners": "Quick-release lever",
+      "tool": "None (hot-swap)",
+      "connections": [
+        "generic-5g-core-upf-2u-mainboard"
+      ],
+      "sizeMm": [
+        219,
+        53.94,
+        110
+      ],
+      "offsetMm": [
+        52.559999999999995,
+        0,
+        258.4
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        122.39999999999999
+      ],
+      "documented": false,
+      "qty": 6
+    },
+    {
+      "id": "generic-5g-core-upf-2u-front-bezel",
+      "order": 7,
+      "assemblyOrder": 7,
+      "kind": "faceplate",
+      "name": {
+        "en": "Locking Front Security Bezel + Status LCD",
+        "bn": "লকসহ ফ্রন্ট সিকিউরিটি বেজেল ও স্ট্যাটাস LCD"
+      },
+      "function": {
+        "en": "Prevents unauthorized physical drive/power pulls; houses key cylinder & OLED",
+        "bn": "অননুমোদিত ড্রাইভ খোলা রোধ করে; কী-লক ও LCD থাকে"
+      },
+      "keySpec": "Key-lock cylinder + dust filter",
+      "material": "Perforated steel + ABS trim",
+      "fasteners": "Tubular key lock + snap tab",
+      "tool": "Bezel key",
+      "connections": [
+        "generic-5g-core-upf-2u-chassis-base"
+      ],
+      "sizeMm": [
+        438,
+        87,
+        14
+      ],
+      "offsetMm": [
+        0,
+        0,
+        340
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        170
+      ],
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "generic-5g-core-upf-2u-top-lid",
+      "order": 8,
+      "assemblyOrder": 8,
+      "kind": "top-cover",
+      "name": {
+        "en": "Tool-less Steel Service Lid",
+        "bn": "টুল-লেস স্টিল সার্ভিস কভার"
+      },
+      "function": {
+        "en": "Pressurized cooling cover with service diagram sticker",
+        "bn": "কুলিং এয়ারফ্লো ধরে রাখার উপরের ঢাকনা"
+      },
+      "keySpec": "Sliding latch top panel",
+      "material": "Powder-coated steel",
+      "fasteners": "1× thumbscrew + release latch",
+      "tool": "None / Phillips #2",
+      "connections": [
+        "generic-5g-core-upf-2u-chassis-base"
+      ],
+      "sizeMm": [
+        438,
+        4,
+        680
+      ],
+      "offsetMm": [
+        0,
+        41.76,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        126.14999999999999,
+        0
+      ],
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

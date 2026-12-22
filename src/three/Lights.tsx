@@ -10,6 +10,7 @@ interface LightsProps {
   blueprintMode?: boolean;
   studioBoost?: boolean;
   preset?: LightingPreset;
+  maxExtentMm?: number;
 }
 
 const PRESET_RIG: Record<
@@ -66,10 +67,12 @@ export function Lights({
   blueprintMode = false,
   studioBoost = false,
   preset = 'studio',
+  maxExtentMm = 450,
 }: LightsProps) {
   const { gl, scene, invalidate } = useThree();
   const rig = PRESET_RIG[preset] ?? PRESET_RIG.studio;
   const boost = studioBoost ? 1.12 : 1;
+  const shadowScale = Math.max(1, maxExtentMm / 500);
 
   useEffect(() => {
     const pmremGenerator = new THREE.PMREMGenerator(gl);
@@ -97,20 +100,20 @@ export function Lights({
         ]}
       />
       <directionalLight
-        position={[2.4, 3.2, 2.8]}
+        position={[2.4 * shadowScale, 3.2 * shadowScale, 2.8 * shadowScale]}
         intensity={blueprintMode ? 0.95 : rig.key * boost}
         color={blueprintMode ? '#e0f2fe' : rig.keyColor}
         castShadow={!lowQuality && !blueprintMode}
         shadow-mapSize-width={lowQuality ? 512 : 1024}
         shadow-mapSize-height={lowQuality ? 512 : 1024}
         shadow-camera-near={0.2}
-        shadow-camera-far={12}
-        shadow-camera-left={-2.5}
-        shadow-camera-right={2.5}
-        shadow-camera-top={2.5}
-        shadow-camera-bottom={-2.5}
+        shadow-camera-far={12 * shadowScale}
+        shadow-camera-left={-2.5 * shadowScale}
+        shadow-camera-right={2.5 * shadowScale}
+        shadow-camera-top={2.5 * shadowScale}
+        shadow-camera-bottom={-2.5 * shadowScale}
         shadow-bias={-0.0005}
-        shadow-normalBias={0.015}
+        shadow-normalBias={0.015 * shadowScale}
       />
       <directionalLight
         position={[-2.6, 1.4, 1.2]}

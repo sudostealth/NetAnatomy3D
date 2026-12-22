@@ -1,0 +1,340 @@
+{
+  "deviceId": "generic-fdb-nap-16p",
+  "brand": "netanatomy-lab",
+  "model": "REF-FDB-NAP16",
+  "name": "Generic 16-Port Outdoor FDB / NAP Box (IP65)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 260,
+    "height": 310,
+    "depth": 92
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "FTTH Distribution Terminal Reference (IEC 61753)",
+      "url": "https://www.iec.ch/",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic outdoor IP65 16-port FDB/NAP distribution box reference design.",
+  "faces": {
+    "front": {
+      "widthMM": 260,
+      "heightMM": 310,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "latch-t",
+          "kind": "button",
+          "label": "LATCH 1",
+          "position": {
+            "x": 248,
+            "y": 210,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Dark ABS latch + nickel clip",
+          "material": "ABS / brass mechanical hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "enclosure-latch"
+        },
+        {
+          "id": "latch-b",
+          "kind": "button",
+          "label": "LATCH 2",
+          "position": {
+            "x": 248,
+            "y": 100,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Dark ABS latch + nickel clip",
+          "material": "ABS / brass mechanical hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "enclosure-latch"
+        },
+        {
+          "id": "lbl",
+          "kind": "label",
+          "label": "FDB / NAP · 16P",
+          "position": {
+            "x": 130,
+            "y": 190,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 120,
+            "heightMM": 22
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "Steel / ABS enclosure hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 260,
+      "heightMM": 310,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 92,
+      "heightMM": 310,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 92,
+      "heightMM": 310,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 260,
+      "heightMM": 92,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 260,
+      "heightMM": 92,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "nap-drop-1",
+          "kind": "port",
+          "label": "1-2",
+          "position": {
+            "x": 32,
+            "y": 46,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"nap-drop-1\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "nap-drop-2",
+          "kind": "port",
+          "label": "3-4",
+          "position": {
+            "x": 58,
+            "y": 46,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"nap-drop-2\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "nap-drop-3",
+          "kind": "port",
+          "label": "5-6",
+          "position": {
+            "x": 84,
+            "y": 46,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"nap-drop-3\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "nap-drop-4",
+          "kind": "port",
+          "label": "7-8",
+          "position": {
+            "x": 110,
+            "y": 46,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"nap-drop-4\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "nap-drop-5",
+          "kind": "port",
+          "label": "9-10",
+          "position": {
+            "x": 136,
+            "y": 46,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"nap-drop-5\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "nap-drop-6",
+          "kind": "port",
+          "label": "11-12",
+          "position": {
+            "x": 162,
+            "y": 46,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"nap-drop-6\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "nap-drop-7",
+          "kind": "port",
+          "label": "13-14",
+          "position": {
+            "x": 188,
+            "y": 46,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"nap-drop-7\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "nap-drop-8",
+          "kind": "port",
+          "label": "15-16",
+          "position": {
+            "x": 214,
+            "y": 46,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"nap-drop-8\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "feeder-gland",
+          "kind": "ground-lug",
+          "label": "FEEDER",
+          "position": {
+            "x": 238,
+            "y": 46,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 20
+          },
+          "shape": "round",
+          "color": "Black rubber cable gland",
+          "material": "EPDM rubber + nylon locknut",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "cable-gland"
+        }
+      ]
+    }
+  }
+}

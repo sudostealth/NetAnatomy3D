@@ -1,0 +1,167 @@
+{
+  "deviceId": "exfo-fls-300",
+  "documentedLayout": true,
+  "disclaimer": {
+    "en": "Illustrative internal assembly (measurement PCB, battery pack, optical detector/laser bench).",
+    "bn": "উদাহরণস্বরূপ অভ্যন্তরীণ লেআউট (মেজারমেন্ট PCB, ব্যাটারি ও অপটিক্যাল মডিউল)।"
+  },
+  "sourceSummary": "EXFO FLS-300 (185×100×55 mm, 0.4 kg)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Rear Shell & Battery Bay",
+        "bn": "পিছনের শেল ও ব্যাটারি চেম্বার"
+      },
+      "function": {
+        "en": "Structural rear/lower shell and battery bay housing.",
+        "bn": "পিছনের মূল কাঠামো ও ব্যাটারি চেম্বার।"
+      },
+      "keySpec": "100 × 185 × 55 mm",
+      "material": "Rubber-overmolded PC/ABS",
+      "fasteners": "Captive hex/Phillips screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        98,
+        12,
+        53
+      ],
+      "offsetMm": [
+        0,
+        -74,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -64.75,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": true,
+      "source": "EXFO FLS-300 (185×100×55 mm, 0.4 kg)",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "Dual-λ Laser Diode Driver PCB",
+        "bn": "ডুয়াল-λ লেজার ড্রাইভার PCB"
+      },
+      "function": {
+        "en": "Measurement ADC/photodiode front-end, laser driver, or FPGA packet capture engine.",
+        "bn": "পরিমাপের সেন্সর/ফটোডায়োড, লেজার ড্রাইভার বা প্যাকেট ক্যাপচার বোর্ড।"
+      },
+      "keySpec": "1310/1550 nm CW / 270 Hz–2 kHz",
+      "material": "Multi-layer FR-4 PCB + shielded optical/RF module",
+      "fasteners": "Brass standoffs",
+      "tool": "ESD Wrist Strap",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        80,
+        16,
+        35.75
+      ],
+      "offsetMm": [
+        0,
+        -9.25,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        29.6,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": true,
+      "source": "EXFO FLS-300 (185×100×55 mm, 0.4 kg)",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "LCD Bezel & Laser Safety Panel",
+        "bn": "LCD বেজেল ও কি-প্যাড"
+      },
+      "function": {
+        "en": "Front display bezel, sealed keypad membrane, and test port bulkhead.",
+        "bn": "ডিসপ্লে বেজেল, কি-প্যাড ও টেস্ট পোর্ট প্যানেল।"
+      },
+      "keySpec": "100 × 185 mm instrument front",
+      "material": "ABS + silicone keypad",
+      "fasteners": "Snap clips / screws",
+      "tool": "Plastic Spudger",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        96,
+        110,
+        7.700000000000001
+      ],
+      "offsetMm": [
+        0,
+        0,
+        24.75
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        24
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "Top Dust Shutter & Boot",
+        "bn": "ডাস্ট শাটার ও প্রটেক্টিভ বুট"
+      },
+      "function": {
+        "en": "Protective outer boot, dust cap, or rack chassis lid.",
+        "bn": "বাইরের সুরক্ষা কভার, ডাস্ট ক্যাপ বা র‍্যাক লিড।"
+      },
+      "keySpec": "100 × 55 mm shell",
+      "material": "TPU rubber boot / anodized aluminum",
+      "fasteners": "Friction fit / screws",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        98,
+        12,
+        53
+      ],
+      "offsetMm": [
+        0,
+        77.7,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        83.25,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

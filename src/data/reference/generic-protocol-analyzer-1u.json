@@ -1,0 +1,445 @@
+{
+  "deviceId": "generic-protocol-analyzer-1u",
+  "brand": "netanatomy-lab",
+  "model": "REF-PCAP-4X10G",
+  "name": "Generic 1U Protocol Analyzer / Packet Sniffer (4× 10G)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 440,
+    "height": 44,
+    "depth": 450
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Typical 1U 10G Packet Capture Appliance Reference",
+      "url": "https://wiki.wireshark.org/CaptureSetup/Ethernet",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic 1U 4×10G hardware protocol analyzer / packet sniffer reference design.",
+  "faces": {
+    "front": {
+      "widthMM": 440,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "12 physical element(s) placed from reference layout.",
+      "elements": [
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 449,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "lcd-cap",
+          "kind": "lcd",
+          "label": "STATUS LCD",
+          "position": {
+            "x": 76,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 92,
+            "heightMM": 24
+          },
+          "shape": "rect",
+          "color": "Backlit instrument LCD display",
+          "material": "Glass LCD + dark ABS bezel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "LCD lines: CAP: 18.4 Gbps | DROP: 0  PKT OK"
+        },
+        {
+          "id": "pwr-led",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 142,
+            "y": 29,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; LED color: green"
+        },
+        {
+          "id": "cap-led",
+          "kind": "led",
+          "label": "CAP",
+          "position": {
+            "x": 142,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "amber status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-cap\"; LED color: amber"
+        },
+        {
+          "id": "mgmt",
+          "kind": "port",
+          "label": "MGMT",
+          "position": {
+            "x": 178,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Black RJ45 / shielded jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"mgmt-1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "tap-a1",
+          "kind": "sfp-cage",
+          "label": "CAP1",
+          "position": {
+            "x": 226,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Brushed nickel SFP+ EMI cage",
+          "material": "Stainless steel EMI shield",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"cap-sfp-1\"; Interface subtype: sfpPlus"
+        },
+        {
+          "id": "tap-a2",
+          "kind": "sfp-cage",
+          "label": "CAP2",
+          "position": {
+            "x": 248,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Brushed nickel SFP+ EMI cage",
+          "material": "Stainless steel EMI shield",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"cap-sfp-2\"; Interface subtype: sfpPlus"
+        },
+        {
+          "id": "tap-b1",
+          "kind": "sfp-cage",
+          "label": "CAP3",
+          "position": {
+            "x": 278,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Brushed nickel SFP+ EMI cage",
+          "material": "Stainless steel EMI shield",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"cap-sfp-3\"; Interface subtype: sfpPlus"
+        },
+        {
+          "id": "tap-b2",
+          "kind": "sfp-cage",
+          "label": "CAP4",
+          "position": {
+            "x": 300,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Brushed nickel SFP+ EMI cage",
+          "material": "Stainless steel EMI shield",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"cap-sfp-4\"; Interface subtype: sfpPlus"
+        },
+        {
+          "id": "usb-front",
+          "kind": "usb",
+          "label": "USB",
+          "position": {
+            "x": 344,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 8
+          },
+          "shape": "rect",
+          "color": "Silver USB shell",
+          "material": "Nickel-plated steel shell",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"usb-1\"; Interface subtype: usbA"
+        },
+        {
+          "id": "vent-f",
+          "kind": "vent",
+          "label": "VENT-F",
+          "position": {
+            "x": 400,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 50,
+            "heightMM": 24
+          },
+          "shape": "rect",
+          "color": "Dark chassis cooling slot",
+          "material": "Stamped steel / ABS louver",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 440,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "5 physical element(s) placed from reference layout.",
+      "elements": [
+        {
+          "id": "psu-1",
+          "kind": "psu",
+          "label": "PSU 1 AC",
+          "position": {
+            "x": 56,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 46,
+            "heightMM": 28
+          },
+          "shape": "rect",
+          "color": "Black IEC C14 AC inlet",
+          "material": "Flame-retardant nylon + brass blades",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "psu-bay element on rear face."
+        },
+        {
+          "id": "psu-2",
+          "kind": "psu",
+          "label": "PSU 2 AC",
+          "position": {
+            "x": 112,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 46,
+            "heightMM": 28
+          },
+          "shape": "rect",
+          "color": "Black IEC C14 AC inlet",
+          "material": "Flame-retardant nylon + brass blades",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "psu-bay element on rear face."
+        },
+        {
+          "id": "fan-1",
+          "kind": "fan",
+          "label": "FAN 1",
+          "position": {
+            "x": 260,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 32
+          },
+          "shape": "round",
+          "color": "Matte black axial fan grille",
+          "material": "PBT fan frame + steel wire guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan element on rear face."
+        },
+        {
+          "id": "fan-2",
+          "kind": "fan",
+          "label": "FAN 2",
+          "position": {
+            "x": 310,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 32
+          },
+          "shape": "round",
+          "color": "Matte black axial fan grille",
+          "material": "PBT fan frame + steel wire guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan element on rear face."
+        },
+        {
+          "id": "fan-3",
+          "kind": "fan",
+          "label": "FAN 3",
+          "position": {
+            "x": 360,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 32
+          },
+          "shape": "round",
+          "color": "Matte black axial fan grille",
+          "material": "PBT fan frame + steel wire guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan element on rear face."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 450,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 450,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 440,
+      "heightMM": 450,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 440,
+      "heightMM": 450,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    }
+  }
+}

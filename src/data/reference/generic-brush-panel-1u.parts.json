@@ -1,0 +1,167 @@
+{
+  "deviceId": "generic-brush-panel-1u",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Illustrative internal assembly for infrastructure/server education.",
+    "bn": "অবকাঠামো ও সার্ভার শিক্ষার জন্য উদাহরণস্বরূপ অভ্যন্তরীণ লেআউট।"
+  },
+  "sourceSummary": "Generic 1U Brush Panel",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Steel Mounting Frame",
+        "bn": "স্টিল মাউন্টিং ফ্রেম"
+      },
+      "function": {
+        "en": "Structural lower base plate / mounting chassis frame.",
+        "bn": "নিচের মূল স্টিল ফ্রেম ও মাউন্টিং বেস।"
+      },
+      "keySpec": "482.6 × 44.45 × 12 mm",
+      "material": "Powder-coated steel / die-cast aluminum",
+      "fasteners": "M6 cage nuts / hex screws",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        478.6,
+        6.223000000000001,
+        8
+      ],
+      "offsetMm": [
+        0,
+        -18.669,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -20,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": false,
+      "source": "Generic 1U Brush Panel",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "Split Nylon Bristle Strip",
+        "bn": "নাইলন ব্রাশ স্ট্রিপ"
+      },
+      "function": {
+        "en": "Primary internal assembly (motherboard, battery pack, busbar, fans, or rails).",
+        "bn": "অভ্যন্তরীণ মূল অ্যাসেম্বলি (মাদারবোর্ড, ব্যাটারি, বাসবার, ফ্যান বা রেল)।"
+      },
+      "keySpec": "432 mm pass-through width",
+      "material": "Steel / FR-4 / copper busbar / Li-Ion or VRLA",
+      "fasteners": "Standoffs / slide brackets",
+      "tool": "ESD Wrist Strap",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        405.384,
+        10.668000000000001,
+        8.64
+      ],
+      "offsetMm": [
+        0,
+        -2.2225,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        12,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": false,
+      "source": "Generic 1U Brush Panel",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "Front Retaining Bezel",
+        "bn": "ফ্রন্ট রিটেনিং বেজেল"
+      },
+      "function": {
+        "en": "Front interface door, outlet panel, drive sled array, or brush bezel.",
+        "bn": "সামনের ডোর, আউটলেট প্যানেল, ড্রাইভ বে বা ব্রাশ ফ্রেম।"
+      },
+      "keySpec": "482.6 × 44.45 mm front panel",
+      "material": "Perforated steel / ABS bezel",
+      "fasteners": "Thumbscrews / hinges",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        463.296,
+        35.56,
+        3
+      ],
+      "offsetMm": [
+        0,
+        0,
+        5.5200000000000005
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        24
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "Rear Clamping Bar",
+        "bn": "পিছনের ক্ল্যাম্প বার"
+      },
+      "function": {
+        "en": "Removable top roof / steel service lid.",
+        "bn": "উপরের অপসারণযোগ্য স্টিল কভার / রুফ প্যানেল।"
+      },
+      "keySpec": "482.6 × 12 mm cover",
+      "material": "Powder-coated steel",
+      "fasteners": "Latches / screws",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        478.6,
+        6.223000000000001,
+        8
+      ],
+      "offsetMm": [
+        0,
+        18.669,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        24,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

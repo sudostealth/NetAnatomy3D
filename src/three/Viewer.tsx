@@ -85,7 +85,13 @@ function computeFitCamera(dimensionsMM: { width: number; height: number; depth: 
   const d = mm(dimensionsMM.depth);
   const maxDim = Math.max(w, h, d);
   const radius = Math.max(0.05, Math.hypot(w, h, d) * 0.5);
-  const position = new THREE.Vector3(maxDim * 1.45 * 0.52, maxDim * 1.45 * 0.36, maxDim * 1.45 * 1.05);
+  const heightRatio = maxDim > 0 ? h / maxDim : 0;
+  const distScale = 1.45 * (heightRatio > 0.55 ? 1 + (heightRatio - 0.55) * 1.05 : 1);
+  const position = new THREE.Vector3(
+    maxDim * distScale * 0.52,
+    maxDim * distScale * 0.36,
+    maxDim * distScale * 1.05,
+  );
   const fitDistance = position.length();
   return {
     position,
@@ -935,6 +941,9 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
     effectiveDims.height,
     effectiveDims.depth,
   );
+  const viewerFit = useMemo(() => computeFitCamera(effectiveDims), [effectiveDims]);
+  const fogNear = Math.max(isBlueprint ? 14 : 7.5, viewerFit.fitDistance * 1.45);
+  const fogFar = Math.max(isBlueprint ? 34 : 20, viewerFit.fitDistance * 3.8);
 
   // Convert linear 25..1000 zoom % to logarithmic 0..100 slider position
   const zoomSliderVal = Math.round(((Math.log(zoomPct / 25)) / Math.log(1000 / 25)) * 100);
@@ -1016,12 +1025,17 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
           )}
 
           <color attach="background" args={[bgHex]} />
-          <fog attach="fog" args={[bgHex, isBlueprint ? 14 : 7.5, isBlueprint ? 34 : 20]} />
+          <fog attach="fog" args={[bgHex, fogNear, fogFar]} />
 
           <DemandInvalidator />
           <ExposureController exposure={exposure} isBlueprint={isBlueprint} />
           <ClayMaterialController enabled={materialDebugMode === 'clay' && !isBlueprint} />
-          <Lights lowQuality={lowQuality} blueprintMode={isBlueprint} preset={lightingPreset} />
+          <Lights
+            lowQuality={lowQuality}
+            blueprintMode={isBlueprint}
+            preset={lightingPreset}
+            maxExtentMm={maxExtentMm}
+          />
 
           <Selection enabled={!lowQuality && !isBlueprint}>
             <group>

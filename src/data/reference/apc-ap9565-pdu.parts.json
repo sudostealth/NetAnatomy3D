@@ -1,0 +1,167 @@
+{
+  "deviceId": "apc-ap9565-pdu",
+  "documentedLayout": true,
+  "disclaimer": {
+    "en": "Illustrative internal assembly for infrastructure/server education.",
+    "bn": "অবকাঠামো ও সার্ভার শিক্ষার জন্য উদাহরণস্বরূপ অভ্যন্তরীণ লেআউট।"
+  },
+  "sourceSummary": "APC AP9565 (44×447×57 mm, 12× C13)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Steel U-Channel Housing",
+        "bn": "স্টিল চ্যানেল হাউজিং"
+      },
+      "function": {
+        "en": "Structural lower base plate / mounting chassis frame.",
+        "bn": "নিচের মূল স্টিল ফ্রেম ও মাউন্টিং বেস।"
+      },
+      "keySpec": "447 × 44 × 57 mm",
+      "material": "Powder-coated steel / die-cast aluminum",
+      "fasteners": "M6 cage nuts / hex screws",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        443,
+        6.16,
+        53
+      ],
+      "offsetMm": [
+        0,
+        -18.48,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -20,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": true,
+      "source": "APC AP9565 (44×447×57 mm, 12× C13)",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "Copper L/N/PE Distribution Busbars",
+        "bn": "কপার বাসবার অ্যাসেম্বলি"
+      },
+      "function": {
+        "en": "Primary internal assembly (motherboard, battery pack, busbar, fans, or rails).",
+        "bn": "অভ্যন্তরীণ মূল অ্যাসেম্বলি (মাদারবোর্ড, ব্যাটারি, বাসবার, ফ্যান বা রেল)।"
+      },
+      "keySpec": "16A · 230V AC · 3680 VA",
+      "material": "Steel / FR-4 / copper busbar / Li-Ion or VRLA",
+      "fasteners": "Standoffs / slide brackets",
+      "tool": "ESD Wrist Strap",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        375.47999999999996,
+        10.559999999999999,
+        41.04
+      ],
+      "offsetMm": [
+        0,
+        -2.2,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        12,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": true,
+      "source": "APC AP9565 (44×447×57 mm, 12× C13)",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "12× IEC C13 Outlet Strip",
+        "bn": "১২× IEC C13 আউটলেট প্যানেল"
+      },
+      "function": {
+        "en": "Front interface door, outlet panel, drive sled array, or brush bezel.",
+        "bn": "সামনের ডোর, আউটলেট প্যানেল, ড্রাইভ বে বা ব্রাশ ফ্রেম।"
+      },
+      "keySpec": "447 × 44 mm front panel",
+      "material": "Perforated steel / ABS bezel",
+      "fasteners": "Thumbscrews / hinges",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        429.12,
+        35.2,
+        5.7
+      ],
+      "offsetMm": [
+        0,
+        0,
+        26.220000000000002
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        24
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "Rear Steel Enclosure Cover",
+        "bn": "পিছনের স্টিল কভার"
+      },
+      "function": {
+        "en": "Removable top roof / steel service lid.",
+        "bn": "উপরের অপসারণযোগ্য স্টিল কভার / রুফ প্যানেল।"
+      },
+      "keySpec": "447 × 57 mm cover",
+      "material": "Powder-coated steel",
+      "fasteners": "Latches / screws",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        443,
+        6.16,
+        53
+      ],
+      "offsetMm": [
+        0,
+        18.48,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        24,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

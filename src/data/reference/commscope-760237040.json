@@ -1,0 +1,635 @@
+{
+  "deviceId": "commscope-760237040",
+  "brand": "commscope",
+  "model": "760237040 (CPP-UDDM-SL-1U-24)",
+  "name": "CommScope 24-Port Cat6 Copper Patch Panel",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 482.6,
+    "height": 44.45,
+    "depth": 119.38,
+    "rackUnits": 1
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "CommScope CPP-UDDM-SL-1U-24 (760237040) Datasheet",
+      "url": "https://www.commscope.com/product-type/structured-cabling/copper-systems/panels/item760237040/",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (482.6 × 44.45 × 119.38 mm) and 24-port SL straight panel layout match CommScope 760237040 datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 482.6,
+      "heightMM": 44.45,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "rj45-1",
+          "kind": "port",
+          "label": "1",
+          "position": {
+            "x": 36,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-2",
+          "kind": "port",
+          "label": "2",
+          "position": {
+            "x": 53.8,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-2\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-3",
+          "kind": "port",
+          "label": "3",
+          "position": {
+            "x": 71.6,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-3\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-4",
+          "kind": "port",
+          "label": "4",
+          "position": {
+            "x": 89.4,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-4\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-5",
+          "kind": "port",
+          "label": "5",
+          "position": {
+            "x": 107.2,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-5\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-6",
+          "kind": "port",
+          "label": "6",
+          "position": {
+            "x": 125,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-6\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-7",
+          "kind": "port",
+          "label": "7",
+          "position": {
+            "x": 142.8,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-7\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-8",
+          "kind": "port",
+          "label": "8",
+          "position": {
+            "x": 160.6,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-8\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-9",
+          "kind": "port",
+          "label": "9",
+          "position": {
+            "x": 178.4,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-9\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-10",
+          "kind": "port",
+          "label": "10",
+          "position": {
+            "x": 196.2,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-10\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-11",
+          "kind": "port",
+          "label": "11",
+          "position": {
+            "x": 214,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-11\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-12",
+          "kind": "port",
+          "label": "12",
+          "position": {
+            "x": 231.8,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-12\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-13",
+          "kind": "port",
+          "label": "13",
+          "position": {
+            "x": 249.6,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-13\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-14",
+          "kind": "port",
+          "label": "14",
+          "position": {
+            "x": 267.4,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-14\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-15",
+          "kind": "port",
+          "label": "15",
+          "position": {
+            "x": 285.2,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-15\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-16",
+          "kind": "port",
+          "label": "16",
+          "position": {
+            "x": 303,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-16\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-17",
+          "kind": "port",
+          "label": "17",
+          "position": {
+            "x": 320.8,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-17\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-18",
+          "kind": "port",
+          "label": "18",
+          "position": {
+            "x": 338.6,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-18\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-19",
+          "kind": "port",
+          "label": "19",
+          "position": {
+            "x": 356.4,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-19\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-20",
+          "kind": "port",
+          "label": "20",
+          "position": {
+            "x": 374.2,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-20\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-21",
+          "kind": "port",
+          "label": "21",
+          "position": {
+            "x": 392,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-21\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-22",
+          "kind": "port",
+          "label": "22",
+          "position": {
+            "x": 409.8,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-22\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-23",
+          "kind": "port",
+          "label": "23",
+          "position": {
+            "x": 427.6,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-23\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rj45-24",
+          "kind": "port",
+          "label": "24",
+          "position": {
+            "x": 445.4,
+            "y": 20.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.2,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Black keystone / silver shield + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"rj45-24\"; Interface subtype: rj45"
+        },
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 22.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 491.6,
+            "y": 22.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 482.6,
+      "heightMM": 44.45,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 119.38,
+      "heightMM": 44.45,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 119.38,
+      "heightMM": 44.45,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 482.6,
+      "heightMM": 119.38,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 482.6,
+      "heightMM": 119.38,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    }
+  }
+}

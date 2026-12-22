@@ -12,11 +12,21 @@
   "resultsCount": "{{count}} টি আইটেম",
   "emptyTitle": "কোনো হার্ডওয়্যার পাওয়া যায়নি",
   "emptyDesc": "সার্চ লেখা বদলে বা চালু ফিল্টার মুছে আবার চেষ্টা করুন।",
+  "emptyGroupDesc": "এই বিভাগে এখনো কোনো ৩ডি মডেল যুক্ত হয়নি। চালু হার্ডওয়্যার দেখতে ফিল্টার মুছুন।",
   "tabs": {
     "devices": "ডিভাইস",
     "optics": "অপটিকস",
     "cables": "কেবল",
     "connectors": "কানেক্টর"
+  },
+  "groups": {
+    "all": "সব বিভাগ",
+    "active": "অ্যাক্টিভ",
+    "passive": "প্যাসিভ ও কেবলিং",
+    "test": "টেস্ট ও পরিমাপ",
+    "infrastructure": "র‍্যাক ও পাওয়ার",
+    "service": "সার্ভিস নোড",
+    "reference": "রেফারেন্স"
   },
   "categories": {
     "all": "সবগুলো",
@@ -27,7 +37,29 @@
     "media-converter": "মিডিয়া কনভার্টার",
     "splitter": "স্প্লিটার",
     "access-point": "অ্যাক্সেস পয়েন্ট",
-    "calibration": "রেফারেন্স"
+    "calibration": "রেফারেন্স",
+    "firewall": "ফায়ারওয়াল",
+    "bras": "BRAS / BNG",
+    "wlc": "WLC / কন্ট্রোলার",
+    "load-balancer": "লোড ব্যালান্সার",
+    "modem": "মডেম / CPE",
+    "hub-repeater-bridge": "হাব / রিপিটার / ব্রিজ",
+    "sdn-controller": "SDN কন্ট্রোলার",
+    "odf": "ODF",
+    "patch-panel": "প্যাচ প্যানেল",
+    "attenuator": "অপটিক্যাল অ্যাটেনুয়েটর",
+    "wdm": "WDM কাপলার",
+    "splice-closure": "স্প্লাইস ক্লোজার",
+    "fdb-box": "FDB / NAP বক্স",
+    "coax-splitter": "কোএক্সিয়াল স্প্লিটার",
+    "test-instrument": "টেস্ট যন্ত্রপাতি",
+    "rack": "১৯-ইঞ্চি র‍্যাক",
+    "pdu": "PDU",
+    "ups": "UPS",
+    "fan-tray": "ফ্যান ট্রে",
+    "cable-management": "কেবল ম্যানেজমেন্ট",
+    "iot-gateway": "IoT গেটওয়ে",
+    "server-appliance": "সার্ভিস অ্যাপ্লায়েন্স"
   },
   "filters": {
     "minSpeed": "ন্যূনতম গতি",

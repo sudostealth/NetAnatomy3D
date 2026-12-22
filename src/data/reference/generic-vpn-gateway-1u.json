@@ -1,0 +1,508 @@
+{
+  "deviceId": "generic-vpn-gateway-1u",
+  "brand": "netanatomy-lab",
+  "model": "REF-VPN-GW-1U",
+  "name": "Generic 1U Hardware VPN Gateway (IPsec / WireGuard)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 438,
+    "height": 44,
+    "depth": 320
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Generic 1U Hardware VPN Gateway (IPsec / WireGuard) Architecture Reference",
+      "url": "https://datatracker.ietf.org/doc/html/rfc7296",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic 1U Batch E service appliance reference design with front bezel lock, hot-swap drive caddies, IPMI/iDRAC, dual C14 PSUs, and PCIe cards.",
+  "faces": {
+    "front": {
+      "widthMM": 438,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "13 physical element(s) placed from reference spec.",
+      "elements": [
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 447,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "front-lock",
+          "kind": "button",
+          "label": "LOCK",
+          "position": {
+            "x": 20,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 34
+          },
+          "shape": "rect",
+          "color": "Server appliance sub-assembly",
+          "material": "Steel / anodized aluminum / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "front-bezel"
+        },
+        {
+          "id": "lcd",
+          "kind": "lcd",
+          "label": "STATUS LCD",
+          "position": {
+            "x": 84,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 88,
+            "heightMM": 30
+          },
+          "shape": "rect",
+          "color": "Backlit status LCD",
+          "material": "Glass LCD + dark ABS bezel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "LCD lines: VPN: 412 TUNS | IPSEC: 14.2 Gbps"
+        },
+        {
+          "id": "pwr-led",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 142,
+            "y": 30,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; LED color: green"
+        },
+        {
+          "id": "alm-led",
+          "kind": "led",
+          "label": "SYS",
+          "position": {
+            "x": 142,
+            "y": 14,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "amber status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-alm\"; LED color: amber"
+        },
+        {
+          "id": "mgmt-1",
+          "kind": "port",
+          "label": "MGMT",
+          "position": {
+            "x": 166,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Black RJ45 jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"mgmt-1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "eth-1",
+          "kind": "port",
+          "label": "E1",
+          "position": {
+            "x": 188,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Black RJ45 jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth-1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "eth-2",
+          "kind": "port",
+          "label": "E2",
+          "position": {
+            "x": 210,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Black RJ45 jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth-2\"; Interface subtype: rj45"
+        },
+        {
+          "id": "sfp-1",
+          "kind": "sfp-cage",
+          "label": "S1",
+          "position": {
+            "x": 240,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Brushed nickel SFP+/SFP28 EMI cage",
+          "material": "Stainless steel EMI shield",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfp-1\"; Interface subtype: sfpPlus"
+        },
+        {
+          "id": "sfp-2",
+          "kind": "sfp-cage",
+          "label": "S2",
+          "position": {
+            "x": 262,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Brushed nickel SFP+/SFP28 EMI cage",
+          "material": "Stainless steel EMI shield",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sfp-2\"; Interface subtype: sfpPlus"
+        },
+        {
+          "id": "nvme-1",
+          "kind": "button",
+          "label": "SSD0",
+          "position": {
+            "x": 342,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 42,
+            "heightMM": 26
+          },
+          "shape": "rect",
+          "color": "Server appliance sub-assembly",
+          "material": "Steel / anodized aluminum / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "drive-bay"
+        },
+        {
+          "id": "nvme-2",
+          "kind": "button",
+          "label": "SSD1",
+          "position": {
+            "x": 390,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 42,
+            "heightMM": 26
+          },
+          "shape": "rect",
+          "color": "Server appliance sub-assembly",
+          "material": "Steel / anodized aluminum / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "drive-bay"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 438,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "7 physical element(s) placed from reference spec.",
+      "elements": [
+        {
+          "id": "psu-1",
+          "kind": "psu",
+          "label": "PSU 1 (C14)",
+          "position": {
+            "x": 46,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 58,
+            "heightMM": 34
+          },
+          "shape": "rect",
+          "color": "Redundant hot-swap PSU with IEC C14 inlet",
+          "material": "Stamped steel + flame-retardant nylon + brass prongs",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "psu-c14"
+        },
+        {
+          "id": "psu-2",
+          "kind": "psu",
+          "label": "PSU 2 (C14)",
+          "position": {
+            "x": 112,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 58,
+            "heightMM": 34
+          },
+          "shape": "rect",
+          "color": "Redundant hot-swap PSU with IEC C14 inlet",
+          "material": "Stamped steel + flame-retardant nylon + brass prongs",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "psu-c14"
+        },
+        {
+          "id": "ipmi-1",
+          "kind": "port",
+          "label": "IPMI",
+          "position": {
+            "x": 166,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 14
+          },
+          "shape": "rect",
+          "color": "Black RJ45 jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ipmi-1\"; Interface subtype: rj45; ipmi-port"
+        },
+        {
+          "id": "rear-eth-1",
+          "kind": "port",
+          "label": "L1",
+          "position": {
+            "x": 194,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Black RJ45 jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"rear-eth-1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "pcie-nic-1",
+          "kind": "button",
+          "label": "2× 25G Crypto NIC",
+          "position": {
+            "x": 292,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 64,
+            "heightMM": 28
+          },
+          "shape": "rect",
+          "color": "Server appliance sub-assembly",
+          "material": "Steel / anodized aluminum / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "pcie-nic"
+        },
+        {
+          "id": "fan-1",
+          "kind": "fan",
+          "label": "FAN 1",
+          "position": {
+            "x": 368,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 32
+          },
+          "shape": "round",
+          "color": "Matte black axial cooling fan",
+          "material": "PBT fan frame + steel wire guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan element on rear face."
+        },
+        {
+          "id": "fan-2",
+          "kind": "fan",
+          "label": "FAN 2",
+          "position": {
+            "x": 408,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 32
+          },
+          "shape": "round",
+          "color": "Matte black axial cooling fan",
+          "material": "PBT fan frame + steel wire guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan element on rear face."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 320,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 320,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 438,
+      "heightMM": 320,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 438,
+      "heightMM": 320,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    }
+  }
+}

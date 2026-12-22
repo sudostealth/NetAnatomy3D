@@ -1,0 +1,172 @@
+{
+  "deviceId": "generic-pon-wdm-triplexer",
+  "brand": "netanatomy-lab",
+  "model": "REF-PON-WDM-1550",
+  "name": "Generic PON WDM / Triplexer Filter (1310/1490 + 1550 nm)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 100,
+    "height": 24,
+    "depth": 80
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "ITU-T G.984.5 Enhancement Band Filter Reference",
+      "url": "https://www.itu.int/rec/T-REC-G.984.5",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic 3-port PON WDM / triplexer filter reference design.",
+  "faces": {
+    "front": {
+      "widthMM": 100,
+      "heightMM": 24,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "pon-in",
+          "kind": "port",
+          "label": "1310/1490",
+          "position": {
+            "x": 24,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"pon-in\"; Interface subtype: scApc"
+        },
+        {
+          "id": "catv-in",
+          "kind": "port",
+          "label": "1550 CATV",
+          "position": {
+            "x": 50,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"catv-in\"; Interface subtype: scApc"
+        },
+        {
+          "id": "com-out",
+          "kind": "port",
+          "label": "COM ODN",
+          "position": {
+            "x": 76,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"com-out\"; Interface subtype: scApc"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 100,
+      "heightMM": 24,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 80,
+      "heightMM": 24,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 80,
+      "heightMM": 24,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 100,
+      "heightMM": 80,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "lbl",
+          "kind": "label",
+          "label": "PON WDM FILTER",
+          "position": {
+            "x": 50,
+            "y": 40,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 72,
+            "heightMM": 14
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "Steel / ABS enclosure hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label element on top face."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 100,
+      "heightMM": 80,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    }
+  }
+}

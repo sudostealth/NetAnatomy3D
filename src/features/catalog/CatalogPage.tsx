@@ -10,6 +10,15 @@ import {
   getDevices,
   getModules,
 } from '../../data/loader';
+import {
+  ALL_DEVICE_CATEGORIES,
+  CATALOG_GROUPS,
+  countDevicesByGroup,
+  getCatalogGroupByCategory,
+  isValidCatalogGroupId,
+  isValidDeviceCategory,
+  type CatalogGroupId,
+} from '../../data/categories';
 import type { DeviceCategory, DeviceData } from '../../data/schemas';
 import { useAppStore } from '../../store/useAppStore';
 import { useLocale } from '../../lib/i18nFormat';
@@ -31,17 +40,7 @@ import {
 
 type CatalogSection = 'devices' | 'modules' | 'cables' | 'connectors';
 
-const CATEGORY_IDS: Array<'all' | DeviceCategory> = [
-  'all',
-  'router',
-  'switch',
-  'olt',
-  'onu',
-  'media-converter',
-  'access-point',
-  'splitter',
-  'calibration',
-];
+const CATEGORY_IDS: Array<'all' | DeviceCategory> = ['all', ...ALL_DEVICE_CATEGORIES];
 
 function DeviceThumbnail({ device, openLabel }: { device: DeviceData; openLabel: string }) {
   const [src, setSrc] = useState<string | undefined>(() =>
@@ -172,11 +171,18 @@ export function CatalogPage() {
   const clearCompareIds = useAppStore((s) => s.clearCompareIds);
 
   const brandParam = searchParams.get('brand');
+  const groupParam = searchParams.get('group');
+  const categoryParam = searchParams.get('category');
   const [section, setSection] = useState<CatalogSection>('devices');
   const [selectedBrand, setSelectedBrand] = useState<string>(
     brandParam && brands.some((b) => b.id === brandParam) ? brandParam : 'all',
   );
-  const [selectedCategory, setSelectedCategory] = useState<'all' | DeviceCategory>('all');
+  const [selectedGroup, setSelectedGroup] = useState<'all' | CatalogGroupId>(
+    isValidCatalogGroupId(groupParam) ? groupParam : 'all',
+  );
+  const [selectedCategory, setSelectedCategory] = useState<'all' | DeviceCategory>(
+    isValidDeviceCategory(categoryParam) ? categoryParam : 'all',
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [speedFilter, setSpeedFilter] = useState<string>('all');
   const [portFilter, setPortFilter] = useState<string>('all');
@@ -203,6 +209,24 @@ export function CatalogPage() {
     }
   }, [brandParam, brands]);
 
+  useEffect(() => {
+    if (isValidCatalogGroupId(groupParam)) {
+      setSelectedGroup(groupParam);
+      setSection('devices');
+    } else if (groupParam === null) {
+      setSelectedGroup('all');
+    }
+  }, [groupParam]);
+
+  useEffect(() => {
+    if (isValidDeviceCategory(categoryParam)) {
+      setSelectedCategory(categoryParam);
+      setSection('devices');
+    } else if (categoryParam === null) {
+      setSelectedCategory('all');
+    }
+  }, [categoryParam]);
+
   const handleSelectBrand = (brandId: string) => {
     setSelectedBrand(brandId);
     const nextParams = new URLSearchParams(searchParams);
@@ -210,6 +234,30 @@ export function CatalogPage() {
       nextParams.delete('brand');
     } else {
       nextParams.set('brand', brandId);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleSelectGroup = (groupId: 'all' | CatalogGroupId) => {
+    setSelectedGroup(groupId);
+    setSelectedCategory('all');
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('category');
+    if (groupId === 'all') {
+      nextParams.delete('group');
+    } else {
+      nextParams.set('group', groupId);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleSelectCategory = (catId: 'all' | DeviceCategory) => {
+    setSelectedCategory(catId);
+    const nextParams = new URLSearchParams(searchParams);
+    if (catId === 'all') {
+      nextParams.delete('category');
+    } else {
+      nextParams.set('category', catId);
     }
     setSearchParams(nextParams, { replace: true });
   };
@@ -224,10 +272,27 @@ export function CatalogPage() {
     return counts;
   }, [devices]);
 
+  const groupDeviceCounts = useMemo(() => countDevicesByGroup(devices), [devices]);
+
+  const visibleCategories = useMemo(() => {
+    if (selectedGroup === 'all') {
+      // Keep default row scannable: show populated categories + active group entries
+      const populated = new Set<DeviceCategory>(devices.map((d) => d.category));
+      return categories.filter((c) => c.id === 'all' || populated.has(c.id));
+    }
+    const meta = CATALOG_GROUPS.find((g) => g.id === selectedGroup);
+    if (!meta) return categories;
+    const allowed = new Set<DeviceCategory>(meta.categories);
+    return categories.filter((c) => c.id === 'all' || allowed.has(c.id));
+  }, [categories, devices, selectedGroup]);
+
   const filteredDevices = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return devices.filter((dev) => {
       if (selectedBrand !== 'all' && dev.brand !== selectedBrand) return false;
+      if (selectedGroup !== 'all' && getCatalogGroupByCategory(dev.category) !== selectedGroup) {
+        return false;
+      }
       if (selectedCategory !== 'all' && dev.category !== selectedCategory) return false;
       if (!deviceSupportsPortType(dev, portFilter)) return false;
       if (!deviceSupportsPonType(dev, ponFilter)) return false;
@@ -240,7 +305,7 @@ export function CatalogPage() {
 
       if (q) {
         const hay =
-          `${dev.name} ${dev.model} ${dev.brand} ${dev.typicalIspRole} ${dev.datasheetNote}`.toLowerCase();
+          `${dev.name} ${dev.model} ${dev.brand} ${dev.category} ${dev.typicalIspRole} ${dev.datasheetNote}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -254,6 +319,7 @@ export function CatalogPage() {
     searchQuery,
     selectedBrand,
     selectedCategory,
+    selectedGroup,
     speedFilter,
   ]);
 
@@ -306,7 +372,7 @@ export function CatalogPage() {
     return () => {
       anim.revert();
     };
-  }, [section, gridLoading, selectedBrand, selectedCategory, speedFilter, portFilter, ponFilter, compareOnly, searchQuery, reducedMotion]);
+  }, [section, gridLoading, selectedBrand, selectedGroup, selectedCategory, speedFilter, portFilter, ponFilter, compareOnly, searchQuery, reducedMotion]);
 
   const filteredModules = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -345,13 +411,19 @@ export function CatalogPage() {
   );
 
   const resetAllFilters = () => {
-    handleSelectBrand('all');
+    setSelectedBrand('all');
+    setSelectedGroup('all');
     setSelectedCategory('all');
     setSearchQuery('');
     setSpeedFilter('all');
     setPortFilter('all');
     setPonFilter('all');
     setCompareOnly(false);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('brand');
+    nextParams.delete('group');
+    nextParams.delete('category');
+    setSearchParams(nextParams, { replace: true });
   };
 
   // Removable active filter chips (shown inline below category row)
@@ -364,12 +436,19 @@ export function CatalogPage() {
         onRemove: () => handleSelectBrand('all'),
       });
     }
+    if (selectedGroup !== 'all') {
+      chips.push({
+        id: 'group',
+        label: t(`groups.${selectedGroup}`),
+        onRemove: () => handleSelectGroup('all'),
+      });
+    }
     if (selectedCategory !== 'all') {
       const catLabel = categories.find((c) => c.id === selectedCategory)?.label ?? selectedCategory;
       chips.push({
         id: 'category',
         label: catLabel,
-        onRemove: () => setSelectedCategory('all'),
+        onRemove: () => handleSelectCategory('all'),
       });
     }
     if (speedFilter !== 'all') {
@@ -401,7 +480,7 @@ export function CatalogPage() {
       });
     }
     return chips;
-  }, [brandNameMap, categories, compareOnly, isBn, ponFilter, portFilter, selectedBrand, selectedCategory, speedFilter]);
+  }, [brandNameMap, categories, compareOnly, isBn, ponFilter, portFilter, selectedBrand, selectedCategory, selectedGroup, speedFilter, t]);
 
   const drawerFilterCount =
     (speedFilter !== 'all' ? 1 : 0) +
@@ -576,17 +655,61 @@ export function CatalogPage() {
               })}
             </div>
 
+            {/* ADD-0 category group row */}
+            <div
+              className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]"
+              role="group"
+              aria-label={t('groups.all')}
+              data-testid="catalog-group-filters"
+            >
+              <button
+                type="button"
+                aria-pressed={selectedGroup === 'all'}
+                onClick={() => handleSelectGroup('all')}
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  selectedGroup === 'all'
+                    ? 'border-[#5EEAD4]/50 bg-[#22D3EE]/16 text-[#5EEAD4]'
+                    : 'border-white/[0.08] bg-[#111827]/80 text-[var(--text-secondary)] hover:bg-[#172033] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <span>{t('groups.all')}</span>
+                <span className="font-mono text-[13px] opacity-80 tabular-nums">{n(devices.length)}</span>
+              </button>
+              {CATALOG_GROUPS.map((group) => {
+                const active = selectedGroup === group.id;
+                const count = groupDeviceCounts[group.id];
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleSelectGroup(active ? 'all' : group.id)}
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[#5EEAD4]/50 bg-[#22D3EE]/16 text-[#5EEAD4]'
+                        : 'border-white/[0.08] bg-[#111827]/80 text-[var(--text-secondary)] hover:bg-[#172033] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    <span>{t(group.i18nKey)}</span>
+                    <span className="font-mono text-[13px] text-[var(--text-muted)] tabular-nums">
+                      {n(count)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
             {/* ONE row of category pills */}
             <div
               className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]"
               role="group"
               aria-label="Device category filter"
             >
-              {categories.map((cat) => (
+              {visibleCategories.map((cat) => (
                 <Pill
                   key={cat.id}
                   active={selectedCategory === cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => handleSelectCategory(cat.id)}
                 >
                   <span className="whitespace-nowrap">{cat.label}</span>
                 </Pill>
@@ -632,7 +755,11 @@ export function CatalogPage() {
             <EmptyState
               icon={<Search className="h-5 w-5" aria-hidden="true" />}
               title={t('emptyTitle')}
-              description={t('emptyDesc')}
+              description={
+                selectedGroup !== 'all' && groupDeviceCounts[selectedGroup] === 0
+                  ? t('emptyGroupDesc')
+                  : t('emptyDesc')
+              }
               action={
                 <Button variant="primary" onClick={resetAllFilters}>
                   {t('clearFilters')}

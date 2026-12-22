@@ -1,0 +1,341 @@
+{
+  "deviceId": "generic-cwdm-mux-8ch-1u",
+  "brand": "netanatomy-lab",
+  "model": "REF-CWDM-8CH-1U",
+  "name": "Generic 1U 8-Ch CWDM Mux/Demux (1470–1610 nm)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 440,
+    "height": 44,
+    "depth": 150,
+    "rackUnits": 1
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "ITU-T G.694.2 CWDM Spectral Grid",
+      "url": "https://www.itu.int/rec/T-REC-G.694.2",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic 1U 8-ch CWDM Mux/Demux reference design (1470–1610 nm, 20 nm spacing).",
+  "faces": {
+    "front": {
+      "widthMM": 440,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "ch-1470",
+          "kind": "port",
+          "label": "1470",
+          "position": {
+            "x": 66,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ch-1470\"; Interface subtype: lc"
+        },
+        {
+          "id": "ch-1490",
+          "kind": "port",
+          "label": "1490",
+          "position": {
+            "x": 98,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ch-1490\"; Interface subtype: lc"
+        },
+        {
+          "id": "ch-1510",
+          "kind": "port",
+          "label": "1510",
+          "position": {
+            "x": 130,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ch-1510\"; Interface subtype: lc"
+        },
+        {
+          "id": "ch-1530",
+          "kind": "port",
+          "label": "1530",
+          "position": {
+            "x": 162,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ch-1530\"; Interface subtype: lc"
+        },
+        {
+          "id": "ch-1550",
+          "kind": "port",
+          "label": "1550",
+          "position": {
+            "x": 194,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ch-1550\"; Interface subtype: lc"
+        },
+        {
+          "id": "ch-1570",
+          "kind": "port",
+          "label": "1570",
+          "position": {
+            "x": 226,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ch-1570\"; Interface subtype: lc"
+        },
+        {
+          "id": "ch-1590",
+          "kind": "port",
+          "label": "1590",
+          "position": {
+            "x": 258,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ch-1590\"; Interface subtype: lc"
+        },
+        {
+          "id": "ch-1610",
+          "kind": "port",
+          "label": "1610",
+          "position": {
+            "x": 290,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"ch-1610\"; Interface subtype: lc"
+        },
+        {
+          "id": "mon",
+          "kind": "port",
+          "label": "MON",
+          "position": {
+            "x": 356,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"mon\"; Interface subtype: lc"
+        },
+        {
+          "id": "com",
+          "kind": "port",
+          "label": "COM",
+          "position": {
+            "x": 392,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"com\"; Interface subtype: lc"
+        },
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 449,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 440,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 150,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 150,
+      "heightMM": 44,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 440,
+      "heightMM": 150,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 440,
+      "heightMM": 150,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    }
+  }
+}

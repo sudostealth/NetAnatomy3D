@@ -1,0 +1,403 @@
+{
+  "deviceId": "apc-srt3000rmxli-ups",
+  "brand": "apc",
+  "model": "SRT3000RMXLI",
+  "name": "APC Smart-UPS On-Line 3000VA 2U (SRT3000RMXLI)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 432,
+    "height": 85,
+    "depth": 635
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "APC Smart-UPS On-Line SRT3000RMXLI Datasheet",
+      "url": "https://www.apc.com/us/en/product/SRT3000RMXLI/",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (85×432×635 mm), 31.3 kg net weight, and 3000 VA / 2700 W specs match APC SRT3000RMXLI datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 432,
+      "heightMM": 85,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "7 physical element(s) placed from datasheet.",
+      "elements": [
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 42.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 83
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 441,
+            "y": 42.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 83
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "ups-lcd",
+          "kind": "lcd",
+          "label": "UPS TELEMETRY",
+          "position": {
+            "x": 108,
+            "y": 43,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 120,
+            "heightMM": 46
+          },
+          "shape": "rect",
+          "color": "Backlit status LCD",
+          "material": "Glass LCD + dark ABS bezel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screen:ups"
+        },
+        {
+          "id": "pwr-led",
+          "kind": "led",
+          "label": "ONLINE",
+          "position": {
+            "x": 188,
+            "y": 57,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 6,
+            "heightMM": 6
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-on\"; LED color: green"
+        },
+        {
+          "id": "bat-led",
+          "kind": "led",
+          "label": "ON BATT",
+          "position": {
+            "x": 188,
+            "y": 31,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 6,
+            "heightMM": 6
+          },
+          "shape": "round",
+          "color": "amber status LED",
+          "material": "Translucent epoxy dome",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-batt\"; LED color: amber"
+        },
+        {
+          "id": "btn-nav",
+          "kind": "button",
+          "label": "MENU",
+          "position": {
+            "x": 224,
+            "y": 43,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 28
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        },
+        {
+          "id": "vent-l",
+          "kind": "vent",
+          "label": "VENT-L",
+          "position": {
+            "x": 332,
+            "y": 43,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 140,
+            "heightMM": 52
+          },
+          "shape": "rect",
+          "color": "Dark chassis cooling louver",
+          "material": "Stamped steel slot",
+          "verified": true,
+          "confidence": "high",
+          "notes": "vent element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 432,
+      "heightMM": 85,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "8 physical element(s) placed from datasheet.",
+      "elements": [
+        {
+          "id": "out-1",
+          "kind": "button",
+          "label": "C13-1",
+          "position": {
+            "x": 70,
+            "y": 57,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "out-2",
+          "kind": "button",
+          "label": "C13-2",
+          "position": {
+            "x": 102,
+            "y": 57,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "out-3",
+          "kind": "button",
+          "label": "C13-3",
+          "position": {
+            "x": 134,
+            "y": 57,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "out-4",
+          "kind": "button",
+          "label": "C13-4",
+          "position": {
+            "x": 166,
+            "y": 57,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "out-5",
+          "kind": "button",
+          "label": "C13-5",
+          "position": {
+            "x": 70,
+            "y": 29,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "out-6",
+          "kind": "button",
+          "label": "C13-6",
+          "position": {
+            "x": 102,
+            "y": 29,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "ups-in",
+          "kind": "psu",
+          "label": "AC IN C20",
+          "position": {
+            "x": 360,
+            "y": 43,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 50,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Black IEC C14/C20 AC power inlet",
+          "material": "Flame-retardant nylon + brass blades",
+          "verified": true,
+          "confidence": "high",
+          "notes": "psu-bay element on rear face."
+        },
+        {
+          "id": "nmc-rj45",
+          "kind": "port",
+          "label": "NMC",
+          "position": {
+            "x": 260,
+            "y": 43,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 14
+          },
+          "shape": "rect",
+          "color": "Black RJ45 jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"mgmt-1\"; Interface subtype: rj45"
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 635,
+      "heightMM": 85,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 635,
+      "heightMM": 85,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 432,
+      "heightMM": 635,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 432,
+      "heightMM": 635,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    }
+  }
+}

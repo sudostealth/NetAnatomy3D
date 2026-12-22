@@ -1,0 +1,2298 @@
+[
+  {
+    "id": "exfo-fpm-300",
+    "brand": "exfo",
+    "model": "FPM-300",
+    "name": "EXFO FPM-300 Optical Power Meter (OPM)",
+    "category": "test-instrument",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "handheld",
+    "powerSource": "battery",
+    "dimensionsMM": {
+      "width": 100,
+      "height": 185,
+      "depth": 55
+    },
+    "weightKg": 0.4,
+    "powerInput": "3× AA Batteries / AC Adapter",
+    "powerW": 0.5,
+    "typicalIspRole": "Handheld FTTH Optical Power Meter (OPM)",
+    "datasheetNote": "185 × 100 × 55 mm (H×W×D), 0.4 kg, 10 calibrated wavelengths (830–1625 nm) per EXFO FPM-300 datasheet.",
+    "whatIsIt": "A rugged handheld Optical Power Meter (OPM) that measures absolute optical power (dBm) or insertion loss (dB) across 10 calibrated wavelengths including GPON 1310/1490/1550/1625 nm.",
+    "useCases": [
+      "Measuring ONU/ONT received optical power at subscriber NAP/drop",
+      "Pair with FLS-300 light source for end-to-end fiber loss certification"
+    ],
+    "commonFaults": [
+      "Dirty detector adapter causes artificially low dBm readings (clean before every test).",
+      "Wrong wavelength selected (e.g., testing 1490 nm GPON while meter is set to 1310 nm) shifts readings by ~0.5–1 dB.",
+      "Forgetting to zero/reference a patch cord inflates insertion loss measurements."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "opm-in",
+        "label": "OPTICAL IN (Universal 2.5 mm)",
+        "type": "SC/APC",
+        "position": [
+          0,
+          93,
+          -0.5
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          850,
+          1300,
+          1310,
+          1490,
+          1550,
+          1625
+        ],
+        "notes": "InGaAs / Ge photodiode detector port with interchangeable adapter.",
+        "unverified": false
+      },
+      {
+        "id": "usb-data",
+        "label": "USB Data",
+        "type": "USB",
+        "position": [
+          50.5,
+          -57.5,
+          -0.5
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "speed": [
+          "USB 2.0"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Downloads stored test results.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -30,
+          -9.5,
+          28
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = powered on / battery OK.",
+        "faultMeaning": "Blink = low battery."
+      },
+      {
+        "id": "led-ref",
+        "label": "REF",
+        "color": "amber",
+        "position": [
+          30,
+          -9.5,
+          28
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Amber = relative dB reference active.",
+        "faultMeaning": "Off = absolute dBm mode."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "exfo-fpm-300-q1",
+        "question": "What unit does an OPM display for absolute received optical signal strength?",
+        "options": [
+          "dBm",
+          "Mbps",
+          "Ohms",
+          "dBi"
+        ],
+        "correctIndex": 0,
+        "explanation": "Absolute optical power relative to 1 mW is displayed in dBm (e.g., -18.42 dBm)."
+      },
+      {
+        "id": "exfo-fpm-300-q2",
+        "question": "Why must the OPM wavelength match the laser wavelength being measured?",
+        "options": [
+          "Photodiode responsivity varies strongly with wavelength",
+          "To prevent overheating",
+          "For PoE safety",
+          "Only 1550 nm fits SC/APC"
+        ],
+        "correctIndex": 0,
+        "explanation": "Measuring 1490 nm while calibrated for 850/1310 nm gives incorrect dBm values."
+      },
+      {
+        "id": "exfo-fpm-300-q3",
+        "question": "Which unit expresses relative insertion loss between two points?",
+        "options": [
+          "dB",
+          "dBm",
+          "mW/Hz",
+          "Volts"
+        ],
+        "correctIndex": 0,
+        "explanation": "Insertion loss is a relative ratio measured in dB after setting a 0.00 dB reference."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 100,
+        "heightMM": 185,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "opm-lcd",
+            "kind": "lcd",
+            "x": 50,
+            "y": 62,
+            "w": 76,
+            "h": 52,
+            "props": {
+              "screenMode": "opm",
+              "labelText": "OPM DISPLAY"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 20,
+            "y": 102,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "ref-led",
+            "kind": "led",
+            "portId": "led-ref",
+            "x": 80,
+            "y": 102,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "REF"
+            }
+          },
+          {
+            "id": "btn-pwr",
+            "kind": "button",
+            "x": 24,
+            "y": 132,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "btn-lam",
+            "kind": "button",
+            "x": 50,
+            "y": 132,
+            "w": 20,
+            "h": 12,
+            "props": {
+              "labelText": "λ"
+            }
+          },
+          {
+            "id": "btn-ref",
+            "kind": "button",
+            "x": 76,
+            "y": 132,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "labelText": "dB/REF"
+            }
+          },
+          {
+            "id": "btn-dbm",
+            "kind": "button",
+            "x": 35,
+            "y": 154,
+            "w": 22,
+            "h": 12,
+            "props": {
+              "labelText": "dBm/W"
+            }
+          },
+          {
+            "id": "btn-zero",
+            "kind": "button",
+            "x": 65,
+            "y": 154,
+            "w": 22,
+            "h": 12,
+            "props": {
+              "labelText": "ZERO"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 100,
+        "heightMM": 185,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 55,
+        "heightMM": 185,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 55,
+        "heightMM": 185,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "usb-port",
+            "kind": "port",
+            "portId": "usb-data",
+            "x": 28,
+            "y": 150,
+            "w": 14,
+            "h": 8,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 100,
+        "heightMM": 55,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "opm-in",
+            "kind": "port",
+            "portId": "opm-in",
+            "x": 50,
+            "y": 27,
+            "w": 18,
+            "h": 18,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "OPTICAL IN"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 100,
+        "heightMM": 55,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 8
+    }
+  },
+  {
+    "id": "exfo-fls-300",
+    "brand": "exfo",
+    "model": "FLS-300",
+    "name": "EXFO FLS-300 Optical Light Source (OLS)",
+    "category": "test-instrument",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "handheld",
+    "powerSource": "battery",
+    "dimensionsMM": {
+      "width": 100,
+      "height": 185,
+      "depth": 55
+    },
+    "weightKg": 0.4,
+    "powerInput": "3× AA Batteries / AC Adapter",
+    "powerW": 0.6,
+    "typicalIspRole": "Handheld Stabilized Optical Light Source (OLS)",
+    "datasheetNote": "185 × 100 × 55 mm (H×W×D), 0.4 kg, stabilized SM 1310/1550 nm laser (CW, 270 Hz, 1 kHz, 2 kHz) per EXFO FLS-300 datasheet.",
+    "whatIsIt": "A stabilized handheld Optical Light Source (OLS) emitting calibrated laser power (1310/1550 nm SM) with optional tone modulation (270 Hz / 1 kHz / 2 kHz) for fiber tracing and end-to-end insertion loss testing.",
+    "useCases": [
+      "Paired with FPM-300 OPM to measure exact link attenuation (dB)",
+      "Sending 2 kHz tone so a Fiber Identifier can locate the right dark fiber in a tray"
+    ],
+    "commonFaults": [
+      "Never look directly into an active OLS port—Class 1/1M infrared laser is invisible to the human eye.",
+      "Using a flat UPC jumper on an APC-keyed source damages both ferrules.",
+      "Weak battery or unstabilized warm-up causes ±0.2 dB power drift."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "ols-sm",
+        "label": "SM 1310/1550 nm Laser Out",
+        "type": "SC/APC",
+        "position": [
+          0,
+          93,
+          -0.5
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1310,
+          1550
+        ],
+        "notes": "Stabilized dual-wavelength single-mode laser output.",
+        "unverified": false
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -30,
+          -9.5,
+          28
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = instrument powered.",
+        "faultMeaning": "Blink = low battery."
+      },
+      {
+        "id": "led-tx",
+        "label": "LASER",
+        "color": "red",
+        "position": [
+          30,
+          -9.5,
+          28
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid/blinking red = invisible IR laser active.",
+        "faultMeaning": "Off = emitter disabled."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "exfo-fls-300-q1",
+        "question": "Which instrument pairs with an Optical Light Source (OLS) to measure total fiber loss?",
+        "options": [
+          "Optical Power Meter (OPM)",
+          "Cable Crimper",
+          "PoE Injector",
+          "Hub"
+        ],
+        "correctIndex": 0,
+        "explanation": "An OLS transmits a known stable wavelength while the OPM receives and measures loss in dB."
+      },
+      {
+        "id": "exfo-fls-300-q2",
+        "question": "Why do OLS units offer 270 Hz, 1 kHz, or 2 kHz modulation tones?",
+        "options": [
+          "So a Fiber Identifier (OFI) can identify the fiber without disconnecting it",
+          "To increase Ethernet speed",
+          "To lower optical loss",
+          "To charge the battery"
+        ],
+        "correctIndex": 0,
+        "explanation": "Modulated tones let an OFI confirm which exact strand belongs to the technician."
+      },
+      {
+        "id": "exfo-fls-300-q3",
+        "question": "Can you see 1310 nm or 1550 nm laser light with the naked eye?",
+        "options": [
+          "No — both are invisible infrared wavelengths",
+          "Yes, bright green",
+          "Yes, bright blue",
+          "Only in daylight"
+        ],
+        "correctIndex": 0,
+        "explanation": "Infrared telecom lasers are invisible and can silently damage your retina—never view live ports."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 100,
+        "heightMM": 185,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "ols-lcd",
+            "kind": "lcd",
+            "x": 50,
+            "y": 62,
+            "w": 76,
+            "h": 52,
+            "props": {
+              "screenMode": "ols",
+              "labelText": "OLS DISPLAY"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 20,
+            "y": 102,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "tx-led",
+            "kind": "led",
+            "portId": "led-tx",
+            "x": 80,
+            "y": 102,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "red",
+              "labelText": "LASER"
+            }
+          },
+          {
+            "id": "btn-pwr",
+            "kind": "button",
+            "x": 24,
+            "y": 132,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "btn-lam",
+            "kind": "button",
+            "x": 50,
+            "y": 132,
+            "w": 20,
+            "h": 12,
+            "props": {
+              "labelText": "λ"
+            }
+          },
+          {
+            "id": "btn-mod",
+            "kind": "button",
+            "x": 76,
+            "y": 132,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "labelText": "MOD"
+            }
+          },
+          {
+            "id": "btn-auto",
+            "kind": "button",
+            "x": 50,
+            "y": 154,
+            "w": 36,
+            "h": 12,
+            "props": {
+              "labelText": "AUTO-λ"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 100,
+        "heightMM": 185,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 55,
+        "heightMM": 185,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 55,
+        "heightMM": 185,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 100,
+        "heightMM": 55,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "ols-sm",
+            "kind": "port",
+            "portId": "ols-sm",
+            "x": 50,
+            "y": 27,
+            "w": 18,
+            "h": 18,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "1310/1550 OUT"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 100,
+        "heightMM": 55,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 8
+    }
+  },
+  {
+    "id": "exfo-max-730d",
+    "brand": "exfo",
+    "model": "MaxTester 730D",
+    "name": "EXFO MaxTester 730D PON/FTTH OTDR",
+    "category": "test-instrument",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "handheld",
+    "powerSource": "battery",
+    "dimensionsMM": {
+      "width": 200,
+      "height": 166,
+      "depth": 68
+    },
+    "weightKg": 1.5,
+    "powerInput": "Li-Ion Battery / 24V DC Adapter",
+    "powerW": 12,
+    "typicalIspRole": "Handheld FTTH / PON OTDR (Optical Time-Domain Reflectometer)",
+    "datasheetNote": "166 × 200 × 68 mm (H×W×D), 1.5 kg w/ battery, 2× USB 2.0, 1× RJ45 10/100M, Swap-Out SM OTDR port per EXFO MaxTester 730D datasheet.",
+    "whatIsIt": "A tablet-style FTTH/PON Optical Time-Domain Reflectometer (OTDR) that fires short laser pulses down a fiber and plots Rayleigh backscatter vs. distance to pinpoint splices, connectors, macrobends, splitters, and fiber breaks.",
+    "useCases": [
+      "Locating exact distance (km/m) to an underground or aerial fiber cut",
+      "Characterizing optical splitter losses across live 1625 nm PON networks"
+    ],
+    "commonFaults": [
+      "Testing short drops without a launch fiber hides the first connector inside the OTDR dead zone.",
+      "Connecting a dirty launch cable damages the expensive Swap-Out bulkhead ferrule.",
+      "Shooting 1310/1550 nm into an active live PON OLT can disrupt traffic or damage detectors (use filtered 1625 nm live port)."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "otdr-port",
+        "label": "OTDR SM Swap-Out Port",
+        "type": "SC/APC",
+        "position": [
+          -48,
+          83.5,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1310,
+          1550,
+          1625
+        ],
+        "notes": "Field-replaceable Swap-Out SC/APC OTDR port (live-filtered 1625 nm optional).",
+        "unverified": false
+      },
+      {
+        "id": "lan-mgmt",
+        "label": "RJ45 LAN (10/100M)",
+        "type": "RJ45",
+        "position": [
+          0,
+          83.5,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "10M",
+          "100M"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Remote control and SOR trace upload.",
+        "unverified": false
+      },
+      {
+        "id": "usb-1",
+        "label": "USB 2.0 #1",
+        "type": "USB",
+        "position": [
+          32,
+          83.5,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "USB 2.0"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "USB drive or fiber inspection probe.",
+        "unverified": false
+      },
+      {
+        "id": "usb-2",
+        "label": "USB 2.0 #2",
+        "type": "USB",
+        "position": [
+          58,
+          83.5,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "USB 2.0"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Peripheral / report export.",
+        "unverified": false
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -74,
+          -61,
+          34.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = instrument ready.",
+        "faultMeaning": "Off = powered down."
+      },
+      {
+        "id": "led-chg",
+        "label": "CHG",
+        "color": "amber",
+        "position": [
+          -52,
+          -61,
+          34.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Amber = charging Li-Ion pack.",
+        "faultMeaning": "Red blink = battery fault."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "exfo-max-730d-q1",
+        "question": "Why do technicians always connect a 150–500 m launch fiber before testing with an OTDR?",
+        "options": [
+          "To move the initial connector reflection out of the OTDR dead zone",
+          "To boost laser voltage",
+          "To convert SM to MM",
+          "To reduce trace noise to zero"
+        ],
+        "correctIndex": 0,
+        "explanation": "Launch cables allow accurate measurement of the very first connector loss and reflectance."
+      },
+      {
+        "id": "exfo-max-730d-q2",
+        "question": "On an OTDR trace, what does a downward step WITH NO upward spike indicate?",
+        "options": [
+          "A fusion splice or macrobend (non-reflective loss)",
+          "A bad open break",
+          "A clean APC end-face",
+          "An Ethernet port"
+        ],
+        "correctIndex": 0,
+        "explanation": "Non-reflective drops are typical of fusion splices or sharp fiber bends."
+      },
+      {
+        "id": "exfo-max-730d-q3",
+        "question": "Which wavelength allows safe live testing through active GPON splitters?",
+        "options": [
+          "Filtered 1625/1650 nm",
+          "850 nm",
+          "1310 nm unfiltered",
+          "1490 nm"
+        ],
+        "correctIndex": 0,
+        "explanation": "Live PON OTDR ports transmit out-of-band 1625/1650 nm while blocking 1310/1490/1550 nm data."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 200,
+        "heightMM": 166,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "otdr-lcd",
+            "kind": "lcd",
+            "x": 100,
+            "y": 74,
+            "w": 162,
+            "h": 102,
+            "props": {
+              "screenMode": "otdr",
+              "labelText": "7\" TOUCHSCREEN"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 26,
+            "y": 144,
+            "w": 6,
+            "h": 6,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "chg-led",
+            "kind": "led",
+            "portId": "led-chg",
+            "x": 48,
+            "y": 144,
+            "w": 6,
+            "h": 6,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "CHG"
+            }
+          },
+          {
+            "id": "btn-pwr",
+            "kind": "button",
+            "x": 82,
+            "y": 144,
+            "w": 20,
+            "h": 12,
+            "props": {
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "btn-home",
+            "kind": "button",
+            "x": 114,
+            "y": 144,
+            "w": 20,
+            "h": 12,
+            "props": {
+              "labelText": "HOME"
+            }
+          },
+          {
+            "id": "btn-shot",
+            "kind": "button",
+            "x": 152,
+            "y": 144,
+            "w": 32,
+            "h": 14,
+            "props": {
+              "labelText": "TEST"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 200,
+        "heightMM": 166,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 68,
+        "heightMM": 166,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 68,
+        "heightMM": 166,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 200,
+        "heightMM": 68,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "otdr-sm",
+            "kind": "port",
+            "portId": "otdr-port",
+            "x": 52,
+            "y": 34,
+            "w": 20,
+            "h": 20,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "OTDR SM"
+            }
+          },
+          {
+            "id": "otdr-lan",
+            "kind": "port",
+            "portId": "lan-mgmt",
+            "x": 100,
+            "y": 34,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "LAN"
+            }
+          },
+          {
+            "id": "otdr-usb1",
+            "kind": "port",
+            "portId": "usb-1",
+            "x": 132,
+            "y": 34,
+            "w": 14,
+            "h": 8,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB1"
+            }
+          },
+          {
+            "id": "otdr-usb2",
+            "kind": "port",
+            "portId": "usb-2",
+            "x": 158,
+            "y": 34,
+            "w": 14,
+            "h": 8,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB2"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 200,
+        "heightMM": 68,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 10
+    }
+  },
+  {
+    "id": "generic-vfl-pen-650nm",
+    "brand": "netanatomy-lab",
+    "model": "REF-VFL-650",
+    "name": "Generic 650 nm Visual Fault Locator Pen (10 mW)",
+    "category": "test-instrument",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "handheld",
+    "powerSource": "battery",
+    "dimensionsMM": {
+      "width": 26,
+      "height": 175,
+      "depth": 26
+    },
+    "weightKg": 0.16,
+    "powerInput": "2× AA Batteries",
+    "powerW": 0.2,
+    "typicalIspRole": "Handheld 650 nm Red Laser Visual Fault Locator (VFL)",
+    "datasheetNote": "Reference design: 175 mm × Ø26 mm anodized aluminum pen body, 2.5 mm universal ferrule port (SC/ST/FC), CW / 2 Hz blink.",
+    "whatIsIt": "A pocket-sized red laser pen (650 nm visible light) injected into dark fiber so breaks, tight macrobends, cracked ferrules, and mismatched patch cords glow bright red right through yellow/white jackets.",
+    "useCases": [
+      "Quickly identifying the right patch cord end inside a crowded ODF",
+      "Spotting sharp macrobends or broken pigtails inside splice trays"
+    ],
+    "commonFaults": [
+      "Never point the visible Class 2/3R 650 nm laser directly at eyes.",
+      "Inserting dirty adapters into the 2.5 mm ferrule sleeve scratches the internal ceramic tip.",
+      "Weak AA batteries dim the laser dramatically past 3–5 km."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "vfl-out",
+        "label": "2.5 mm Universal (650 nm)",
+        "type": "SC/UPC",
+        "position": [
+          0,
+          88,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          650
+        ],
+        "notes": "Accepts SC, FC, and ST 2.5 mm ferrules (LC needs 1.25 mm adapter).",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "ON",
+        "color": "red",
+        "position": [
+          0,
+          22.5,
+          13.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Red = 650 nm emitter active (CW or 2 Hz glint).",
+        "faultMeaning": "Off = battery empty or switch off."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-vfl-pen-650nm-q1",
+        "question": "What visible wavelength does a standard Visual Fault Locator (VFL) emit?",
+        "options": [
+          "650 nm (bright red)",
+          "1310 nm (infrared)",
+          "1550 nm (infrared)",
+          "400 nm (UV)"
+        ],
+        "correctIndex": 0,
+        "explanation": "650 nm red visible light leaks cleanly out of breaks and sharp bends."
+      },
+      {
+        "id": "generic-vfl-pen-650nm-q2",
+        "question": "Why is 2 Hz glint (blinking) mode useful on a VFL?",
+        "options": [
+          "Easier to spot through crowded patch cords and saves battery",
+          "Doubles range to 100 km",
+          "Measures dBm automatically",
+          "Clears dust"
+        ],
+        "correctIndex": 0,
+        "explanation": "A pulsing red flash stands out sharply against ambient room lighting."
+      },
+      {
+        "id": "generic-vfl-pen-650nm-q3",
+        "question": "What adapter is needed to test an LC connector with a 2.5 mm VFL?",
+        "options": [
+          "2.5 mm male to 1.25 mm female LC hybrid adapter",
+          "RJ45 coupler",
+          "Coax barrel",
+          "No adapter needed"
+        ],
+        "correctIndex": 0,
+        "explanation": "LC ferrules are 1.25 mm diameter vs. 2.5 mm for SC/FC/ST."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 26,
+        "heightMM": 175,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "vfl-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 13,
+            "y": 65,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "ledColor": "red",
+              "labelText": "ON"
+            }
+          },
+          {
+            "id": "vfl-sw",
+            "kind": "button",
+            "x": 13,
+            "y": 92,
+            "w": 10,
+            "h": 16,
+            "props": {
+              "labelText": "CW/2Hz"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 26,
+        "heightMM": 175,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 26,
+        "heightMM": 175,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 26,
+        "heightMM": 175,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 26,
+        "heightMM": 26,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "vfl-tip",
+            "kind": "button",
+            "x": 13,
+            "y": 13,
+            "w": 12,
+            "h": 12,
+            "props": {
+              "buttonTag": "vfl-emitter",
+              "labelText": "650 nm OUT"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 26,
+        "heightMM": 26,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "custom"
+    }
+  },
+  {
+    "id": "generic-fiber-identifier",
+    "brand": "netanatomy-lab",
+    "model": "REF-OFI-1700",
+    "name": "Generic Live Optical Fiber Identifier (OFI)",
+    "category": "test-instrument",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "handheld",
+    "powerSource": "battery",
+    "dimensionsMM": {
+      "width": 42,
+      "height": 195,
+      "depth": 30
+    },
+    "weightKg": 0.23,
+    "powerInput": "9V Battery",
+    "powerW": 0.3,
+    "typicalIspRole": "Non-Intrusive Live Optical Fiber Identifier (800–1700 nm)",
+    "datasheetNote": "Reference design: 195 × 42 × 30 mm handheld clamp instrument detecting traffic direction and 270/1k/2k Hz tones via gentle macrobend.",
+    "whatIsIt": "A handheld Optical Fiber Identifier (OFI) that clamps gently around a jacketed fiber to create a tiny calibrated macrobend, showing whether live traffic is present, which direction light travels, and any 270 Hz/1 kHz/2 kHz tone.",
+    "useCases": [
+      "Confirming a fiber is dark (no traffic) before cutting inside a live splice closure",
+      "Identifying which strand carries an OLS test tone without unplugging subscribers"
+    ],
+    "commonFaults": [
+      "Clamping G.652D fiber too hard on older closures can cause brief packet loss if already near power budget limit.",
+      "Using the wrong groove adapter (e.g., 250 µm vs. 3 mm jacket) leaks stray light and gives false direction readings."
+    ],
+    "unverified": true,
+    "ports": [],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-left",
+        "label": "←",
+        "color": "green",
+        "position": [
+          -11,
+          5.5,
+          15.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Green = optical power flowing left.",
+        "faultMeaning": "Off = no signal in that direction."
+      },
+      {
+        "id": "led-right",
+        "label": "→",
+        "color": "green",
+        "position": [
+          11,
+          5.5,
+          15.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Green = optical power flowing right.",
+        "faultMeaning": "Off = no signal in that direction."
+      },
+      {
+        "id": "led-tone",
+        "label": "TONE",
+        "color": "amber",
+        "position": [
+          0,
+          -14.5,
+          15.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Amber = 270/1k/2k Hz modulation tone detected.",
+        "faultMeaning": "Off = continuous traffic."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-fiber-identifier-q1",
+        "question": "How does an Optical Fiber Identifier (OFI) read light without cutting the fiber?",
+        "options": [
+          "Creates a tiny non-destructive macrobend to tap leaked light onto dual photodiodes",
+          "Uses X-ray",
+          "Requires stripping to bare glass",
+          "Measures capacitance"
+        ],
+        "correctIndex": 0,
+        "explanation": "Two opposing photodiodes detect leaked macrobend light to determine both presence and direction."
+      },
+      {
+        "id": "generic-fiber-identifier-q2",
+        "question": "Which tone frequencies are standard for OFI fiber tracing?",
+        "options": [
+          "270 Hz, 1 kHz, and 2 kHz",
+          "50 Hz and 60 Hz",
+          "2.4 GHz and 5 GHz",
+          "10 MHz"
+        ],
+        "correctIndex": 0,
+        "explanation": "Matched OLS transmitters inject 270 Hz, 1 kHz, or 2 kHz tones that OFIs beep on immediately."
+      },
+      {
+        "id": "generic-fiber-identifier-q3",
+        "question": "Why must technicians verify jacket size (250 µm, 900 µm, 2/3 mm) on the clamp head?",
+        "options": [
+          "Ensures proper bend radius without snapping the fiber or losing detection",
+          "For color matching",
+          "Changes wavelength",
+          "Prevents PoE shock"
+        ],
+        "correctIndex": 0,
+        "explanation": "Using the matching rubber groove adapter protects live strands and yields reliable dBm estimates."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 42,
+        "heightMM": 195,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "ofi-lcd",
+            "kind": "lcd",
+            "x": 21,
+            "y": 60,
+            "w": 32,
+            "h": 28,
+            "props": {
+              "lcdLines": [
+                "-22 dBm",
+                "2 kHz"
+              ],
+              "labelText": "OFI READOUT"
+            }
+          },
+          {
+            "id": "dir-l",
+            "kind": "led",
+            "portId": "led-left",
+            "x": 10,
+            "y": 92,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "←"
+            }
+          },
+          {
+            "id": "dir-r",
+            "kind": "led",
+            "portId": "led-right",
+            "x": 32,
+            "y": 92,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "→"
+            }
+          },
+          {
+            "id": "tone-led",
+            "kind": "led",
+            "portId": "led-tone",
+            "x": 21,
+            "y": 112,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "TONE"
+            }
+          },
+          {
+            "id": "btn-trig",
+            "kind": "button",
+            "x": 21,
+            "y": 145,
+            "w": 28,
+            "h": 28,
+            "props": {
+              "labelText": "CLAMP"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 42,
+        "heightMM": 195,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 30,
+        "heightMM": 195,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 30,
+        "heightMM": 195,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 42,
+        "heightMM": 30,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "ofi-head",
+            "kind": "button",
+            "x": 21,
+            "y": 15,
+            "w": 36,
+            "h": 20,
+            "props": {
+              "buttonTag": "ofi-clamp",
+              "labelText": "CLAMP HEAD"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 42,
+        "heightMM": 30,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#1e293b"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 6
+    }
+  },
+  {
+    "id": "fluke-microscanner2",
+    "brand": "fluke-networks",
+    "model": "MicroScanner2",
+    "name": "Fluke Networks MicroScanner2 Cable Tester",
+    "category": "test-instrument",
+    "formFactor": "desktop",
+    "ruSize": "0U",
+    "railType": "handheld",
+    "powerSource": "battery",
+    "dimensionsMM": {
+      "width": 76,
+      "height": 163,
+      "depth": 36
+    },
+    "weightKg": 0.36,
+    "powerInput": "2× AA Batteries",
+    "powerW": 0.4,
+    "typicalIspRole": "Handheld Copper / PoE / Coax Network Cable Tester",
+    "datasheetNote": "163 × 76 × 36 mm (H×W×D), 363 g w/ batteries & adapter, RJ45 + RJ11 + F-type coax testing per Fluke Networks datasheet.",
+    "whatIsIt": "A rugged handheld LAN cable verifier that checks twisted-pair wiremaps (opens, shorts, crossed/split pairs), measures cable length by TDR, detects active switch speed and PoE voltage, and tests 75 Ω coaxial drops.",
+    "useCases": [
+      "Verifying newly crimped Cat6 patch cords and structured wall runs",
+      "Confirming live PoE voltage (802.3af/at) and 10/100/1000M link at AP drops"
+    ],
+    "commonFaults": [
+      "Testing a split pair with a cheap LED continuity checker looks \"PASS\" while MicroScanner2 catches the crosstalk fault.",
+      "Leaving an active PoE line connected to non-PoE tester accessories can skew TDR length accuracy."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "test-rj45",
+        "label": "RJ45 / RJ11 Test Jack",
+        "type": "RJ45",
+        "position": [
+          -12,
+          82,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "10M",
+          "100M",
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "poe": "at",
+        "notes": "Tests 8-pin T568A/B wiremap, PoE detection, and switch link speed.",
+        "unverified": false
+      },
+      {
+        "id": "test-coax",
+        "label": "F-Type Coax (75Ω)",
+        "type": "coax",
+        "position": [
+          18,
+          82,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "5-1002 MHz"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Tests 75-ohm coax length and shorts.",
+        "unverified": false
+      }
+    ],
+    "slots": [],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "OK",
+        "color": "green",
+        "position": [
+          -20,
+          -16.5,
+          18.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = powered / wiremap pass.",
+        "faultMeaning": "Off = fault or powered down."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fluke-microscanner2-q1",
+        "question": "What cable fault does a TDR-based cable tester catch that a simple DC continuity LED tester misses?",
+        "options": [
+          "Split pairs and exact distance to an open/short",
+          "Wire color",
+          "Cable brand",
+          "Room temperature"
+        ],
+        "correctIndex": 0,
+        "explanation": "TDR measures reflection timing to find exact fault distance and capacitive coupling detects split pairs."
+      },
+      {
+        "id": "fluke-microscanner2-q2",
+        "question": "Which copper ports are built into the top of the MicroScanner2?",
+        "options": [
+          "RJ45 (twisted-pair/RJ11) and F-type coax",
+          "SC/APC and LC/UPC",
+          "SFP+ and QSFP+",
+          "HDMI only"
+        ],
+        "correctIndex": 0,
+        "explanation": "MicroScanner2 tests both Ethernet/telephone copper and 75Ω coaxial cable directly."
+      },
+      {
+        "id": "fluke-microscanner2-q3",
+        "question": "Can MicroScanner2 verify whether a ceiling drop receives active PoE voltage?",
+        "options": [
+          "Yes — detects active PoE voltage and switch service speed",
+          "No, passive cables only",
+          "Only fiber drops",
+          "Requires AC wall power"
+        ],
+        "correctIndex": 0,
+        "explanation": "It reports PoE availability and advertised Ethernet speed (10/100/1000M)."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 76,
+        "heightMM": 163,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "ms-lcd",
+            "kind": "lcd",
+            "x": 38,
+            "y": 58,
+            "w": 60,
+            "h": 52,
+            "props": {
+              "screenMode": "cable",
+              "labelText": "WIREMAP LCD"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 18,
+            "y": 98,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "OK"
+            }
+          },
+          {
+            "id": "btn-pwr",
+            "kind": "button",
+            "x": 22,
+            "y": 120,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "btn-mode",
+            "kind": "button",
+            "x": 54,
+            "y": 120,
+            "w": 20,
+            "h": 12,
+            "props": {
+              "labelText": "MODE"
+            }
+          },
+          {
+            "id": "btn-tone",
+            "kind": "button",
+            "x": 38,
+            "y": 142,
+            "w": 30,
+            "h": 12,
+            "props": {
+              "labelText": "TONE"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 76,
+        "heightMM": 163,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 36,
+        "heightMM": 163,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 36,
+        "heightMM": 163,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 76,
+        "heightMM": 36,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "ms-rj45",
+            "kind": "port",
+            "portId": "test-rj45",
+            "x": 26,
+            "y": 18,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "RJ45"
+            }
+          },
+          {
+            "id": "ms-coax",
+            "kind": "port",
+            "portId": "test-coax",
+            "x": 56,
+            "y": 18,
+            "w": 12,
+            "h": 12,
+            "props": {
+              "subtype": "coax",
+              "labelText": "COAX"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 76,
+        "heightMM": 36,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 7
+    }
+  },
+  {
+    "id": "generic-protocol-analyzer-1u",
+    "brand": "netanatomy-lab",
+    "model": "REF-PCAP-4X10G",
+    "name": "Generic 1U Protocol Analyzer / Packet Sniffer (4× 10G)",
+    "category": "test-instrument",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 440,
+      "height": 44,
+      "depth": 450
+    },
+    "weightKg": 6.4,
+    "powerInput": "Dual AC 100–240V (Redundant)",
+    "powerW": 110,
+    "typicalIspRole": "1U Hardware Protocol Analyzer / Inline Packet Capture Sniffer",
+    "datasheetNote": "Generic 1U rack reference design: 4× 10G SFP+ passive capture/TAP interfaces, 1× RJ45 MGMT, NVMe ring buffer, LCD telemetry.",
+    "whatIsIt": "A dedicated 1U hardware packet capture and protocol analyzer appliance that captures full line-rate 10G Ethernet traffic without packet drops via FPGA timestamping, fed from a SPAN mirror port or passive optical TAP.",
+    "useCases": [
+      "Deep troubleshooting of BGP flaps, PPPoE drops, VoIP jitter, and DDoS bursts",
+      "Saving hardware-timestamped PCAP files for Wireshark root-cause analysis"
+    ],
+    "commonFaults": [
+      "Oversubscribing a single switch SPAN mirror port drops packets before they even reach the analyzer (prefer passive optical TAPs).",
+      "Connecting a TX-enabled fiber to a live span receiver causes link contention."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt-1",
+        "label": "MGMT RJ45",
+        "type": "RJ45",
+        "position": [
+          -42,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Dedicated SSH / Web UI PCAP download port.",
+        "unverified": true
+      },
+      {
+        "id": "usb-1",
+        "label": "USB 3.0 Export",
+        "type": "USB",
+        "position": [
+          124,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "USB 3.0"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "External PCAP drive export.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "cap-sfp-1",
+        "label": "CAP1 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          6,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "Promiscuous RX capture port A (10G)."
+      },
+      {
+        "id": "cap-sfp-2",
+        "label": "CAP2 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          28,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "Promiscuous RX capture port B (10G)."
+      },
+      {
+        "id": "cap-sfp-3",
+        "label": "CAP3 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          58,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "Promiscuous RX capture port C (10G)."
+      },
+      {
+        "id": "cap-sfp-4",
+        "label": "CAP4 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          80,
+          0,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "Promiscuous RX capture port D (10G)."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -78,
+          7,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = power healthy.",
+        "faultMeaning": "Amber = single PSU fault."
+      },
+      {
+        "id": "led-cap",
+        "label": "CAP",
+        "color": "amber",
+        "position": [
+          -78,
+          -7,
+          225.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Fast blink = line-rate capture active.",
+        "faultMeaning": "Red = ring buffer drop."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-protocol-analyzer-1u-q1",
+        "question": "Why do NOC engineers prefer a passive optical TAP over a switch SPAN port for 10G packet capture?",
+        "options": [
+          "SPAN can drop packets or reorder timestamps under high load; a TAP copies light passively with zero impact",
+          "TAPs add Wi-Fi",
+          "SPAN blocks ARP",
+          "TAPs require PoE"
+        ],
+        "correctIndex": 0,
+        "explanation": "Passive splitters mirror 100% of physical frames including CRC errors without burdening the switch CPU."
+      },
+      {
+        "id": "generic-protocol-analyzer-1u-q2",
+        "question": "What file format do hardware protocol analyzers export for Wireshark inspection?",
+        "options": [
+          "PCAP / PCAPNG",
+          "JPEG",
+          "CSV only",
+          "BIN ROM"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hardware-timestamped PCAP/PCAPNG files open natively in Wireshark or tshark."
+      },
+      {
+        "id": "generic-protocol-analyzer-1u-q3",
+        "question": "Why is the MGMT port separated from the 4× SFP+ capture ports?",
+        "options": [
+          "So downloading gigabytes of PCAPs never interferes with live packet capture",
+          "For PoE output",
+          "Different voltage",
+          "No reason"
+        ],
+        "correctIndex": 0,
+        "explanation": "Out-of-band management guarantees clean capture throughput on the SFP+ array."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 440,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 449,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "lcd-cap",
+            "kind": "lcd",
+            "x": 76,
+            "y": 22,
+            "w": 92,
+            "h": 24,
+            "props": {
+              "lcdLines": [
+                "CAP: 18.4 Gbps",
+                "DROP: 0  PKT OK"
+              ],
+              "labelText": "STATUS LCD"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 142,
+            "y": 15,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "cap-led",
+            "kind": "led",
+            "portId": "led-cap",
+            "x": 142,
+            "y": 29,
+            "w": 4,
+            "h": 4,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "CAP"
+            }
+          },
+          {
+            "id": "mgmt",
+            "kind": "port",
+            "portId": "mgmt-1",
+            "x": 178,
+            "y": 22,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "tap-a1",
+            "kind": "port",
+            "portId": "cap-sfp-1",
+            "x": 226,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "CAP1"
+            }
+          },
+          {
+            "id": "tap-a2",
+            "kind": "port",
+            "portId": "cap-sfp-2",
+            "x": 248,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "CAP2"
+            }
+          },
+          {
+            "id": "tap-b1",
+            "kind": "port",
+            "portId": "cap-sfp-3",
+            "x": 278,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "CAP3"
+            }
+          },
+          {
+            "id": "tap-b2",
+            "kind": "port",
+            "portId": "cap-sfp-4",
+            "x": 300,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "CAP4"
+            }
+          },
+          {
+            "id": "usb-front",
+            "kind": "port",
+            "portId": "usb-1",
+            "x": 344,
+            "y": 22,
+            "w": 14,
+            "h": 8,
+            "props": {
+              "subtype": "usbA",
+              "labelText": "USB"
+            }
+          },
+          {
+            "id": "vent-f",
+            "kind": "vent",
+            "x": 400,
+            "y": 22,
+            "w": 50,
+            "h": 24
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 440,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "psu-1",
+            "kind": "psu-bay",
+            "x": 56,
+            "y": 22,
+            "w": 46,
+            "h": 28,
+            "props": {
+              "labelText": "PSU 1 AC"
+            }
+          },
+          {
+            "id": "psu-2",
+            "kind": "psu-bay",
+            "x": 112,
+            "y": 22,
+            "w": 46,
+            "h": 28,
+            "props": {
+              "labelText": "PSU 2 AC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 260,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 310,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "labelText": "FAN 2"
+            }
+          },
+          {
+            "id": "fan-3",
+            "kind": "fan",
+            "x": 360,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "labelText": "FAN 3"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 450,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 450,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 440,
+        "heightMM": 450,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 440,
+        "heightMM": 450,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  }
+]

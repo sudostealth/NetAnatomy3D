@@ -1,22 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, Grid3X3, Search } from 'lucide-react';
+import { ALL_DEVICE_CATEGORIES } from '../../data/categories';
 import { getBrandById, getDevices } from '../../data/loader';
 import type { DeviceCategory, DeviceData, DeviceFaceData, FaceElementData, FaceName } from '../../data/schemas';
 import { FACE_LABELS, FACE_NAMES } from '../../three/builders/chassis/faceCoordinates';
 import { useLocale } from '../../lib/i18nFormat';
 import { Button, Card, Pill } from '../../ui/primitives';
 
-const CATEGORY_IDS: Array<'all' | DeviceCategory> = [
-  'all',
-  'router',
-  'switch',
-  'olt',
-  'onu',
-  'access-point',
-  'media-converter',
-  'splitter',
-  'calibration',
-];
+const CATEGORY_IDS: Array<'all' | DeviceCategory> = ['all', ...ALL_DEVICE_CATEGORIES];
 
 function faceElementColor(el: FaceElementData): { fill: string; stroke: string } {
   switch (el.kind) {

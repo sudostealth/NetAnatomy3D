@@ -4,10 +4,13 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
   Box,
+  Cable,
   ChevronDown,
   Globe,
   Menu,
+  Network,
   Search,
+  Server,
   Wrench,
   X,
 } from 'lucide-react';
@@ -140,10 +143,15 @@ export function Navbar() {
   const isFullViewport3D =
     location.pathname.startsWith('/device/') ||
     location.pathname === '/lab' ||
+    location.pathname === '/labs/rack' ||
     location.pathname === '/connect';
 
   const isLabsActive =
-    location.pathname.startsWith('/device/') || location.pathname === '/lab';
+    location.pathname.startsWith('/device/') ||
+    location.pathname === '/lab' ||
+    location.pathname === '/labs/rack' ||
+    location.pathname === '/labs/network' ||
+    location.pathname === '/labs/pon';
 
   // Close menus on navigation
   useEffect(() => {
@@ -221,6 +229,27 @@ export function Navbar() {
       description: t('nav.partsLabDesc'),
       icon: Wrench,
       accent: 'text-[#A78BFA]',
+    },
+    {
+      to: '/labs/rack',
+      title: t('nav.rackLab'),
+      description: t('nav.rackLabDesc'),
+      icon: Server,
+      accent: 'text-[#34D399]',
+    },
+    {
+      to: '/labs/network',
+      title: t('nav.networkLab'),
+      description: t('nav.networkLabDesc'),
+      icon: Network,
+      accent: 'text-[#FBBF24]',
+    },
+    {
+      to: '/labs/pon',
+      title: t('nav.ponLab'),
+      description: t('nav.ponLabDesc'),
+      icon: Cable,
+      accent: 'text-[#38BDF8]',
     },
   ];
 

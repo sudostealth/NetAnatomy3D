@@ -1,0 +1,403 @@
+{
+  "deviceId": "generic-docsis31-modem",
+  "brand": "netanatomy-lab",
+  "model": "REF-DOCSIS31",
+  "name": "Generic DOCSIS 3.1 Cable Modem (Coax)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 68,
+    "height": 186,
+    "depth": 155
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "CableLabs DOCSIS 3.1 Specification Reference",
+      "url": "https://www.cablelabs.com/technologies/docsis-3-1",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic reference design (unverified dimensions/layout) for an upright DOCSIS 3.1 cable modem.",
+  "faces": {
+    "front": {
+      "widthMM": 68,
+      "heightMM": 186,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 34,
+            "y": 148,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\""
+        },
+        {
+          "id": "led-ds",
+          "kind": "led",
+          "label": "DS",
+          "position": {
+            "x": 34,
+            "y": 124,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Translucent blue",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-ds\""
+        },
+        {
+          "id": "led-us",
+          "kind": "led",
+          "label": "US",
+          "position": {
+            "x": 34,
+            "y": 100,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Translucent blue",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-us\""
+        },
+        {
+          "id": "led-online",
+          "kind": "led",
+          "label": "ONLINE",
+          "position": {
+            "x": 34,
+            "y": 76,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-online\""
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 68,
+      "heightMM": 186,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "eth-25g",
+          "kind": "port",
+          "label": "2.5G",
+          "position": {
+            "x": 34,
+            "y": 140,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth-25g\"; Interface subtype: rj45"
+        },
+        {
+          "id": "eth-1g",
+          "kind": "port",
+          "label": "1G",
+          "position": {
+            "x": 34,
+            "y": 112,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"eth-1g\"; Interface subtype: rj45"
+        },
+        {
+          "id": "coax-rf",
+          "kind": "port",
+          "label": "RF IN",
+          "position": {
+            "x": 34,
+            "y": 74,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13,
+            "heightMM": 13
+          },
+          "shape": "round",
+          "color": "Nickel-plated threaded barrel + white PTFE",
+          "material": "Nickel-plated brass + PTFE dielectric",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"coax-rf\"; Interface subtype: coax"
+        },
+        {
+          "id": "dc-in",
+          "kind": "dc-jack",
+          "label": "12V",
+          "position": {
+            "x": 34,
+            "y": 40,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Black ABS / brass contacts",
+          "material": "PA66 nylon / brass pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dc-in\"; Interface subtype: dc-barrel"
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 155,
+      "heightMM": 186,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-l",
+          "kind": "vent",
+          "label": "VENT-L",
+          "position": {
+            "x": 77.5,
+            "y": 93,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 92,
+            "heightMM": 110
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element positioned on left face."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 155,
+      "heightMM": 186,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-r",
+          "kind": "vent",
+          "label": "VENT-R",
+          "position": {
+            "x": 77.5,
+            "y": 93,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 92,
+            "heightMM": 110
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element positioned on right face."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 68,
+      "heightMM": 155,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 68,
+      "heightMM": 155,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "foot-fl",
+          "kind": "mounting-hole",
+          "label": "FOOT-FL",
+          "position": {
+            "x": 9.52,
+            "y": 137,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-fr",
+          "kind": "mounting-hole",
+          "label": "FOOT-FR",
+          "position": {
+            "x": 58.48,
+            "y": 137,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rl",
+          "kind": "mounting-hole",
+          "label": "FOOT-RL",
+          "position": {
+            "x": 9.52,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rr",
+          "kind": "mounting-hole",
+          "label": "FOOT-RR",
+          "position": {
+            "x": 58.48,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "serial-sticker",
+          "kind": "sticker",
+          "label": "S/N · MAC",
+          "position": {
+            "x": 34,
+            "y": 77.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 30.6,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Off-white label area",
+          "material": "Thermal-transfer polyester label",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "stickerArea element positioned on bottom face."
+        }
+      ]
+    }
+  }
+}

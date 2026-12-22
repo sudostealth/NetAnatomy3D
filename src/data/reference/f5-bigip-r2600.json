@@ -1,0 +1,530 @@
+{
+  "deviceId": "f5-bigip-r2600",
+  "brand": "f5",
+  "model": "BIG-IP r2600",
+  "name": "F5 BIG-IP rSeries r2600 (Load Balancer)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 434,
+    "height": 43.7,
+    "depth": 429,
+    "rackUnits": 1
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "F5 BIG-IP rSeries r2000/r4000 Datasheet",
+      "url": "https://www.f5.com/products/big-ip-services/rseries-appliances",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (434 × 43.7 × 429 mm, 1U), ports (4× 10G RJ45, 4× 25G SFP28, Mgmt, Console, USB 3.0), LCD, and 250W AC PSU match F5 BIG-IP r2600 datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 434,
+      "heightMM": 43.7,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "f5-lcd",
+          "kind": "lcd",
+          "label": "LCD",
+          "position": {
+            "x": 56,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 68,
+            "heightMM": 22
+          },
+          "shape": "rect",
+          "color": "Dark bezel + backlit cyan status readout",
+          "material": "ABS bezel + backlit STN LCD",
+          "verified": true,
+          "confidence": "high",
+          "notes": "LCD lines: BIG-IP r2600 | ACTIVE · 100%"
+        },
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 106,
+            "y": 28.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-pwr\""
+        },
+        {
+          "id": "led-status",
+          "kind": "led",
+          "label": "SYS",
+          "position": {
+            "x": 106,
+            "y": 15.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-status\""
+        },
+        {
+          "id": "led-alm",
+          "kind": "led",
+          "label": "ALM",
+          "position": {
+            "x": 120,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent amber",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-alm\""
+        },
+        {
+          "id": "usb1",
+          "kind": "usb",
+          "label": "USB 3.0",
+          "position": {
+            "x": 146,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 7
+          },
+          "shape": "rect",
+          "color": "Silver shield + black/blue tongue",
+          "material": "Stainless steel shield + PBT",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"usb1\"; Interface subtype: usbA"
+        },
+        {
+          "id": "console",
+          "kind": "console",
+          "label": "CON",
+          "position": {
+            "x": 170,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Light blue/silver shield + 8P8C interior",
+          "material": "Nickel-plated shield + polycarbonate",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"console\"; Interface subtype: console-rj45"
+        },
+        {
+          "id": "mgmt",
+          "kind": "port",
+          "label": "MGMT",
+          "position": {
+            "x": 194,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"mgmt\"; Interface subtype: rj45"
+        },
+        {
+          "id": "eth10g-1",
+          "kind": "port",
+          "label": "1.1",
+          "position": {
+            "x": 232,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"eth10g-1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "eth10g-2",
+          "kind": "port",
+          "label": "1.2",
+          "position": {
+            "x": 254,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"eth10g-2\"; Interface subtype: rj45"
+        },
+        {
+          "id": "eth10g-3",
+          "kind": "port",
+          "label": "1.3",
+          "position": {
+            "x": 276,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"eth10g-3\"; Interface subtype: rj45"
+        },
+        {
+          "id": "eth10g-4",
+          "kind": "port",
+          "label": "1.4",
+          "position": {
+            "x": 298,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"eth10g-4\"; Interface subtype: rj45"
+        },
+        {
+          "id": "sfp28-1",
+          "kind": "sfp-cage",
+          "label": "2.1",
+          "position": {
+            "x": 336,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Nickel-plated cage + dark interior",
+          "material": "EMI-shielded zinc/copper alloy",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"sfp28-1\"; Interface subtype: sfp28"
+        },
+        {
+          "id": "sfp28-2",
+          "kind": "sfp-cage",
+          "label": "2.2",
+          "position": {
+            "x": 358,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Nickel-plated cage + dark interior",
+          "material": "EMI-shielded zinc/copper alloy",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"sfp28-2\"; Interface subtype: sfp28"
+        },
+        {
+          "id": "sfp28-3",
+          "kind": "sfp-cage",
+          "label": "2.3",
+          "position": {
+            "x": 380,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Nickel-plated cage + dark interior",
+          "material": "EMI-shielded zinc/copper alloy",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"sfp28-3\"; Interface subtype: sfp28"
+        },
+        {
+          "id": "sfp28-4",
+          "kind": "sfp-cage",
+          "label": "2.4",
+          "position": {
+            "x": 402,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Nickel-plated cage + dark interior",
+          "material": "EMI-shielded zinc/copper alloy",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"sfp28-4\"; Interface subtype: sfp28"
+        },
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 21.85,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 41.7
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element positioned on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 443,
+            "y": 21.85,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 41.7
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element positioned on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 434,
+      "heightMM": 43.7,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "psu-bay",
+          "kind": "psu",
+          "label": "PSU 250W AC",
+          "position": {
+            "x": 356,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 86,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Galvanized steel + blue pull latch",
+          "material": "Galvanized steel cartridge",
+          "verified": true,
+          "confidence": "high",
+          "notes": "psu-bay element positioned on rear face."
+        },
+        {
+          "id": "fan-1",
+          "kind": "fan",
+          "label": "FAN1",
+          "position": {
+            "x": 80,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 32
+          },
+          "shape": "round",
+          "color": "Black PBT impeller + nickel wire guard",
+          "material": "Glass-filled PBT + steel guard",
+          "verified": true,
+          "confidence": "high",
+          "notes": "fan element positioned on rear face."
+        },
+        {
+          "id": "fan-2",
+          "kind": "fan",
+          "label": "FAN2",
+          "position": {
+            "x": 130,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 32
+          },
+          "shape": "round",
+          "color": "Black PBT impeller + nickel wire guard",
+          "material": "Glass-filled PBT + steel guard",
+          "verified": true,
+          "confidence": "high",
+          "notes": "fan element positioned on rear face."
+        },
+        {
+          "id": "fan-3",
+          "kind": "fan",
+          "label": "FAN3",
+          "position": {
+            "x": 180,
+            "y": 21.7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 32
+          },
+          "shape": "round",
+          "color": "Black PBT impeller + nickel wire guard",
+          "material": "Glass-filled PBT + steel guard",
+          "verified": true,
+          "confidence": "high",
+          "notes": "fan element positioned on rear face."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 429,
+      "heightMM": 43.7,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 429,
+      "heightMM": 43.7,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 434,
+      "heightMM": 429,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 434,
+      "heightMM": 429,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "deviceId": "generic-attenuator-sc-apc-10db",
+  "brand": "netanatomy-lab",
+  "model": "REF-ATT-SCAPC-10DB",
+  "name": "Generic SC/APC Fixed Optical Attenuator (10 dB)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 39,
+    "height": 12.7,
+    "depth": 10
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Telcordia GR-910-CORE Optical Attenuator Reference",
+      "url": "https://www.corning.com/",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic inline 10 dB SC/APC fixed optical attenuator reference dimensions (~39 × 12.7 × 10 mm).",
+  "faces": {
+    "front": {
+      "widthMM": 39,
+      "heightMM": 12.7,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "lbl",
+          "kind": "label",
+          "label": "10 dB APC",
+          "position": {
+            "x": 19.5,
+            "y": 6.35,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 28,
+            "heightMM": 7
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "Steel / ABS enclosure hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 39,
+      "heightMM": 12.7,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 10,
+      "heightMM": 12.7,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "sc-in",
+          "kind": "port",
+          "label": "IN",
+          "position": {
+            "x": 5,
+            "y": 6.35,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 8
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-in\"; Interface subtype: scApc"
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 10,
+      "heightMM": 12.7,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "sc-out",
+          "kind": "port",
+          "label": "OUT",
+          "position": {
+            "x": 5,
+            "y": 6.35,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 8
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-out\"; Interface subtype: scApc"
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 39,
+      "heightMM": 10,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 39,
+      "heightMM": 10,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    }
+  }
+}

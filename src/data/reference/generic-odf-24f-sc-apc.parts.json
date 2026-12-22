@@ -1,0 +1,167 @@
+{
+  "deviceId": "generic-odf-24f-sc-apc",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Illustrative passive internal assembly (splice trays, cassettes, or RF PCB).",
+    "bn": "উদাহরণস্বরূপ প্যাসিভ অভ্যন্তরীণ লেআউট (স্প্লাইস ট্রে, ক্যাসেট বা RF PCB)।"
+  },
+  "sourceSummary": "Generic 1U 24F SC/APC ODF",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "1U Sliding Steel Drawer",
+        "bn": "1U স্লাইডিং স্টিল ড্রয়ার"
+      },
+      "function": {
+        "en": "Structural lower housing providing protection and cable anchoring.",
+        "bn": "সুরক্ষা ও কেবল অ্যাঙ্করিংয়ের জন্য নিচের মূল কাঠামো।"
+      },
+      "keySpec": "482.6 × 280 × 44.45 mm",
+      "material": "Powder-coated steel",
+      "fasteners": "Integrated ribs / bosses",
+      "tool": "None",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        480.6,
+        6.223000000000001,
+        278
+      ],
+      "offsetMm": [
+        0,
+        -18.669,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -20.0025,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": false,
+      "source": "Generic 1U 24F SC/APC ODF",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "24-Core Fusion Splice Tray",
+        "bn": "২৪-কোর ফিউশন স্প্লাইস ট্রে"
+      },
+      "function": {
+        "en": "Passive optical splice tray, filter bank, or RF splitting network.",
+        "bn": "প্যাসিভ স্প্লাইস ট্রে, ফিল্টার ব্যাংক বা RF স্প্লিটিং নেটওয়ার্ক।"
+      },
+      "keySpec": "24× heat-shrink splice sleeves",
+      "material": "ABS tray / optical glass / RF PCB",
+      "fasteners": "Clips or center screw",
+      "tool": "None",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        405.384,
+        11.1125,
+        201.6
+      ],
+      "offsetMm": [
+        0,
+        -3.5560000000000005,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        10,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": false,
+      "source": "Generic 1U 24F SC/APC ODF",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "24× SC/APC Adapter Plate",
+        "bn": "২৪× SC/APC অ্যাডাপ্টার প্লেট"
+      },
+      "function": {
+        "en": "Holds bulkhead adapters, F-connectors, or sealing cable glands in exact pitch.",
+        "bn": "নির্দিষ্ট দূরত্বে অ্যাডাপ্টার, F-কানেক্টর বা কেবল গ্ল্যান্ড ধারণ করে।"
+      },
+      "keySpec": "482.6 × 44.45 mm adapter plate",
+      "material": "Cold-rolled steel",
+      "fasteners": "Captive latches / screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        482.6,
+        44.45,
+        8
+      ],
+      "offsetMm": [
+        0,
+        0,
+        134.4
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        112
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "Top Dust Cover",
+        "bn": "উপরের ডাস্ট কভার"
+      },
+      "function": {
+        "en": "Protects passive fiber/copper terminations from dust, bend abuse, and moisture.",
+        "bn": "ধুলাবালি, আর্দ্রতা ও বাঁকানো চাপ থেকে সংযোগ রক্ষা করে।"
+      },
+      "keySpec": "482.6 × 280 mm cover",
+      "material": "Powder-coated steel",
+      "fasteners": "Slide latch / clamp ring",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        480.6,
+        6.223000000000001,
+        278
+      ],
+      "offsetMm": [
+        0,
+        18.669,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        24.447500000000005,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

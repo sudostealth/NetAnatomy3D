@@ -9,17 +9,70 @@ export const DeviceCategorySchema = z.enum([
   'access-point',
   'splitter',
   'calibration',
+  // ADD-0 extended hardware taxonomy
+  'firewall',
+  'bras',
+  'wlc',
+  'load-balancer',
+  'modem',
+  'hub-repeater-bridge',
+  'sdn-controller',
+  'odf',
+  'patch-panel',
+  'attenuator',
+  'wdm',
+  'splice-closure',
+  'fdb-box',
+  'coax-splitter',
+  'test-instrument',
+  'rack',
+  'pdu',
+  'ups',
+  'fan-tray',
+  'cable-management',
+  'iot-gateway',
+  'server-appliance',
 ]);
 export type DeviceCategory = z.infer<typeof DeviceCategorySchema>;
 
+export const RuSizeSchema = z.union([
+  z.enum(['0U', '1U', '2U', '3U', '4U', '6U', '9U', '12U', '24U', '42U']),
+  z.string().regex(/^\d+U$/),
+]);
+export type RuSize = z.infer<typeof RuSizeSchema>;
+
+export const RailTypeSchema = z.enum(['rack', 'wall', 'pole', 'desktop', 'handheld']);
+export type RailType = z.infer<typeof RailTypeSchema>;
+
+export const PowerSourceSchema = z.enum(['AC', 'DC -48V', 'PoE', 'battery', 'none']);
+export type PowerSource = z.infer<typeof PowerSourceSchema>;
+
+export const PortRoleSchema = z.enum([
+  'uplink',
+  'access',
+  'mgmt',
+  'test',
+  'monitor',
+  'PON',
+  'console',
+  'power',
+  'usb',
+]);
+export type PortRole = z.infer<typeof PortRoleSchema>;
+
 export const FormFactorSchema = z.enum([
+  '0U',
   '1U',
   '2U',
   '3U',
+  '4U',
   'desktop',
   'wall',
+  'pole',
+  'handheld',
   'outdoor',
   'compact',
+  'rack',
 ]);
 export type FormFactor = z.infer<typeof FormFactorSchema>;
 
@@ -43,6 +96,8 @@ export const PortTypeSchema = z.enum([
   'USB',
   'DC',
   'PON',
+  'RJ11',
+  'coax',
 ]);
 export type PortType = z.infer<typeof PortTypeSchema>;
 
@@ -87,6 +142,8 @@ export const PortSchema = z.object({
   whatIsIt: z.string().optional(),
   whereUsedInIsp: z.string().optional(),
   typicalUse: z.enum(['uplink', 'access', 'mgmt', 'console', 'pon', 'power', 'usb']).optional(),
+  role: PortRoleSchema.optional(),
+  passive: z.boolean().optional(),
   macSerialNote: z.string().optional(),
   cliCommands: z.array(z.string()).optional(),
   commonFaults: z.array(z.string()).optional(),
@@ -205,6 +262,8 @@ export const FaceElementKindSchema = z.enum([
   'fan',
   'psu-bay',
   'line-card-slot',
+  'blank-panel',
+  'lcd',
   'screw',
   'label',
   'rackEar',
@@ -258,6 +317,10 @@ export const FaceElementPropsSchema = z
     isKeyhole: z.boolean().optional(),
     isCeilingRing: z.boolean().optional(),
     hasLcd: z.boolean().optional(),
+    lcdLines: z.array(z.string()).optional(),
+    orientation: z.enum(['horizontal', 'vertical']).optional(),
+    isBlank: z.boolean().optional(),
+    antennaColor: z.enum(['white', 'dark']).optional(),
     portCount: z.number().int().positive().optional(),
     pitchMM: z.number().positive().optional(),
     angleDeg: z.number().optional(),
@@ -304,6 +367,132 @@ export const DeviceFacesSchema = z.object({
 });
 export type DeviceFacesData = z.infer<typeof DeviceFacesSchema>;
 
+export const CardSlotSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  acceptedCardTypes: z.array(z.string()).min(1),
+  position: Vector3TupleSchema.optional(),
+  sizeMm: Vector3TupleSchema.optional(),
+  installedCardId: z.string().optional(),
+  notes: z.string().optional(),
+  unverified: z.boolean().optional(),
+});
+export type CardSlotData = z.infer<typeof CardSlotSchema>;
+
+export const FiberTraySchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  kind: z.enum(['splice-tray', 'cassette', 'patch-tray', 'management-tray']).default('splice-tray'),
+  capacityFibers: z.number().int().positive().optional(),
+  adapterType: z.string().optional(),
+  portCount: z.number().int().positive().optional(),
+  position: Vector3TupleSchema.optional(),
+  notes: z.string().optional(),
+  unverified: z.boolean().optional(),
+});
+export type FiberTrayData = z.infer<typeof FiberTraySchema>;
+
+export const DeviceInteractionSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  kind: z.enum(['door', 'tray', 'latch', 'switch', 'panel', 'handle', 'cover', 'knob', 'button']),
+  axis: z.enum(['x', 'y', 'z']).optional(),
+  angleDeg: z.number().optional(),
+  travelMm: z.number().optional(),
+  defaultOpen: z.boolean().optional(),
+  notes: z.string().optional(),
+});
+export type DeviceInteractionData = z.infer<typeof DeviceInteractionSchema>;
+
+export const SimulationBlockSchema = z.object({
+  engine: z.string().optional(),
+  mode: z.string().optional(),
+  defaultScenario: z.string().optional(),
+  insertionLossDb: z.number().nonnegative().optional(),
+  returnLossDb: z.number().nonnegative().optional(),
+  wavelengthsNm: z.array(z.number().positive()).optional(),
+  parameters: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional(),
+  notes: z.string().optional(),
+  unverified: z.boolean().optional(),
+});
+export type SimulationBlockData = z.infer<typeof SimulationBlockSchema>;
+
+export const TestInstrumentPortSchema = z.object({
+  id: z.string().optional(),
+  label: z.string().optional(),
+  connectorType: z.string(),
+  polish: PolishSchema.default('UPC'),
+  role: PortRoleSchema.optional(),
+  wavelengthsNm: z.array(z.number().positive()).optional(),
+  notes: z.string().optional(),
+  unverified: z.boolean().optional(),
+});
+export type TestInstrumentPortData = z.infer<typeof TestInstrumentPortSchema>;
+
+export const TestInstrumentSpecSchema = z.object({
+  measures: z.array(z.string()).optional(),
+  wavelengthsNm: z.array(z.number().positive()).optional(),
+  dynamicRangeDb: z.number().nonnegative().optional(),
+  deadZoneM: z.number().nonnegative().optional(),
+  pulseWidthsNs: z.array(z.number().positive()).optional(),
+  displayModes: z.array(z.string()).optional(),
+  ports: z.array(TestInstrumentPortSchema).optional(),
+  battery: z.string().optional(),
+  accuracy: z.string().optional(),
+  unverified: z.boolean().optional(),
+});
+export type TestInstrumentSpecData = z.infer<typeof TestInstrumentSpecSchema>;
+
+export const RackMountZoneSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  side: z.enum(['left', 'right', 'rear', 'top', 'bottom', 'front']),
+  ruSize: RuSizeSchema.optional(),
+  notes: z.string().optional(),
+});
+export type RackMountZoneData = z.infer<typeof RackMountZoneSchema>;
+
+export const RackCableEntrySchema = z.object({
+  id: z.string(),
+  location: z.enum(['top', 'bottom', 'rear', 'left', 'right']),
+  kind: z.enum(['brush', 'grommet', 'knockout', 'tray', 'open']).optional(),
+  sizeMm: z.tuple([z.number().positive(), z.number().positive()]).optional(),
+  notes: z.string().optional(),
+});
+export type RackCableEntryData = z.infer<typeof RackCableEntrySchema>;
+
+export const RackSpecSchema = z.object({
+  heightU: z.number().int().positive(),
+  widthMm: z.number().positive().default(482.6),
+  usableWidthMm: z.number().positive().optional(),
+  depthMm: z.number().positive(),
+  railSpacingMm: z.number().positive().optional(),
+  doorOptions: z.array(z.string()).optional(),
+  sidePanelOptions: z.array(z.string()).optional(),
+  pduMountZones: z.array(RackMountZoneSchema).optional(),
+  cableEntryPoints: z.array(RackCableEntrySchema).optional(),
+  unverified: z.boolean().optional(),
+});
+export type RackSpecData = z.infer<typeof RackSpecSchema>;
+
+export const VirtualFunctionSchema = z.object({
+  code: z.string(),
+  name: z.string(),
+  plane: z.enum(['control', 'user', 'management']),
+  description: z.string(),
+});
+export type VirtualFunctionData = z.infer<typeof VirtualFunctionSchema>;
+
+export const LogicalInterfaceSchema = z.object({
+  name: z.string(),
+  protocol: z.string(),
+  from: z.string(),
+  to: z.string(),
+  plane: z.enum(['control', 'user']),
+  description: z.string(),
+});
+export type LogicalInterfaceData = z.infer<typeof LogicalInterfaceSchema>;
+
 export const DeviceSchema = z.object({
   id: z.string(),
   brand: z.string(),
@@ -311,17 +500,31 @@ export const DeviceSchema = z.object({
   name: z.string(),
   category: DeviceCategorySchema,
   formFactor: FormFactorSchema,
+  ruSize: RuSizeSchema.optional(),
+  railType: RailTypeSchema.optional(),
   dimensionsMM: DimensionsMmSchema,
   weightKg: z.number().positive().optional(),
   powerInput: z.string(),
   powerW: z.number().nonnegative(),
+  powerSource: PowerSourceSchema.optional(),
+  passive: z.boolean().optional(),
+  ipRating: z.string().optional(),
+  tests: z.array(z.string()).optional(),
   shape: DeviceShapeSchema.optional(),
   faces: DeviceFacesSchema.optional(),
   ports: z.array(PortSchema),
   slots: z.array(SlotSchema),
+  cardSlots: z.array(CardSlotSchema).optional(),
+  trays: z.array(FiberTraySchema).optional(),
   leds: z.array(LedSchema),
   parts: z.array(DevicePartSchema).optional(),
   tourStops: z.array(TourStopSchema).optional(),
+  interactions: z.array(DeviceInteractionSchema).optional(),
+  simulation: SimulationBlockSchema.optional(),
+  testInstrument: TestInstrumentSpecSchema.optional(),
+  rack: RackSpecSchema.optional(),
+  virtualFunctions: z.array(VirtualFunctionSchema).optional(),
+  logicalInterfaces: z.array(LogicalInterfaceSchema).optional(),
   macSerialNote: z.string().optional(),
   cliCommands: z.array(z.string()).optional(),
   useCases: z.array(z.string()),

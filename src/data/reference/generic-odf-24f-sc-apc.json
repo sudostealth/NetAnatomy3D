@@ -1,0 +1,425 @@
+{
+  "deviceId": "generic-odf-24f-sc-apc",
+  "brand": "netanatomy-lab",
+  "model": "REF-ODF-24SCAPC",
+  "name": "Generic 1U 24-Fiber SC/APC ODF",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 482.6,
+    "height": 44.45,
+    "depth": 280,
+    "rackUnits": 1
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "TIA-568 / ITU-T Fiber Distribution Frame Reference",
+      "url": "https://www.itu.int/rec/T-REC-L.201",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic 1U 24-fiber SC/APC ODF reference design (unverified exact hole pitches).",
+  "faces": {
+    "front": {
+      "widthMM": 482.6,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "sc-pair-1",
+          "kind": "port",
+          "label": "1-2",
+          "position": {
+            "x": 62,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-1\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-2",
+          "kind": "port",
+          "label": "3-4",
+          "position": {
+            "x": 94,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-2\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-3",
+          "kind": "port",
+          "label": "5-6",
+          "position": {
+            "x": 126,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-3\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-4",
+          "kind": "port",
+          "label": "7-8",
+          "position": {
+            "x": 158,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-4\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-5",
+          "kind": "port",
+          "label": "9-10",
+          "position": {
+            "x": 190,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-5\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-6",
+          "kind": "port",
+          "label": "11-12",
+          "position": {
+            "x": 222,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-6\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-7",
+          "kind": "port",
+          "label": "13-14",
+          "position": {
+            "x": 254,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-7\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-8",
+          "kind": "port",
+          "label": "15-16",
+          "position": {
+            "x": 286,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-8\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-9",
+          "kind": "port",
+          "label": "17-18",
+          "position": {
+            "x": 318,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-9\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-10",
+          "kind": "port",
+          "label": "19-20",
+          "position": {
+            "x": 350,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-10\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-11",
+          "kind": "port",
+          "label": "21-22",
+          "position": {
+            "x": 382,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-11\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "sc-pair-12",
+          "kind": "port",
+          "label": "23-24",
+          "position": {
+            "x": 414,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 26,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Green SC/APC bulkhead adapter",
+          "material": "PBT green housing + zirconia ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"sc-pair-12\"; Bank of 2 grouped interfaces; Interface subtype: scApc"
+        },
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 22.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 491.6,
+            "y": 22.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 482.6,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "gland-l",
+          "kind": "ground-lug",
+          "label": "FEEDER 1",
+          "position": {
+            "x": 80,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 18,
+            "heightMM": 18
+          },
+          "shape": "round",
+          "color": "Black rubber cable gland",
+          "material": "EPDM rubber + nylon locknut",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "cable-gland"
+        },
+        {
+          "id": "gland-r",
+          "kind": "ground-lug",
+          "label": "FEEDER 2",
+          "position": {
+            "x": 402,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 18,
+            "heightMM": 18
+          },
+          "shape": "round",
+          "color": "Black rubber cable gland",
+          "material": "EPDM rubber + nylon locknut",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "cable-gland"
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 280,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 280,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 482.6,
+      "heightMM": 280,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 482.6,
+      "heightMM": 280,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    }
+  }
+}

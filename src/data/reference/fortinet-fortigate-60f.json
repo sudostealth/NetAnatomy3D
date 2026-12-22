@@ -1,0 +1,613 @@
+{
+  "deviceId": "fortinet-fortigate-60f",
+  "brand": "fortinet",
+  "model": "FortiGate 60F",
+  "name": "Fortinet FortiGate 60F",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 216,
+    "height": 38.5,
+    "depth": 160
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "Fortinet FortiGate / FortiWiFi 60F Series Datasheet",
+      "url": "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/fortigate-fortiwifi-60f-series.pdf",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (216 × 38.5 × 160 mm), weight (1.01 kg), port counts (10× GE RJ45, 1× USB, 1× Console), and power (18.5 W max) match Fortinet FortiGate 60F datasheet. Minor vent pitch illustrative.",
+  "faces": {
+    "front": {
+      "widthMM": 216,
+      "heightMM": 38.5,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 34,
+            "y": 19.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3,
+            "heightMM": 3
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-pwr\""
+        },
+        {
+          "id": "led-status",
+          "kind": "led",
+          "label": "STATUS",
+          "position": {
+            "x": 58,
+            "y": 19.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3,
+            "heightMM": 3
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-status\""
+        },
+        {
+          "id": "led-ha",
+          "kind": "led",
+          "label": "HA",
+          "position": {
+            "x": 82,
+            "y": 19.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3,
+            "heightMM": 3
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-ha\""
+        },
+        {
+          "id": "led-alarm",
+          "kind": "led",
+          "label": "ALARM",
+          "position": {
+            "x": 106,
+            "y": 19.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3,
+            "heightMM": 3
+          },
+          "shape": "round",
+          "color": "Translucent red",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-alarm\""
+        },
+        {
+          "id": "fg-label",
+          "kind": "label",
+          "label": "FORTIGATE 60F",
+          "position": {
+            "x": 160,
+            "y": 19.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 80,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum / dark slate",
+          "material": "Anodized aluminum or powder-coated steel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "label element positioned on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 216,
+      "heightMM": 38.5,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "dc-in",
+          "kind": "dc-jack",
+          "label": "12V",
+          "position": {
+            "x": 14,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Black ABS / brass contacts",
+          "material": "PA66 nylon / brass pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"dc-in\"; Interface subtype: dc-barrel"
+        },
+        {
+          "id": "usb1",
+          "kind": "usb",
+          "label": "USB",
+          "position": {
+            "x": 29,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13.5,
+            "heightMM": 6.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + black/blue tongue",
+          "material": "Stainless steel shield + PBT",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"usb1\"; Interface subtype: usbA"
+        },
+        {
+          "id": "console",
+          "kind": "console",
+          "label": "CON",
+          "position": {
+            "x": 46,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14.5,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Light blue/silver shield + 8P8C interior",
+          "material": "Nickel-plated shield + polycarbonate",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"console\"; Interface subtype: console-rj45"
+        },
+        {
+          "id": "dmz",
+          "kind": "port",
+          "label": "DMZ",
+          "position": {
+            "x": 66,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"dmz\"; Interface subtype: rj45"
+        },
+        {
+          "id": "wan1",
+          "kind": "port",
+          "label": "WAN1",
+          "position": {
+            "x": 82,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"wan1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "wan2",
+          "kind": "port",
+          "label": "WAN2",
+          "position": {
+            "x": 98,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"wan2\"; Interface subtype: rj45"
+        },
+        {
+          "id": "fortilink-a",
+          "kind": "port",
+          "label": "A",
+          "position": {
+            "x": 114,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"fortilink-a\"; Interface subtype: rj45"
+        },
+        {
+          "id": "fortilink-b",
+          "kind": "port",
+          "label": "B",
+          "position": {
+            "x": 130,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"fortilink-b\"; Interface subtype: rj45"
+        },
+        {
+          "id": "internal1",
+          "kind": "port",
+          "label": "1",
+          "position": {
+            "x": 146,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"internal1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "internal2",
+          "kind": "port",
+          "label": "2",
+          "position": {
+            "x": 162,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"internal2\"; Interface subtype: rj45"
+        },
+        {
+          "id": "internal3",
+          "kind": "port",
+          "label": "3",
+          "position": {
+            "x": 178,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"internal3\"; Interface subtype: rj45"
+        },
+        {
+          "id": "internal4",
+          "kind": "port",
+          "label": "4",
+          "position": {
+            "x": 194,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"internal4\"; Interface subtype: rj45"
+        },
+        {
+          "id": "internal5",
+          "kind": "port",
+          "label": "5",
+          "position": {
+            "x": 208,
+            "y": 18.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 11.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"internal5\"; Interface subtype: rj45"
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 160,
+      "heightMM": 38.5,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-l",
+          "kind": "vent",
+          "label": "VENT-L",
+          "position": {
+            "x": 80,
+            "y": 19.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 100,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "vent element positioned on left face."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 160,
+      "heightMM": 38.5,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-r",
+          "kind": "vent",
+          "label": "VENT-R",
+          "position": {
+            "x": 80,
+            "y": 19.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 100,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "vent element positioned on right face."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 216,
+      "heightMM": 160,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 216,
+      "heightMM": 160,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "foot-fl",
+          "kind": "mounting-hole",
+          "label": "FOOT-FL",
+          "position": {
+            "x": 18,
+            "y": 142,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": true,
+          "confidence": "high",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-fr",
+          "kind": "mounting-hole",
+          "label": "FOOT-FR",
+          "position": {
+            "x": 198,
+            "y": 142,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": true,
+          "confidence": "high",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rl",
+          "kind": "mounting-hole",
+          "label": "FOOT-RL",
+          "position": {
+            "x": 18,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": true,
+          "confidence": "high",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rr",
+          "kind": "mounting-hole",
+          "label": "FOOT-RR",
+          "position": {
+            "x": 198,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": true,
+          "confidence": "high",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "serial-sticker",
+          "kind": "sticker",
+          "label": "S/N · MAC",
+          "position": {
+            "x": 108,
+            "y": 80,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 82,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Off-white label area",
+          "material": "Thermal-transfer polyester label",
+          "verified": true,
+          "confidence": "high",
+          "notes": "stickerArea element positioned on bottom face."
+        }
+      ]
+    }
+  }
+}

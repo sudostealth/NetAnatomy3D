@@ -1,0 +1,403 @@
+{
+  "deviceId": "apc-ap9565-pdu",
+  "brand": "apc",
+  "model": "AP9565",
+  "name": "APC Basic 1U 12-Outlet Rack PDU (AP9565)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 447,
+    "height": 44,
+    "depth": 57
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "APC Basic Rack PDU AP9565 Datasheet",
+      "url": "https://www.apc.com/us/en/product/AP9565/",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (44×447×57 mm), 2.05 kg weight, 12× IEC C13 outlets, and C20 input match APC AP9565 datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 447,
+      "heightMM": 44,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "14 physical element(s) placed from datasheet.",
+      "elements": [
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 456,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "c13-1",
+          "kind": "button",
+          "label": "1",
+          "position": {
+            "x": 42,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-2",
+          "kind": "button",
+          "label": "2",
+          "position": {
+            "x": 75,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-3",
+          "kind": "button",
+          "label": "3",
+          "position": {
+            "x": 108,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-4",
+          "kind": "button",
+          "label": "4",
+          "position": {
+            "x": 141,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-5",
+          "kind": "button",
+          "label": "5",
+          "position": {
+            "x": 174,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-6",
+          "kind": "button",
+          "label": "6",
+          "position": {
+            "x": 207,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-7",
+          "kind": "button",
+          "label": "7",
+          "position": {
+            "x": 240,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-8",
+          "kind": "button",
+          "label": "8",
+          "position": {
+            "x": 273,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-9",
+          "kind": "button",
+          "label": "9",
+          "position": {
+            "x": 306,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-10",
+          "kind": "button",
+          "label": "10",
+          "position": {
+            "x": 339,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-11",
+          "kind": "button",
+          "label": "11",
+          "position": {
+            "x": 372,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        },
+        {
+          "id": "c13-12",
+          "kind": "button",
+          "label": "12",
+          "position": {
+            "x": 405,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 24,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": true,
+          "confidence": "high",
+          "notes": "iec-c13"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 447,
+      "heightMM": 44,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "1 physical element(s) placed from datasheet.",
+      "elements": [
+        {
+          "id": "c20-in",
+          "kind": "psu",
+          "label": "IEC C20 IN",
+          "position": {
+            "x": 52,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 36,
+            "heightMM": 24
+          },
+          "shape": "rect",
+          "color": "Black IEC C14/C20 AC power inlet",
+          "material": "Flame-retardant nylon + brass blades",
+          "verified": true,
+          "confidence": "high",
+          "notes": "psu-bay element on rear face."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 57,
+      "heightMM": 44,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 57,
+      "heightMM": 44,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 447,
+      "heightMM": 57,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 447,
+      "heightMM": 57,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    }
+  }
+}

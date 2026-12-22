@@ -1,0 +1,382 @@
+{
+  "deviceId": "generic-vdsl2-modem",
+  "brand": "netanatomy-lab",
+  "model": "REF-VDSL2-CPE",
+  "name": "Generic VDSL2+ DSL Modem (RJ11)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 168,
+    "height": 32,
+    "depth": 118
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "ITU-T G.993.2 VDSL2 Standard",
+      "url": "https://www.itu.int/rec/T-REC-G.993.2",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic reference design (unverified dimensions/layout) for a VDSL2+ RJ11 modem.",
+  "faces": {
+    "front": {
+      "widthMM": 168,
+      "heightMM": 32,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 38,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\""
+        },
+        {
+          "id": "led-dsl",
+          "kind": "led",
+          "label": "DSL",
+          "position": {
+            "x": 68,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-dsl\""
+        },
+        {
+          "id": "led-inet",
+          "kind": "led",
+          "label": "INET",
+          "position": {
+            "x": 98,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-inet\""
+        },
+        {
+          "id": "led-lan",
+          "kind": "led",
+          "label": "LAN",
+          "position": {
+            "x": 128,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.2,
+            "heightMM": 3.2
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-lan\""
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 168,
+      "heightMM": 32,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "dsl-line",
+          "kind": "port",
+          "label": "DSL",
+          "position": {
+            "x": 34,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 11,
+            "heightMM": 11
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dsl-line\"; Interface subtype: pots-rj11"
+        },
+        {
+          "id": "lan1",
+          "kind": "port",
+          "label": "LAN",
+          "position": {
+            "x": 64,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lan1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "usb1",
+          "kind": "usb",
+          "label": "USB",
+          "position": {
+            "x": 92,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13.5,
+            "heightMM": 6.5
+          },
+          "shape": "rect",
+          "color": "Silver shield + black/blue tongue",
+          "material": "Stainless steel shield + PBT",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"usb1\"; Interface subtype: usbA"
+        },
+        {
+          "id": "dc-in",
+          "kind": "dc-jack",
+          "label": "12V",
+          "position": {
+            "x": 134,
+            "y": 16,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 10
+          },
+          "shape": "rect",
+          "color": "Black ABS / brass contacts",
+          "material": "PA66 nylon / brass pins",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"dc-in\"; Interface subtype: dc-barrel"
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 118,
+      "heightMM": 32,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 118,
+      "heightMM": 32,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 168,
+      "heightMM": 118,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-t",
+          "kind": "vent",
+          "label": "VENT-T",
+          "position": {
+            "x": 84,
+            "y": 59,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 110,
+            "heightMM": 42
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element positioned on top face."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 168,
+      "heightMM": 118,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "foot-fl",
+          "kind": "mounting-hole",
+          "label": "FOOT-FL",
+          "position": {
+            "x": 18,
+            "y": 100,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-fr",
+          "kind": "mounting-hole",
+          "label": "FOOT-FR",
+          "position": {
+            "x": 150,
+            "y": 100,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rl",
+          "kind": "mounting-hole",
+          "label": "FOOT-RL",
+          "position": {
+            "x": 18,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "foot-rr",
+          "kind": "mounting-hole",
+          "label": "FOOT-RR",
+          "position": {
+            "x": 150,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9,
+            "heightMM": 9
+          },
+          "shape": "round",
+          "color": "Matte black rubber",
+          "material": "Neoprene rubber foot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element positioned on bottom face."
+        },
+        {
+          "id": "serial-sticker",
+          "kind": "sticker",
+          "label": "S/N · MAC",
+          "position": {
+            "x": 84,
+            "y": 59,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 75.6,
+            "heightMM": 42
+          },
+          "shape": "rect",
+          "color": "Off-white label area",
+          "material": "Thermal-transfer polyester label",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "stickerArea element positioned on bottom face."
+        }
+      ]
+    }
+  }
+}

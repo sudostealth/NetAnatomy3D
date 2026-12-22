@@ -1,0 +1,5467 @@
+[
+  {
+    "id": "generic-odf-24f-sc-apc",
+    "brand": "netanatomy-lab",
+    "model": "REF-ODF-24SCAPC",
+    "name": "Generic 1U 24-Fiber SC/APC ODF",
+    "category": "odf",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 482.6,
+      "height": 44.45,
+      "depth": 280,
+      "rackUnits": 1
+    },
+    "weightKg": 3.1,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "Rackmount Optical Distribution Frame (ODF · 24F SC/APC)",
+    "datasheetNote": "Generic 1U 19-inch sliding ODF: 24× SC/APC simplex adapters, internal fusion splice tray, rear rubber cable glands.",
+    "whatIsIt": "A passive 1U Optical Distribution Frame that terminates armored feeder/backbone optical fibers via fusion splicing to SC/APC pigtails, exposing organized front patch adapters for OLTs and splitters.",
+    "useCases": [
+      "Terminating 12/24-core NTTN backbone fiber inside ISP POP racks",
+      "Providing safe bend-radius slack storage and patchable ports"
+    ],
+    "commonFaults": [
+      "Mating a blue SC/UPC patch cord into a green SC/APC bulkhead causes high return loss and permanent ferrule damage.",
+      "Crushed splice sleeves when sliding drawer closes on slack fiber loops.",
+      "Contaminated ferrule sleeves adding >1.5 dB unexpected loss."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "sc-pair-1",
+        "label": "SC/APC Ports 1–2",
+        "type": "SC/APC",
+        "position": [
+          -179.3,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-2",
+        "label": "SC/APC Ports 3–4",
+        "type": "SC/APC",
+        "position": [
+          -147.3,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-3",
+        "label": "SC/APC Ports 5–6",
+        "type": "SC/APC",
+        "position": [
+          -115.3,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-4",
+        "label": "SC/APC Ports 7–8",
+        "type": "SC/APC",
+        "position": [
+          -83.3,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-5",
+        "label": "SC/APC Ports 9–10",
+        "type": "SC/APC",
+        "position": [
+          -51.3,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-6",
+        "label": "SC/APC Ports 11–12",
+        "type": "SC/APC",
+        "position": [
+          -19.3,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-7",
+        "label": "SC/APC Ports 13–14",
+        "type": "SC/APC",
+        "position": [
+          12.7,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-8",
+        "label": "SC/APC Ports 15–16",
+        "type": "SC/APC",
+        "position": [
+          44.7,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-9",
+        "label": "SC/APC Ports 17–18",
+        "type": "SC/APC",
+        "position": [
+          76.7,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-10",
+        "label": "SC/APC Ports 19–20",
+        "type": "SC/APC",
+        "position": [
+          108.7,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-11",
+        "label": "SC/APC Ports 21–22",
+        "type": "SC/APC",
+        "position": [
+          140.7,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      },
+      {
+        "id": "sc-pair-12",
+        "label": "SC/APC Ports 23–24",
+        "type": "SC/APC",
+        "position": [
+          172.7,
+          0.03,
+          140.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× green SC/APC simplex bulkhead adapters (1310/1490/1550 nm).",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "trays": [
+      {
+        "id": "tray-1",
+        "label": "24F Fusion Splice Tray",
+        "kind": "splice-tray",
+        "capacityFibers": 24,
+        "adapterType": "SC/APC",
+        "portCount": 24
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-odf-24f-sc-apc-q1",
+        "question": "Why are SC/APC ODF adapters colored green?",
+        "options": [
+          "8° angled polish to minimize back-reflection",
+          "Multimode fiber",
+          "PoE support",
+          "High voltage"
+        ],
+        "correctIndex": 0,
+        "explanation": "Green denotes APC (8° angled physical contact) ferrules with ≥60 dB return loss."
+      },
+      {
+        "id": "generic-odf-24f-sc-apc-q2",
+        "question": "What happens if a blue UPC plug is forced into a green APC adapter?",
+        "options": [
+          "Air-gap loss, high reflection, and scratched end-faces",
+          "Faster speed",
+          "Zero loss",
+          "Automatic conversion"
+        ],
+        "correctIndex": 0,
+        "explanation": "Mixing 0° flat UPC and 8° angled APC end-faces degrades return loss severely."
+      },
+      {
+        "id": "generic-odf-24f-sc-apc-q3",
+        "question": "What is the typical insertion loss of a single clean mated SC/APC adapter pair?",
+        "options": [
+          "~0.2 dB",
+          "~3.5 dB",
+          "~10 dB",
+          "~20 dB"
+        ],
+        "correctIndex": 0,
+        "explanation": "Clean single-mode bulkhead adapters average ≤0.2–0.3 dB loss."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 482.6,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "sc-pair-1",
+            "kind": "port",
+            "portId": "sc-pair-1",
+            "x": 62,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "1-2"
+            }
+          },
+          {
+            "id": "sc-pair-2",
+            "kind": "port",
+            "portId": "sc-pair-2",
+            "x": 94,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "3-4"
+            }
+          },
+          {
+            "id": "sc-pair-3",
+            "kind": "port",
+            "portId": "sc-pair-3",
+            "x": 126,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "5-6"
+            }
+          },
+          {
+            "id": "sc-pair-4",
+            "kind": "port",
+            "portId": "sc-pair-4",
+            "x": 158,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "7-8"
+            }
+          },
+          {
+            "id": "sc-pair-5",
+            "kind": "port",
+            "portId": "sc-pair-5",
+            "x": 190,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "9-10"
+            }
+          },
+          {
+            "id": "sc-pair-6",
+            "kind": "port",
+            "portId": "sc-pair-6",
+            "x": 222,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "11-12"
+            }
+          },
+          {
+            "id": "sc-pair-7",
+            "kind": "port",
+            "portId": "sc-pair-7",
+            "x": 254,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "13-14"
+            }
+          },
+          {
+            "id": "sc-pair-8",
+            "kind": "port",
+            "portId": "sc-pair-8",
+            "x": 286,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "15-16"
+            }
+          },
+          {
+            "id": "sc-pair-9",
+            "kind": "port",
+            "portId": "sc-pair-9",
+            "x": 318,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "17-18"
+            }
+          },
+          {
+            "id": "sc-pair-10",
+            "kind": "port",
+            "portId": "sc-pair-10",
+            "x": 350,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "19-20"
+            }
+          },
+          {
+            "id": "sc-pair-11",
+            "kind": "port",
+            "portId": "sc-pair-11",
+            "x": 382,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "21-22"
+            }
+          },
+          {
+            "id": "sc-pair-12",
+            "kind": "port",
+            "portId": "sc-pair-12",
+            "x": 414,
+            "y": 22.2,
+            "w": 26,
+            "h": 12,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "23-24"
+            }
+          },
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22.225,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 491.6,
+            "y": 22.225,
+            "w": 20,
+            "h": 42.45
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 482.6,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "gland-l",
+            "kind": "groundStud",
+            "x": 80,
+            "y": 22.2,
+            "w": 18,
+            "h": 18,
+            "props": {
+              "gland": true,
+              "labelText": "FEEDER 1"
+            }
+          },
+          {
+            "id": "gland-r",
+            "kind": "groundStud",
+            "x": 402,
+            "y": 22.2,
+            "w": 18,
+            "h": 18,
+            "props": {
+              "gland": true,
+              "labelText": "FEEDER 2"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 280,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 280,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 482.6,
+        "heightMM": 280,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 482.6,
+        "heightMM": 280,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "corning-cch-01u",
+    "brand": "corning",
+    "model": "CCH-01U",
+    "name": "Corning CCH-01U Fiber Patch Panel",
+    "category": "patch-panel",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 496.5,
+      "height": 47.11,
+      "depth": 433,
+      "rackUnits": 1
+    },
+    "weightKg": 4.5,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "1U Slidable Fiber Patch Panel (LC/UPC · 2× CCH Panels)",
+    "datasheetNote": "496.5 × 47.11 × 433.0 mm (1U), accepts 2 CCH connector panels/cassettes (up to 48F max), front/rear sliding access.",
+    "whatIsIt": "A 1U rack-mounted Closet Connector Housing (fiber patch panel) with a sliding tray accommodating two snap-in CCH panels—shown here populated with 12 duplex LC/UPC adapters (24 fibers).",
+    "useCases": [
+      "Cross-connecting optical trunk cables to core switches and routers",
+      "High-density telecom POP and data center interconnect patching"
+    ],
+    "commonFaults": [
+      "Uncapped unused LC adapters collect dust causing attenuation when later patched.",
+      "Tight bend radius (<30 mm) inside the rear tray raises 1550 nm macrobend loss.",
+      "Mixing OM3/OM4 multimode and OS2 single-mode patch cords on the same panel."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "lc-a-1",
+        "label": "Panel A · LC/UPC Duplex 1",
+        "type": "LC/UPC",
+        "position": [
+          -158.25,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-a-2",
+        "label": "Panel A · LC/UPC Duplex 2",
+        "type": "LC/UPC",
+        "position": [
+          -130.25,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-a-3",
+        "label": "Panel A · LC/UPC Duplex 3",
+        "type": "LC/UPC",
+        "position": [
+          -102.25,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-a-4",
+        "label": "Panel A · LC/UPC Duplex 4",
+        "type": "LC/UPC",
+        "position": [
+          -74.25,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-a-5",
+        "label": "Panel A · LC/UPC Duplex 5",
+        "type": "LC/UPC",
+        "position": [
+          -46.25,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-a-6",
+        "label": "Panel A · LC/UPC Duplex 6",
+        "type": "LC/UPC",
+        "position": [
+          -18.25,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-b-1",
+        "label": "Panel B · LC/UPC Duplex 1",
+        "type": "LC/UPC",
+        "position": [
+          29.75,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-b-2",
+        "label": "Panel B · LC/UPC Duplex 2",
+        "type": "LC/UPC",
+        "position": [
+          57.75,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-b-3",
+        "label": "Panel B · LC/UPC Duplex 3",
+        "type": "LC/UPC",
+        "position": [
+          85.75,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-b-4",
+        "label": "Panel B · LC/UPC Duplex 4",
+        "type": "LC/UPC",
+        "position": [
+          113.75,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-b-5",
+        "label": "Panel B · LC/UPC Duplex 5",
+        "type": "LC/UPC",
+        "position": [
+          141.75,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      },
+      {
+        "id": "lc-b-6",
+        "label": "Panel B · LC/UPC Duplex 6",
+        "type": "LC/UPC",
+        "position": [
+          169.75,
+          0.05,
+          217
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "Blue LC/UPC duplex optical adapter (2 fibers)."
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "trays": [
+      {
+        "id": "cch-cassette",
+        "label": "2× CCH Connector Panels (24F LC/UPC)",
+        "kind": "cassette",
+        "capacityFibers": 24,
+        "adapterType": "LC/UPC",
+        "portCount": 12
+      }
+    ],
+    "quiz": [
+      {
+        "id": "corning-cch-01u-q1",
+        "question": "How many CCH connector panels or cassettes fit inside the Corning CCH-01U?",
+        "options": [
+          "1",
+          "2",
+          "4",
+          "8"
+        ],
+        "correctIndex": 1,
+        "explanation": "The 1U CCH housing holds 2 panels/cassettes (up to 48 fibers max)."
+      },
+      {
+        "id": "corning-cch-01u-q2",
+        "question": "Why is a blue LC/UPC adapter used for standard switch SFP+ trunks?",
+        "options": [
+          "Flat 0° UPC contact matches standard SFP+ LC transceivers",
+          "It carries power",
+          "It blocks 1310 nm",
+          "It converts copper"
+        ],
+        "correctIndex": 0,
+        "explanation": "Most duplex Ethernet SFP/SFP+ transceivers use flat LC/UPC optics."
+      },
+      {
+        "id": "corning-cch-01u-q3",
+        "question": "Why must unused optical adapter dust caps remain installed?",
+        "options": [
+          "Prevent dust contamination and accidental laser exposure",
+          "Hold rack ears together",
+          "Lower impedance",
+          "Increase bandwidth"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dust particles on 9 µm SM cores are the #1 cause of dirty link faults."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 496.5,
+        "heightMM": 47.11,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "lc-a-1",
+            "kind": "port",
+            "portId": "lc-a-1",
+            "x": 90,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "A1"
+            }
+          },
+          {
+            "id": "lc-a-2",
+            "kind": "port",
+            "portId": "lc-a-2",
+            "x": 118,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "A2"
+            }
+          },
+          {
+            "id": "lc-a-3",
+            "kind": "port",
+            "portId": "lc-a-3",
+            "x": 146,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "A3"
+            }
+          },
+          {
+            "id": "lc-a-4",
+            "kind": "port",
+            "portId": "lc-a-4",
+            "x": 174,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "A4"
+            }
+          },
+          {
+            "id": "lc-a-5",
+            "kind": "port",
+            "portId": "lc-a-5",
+            "x": 202,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "A5"
+            }
+          },
+          {
+            "id": "lc-a-6",
+            "kind": "port",
+            "portId": "lc-a-6",
+            "x": 230,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "A6"
+            }
+          },
+          {
+            "id": "lc-b-1",
+            "kind": "port",
+            "portId": "lc-b-1",
+            "x": 278,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "B1"
+            }
+          },
+          {
+            "id": "lc-b-2",
+            "kind": "port",
+            "portId": "lc-b-2",
+            "x": 306,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "B2"
+            }
+          },
+          {
+            "id": "lc-b-3",
+            "kind": "port",
+            "portId": "lc-b-3",
+            "x": 334,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "B3"
+            }
+          },
+          {
+            "id": "lc-b-4",
+            "kind": "port",
+            "portId": "lc-b-4",
+            "x": 362,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "B4"
+            }
+          },
+          {
+            "id": "lc-b-5",
+            "kind": "port",
+            "portId": "lc-b-5",
+            "x": 390,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "B5"
+            }
+          },
+          {
+            "id": "lc-b-6",
+            "kind": "port",
+            "portId": "lc-b-6",
+            "x": 418,
+            "y": 23.5,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "B6"
+            }
+          },
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 23.555,
+            "w": 20,
+            "h": 43
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 505.5,
+            "y": 23.555,
+            "w": 20,
+            "h": 43
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 496.5,
+        "heightMM": 47.11,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "gland-l",
+            "kind": "groundStud",
+            "x": 70,
+            "y": 23.5,
+            "w": 16,
+            "h": 16,
+            "props": {
+              "gland": true,
+              "labelText": "TRUNK L"
+            }
+          },
+          {
+            "id": "gland-r",
+            "kind": "groundStud",
+            "x": 426,
+            "y": 23.5,
+            "w": 16,
+            "h": 16,
+            "props": {
+              "gland": true,
+              "labelText": "TRUNK R"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 433,
+        "heightMM": 47.11,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 433,
+        "heightMM": 47.11,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 496.5,
+        "heightMM": 433,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 496.5,
+        "heightMM": 433,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#111827"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "commscope-760237040",
+    "brand": "commscope",
+    "model": "760237040 (CPP-UDDM-SL-1U-24)",
+    "name": "CommScope 24-Port Cat6 Copper Patch Panel",
+    "category": "patch-panel",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 482.6,
+      "height": 44.45,
+      "depth": 119.38,
+      "rackUnits": 1
+    },
+    "weightKg": 1.15,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "1U 24-Port Cat6 Unshielded RJ45 Patch Panel",
+    "datasheetNote": "482.6 × 44.45 × 119.38 mm (1U), 24× straight SL-series Cat6 modular ports, rear cable management bar.",
+    "whatIsIt": "A 1U 19-inch straight copper patch panel accepting 24 unshielded Cat6 SL-series RJ45 keystone modules, terminating permanent horizontal building cabling cleanly in the rack.",
+    "useCases": [
+      "Structured cabling termination for office/NOC switch racks",
+      "Organizing wall-drop runs separately from short flexible switch patch cords"
+    ],
+    "commonFaults": [
+      "Untwisting twisted pairs >13 mm at the rear 110 IDC punch-down increases NEXT crosstalk.",
+      "Mixing T568A and T568B wiring causes crossed pairs.",
+      "Overtightening zip-ties on bundled Cat6 impairs alien crosstalk performance."
+    ],
+    "unverified": false,
+    "ports": [
+      {
+        "id": "rj45-1",
+        "label": "Port 1 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -205.3,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-2",
+        "label": "Port 2 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -187.5,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-3",
+        "label": "Port 3 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -169.7,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-4",
+        "label": "Port 4 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -151.9,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-5",
+        "label": "Port 5 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -134.1,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-6",
+        "label": "Port 6 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -116.3,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-7",
+        "label": "Port 7 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -98.5,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-8",
+        "label": "Port 8 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -80.7,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-9",
+        "label": "Port 9 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -62.9,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-10",
+        "label": "Port 10 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -45.1,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-11",
+        "label": "Port 11 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -27.3,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-12",
+        "label": "Port 12 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          -9.5,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-13",
+        "label": "Port 13 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          8.3,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-14",
+        "label": "Port 14 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          26.1,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-15",
+        "label": "Port 15 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          43.9,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-16",
+        "label": "Port 16 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          61.7,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-17",
+        "label": "Port 17 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          79.5,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-18",
+        "label": "Port 18 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          97.3,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-19",
+        "label": "Port 19 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          115.1,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-20",
+        "label": "Port 20 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          132.9,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-21",
+        "label": "Port 21 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          150.7,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-22",
+        "label": "Port 22 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          168.5,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-23",
+        "label": "Port 23 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          186.3,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      },
+      {
+        "id": "rj45-24",
+        "label": "Port 24 · Cat6 RJ45",
+        "type": "RJ45",
+        "position": [
+          204.1,
+          -1.77,
+          60.19
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "100M",
+          "1G",
+          "2.5G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "notes": "Modular SL-series unshielded Cat6 keystone jack."
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "quiz": [
+      {
+        "id": "commscope-760237040-q1",
+        "question": "What is the maximum recommended untwist length at a Cat6 punch-down jack?",
+        "options": [
+          "13 mm (0.5 in)",
+          "50 mm",
+          "100 mm",
+          "150 mm"
+        ],
+        "correctIndex": 0,
+        "explanation": "TIA-568 limits Cat6 pair untwisting to 13 mm to control near-end crosstalk (NEXT)."
+      },
+      {
+        "id": "commscope-760237040-q2",
+        "question": "Why use a patch panel instead of crimping RJ45 plugs straight onto solid wall cables?",
+        "options": [
+          "Solid cable work-hardens and cracks when bent repeatedly",
+          "Patch panels boost speed",
+          "Keystones add PoE",
+          "No reason"
+        ],
+        "correctIndex": 0,
+        "explanation": "Solid-conductor horizontal runs belong in fixed IDC terminations connected via stranded patch cords."
+      },
+      {
+        "id": "commscope-760237040-q3",
+        "question": "What height in mm is a standard 1U rack patch panel?",
+        "options": [
+          "44.45 mm (1.75 in)",
+          "22 mm",
+          "88.9 mm",
+          "100 mm"
+        ],
+        "correctIndex": 0,
+        "explanation": "1 EIA-310 rack unit (1U) equals 1.75 inches / 44.45 mm."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 482.6,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rj45-1",
+            "kind": "port",
+            "portId": "rj45-1",
+            "x": 36,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "1"
+            }
+          },
+          {
+            "id": "rj45-2",
+            "kind": "port",
+            "portId": "rj45-2",
+            "x": 53.8,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "2"
+            }
+          },
+          {
+            "id": "rj45-3",
+            "kind": "port",
+            "portId": "rj45-3",
+            "x": 71.6,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "3"
+            }
+          },
+          {
+            "id": "rj45-4",
+            "kind": "port",
+            "portId": "rj45-4",
+            "x": 89.4,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "4"
+            }
+          },
+          {
+            "id": "rj45-5",
+            "kind": "port",
+            "portId": "rj45-5",
+            "x": 107.2,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "5"
+            }
+          },
+          {
+            "id": "rj45-6",
+            "kind": "port",
+            "portId": "rj45-6",
+            "x": 125,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "6"
+            }
+          },
+          {
+            "id": "rj45-7",
+            "kind": "port",
+            "portId": "rj45-7",
+            "x": 142.8,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "7"
+            }
+          },
+          {
+            "id": "rj45-8",
+            "kind": "port",
+            "portId": "rj45-8",
+            "x": 160.60000000000002,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "8"
+            }
+          },
+          {
+            "id": "rj45-9",
+            "kind": "port",
+            "portId": "rj45-9",
+            "x": 178.4,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "9"
+            }
+          },
+          {
+            "id": "rj45-10",
+            "kind": "port",
+            "portId": "rj45-10",
+            "x": 196.20000000000002,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "10"
+            }
+          },
+          {
+            "id": "rj45-11",
+            "kind": "port",
+            "portId": "rj45-11",
+            "x": 214,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "11"
+            }
+          },
+          {
+            "id": "rj45-12",
+            "kind": "port",
+            "portId": "rj45-12",
+            "x": 231.8,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "12"
+            }
+          },
+          {
+            "id": "rj45-13",
+            "kind": "port",
+            "portId": "rj45-13",
+            "x": 249.60000000000002,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "13"
+            }
+          },
+          {
+            "id": "rj45-14",
+            "kind": "port",
+            "portId": "rj45-14",
+            "x": 267.4,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "14"
+            }
+          },
+          {
+            "id": "rj45-15",
+            "kind": "port",
+            "portId": "rj45-15",
+            "x": 285.20000000000005,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "15"
+            }
+          },
+          {
+            "id": "rj45-16",
+            "kind": "port",
+            "portId": "rj45-16",
+            "x": 303,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "16"
+            }
+          },
+          {
+            "id": "rj45-17",
+            "kind": "port",
+            "portId": "rj45-17",
+            "x": 320.8,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "17"
+            }
+          },
+          {
+            "id": "rj45-18",
+            "kind": "port",
+            "portId": "rj45-18",
+            "x": 338.6,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "18"
+            }
+          },
+          {
+            "id": "rj45-19",
+            "kind": "port",
+            "portId": "rj45-19",
+            "x": 356.40000000000003,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "19"
+            }
+          },
+          {
+            "id": "rj45-20",
+            "kind": "port",
+            "portId": "rj45-20",
+            "x": 374.2,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "20"
+            }
+          },
+          {
+            "id": "rj45-21",
+            "kind": "port",
+            "portId": "rj45-21",
+            "x": 392,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "21"
+            }
+          },
+          {
+            "id": "rj45-22",
+            "kind": "port",
+            "portId": "rj45-22",
+            "x": 409.8,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "22"
+            }
+          },
+          {
+            "id": "rj45-23",
+            "kind": "port",
+            "portId": "rj45-23",
+            "x": 427.6,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "23"
+            }
+          },
+          {
+            "id": "rj45-24",
+            "kind": "port",
+            "portId": "rj45-24",
+            "x": 445.40000000000003,
+            "y": 24,
+            "w": 14.2,
+            "h": 11.5,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "24"
+            }
+          },
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22.225,
+            "w": 20,
+            "h": 42.45
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 491.6,
+            "y": 22.225,
+            "w": 20,
+            "h": 42.45
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 482.6,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 119.38,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 119.38,
+        "heightMM": 44.45,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 482.6,
+        "heightMM": 119.38,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 482.6,
+        "heightMM": 119.38,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-attenuator-sc-apc-5db",
+    "brand": "netanatomy-lab",
+    "model": "REF-ATT-SCAPC-5DB",
+    "name": "Generic SC/APC Fixed Optical Attenuator (5 dB)",
+    "category": "attenuator",
+    "formFactor": "compact",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 39,
+      "height": 12.7,
+      "depth": 10
+    },
+    "weightKg": 0.01,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "Fixed 5 dB Inline SC/APC Optical Attenuator",
+    "datasheetNote": "Generic reference: 39 × 12.7 × 10 mm male-to-female SC/APC plug, 5 dB ±0.5 dB attenuation (1260–1650 nm), ≥60 dB return loss.",
+    "whatIsIt": "A passive single-mode inline SC/APC optical attenuator using doped fiber to drop optical signal power by exactly 5 dB, protecting sensitive OLT/ONU/CATV photodiodes from receiver overload on short spans.",
+    "useCases": [
+      "Dropping hot Rx power on short FTTH test benches by 5 dB",
+      "Balancing signal levels across ODF links using high-power optics"
+    ],
+    "commonFaults": [
+      "Forgetting an attenuator when using an 80 km ZR optic on a 2 m lab patch cord saturates or damages the receiver.",
+      "Inserting into a flat SC/UPC bulkhead scratches both ferrules.",
+      "Dirty ferrule tip adds extra loss on top of rated attenuation."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "sc-in",
+        "label": "SC/APC Male Input",
+        "type": "SC/APC",
+        "position": [
+          -20,
+          0,
+          0
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "uplink",
+        "passive": true,
+        "insertionLossDb": 5,
+        "notes": "Inline doped-fiber attenuator plug (5 dB).",
+        "unverified": true
+      },
+      {
+        "id": "sc-out",
+        "label": "SC/APC Female Output",
+        "type": "SC/APC",
+        "position": [
+          20,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "notes": "Accepts SC/APC patch cord.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "simulation": {
+      "mode": "optical-attenuation",
+      "insertionLossDb": 5,
+      "returnLossDb": 60,
+      "wavelengthsNm": [
+        1310,
+        1490,
+        1550
+      ]
+    },
+    "quiz": [
+      {
+        "id": "generic-attenuator-sc-apc-5db-q1",
+        "question": "When should you install a 5 dB fixed optical attenuator?",
+        "options": [
+          "When incoming Rx optical power is too hot near overload",
+          "When fiber is broken",
+          "To boost weak signals",
+          "To split 1×8"
+        ],
+        "correctIndex": 0,
+        "explanation": "Attenuators intentionally reduce excess optical power to keep receivers inside their dynamic range."
+      },
+      {
+        "id": "generic-attenuator-sc-apc-5db-q2",
+        "question": "What internal mechanism provides clean, low-reflection attenuation?",
+        "options": [
+          "Ion-doped single-mode fiber stub",
+          "Loose air gap",
+          "Bent cable knot",
+          "Copper resistor"
+        ],
+        "correctIndex": 0,
+        "explanation": "Doped fiber absorbs optical power evenly across wavelengths without modal reflection."
+      },
+      {
+        "id": "generic-attenuator-sc-apc-5db-q3",
+        "question": "Which ferrule polish matches a green attenuator housing?",
+        "options": [
+          "APC (8° angled)",
+          "UPC (0° flat)",
+          "PC",
+          "Coax"
+        ],
+        "correctIndex": 0,
+        "explanation": "Green SC housings always denote 8° angled APC polish."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 39,
+        "heightMM": 12.7,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": [
+          {
+            "id": "lbl",
+            "kind": "label",
+            "x": 19.5,
+            "y": 6.35,
+            "w": 28,
+            "h": 7,
+            "props": {
+              "labelText": "5 dB APC"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 39,
+        "heightMM": 12.7,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 10,
+        "heightMM": 12.7,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": [
+          {
+            "id": "sc-in",
+            "kind": "port",
+            "portId": "sc-in",
+            "x": 5,
+            "y": 6.35,
+            "w": 9,
+            "h": 8,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "IN"
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 10,
+        "heightMM": 12.7,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": [
+          {
+            "id": "sc-out",
+            "kind": "port",
+            "portId": "sc-out",
+            "x": 5,
+            "y": 6.35,
+            "w": 9,
+            "h": 8,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "OUT"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 39,
+        "heightMM": 10,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 39,
+        "heightMM": 10,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-attenuator-sc-apc-10db",
+    "brand": "netanatomy-lab",
+    "model": "REF-ATT-SCAPC-10DB",
+    "name": "Generic SC/APC Fixed Optical Attenuator (10 dB)",
+    "category": "attenuator",
+    "formFactor": "compact",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 39,
+      "height": 12.7,
+      "depth": 10
+    },
+    "weightKg": 0.01,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "Fixed 10 dB Inline SC/APC Optical Attenuator",
+    "datasheetNote": "Generic reference: 39 × 12.7 × 10 mm male-to-female SC/APC plug, 10 dB ±0.5 dB attenuation (1260–1650 nm), ≥60 dB return loss.",
+    "whatIsIt": "A passive single-mode inline SC/APC optical attenuator using doped fiber to drop optical signal power by exactly 10 dB, protecting sensitive OLT/ONU/CATV photodiodes from receiver overload on short spans.",
+    "useCases": [
+      "Dropping hot Rx power on short FTTH test benches by 10 dB",
+      "Balancing signal levels across ODF links using high-power optics"
+    ],
+    "commonFaults": [
+      "Forgetting an attenuator when using an 80 km ZR optic on a 2 m lab patch cord saturates or damages the receiver.",
+      "Inserting into a flat SC/UPC bulkhead scratches both ferrules.",
+      "Dirty ferrule tip adds extra loss on top of rated attenuation."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "sc-in",
+        "label": "SC/APC Male Input",
+        "type": "SC/APC",
+        "position": [
+          -20,
+          0,
+          0
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "uplink",
+        "passive": true,
+        "insertionLossDb": 10,
+        "notes": "Inline doped-fiber attenuator plug (10 dB).",
+        "unverified": true
+      },
+      {
+        "id": "sc-out",
+        "label": "SC/APC Female Output",
+        "type": "SC/APC",
+        "position": [
+          20,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "notes": "Accepts SC/APC patch cord.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "simulation": {
+      "mode": "optical-attenuation",
+      "insertionLossDb": 10,
+      "returnLossDb": 60,
+      "wavelengthsNm": [
+        1310,
+        1490,
+        1550
+      ]
+    },
+    "quiz": [
+      {
+        "id": "generic-attenuator-sc-apc-10db-q1",
+        "question": "When should you install a 10 dB fixed optical attenuator?",
+        "options": [
+          "When incoming Rx optical power is too hot near overload",
+          "When fiber is broken",
+          "To boost weak signals",
+          "To split 1×8"
+        ],
+        "correctIndex": 0,
+        "explanation": "Attenuators intentionally reduce excess optical power to keep receivers inside their dynamic range."
+      },
+      {
+        "id": "generic-attenuator-sc-apc-10db-q2",
+        "question": "What internal mechanism provides clean, low-reflection attenuation?",
+        "options": [
+          "Ion-doped single-mode fiber stub",
+          "Loose air gap",
+          "Bent cable knot",
+          "Copper resistor"
+        ],
+        "correctIndex": 0,
+        "explanation": "Doped fiber absorbs optical power evenly across wavelengths without modal reflection."
+      },
+      {
+        "id": "generic-attenuator-sc-apc-10db-q3",
+        "question": "Which ferrule polish matches a green attenuator housing?",
+        "options": [
+          "APC (8° angled)",
+          "UPC (0° flat)",
+          "PC",
+          "Coax"
+        ],
+        "correctIndex": 0,
+        "explanation": "Green SC housings always denote 8° angled APC polish."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 39,
+        "heightMM": 12.7,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": [
+          {
+            "id": "lbl",
+            "kind": "label",
+            "x": 19.5,
+            "y": 6.35,
+            "w": 28,
+            "h": 7,
+            "props": {
+              "labelText": "10 dB APC"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 39,
+        "heightMM": 12.7,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 10,
+        "heightMM": 12.7,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": [
+          {
+            "id": "sc-in",
+            "kind": "port",
+            "portId": "sc-in",
+            "x": 5,
+            "y": 6.35,
+            "w": 9,
+            "h": 8,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "IN"
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 10,
+        "heightMM": 12.7,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": [
+          {
+            "id": "sc-out",
+            "kind": "port",
+            "portId": "sc-out",
+            "x": 5,
+            "y": 6.35,
+            "w": 9,
+            "h": 8,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "OUT"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 39,
+        "heightMM": 10,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 39,
+        "heightMM": 10,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#15803d"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-voa-lc-upc",
+    "brand": "netanatomy-lab",
+    "model": "REF-VOA-LCUPC",
+    "name": "Generic Variable Optical Attenuator (VOA · 0–30 dB)",
+    "category": "attenuator",
+    "formFactor": "compact",
+    "ruSize": "0U",
+    "railType": "desktop",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 68,
+      "height": 14,
+      "depth": 26
+    },
+    "weightKg": 0.04,
+    "powerInput": "Passive (Manual Dial)",
+    "powerW": 0,
+    "typicalIspRole": "Variable Optical Attenuator (0–30 dB Manual Dial · LC/UPC)",
+    "datasheetNote": "Generic reference design: inline LC/UPC manual screw/dial VOA adjustable across 0–30 dB for bench/lab receiver stress testing.",
+    "whatIsIt": "A passive inline Variable Optical Attenuator with a knurled thumbwheel dial that smoothly adjusts optical loss from ~1 dB up to 30 dB—used by engineers to verify receiver sensitivity and optical alarm thresholds.",
+    "useCases": [
+      "Testing ONU/SFP LOS alarm drop-off threshold in NOC labs",
+      "Simulating long-haul fiber attenuation on a short desk jumper"
+    ],
+    "commonFaults": [
+      "Forgetting VOA dial left cranked to 25 dB causes mystery link-down on next test.",
+      "Dust contamination inside open bulkhead during frequent test swaps.",
+      "Exceeding max optical power rating damages the internal variable filter."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "lc-in",
+        "label": "LC/UPC Input",
+        "type": "LC/UPC",
+        "position": [
+          -34.5,
+          0,
+          0
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "uplink",
+        "passive": true,
+        "notes": "Optical input port.",
+        "unverified": true
+      },
+      {
+        "id": "lc-out",
+        "label": "LC/UPC Output",
+        "type": "LC/UPC",
+        "position": [
+          34.5,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "notes": "Attenuated optical output port.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "simulation": {
+      "mode": "variable-optical-attenuation",
+      "insertionLossDb": 1.5,
+      "returnLossDb": 50,
+      "wavelengthsNm": [
+        1310,
+        1550
+      ]
+    },
+    "quiz": [
+      {
+        "id": "generic-voa-lc-upc-q1",
+        "question": "What is the key lab advantage of a VOA over a fixed attenuator?",
+        "options": [
+          "Continuously dialable loss (e.g., 1–30 dB) for threshold testing",
+          "Amplifies weak lasers",
+          "Converts LC to RJ45",
+          "Powered by PoE"
+        ],
+        "correctIndex": 0,
+        "explanation": "VOAs let engineers sweep attenuation smoothly to find exact LOS/BER thresholds."
+      },
+      {
+        "id": "generic-voa-lc-upc-q2",
+        "question": "What mistake commonly causes surprise low Rx power after lab work?",
+        "options": [
+          "Leaving the VOA dial turned up high",
+          "Using OS2 fiber",
+          "Using LC/UPC",
+          "Capping unused ports"
+        ],
+        "correctIndex": 0,
+        "explanation": "Always verify VOA dial position with an optical power meter before trusting a reading."
+      },
+      {
+        "id": "generic-voa-lc-upc-q3",
+        "question": "Typical minimum insertion loss when a manual VOA is dialed to minimum?",
+        "options": [
+          "~0.8–1.5 dB",
+          "0.00 dB exactly",
+          "10 dB",
+          "25 dB"
+        ],
+        "correctIndex": 0,
+        "explanation": "Internal optics add a baseline minimum insertion loss even at the lowest setting."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 68,
+        "heightMM": 14,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "rear": {
+        "widthMM": 68,
+        "heightMM": 14,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 26,
+        "heightMM": 14,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "lc-in",
+            "kind": "port",
+            "portId": "lc-in",
+            "x": 13,
+            "y": 7,
+            "w": 12,
+            "h": 9,
+            "props": {
+              "subtype": "lc",
+              "labelText": "IN"
+            }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 26,
+        "heightMM": 14,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "lc-out",
+            "kind": "port",
+            "portId": "lc-out",
+            "x": 13,
+            "y": 7,
+            "w": 12,
+            "h": 9,
+            "props": {
+              "subtype": "lc",
+              "labelText": "OUT"
+            }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 68,
+        "heightMM": 26,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "voa-dial",
+            "kind": "button",
+            "x": 34,
+            "y": 13,
+            "w": 18,
+            "h": 18,
+            "props": {
+              "buttonTag": "voa-dial",
+              "labelText": "0-30dB"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 68,
+        "heightMM": 26,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-cwdm-mux-8ch-1u",
+    "brand": "netanatomy-lab",
+    "model": "REF-CWDM-8CH-1U",
+    "name": "Generic 1U 8-Ch CWDM Mux/Demux (1470–1610 nm)",
+    "category": "wdm",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 440,
+      "height": 44,
+      "depth": 150,
+      "rackUnits": 1
+    },
+    "weightKg": 2.1,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "Passive 8-Channel CWDM Optical Multiplexer / Demultiplexer",
+    "datasheetNote": "Generic 1U rack chassis: ITU-T G.694.2 20 nm grid (1470–1610 nm), LC/UPC duplex, ~2.5 dB typ IL, 20 dB MON tap.",
+    "whatIsIt": "A passive Coarse Wavelength Division Multiplexer (CWDM) combining up to 8 independent 1G/10G colored SFP/SFP+ wavelengths onto a single duplex single-mode fiber trunk.",
+    "useCases": [
+      "Multiplying fiber capacity 8× on leased dark-fiber metro rings",
+      "Separating enterprise customer circuits over shared backbone cores"
+    ],
+    "commonFaults": [
+      "Plugging an uncolored grey 1310 nm optic into a 1550 nm CWDM filter port blocks light entirely.",
+      "Mismatched channel wavelengths between East and West mux units.",
+      "Confusing the 20 dB MON port with the COM line trunk."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ch-1470",
+        "label": "CH 1470 nm · LC/UPC Duplex",
+        "type": "LC/UPC",
+        "position": [
+          -154,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1470
+        ],
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.2 CWDM channel (1470 nm ±6.5 nm).",
+        "unverified": true
+      },
+      {
+        "id": "ch-1490",
+        "label": "CH 1490 nm · LC/UPC Duplex",
+        "type": "LC/UPC",
+        "position": [
+          -122,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1490
+        ],
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.2 CWDM channel (1490 nm ±6.5 nm).",
+        "unverified": true
+      },
+      {
+        "id": "ch-1510",
+        "label": "CH 1510 nm · LC/UPC Duplex",
+        "type": "LC/UPC",
+        "position": [
+          -90,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1510
+        ],
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.2 CWDM channel (1510 nm ±6.5 nm).",
+        "unverified": true
+      },
+      {
+        "id": "ch-1530",
+        "label": "CH 1530 nm · LC/UPC Duplex",
+        "type": "LC/UPC",
+        "position": [
+          -58,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1530
+        ],
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.2 CWDM channel (1530 nm ±6.5 nm).",
+        "unverified": true
+      },
+      {
+        "id": "ch-1550",
+        "label": "CH 1550 nm · LC/UPC Duplex",
+        "type": "LC/UPC",
+        "position": [
+          -26,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1550
+        ],
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.2 CWDM channel (1550 nm ±6.5 nm).",
+        "unverified": true
+      },
+      {
+        "id": "ch-1570",
+        "label": "CH 1570 nm · LC/UPC Duplex",
+        "type": "LC/UPC",
+        "position": [
+          6,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1570
+        ],
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.2 CWDM channel (1570 nm ±6.5 nm).",
+        "unverified": true
+      },
+      {
+        "id": "ch-1590",
+        "label": "CH 1590 nm · LC/UPC Duplex",
+        "type": "LC/UPC",
+        "position": [
+          38,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1590
+        ],
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.2 CWDM channel (1590 nm ±6.5 nm).",
+        "unverified": true
+      },
+      {
+        "id": "ch-1610",
+        "label": "CH 1610 nm · LC/UPC Duplex",
+        "type": "LC/UPC",
+        "position": [
+          70,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1610
+        ],
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.2 CWDM channel (1610 nm ±6.5 nm).",
+        "unverified": true
+      },
+      {
+        "id": "mon",
+        "label": "MON (20 dB Tap) · LC/UPC",
+        "type": "LC/UPC",
+        "position": [
+          136,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "monitor",
+        "passive": true,
+        "insertionLossDb": 20,
+        "notes": "2% optical monitor tap for OSA/OPM without cutting live traffic.",
+        "unverified": true
+      },
+      {
+        "id": "com",
+        "label": "COM Line Port · LC/UPC",
+        "type": "LC/UPC",
+        "position": [
+          172,
+          0,
+          75.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "uplink",
+        "passive": true,
+        "wavelengthNm": [
+          1470,
+          1490,
+          1510,
+          1530,
+          1550,
+          1570,
+          1590,
+          1610
+        ],
+        "insertionLossDb": 2.5,
+        "notes": "Common trunk fiber carrying all 8 multiplexed CWDM wavelengths.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "simulation": {
+      "mode": "wdm-mux",
+      "insertionLossDb": 2.5,
+      "returnLossDb": 45,
+      "wavelengthsNm": [
+        1470,
+        1490,
+        1510,
+        1530,
+        1550,
+        1570,
+        1590,
+        1610
+      ]
+    },
+    "quiz": [
+      {
+        "id": "generic-cwdm-mux-8ch-1u-q1",
+        "question": "What is the standard channel spacing of ITU-T G.694.2 CWDM?",
+        "options": [
+          "20 nm",
+          "0.8 nm (100 GHz)",
+          "200 nm",
+          "5 nm"
+        ],
+        "correctIndex": 0,
+        "explanation": "CWDM spaces channels widely at 20 nm so low-cost uncooled lasers stay inside passbands."
+      },
+      {
+        "id": "generic-cwdm-mux-8ch-1u-q2",
+        "question": "What happens if you plug a standard 1310 nm optic into the 1550 nm port?",
+        "options": [
+          "Thin-film filter rejects the wavelength (no link)",
+          "Converts to 1550 nm",
+          "Burns the laser",
+          "Adds 1 dB only"
+        ],
+        "correctIndex": 0,
+        "explanation": "Each CWDM port passes only its rated wavelength ±6.5 nm."
+      },
+      {
+        "id": "generic-cwdm-mux-8ch-1u-q3",
+        "question": "What is the purpose of the MON port on a WDM chassis?",
+        "options": [
+          "Non-intrusive optical power / spectrum monitoring (~20 dB tap)",
+          "AC power input",
+          "Management Ethernet",
+          "Extra customer port"
+        ],
+        "correctIndex": 0,
+        "explanation": "The MON port taps ~1–2% of line power for live troubleshooting."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 440,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": [
+          {
+            "id": "ch-1470",
+            "kind": "port",
+            "portId": "ch-1470",
+            "x": 66,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "1470"
+            }
+          },
+          {
+            "id": "ch-1490",
+            "kind": "port",
+            "portId": "ch-1490",
+            "x": 98,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "1490"
+            }
+          },
+          {
+            "id": "ch-1510",
+            "kind": "port",
+            "portId": "ch-1510",
+            "x": 130,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "1510"
+            }
+          },
+          {
+            "id": "ch-1530",
+            "kind": "port",
+            "portId": "ch-1530",
+            "x": 162,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "1530"
+            }
+          },
+          {
+            "id": "ch-1550",
+            "kind": "port",
+            "portId": "ch-1550",
+            "x": 194,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "1550"
+            }
+          },
+          {
+            "id": "ch-1570",
+            "kind": "port",
+            "portId": "ch-1570",
+            "x": 226,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "1570"
+            }
+          },
+          {
+            "id": "ch-1590",
+            "kind": "port",
+            "portId": "ch-1590",
+            "x": 258,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "1590"
+            }
+          },
+          {
+            "id": "ch-1610",
+            "kind": "port",
+            "portId": "ch-1610",
+            "x": 290,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "1610"
+            }
+          },
+          {
+            "id": "mon",
+            "kind": "port",
+            "portId": "mon",
+            "x": 356,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "MON"
+            }
+          },
+          {
+            "id": "com",
+            "kind": "port",
+            "portId": "com",
+            "x": 392,
+            "y": 22,
+            "w": 14,
+            "h": 10.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "COM"
+            }
+          },
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 449,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 440,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 150,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 150,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 440,
+        "heightMM": 150,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 440,
+        "heightMM": 150,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#1e293b"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-dwdm-mux-8ch-lgx",
+    "brand": "netanatomy-lab",
+    "model": "REF-DWDM-8CH-LGX",
+    "name": "Generic 8-Ch DWDM Mux/Demux (LGX Cassette)",
+    "category": "wdm",
+    "formFactor": "compact",
+    "ruSize": "0U",
+    "railType": "rack",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 130,
+      "height": 29,
+      "depth": 100
+    },
+    "weightKg": 0.45,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "Dense WDM (100 GHz C-Band) LGX Mux/Demux Module",
+    "datasheetNote": "Compact LGX cassette (130 × 29 × 100 mm), ITU 100 GHz C21–C28 channels (~0.8 nm spacing), ≤2.5 dB IL.",
+    "whatIsIt": "A compact LGX optical cassette that densely packs 8 C-band channels (0.8 nm / 100 GHz spacing) around 1550 nm onto one trunk—ideal for EDFA-amplified long-haul ISP backbones.",
+    "useCases": [
+      "Long-haul nationwide backbone links paired with EDFA optical amplifiers",
+      "Scaling beyond 8/18 CWDM channels on scarce fiber routes"
+    ],
+    "commonFaults": [
+      "Uncooled lasers drift off the tight 0.8 nm DWDM passband.",
+      "Connecting a C21 optic into a C22 slot causes total signal loss.",
+      "Missing optical dispersion compensation on >40 km 10G NRZ links."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "dwdm-c21",
+        "label": "C21 · 100 GHz DWDM",
+        "type": "LC/UPC",
+        "position": [
+          -51,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.1 100 GHz C-band DWDM channel C21.",
+        "unverified": true
+      },
+      {
+        "id": "dwdm-c22",
+        "label": "C22 · 100 GHz DWDM",
+        "type": "LC/UPC",
+        "position": [
+          -39,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.1 100 GHz C-band DWDM channel C22.",
+        "unverified": true
+      },
+      {
+        "id": "dwdm-c23",
+        "label": "C23 · 100 GHz DWDM",
+        "type": "LC/UPC",
+        "position": [
+          -27,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.1 100 GHz C-band DWDM channel C23.",
+        "unverified": true
+      },
+      {
+        "id": "dwdm-c24",
+        "label": "C24 · 100 GHz DWDM",
+        "type": "LC/UPC",
+        "position": [
+          -15,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.1 100 GHz C-band DWDM channel C24.",
+        "unverified": true
+      },
+      {
+        "id": "dwdm-c25",
+        "label": "C25 · 100 GHz DWDM",
+        "type": "LC/UPC",
+        "position": [
+          -3,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.1 100 GHz C-band DWDM channel C25.",
+        "unverified": true
+      },
+      {
+        "id": "dwdm-c26",
+        "label": "C26 · 100 GHz DWDM",
+        "type": "LC/UPC",
+        "position": [
+          9,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.1 100 GHz C-band DWDM channel C26.",
+        "unverified": true
+      },
+      {
+        "id": "dwdm-c27",
+        "label": "C27 · 100 GHz DWDM",
+        "type": "LC/UPC",
+        "position": [
+          21,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.1 100 GHz C-band DWDM channel C27.",
+        "unverified": true
+      },
+      {
+        "id": "dwdm-c28",
+        "label": "C28 · 100 GHz DWDM",
+        "type": "LC/UPC",
+        "position": [
+          33,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 2.5,
+        "notes": "ITU-T G.694.1 100 GHz C-band DWDM channel C28.",
+        "unverified": true
+      },
+      {
+        "id": "com",
+        "label": "COM Line · LC/UPC",
+        "type": "LC/UPC",
+        "position": [
+          51,
+          0,
+          50.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "UPC",
+        "role": "uplink",
+        "passive": true,
+        "insertionLossDb": 2.5,
+        "notes": "Multiplexed DWDM trunk line.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "simulation": {
+      "mode": "dwdm-mux",
+      "insertionLossDb": 2.5,
+      "returnLossDb": 45,
+      "wavelengthsNm": [
+        1560.6,
+        1559.8,
+        1559,
+        1558.2,
+        1557.4,
+        1556.6,
+        1555.8,
+        1555
+      ]
+    },
+    "quiz": [
+      {
+        "id": "generic-dwdm-mux-8ch-lgx-q1",
+        "question": "How tightly spaced are ITU 100 GHz DWDM channels in nanometers?",
+        "options": [
+          "~0.8 nm",
+          "20 nm",
+          "50 nm",
+          "100 nm"
+        ],
+        "correctIndex": 0,
+        "explanation": "DWDM packs dozens of wavelengths tightly inside the 1530–1565 nm C-band (~0.8 nm apart)."
+      },
+      {
+        "id": "generic-dwdm-mux-8ch-lgx-q2",
+        "question": "Why can DWDM spans travel much farther than CWDM spans?",
+        "options": [
+          "C-band DWDM signals can be boosted by EDFA amplifiers",
+          "CWDM cannot use SMF",
+          "DWDM uses copper",
+          "DWDM needs no lasers"
+        ],
+        "correctIndex": 0,
+        "explanation": "EDFAs amplify the entire 1530–1565 nm C-band simultaneously without O-E-O regeneration."
+      },
+      {
+        "id": "generic-dwdm-mux-8ch-lgx-q3",
+        "question": "What laser feature is required for DWDM transceivers?",
+        "options": [
+          "Temperature-stabilized (cooled) wavelength lock",
+          "LED light source",
+          "Uncooled FP laser",
+          "850 nm VCSEL"
+        ],
+        "correctIndex": 0,
+        "explanation": "Precise TEC cooling holds the laser strictly inside its narrow 100 GHz filter passband."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 130,
+        "heightMM": 29,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": [
+          {
+            "id": "dwdm-c21",
+            "kind": "port",
+            "portId": "dwdm-c21",
+            "x": 14,
+            "y": 14.5,
+            "w": 9.5,
+            "h": 8.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "C21"
+            }
+          },
+          {
+            "id": "dwdm-c22",
+            "kind": "port",
+            "portId": "dwdm-c22",
+            "x": 26,
+            "y": 14.5,
+            "w": 9.5,
+            "h": 8.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "C22"
+            }
+          },
+          {
+            "id": "dwdm-c23",
+            "kind": "port",
+            "portId": "dwdm-c23",
+            "x": 38,
+            "y": 14.5,
+            "w": 9.5,
+            "h": 8.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "C23"
+            }
+          },
+          {
+            "id": "dwdm-c24",
+            "kind": "port",
+            "portId": "dwdm-c24",
+            "x": 50,
+            "y": 14.5,
+            "w": 9.5,
+            "h": 8.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "C24"
+            }
+          },
+          {
+            "id": "dwdm-c25",
+            "kind": "port",
+            "portId": "dwdm-c25",
+            "x": 62,
+            "y": 14.5,
+            "w": 9.5,
+            "h": 8.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "C25"
+            }
+          },
+          {
+            "id": "dwdm-c26",
+            "kind": "port",
+            "portId": "dwdm-c26",
+            "x": 74,
+            "y": 14.5,
+            "w": 9.5,
+            "h": 8.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "C26"
+            }
+          },
+          {
+            "id": "dwdm-c27",
+            "kind": "port",
+            "portId": "dwdm-c27",
+            "x": 86,
+            "y": 14.5,
+            "w": 9.5,
+            "h": 8.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "C27"
+            }
+          },
+          {
+            "id": "dwdm-c28",
+            "kind": "port",
+            "portId": "dwdm-c28",
+            "x": 98,
+            "y": 14.5,
+            "w": 9.5,
+            "h": 8.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "C28"
+            }
+          },
+          {
+            "id": "com",
+            "kind": "port",
+            "portId": "com",
+            "x": 116,
+            "y": 14.5,
+            "w": 9.5,
+            "h": 8.5,
+            "props": {
+              "subtype": "lc",
+              "labelText": "COM"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 130,
+        "heightMM": 29,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 100,
+        "heightMM": 29,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 100,
+        "heightMM": 29,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 130,
+        "heightMM": 100,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 130,
+        "heightMM": 100,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#cbd5e1"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-pon-wdm-triplexer",
+    "brand": "netanatomy-lab",
+    "model": "REF-PON-WDM-1550",
+    "name": "Generic PON WDM / Triplexer Filter (1310/1490 + 1550 nm)",
+    "category": "wdm",
+    "formFactor": "compact",
+    "ruSize": "0U",
+    "railType": "wall",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 100,
+      "height": 24,
+      "depth": 80
+    },
+    "weightKg": 0.14,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "Passive PON + CATV Overlay WDM Filter (FWDM)",
+    "datasheetNote": "Generic passive FWDM coupler: combines GPON (1310/1490 nm) and CATV RF video (1550 nm) onto a single SC/APC ODN fiber.",
+    "whatIsIt": "A passive three-port filter WDM coupler combining bidirectional GPON/EPON data (1310 nm up / 1490 nm down) with high-power 1550 nm CATV overlay onto one subscriber fiber.",
+    "useCases": [
+      "Triple-play FTTH combining Internet + Voice + analog/DVB-C RF video",
+      "Injecting 1550 nm EDFA video downstream of an OLT PON port"
+    ],
+    "commonFaults": [
+      "Connecting 1550 nm EDFA straight into an OLT PON port without the WDM filter damages the OLT receiver.",
+      "Using SC/UPC instead of green SC/APC degrades CATV CNR due to back-reflection."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "pon-in",
+        "label": "GPON/EPON (1310/1490 nm)",
+        "type": "SC/APC",
+        "position": [
+          -26,
+          0,
+          40.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "uplink",
+        "passive": true,
+        "wavelengthNm": [
+          1310,
+          1490
+        ],
+        "insertionLossDb": 0.8,
+        "notes": "Pass port for OLT data wavelengths.",
+        "unverified": true
+      },
+      {
+        "id": "catv-in",
+        "label": "CATV Overlay (1550 nm)",
+        "type": "SC/APC",
+        "position": [
+          0,
+          0,
+          40.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "uplink",
+        "passive": true,
+        "wavelengthNm": [
+          1550
+        ],
+        "insertionLossDb": 0.8,
+        "notes": "Reflect port for 1550 nm video overlay.",
+        "unverified": true
+      },
+      {
+        "id": "com-out",
+        "label": "COM ODN Line · SC/APC",
+        "type": "SC/APC",
+        "position": [
+          26,
+          0,
+          40.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "wavelengthNm": [
+          1310,
+          1490,
+          1550
+        ],
+        "insertionLossDb": 0.9,
+        "notes": "Combined triple-play output to splitter/subscribers.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "simulation": {
+      "mode": "fw-wdm",
+      "insertionLossDb": 0.8,
+      "returnLossDb": 55,
+      "wavelengthsNm": [
+        1310,
+        1490,
+        1550
+      ]
+    },
+    "quiz": [
+      {
+        "id": "generic-pon-wdm-triplexer-q1",
+        "question": "Which wavelengths are combined by a classic GPON + CATV WDM coupler?",
+        "options": [
+          "1310/1490 nm data + 1550 nm video",
+          "850 nm + 1310 nm",
+          "1270/1577 only",
+          "2.4 GHz + 5 GHz"
+        ],
+        "correctIndex": 0,
+        "explanation": "GPON uses 1310/1490 nm while CATV video overlays cleanly at 1550 nm."
+      },
+      {
+        "id": "generic-pon-wdm-triplexer-q2",
+        "question": "Why is SC/APC mandatory on CATV 1550 nm overlay networks?",
+        "options": [
+          "Minimizes optical back-reflection that ruins video SNR/CNR",
+          "Increases voltage",
+          "Reduces diameter",
+          "Required by PoE"
+        ],
+        "correctIndex": 0,
+        "explanation": "RF video lasers are extremely sensitive to Fresnel reflections; 8° APC keeps RL ≥60 dB."
+      },
+      {
+        "id": "generic-pon-wdm-triplexer-q3",
+        "question": "Is power required to operate a passive FWDM coupler?",
+        "options": [
+          "No (fully passive optical filter)",
+          "12V DC",
+          "-48V DC",
+          "PoE+"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dichroic thin-film glass filters separate wavelengths without electricity."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 100,
+        "heightMM": 24,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "pon-in",
+            "kind": "port",
+            "portId": "pon-in",
+            "x": 24,
+            "y": 12,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "1310/1490"
+            }
+          },
+          {
+            "id": "catv-in",
+            "kind": "port",
+            "portId": "catv-in",
+            "x": 50,
+            "y": 12,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "1550 CATV"
+            }
+          },
+          {
+            "id": "com-out",
+            "kind": "port",
+            "portId": "com-out",
+            "x": 76,
+            "y": 12,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "labelText": "COM ODN"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 100,
+        "heightMM": 24,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 80,
+        "heightMM": 24,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 80,
+        "heightMM": 24,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 100,
+        "heightMM": 80,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": [
+          {
+            "id": "lbl",
+            "kind": "label",
+            "x": 50,
+            "y": 40,
+            "w": 72,
+            "h": 14,
+            "props": {
+              "labelText": "PON WDM FILTER"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 100,
+        "heightMM": 80,
+        "material": {
+          "finish": "slatePowderCoat",
+          "color": "#334155"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "commscope-fosc-400-b2",
+    "brand": "commscope",
+    "model": "FOSC 400 B2",
+    "name": "CommScope FOSC 400 B2 Dome Splice Closure",
+    "category": "splice-closure",
+    "formFactor": "outdoor",
+    "ruSize": "0U",
+    "railType": "pole",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 150,
+      "height": 540,
+      "depth": 150
+    },
+    "weightKg": 2.3,
+    "powerInput": "Passive (Weather-Sealed IP68)",
+    "powerW": 0,
+    "typicalIspRole": "Outdoor Aerial / Manhole Fiber Optic Splice Closure (96F)",
+    "datasheetNote": "540 mm length × 150 mm body diameter (180 mm w/ clamp), 1 oval main port + 2 round branch ports, 96 single-fusion splice capacity.",
+    "whatIsIt": "A rugged weather-sealed dome fiber optic splice closure protecting fusion splices underground, in handholes, or on aerial poles. Heat-shrink sleeves seal 1 uncut oval feeder port and 2 round branch ports.",
+    "useCases": [
+      "Straight-through or mid-span branching of 48–96F backbone fibers",
+      "Outdoor aerial/underground restoration after fiber cuts"
+    ],
+    "commonFaults": [
+      "Poorly heated shrink sleeves allow water ingress into splice trays, causing freezing/macrobend loss.",
+      "Missing armored cable central strength-member grounding causes lightning damage.",
+      "Pinched O-ring gasket during clamp re-closure breaks IP68 seal."
+    ],
+    "unverified": false,
+    "ports": [],
+    "slots": [],
+    "leds": [],
+    "trays": [
+      {
+        "id": "fosc-tray-b",
+        "label": "FOSC B-Size Hinged Splice Trays (up to 4×)",
+        "kind": "splice-tray",
+        "capacityFibers": 96
+      }
+    ],
+    "quiz": [
+      {
+        "id": "commscope-fosc-400-b2-q1",
+        "question": "What is the maximum single-fusion splice capacity of the CommScope FOSC 400 B2?",
+        "options": [
+          "24 splices",
+          "48 splices",
+          "96 splices",
+          "288 splices"
+        ],
+        "correctIndex": 2,
+        "explanation": "The FOSC 400 B2 supports up to 96 single-fusion (or 144 mass-fusion) splices."
+      },
+      {
+        "id": "commscope-fosc-400-b2-q2",
+        "question": "What cable entry ports are molded into the FOSC 400 B2 base?",
+        "options": [
+          "1 oval main + 2 round branch ports",
+          "16 SC/APC ports",
+          "24 RJ45 ports",
+          "1 coax port"
+        ],
+        "correctIndex": 0,
+        "explanation": "The oval port lets uncut looped feeder cables enter and exit while round ports branch off."
+      },
+      {
+        "id": "commscope-fosc-400-b2-q3",
+        "question": "What is the #1 field failure after re-opening a dome closure?",
+        "options": [
+          "Pinched O-ring or poorly shrunk port sleeve allowing water ingress",
+          "Wi-Fi interference",
+          "Overheating",
+          "Low voltage"
+        ],
+        "correctIndex": 0,
+        "explanation": "Always inspect/clean the base O-ring before latching the clamp ring."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 150,
+        "heightMM": 540,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "clamp-lbl",
+            "kind": "label",
+            "x": 75,
+            "y": 470,
+            "w": 92,
+            "h": 18,
+            "props": {
+              "labelText": "FOSC 400 B2"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 150,
+        "heightMM": 540,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 150,
+        "heightMM": 540,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 150,
+        "heightMM": 540,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 150,
+        "heightMM": 150,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 150,
+        "heightMM": 150,
+        "material": {
+          "finish": "darkAbsMatte",
+          "color": "#111827"
+        },
+        "elements": [
+          {
+            "id": "oval-port",
+            "kind": "groundStud",
+            "x": 52,
+            "y": 75,
+            "w": 32,
+            "h": 24,
+            "props": {
+              "gland": true,
+              "labelText": "OVAL MAIN"
+            }
+          },
+          {
+            "id": "round-1",
+            "kind": "groundStud",
+            "x": 102,
+            "y": 52,
+            "w": 22,
+            "h": 22,
+            "props": {
+              "gland": true,
+              "labelText": "DROP 1"
+            }
+          },
+          {
+            "id": "round-2",
+            "kind": "groundStud",
+            "x": 102,
+            "y": 98,
+            "w": 22,
+            "h": 22,
+            "props": {
+              "gland": true,
+              "labelText": "DROP 2"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-fdb-nap-16p",
+    "brand": "netanatomy-lab",
+    "model": "REF-FDB-NAP16",
+    "name": "Generic 16-Port Outdoor FDB / NAP Box (IP65)",
+    "category": "fdb-box",
+    "formFactor": "outdoor",
+    "ruSize": "0U",
+    "railType": "pole",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 260,
+      "height": 310,
+      "depth": 92
+    },
+    "weightKg": 1.45,
+    "powerInput": "Passive (IP65 Outdoor)",
+    "powerW": 0,
+    "typicalIspRole": "Last-Mile FTTH Fiber Distribution Box / NAP (1×16 Splitter)",
+    "datasheetNote": "Generic wall/pole IP65 PC/ABS enclosure (260 × 310 × 92 mm): houses 1×16 PLC splitter + 16× bottom SC/APC subscriber drop exits.",
+    "whatIsIt": "An outdoor pole- or wall-mounted Fiber Distribution Box (also called NAP/FAT/TJ box) positioned near subscriber homes, holding a 1×16 PLC splitter and weatherproof exits for up to 16 customer drop cables.",
+    "useCases": [
+      "Final FTTH distribution node serving 8–16 residential ONU drops",
+      "Neighborhood pole-mounted fiber access point across ISP networks"
+    ],
+    "commonFaults": [
+      "Door latch left unfastened allows rainwater and ants/insects to foul adapters.",
+      "Excessively bent GJXH drop cables exiting bottom grommets raise loss.",
+      "Unlabeled subscriber drops complicate fault tracing during outages."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "nap-drop-1",
+        "label": "Drop Ports 1–2 · SC/APC",
+        "type": "SC/APC",
+        "position": [
+          -98,
+          -155.5,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× bottom-exiting weather-booted FTTH drop adapters.",
+        "unverified": true
+      },
+      {
+        "id": "nap-drop-2",
+        "label": "Drop Ports 3–4 · SC/APC",
+        "type": "SC/APC",
+        "position": [
+          -72,
+          -155.5,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× bottom-exiting weather-booted FTTH drop adapters.",
+        "unverified": true
+      },
+      {
+        "id": "nap-drop-3",
+        "label": "Drop Ports 5–6 · SC/APC",
+        "type": "SC/APC",
+        "position": [
+          -46,
+          -155.5,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× bottom-exiting weather-booted FTTH drop adapters.",
+        "unverified": true
+      },
+      {
+        "id": "nap-drop-4",
+        "label": "Drop Ports 7–8 · SC/APC",
+        "type": "SC/APC",
+        "position": [
+          -20,
+          -155.5,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× bottom-exiting weather-booted FTTH drop adapters.",
+        "unverified": true
+      },
+      {
+        "id": "nap-drop-5",
+        "label": "Drop Ports 9–10 · SC/APC",
+        "type": "SC/APC",
+        "position": [
+          6,
+          -155.5,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× bottom-exiting weather-booted FTTH drop adapters.",
+        "unverified": true
+      },
+      {
+        "id": "nap-drop-6",
+        "label": "Drop Ports 11–12 · SC/APC",
+        "type": "SC/APC",
+        "position": [
+          32,
+          -155.5,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× bottom-exiting weather-booted FTTH drop adapters.",
+        "unverified": true
+      },
+      {
+        "id": "nap-drop-7",
+        "label": "Drop Ports 13–14 · SC/APC",
+        "type": "SC/APC",
+        "position": [
+          58,
+          -155.5,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× bottom-exiting weather-booted FTTH drop adapters.",
+        "unverified": true
+      },
+      {
+        "id": "nap-drop-8",
+        "label": "Drop Ports 15–16 · SC/APC",
+        "type": "SC/APC",
+        "position": [
+          84,
+          -155.5,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "Passive"
+        ],
+        "medium": "smf",
+        "polish": "APC",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 0.2,
+        "notes": "2× bottom-exiting weather-booted FTTH drop adapters.",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "trays": [
+      {
+        "id": "nap-tray",
+        "label": "1×16 PLC Splitter + Splice Tray",
+        "kind": "splice-tray",
+        "capacityFibers": 16,
+        "adapterType": "SC/APC",
+        "portCount": 16
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-fdb-nap-16p-q1",
+        "question": "What passive device normally sits inside a 16-port NAP/FDB box?",
+        "options": [
+          "1×16 PLC optical splitter",
+          "24-port Ethernet switch",
+          "PoE injector",
+          "Coax amplifier"
+        ],
+        "correctIndex": 0,
+        "explanation": "A 1×16 PLC splitter divides the feeder fiber evenly to feed 16 customer drops."
+      },
+      {
+        "id": "generic-fdb-nap-16p-q2",
+        "question": "Why do drop ports exit from the BOTTOM of an outdoor FDB box?",
+        "options": [
+          "Prevents rain from dripping straight into adapters",
+          "Easier to see from the sky",
+          "Higher speed",
+          "Cooling"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bottom cable exits with drip loops prevent gravity-fed rainwater ingress."
+      },
+      {
+        "id": "generic-fdb-nap-16p-q3",
+        "question": "Typical insertion loss of an internal 1×16 PLC splitter?",
+        "options": [
+          "~13.8 dB",
+          "~3.5 dB",
+          "~0.2 dB",
+          "~28 dB"
+        ],
+        "correctIndex": 0,
+        "explanation": "A balanced 1×16 PLC splitter introduces ~13.7–14.0 dB nominal loss per port."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 260,
+        "heightMM": 310,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": [
+          {
+            "id": "latch-t",
+            "kind": "button",
+            "x": 248,
+            "y": 100,
+            "w": 14,
+            "h": 32,
+            "props": {
+              "buttonTag": "enclosure-latch",
+              "labelText": "LATCH 1"
+            }
+          },
+          {
+            "id": "latch-b",
+            "kind": "button",
+            "x": 248,
+            "y": 210,
+            "w": 14,
+            "h": 32,
+            "props": {
+              "buttonTag": "enclosure-latch",
+              "labelText": "LATCH 2"
+            }
+          },
+          {
+            "id": "lbl",
+            "kind": "label",
+            "x": 130,
+            "y": 120,
+            "w": 120,
+            "h": 22,
+            "props": {
+              "labelText": "FDB / NAP · 16P"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 260,
+        "heightMM": 310,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 92,
+        "heightMM": 310,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 92,
+        "heightMM": 310,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 260,
+        "heightMM": 92,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 260,
+        "heightMM": 92,
+        "material": {
+          "finish": "whiteAbsMatte",
+          "color": "#e2e8f0"
+        },
+        "elements": [
+          {
+            "id": "nap-drop-1",
+            "kind": "port",
+            "portId": "nap-drop-1",
+            "x": 32,
+            "y": 46,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "1-2"
+            }
+          },
+          {
+            "id": "nap-drop-2",
+            "kind": "port",
+            "portId": "nap-drop-2",
+            "x": 58,
+            "y": 46,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "3-4"
+            }
+          },
+          {
+            "id": "nap-drop-3",
+            "kind": "port",
+            "portId": "nap-drop-3",
+            "x": 84,
+            "y": 46,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "5-6"
+            }
+          },
+          {
+            "id": "nap-drop-4",
+            "kind": "port",
+            "portId": "nap-drop-4",
+            "x": 110,
+            "y": 46,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "7-8"
+            }
+          },
+          {
+            "id": "nap-drop-5",
+            "kind": "port",
+            "portId": "nap-drop-5",
+            "x": 136,
+            "y": 46,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "9-10"
+            }
+          },
+          {
+            "id": "nap-drop-6",
+            "kind": "port",
+            "portId": "nap-drop-6",
+            "x": 162,
+            "y": 46,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "11-12"
+            }
+          },
+          {
+            "id": "nap-drop-7",
+            "kind": "port",
+            "portId": "nap-drop-7",
+            "x": 188,
+            "y": 46,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "13-14"
+            }
+          },
+          {
+            "id": "nap-drop-8",
+            "kind": "port",
+            "portId": "nap-drop-8",
+            "x": 214,
+            "y": 46,
+            "w": 12,
+            "h": 10,
+            "props": {
+              "subtype": "scApc",
+              "portCount": 2,
+              "labelText": "15-16"
+            }
+          },
+          {
+            "id": "feeder-gland",
+            "kind": "groundStud",
+            "x": 238,
+            "y": 46,
+            "w": 20,
+            "h": 20,
+            "props": {
+              "gland": true,
+              "labelText": "FEEDER"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "roundedBox",
+      "cornerRadiusMM": 8
+    }
+  },
+  {
+    "id": "generic-coax-splitter-4way",
+    "brand": "netanatomy-lab",
+    "model": "REF-COAX-1X4",
+    "name": "Generic 4-Way Coaxial RF Splitter (5–1002 MHz)",
+    "category": "coax-splitter",
+    "formFactor": "compact",
+    "ruSize": "0U",
+    "railType": "wall",
+    "powerSource": "none",
+    "dimensionsMM": {
+      "width": 86,
+      "height": 49,
+      "depth": 16.5
+    },
+    "weightKg": 0.08,
+    "powerInput": "Passive (No Power)",
+    "powerW": 0,
+    "typicalIspRole": "75Ω F-Type 4-Way CATV / DOCSIS Coaxial Splitter",
+    "datasheetNote": "86 × 49 × 16.5 mm zinc die-cast housing, 1× IN + 4× OUT 75Ω F-type threaded ports, 5–1002 MHz, ~7.5 dB nominal loss per port.",
+    "whatIsIt": "A passive die-cast zinc 4-way RF splitter dividing one 75-ohm coaxial broadband/CATV cable drop into four balanced outputs (~7.5 dB insertion loss per output).",
+    "useCases": [
+      "Distributing CATV / DOCSIS cable drops to multiple rooms",
+      "RF signal level budgeting alongside DOCSIS 3.1 cable modems"
+    ],
+    "commonFaults": [
+      "Uncapped unused output ports act as antennas pulling ingress noise into the upstream return path.",
+      "Loose F-connector barrel nut causes intermittent SNR dips.",
+      "Missing grounding screw exposes subscriber gear to surge damage."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "rf-in",
+        "label": "RF IN · F-Type Coax (75Ω)",
+        "type": "coax",
+        "position": [
+          0,
+          25,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "speed": [
+          "5–1002 MHz"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "uplink",
+        "passive": true,
+        "insertionLossDb": 7.5,
+        "notes": "Incoming HFC RG6 coaxial input port.",
+        "unverified": true
+      },
+      {
+        "id": "rf-out-1",
+        "label": "OUT 1 · -7.5 dB F-Type",
+        "type": "coax",
+        "position": [
+          -29,
+          -25,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "5–1002 MHz"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 7.5,
+        "notes": "Balanced 4-way split output (-7.5 dB nominal).",
+        "unverified": true
+      },
+      {
+        "id": "rf-out-2",
+        "label": "OUT 2 · -7.5 dB F-Type",
+        "type": "coax",
+        "position": [
+          -9.7,
+          -25,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "5–1002 MHz"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 7.5,
+        "notes": "Balanced 4-way split output (-7.5 dB nominal).",
+        "unverified": true
+      },
+      {
+        "id": "rf-out-3",
+        "label": "OUT 3 · -7.5 dB F-Type",
+        "type": "coax",
+        "position": [
+          9.6,
+          -25,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "5–1002 MHz"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 7.5,
+        "notes": "Balanced 4-way split output (-7.5 dB nominal).",
+        "unverified": true
+      },
+      {
+        "id": "rf-out-4",
+        "label": "OUT 4 · -7.5 dB F-Type",
+        "type": "coax",
+        "position": [
+          28.9,
+          -25,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "speed": [
+          "5–1002 MHz"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": true,
+        "insertionLossDb": 7.5,
+        "notes": "Balanced 4-way split output (-7.5 dB nominal).",
+        "unverified": true
+      }
+    ],
+    "slots": [],
+    "leds": [],
+    "simulation": {
+      "mode": "rf-splitter",
+      "insertionLossDb": 7.5,
+      "returnLossDb": 18
+    },
+    "quiz": [
+      {
+        "id": "generic-coax-splitter-4way-q1",
+        "question": "What is the nominal insertion loss per output of a balanced 4-way coax splitter?",
+        "options": [
+          "~7.0–7.5 dB",
+          "~3.5 dB",
+          "~1.0 dB",
+          "~14 dB"
+        ],
+        "correctIndex": 0,
+        "explanation": "Splitting power 4 ways drops signal by 6 dB theoretically plus ~1–1.5 dB internal transformer loss."
+      },
+      {
+        "id": "generic-coax-splitter-4way-q2",
+        "question": "Why should unused ports on a coax splitter be capped with 75Ω terminators?",
+        "options": [
+          "Prevents RF reflections and ingress noise",
+          "Increases voltage",
+          "Reduces loss to 0 dB",
+          "Blocks DC"
+        ],
+        "correctIndex": 0,
+        "explanation": "Open coaxial ports reflect energy and admit stray wireless interference."
+      },
+      {
+        "id": "generic-coax-splitter-4way-q3",
+        "question": "What happens if you daisy-chain two 4-way splitters in series?",
+        "options": [
+          "Total ~15 dB drop (can drop modem offline)",
+          "Signal doubles",
+          "Zero extra loss",
+          "Higher SNR"
+        ],
+        "correctIndex": 0,
+        "explanation": "Insertion losses add together directly in decibels (~7.5 + ~7.5 = ~15 dB)."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 86,
+        "heightMM": 49,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#94a3b8"
+        },
+        "elements": [
+          {
+            "id": "lbl",
+            "kind": "label",
+            "x": 43,
+            "y": 24.5,
+            "w": 66,
+            "h": 16,
+            "props": {
+              "labelText": "4-WAY · 5-1002 MHz"
+            }
+          },
+          {
+            "id": "gnd",
+            "kind": "groundStud",
+            "x": 74,
+            "y": 12,
+            "w": 7,
+            "h": 7,
+            "props": {
+              "labelText": "GND"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 86,
+        "heightMM": 49,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#94a3b8"
+        },
+        "elements": []
+      },
+      "left": {
+        "widthMM": 16.5,
+        "heightMM": 49,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#94a3b8"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 16.5,
+        "heightMM": 49,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#94a3b8"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 86,
+        "heightMM": 16.5,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#94a3b8"
+        },
+        "elements": [
+          {
+            "id": "rf-in",
+            "kind": "port",
+            "portId": "rf-in",
+            "x": 43,
+            "y": 8.25,
+            "w": 12,
+            "h": 12,
+            "props": {
+              "subtype": "coax",
+              "labelText": "IN"
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 86,
+        "heightMM": 16.5,
+        "material": {
+          "finish": "brushedAluminium",
+          "color": "#94a3b8"
+        },
+        "elements": [
+          {
+            "id": "rf-out-1",
+            "kind": "port",
+            "portId": "rf-out-1",
+            "x": 14,
+            "y": 8.25,
+            "w": 12,
+            "h": 12,
+            "props": {
+              "subtype": "coax",
+              "labelText": "OUT 1"
+            }
+          },
+          {
+            "id": "rf-out-2",
+            "kind": "port",
+            "portId": "rf-out-2",
+            "x": 33.3,
+            "y": 8.25,
+            "w": 12,
+            "h": 12,
+            "props": {
+              "subtype": "coax",
+              "labelText": "OUT 2"
+            }
+          },
+          {
+            "id": "rf-out-3",
+            "kind": "port",
+            "portId": "rf-out-3",
+            "x": 52.6,
+            "y": 8.25,
+            "w": 12,
+            "h": 12,
+            "props": {
+              "subtype": "coax",
+              "labelText": "OUT 3"
+            }
+          },
+          {
+            "id": "rf-out-4",
+            "kind": "port",
+            "portId": "rf-out-4",
+            "x": 71.9,
+            "y": 8.25,
+            "w": 12,
+            "h": 12,
+            "props": {
+              "subtype": "coax",
+              "labelText": "OUT 4"
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  }
+]

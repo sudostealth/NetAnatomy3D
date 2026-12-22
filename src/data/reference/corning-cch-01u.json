@@ -1,0 +1,425 @@
+{
+  "deviceId": "corning-cch-01u",
+  "brand": "corning",
+  "model": "CCH-01U",
+  "name": "Corning CCH-01U Fiber Patch Panel",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 496.5,
+    "height": 47.11,
+    "depth": 433,
+    "rackUnits": 1
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "Corning CCH-01U Spec Sheet",
+      "url": "https://www.corning.com/optical-communications/worldwide/en/home/products/cables-and-hardware/housings/closet-connector-housings.html",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Overall dims (496.5 × 47.11 × 433.0 mm) and 2-panel CCH architecture match Corning CCH-01U datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 496.5,
+      "heightMM": 47.11,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "lc-a-1",
+          "kind": "port",
+          "label": "A1",
+          "position": {
+            "x": 90,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-a-1\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-a-2",
+          "kind": "port",
+          "label": "A2",
+          "position": {
+            "x": 118,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-a-2\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-a-3",
+          "kind": "port",
+          "label": "A3",
+          "position": {
+            "x": 146,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-a-3\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-a-4",
+          "kind": "port",
+          "label": "A4",
+          "position": {
+            "x": 174,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-a-4\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-a-5",
+          "kind": "port",
+          "label": "A5",
+          "position": {
+            "x": 202,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-a-5\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-a-6",
+          "kind": "port",
+          "label": "A6",
+          "position": {
+            "x": 230,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-a-6\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-b-1",
+          "kind": "port",
+          "label": "B1",
+          "position": {
+            "x": 278,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-b-1\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-b-2",
+          "kind": "port",
+          "label": "B2",
+          "position": {
+            "x": 306,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-b-2\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-b-3",
+          "kind": "port",
+          "label": "B3",
+          "position": {
+            "x": 334,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-b-3\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-b-4",
+          "kind": "port",
+          "label": "B4",
+          "position": {
+            "x": 362,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-b-4\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-b-5",
+          "kind": "port",
+          "label": "B5",
+          "position": {
+            "x": 390,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-b-5\"; Interface subtype: lc"
+        },
+        {
+          "id": "lc-b-6",
+          "kind": "port",
+          "label": "B6",
+          "position": {
+            "x": 418,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 10.5
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lc-b-6\"; Interface subtype: lc"
+        },
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 23.55,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 43
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 505.5,
+            "y": 23.55,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 43
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 496.5,
+      "heightMM": 47.11,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "gland-l",
+          "kind": "ground-lug",
+          "label": "TRUNK L",
+          "position": {
+            "x": 70,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 16
+          },
+          "shape": "round",
+          "color": "Black rubber cable gland",
+          "material": "EPDM rubber + nylon locknut",
+          "verified": true,
+          "confidence": "high",
+          "notes": "cable-gland"
+        },
+        {
+          "id": "gland-r",
+          "kind": "ground-lug",
+          "label": "TRUNK R",
+          "position": {
+            "x": 426,
+            "y": 23.61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 16
+          },
+          "shape": "round",
+          "color": "Black rubber cable gland",
+          "material": "EPDM rubber + nylon locknut",
+          "verified": true,
+          "confidence": "high",
+          "notes": "cable-gland"
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 433,
+      "heightMM": 47.11,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 433,
+      "heightMM": 47.11,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 496.5,
+      "heightMM": 433,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 496.5,
+      "heightMM": 433,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    }
+  }
+}

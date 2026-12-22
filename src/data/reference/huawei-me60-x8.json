@@ -1,0 +1,656 @@
+{
+  "deviceId": "huawei-me60-x8",
+  "brand": "huawei",
+  "model": "ME60-X8",
+  "name": "Huawei ME60-X8 (BRAS/BNG)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 442,
+    "height": 620,
+    "depth": 650,
+    "rackUnits": 14
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "Huawei ME60 Hardware Description (ME60-X8)",
+      "url": "https://support.huawei.com/enterprise/en/doc/EDOC1100064352",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "installation-manual"
+    }
+  ],
+  "notes": "Chassis dims (442 × 620 × 650 mm, 14U), empty weight (43.2 kg), 11-slot topology (8× LPU, 2× SRU, 1× SFU), and -48V DC power match Huawei ME60 hardware description.",
+  "faces": {
+    "front": {
+      "widthMM": 442,
+      "heightMM": 620,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "me60-lcd",
+          "kind": "lcd",
+          "label": "LCD",
+          "position": {
+            "x": 96,
+            "y": 578,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 120,
+            "heightMM": 34
+          },
+          "shape": "rect",
+          "color": "Dark bezel + backlit cyan status readout",
+          "material": "ABS bezel + backlit STN LCD",
+          "verified": true,
+          "confidence": "high",
+          "notes": "LCD lines: ME60-X8 BNG | TEMP 36C · OK"
+        },
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 186,
+            "y": 586,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-pwr\""
+        },
+        {
+          "id": "led-run",
+          "kind": "led",
+          "label": "RUN",
+          "position": {
+            "x": 206,
+            "y": 586,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "Translucent green",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-run\""
+        },
+        {
+          "id": "led-alm",
+          "kind": "led",
+          "label": "ALM",
+          "position": {
+            "x": 226,
+            "y": 586,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "Translucent red",
+          "material": "Polycarbonate light-pipe / SMD LED",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-alm\""
+        },
+        {
+          "id": "mgmt-eth",
+          "kind": "port",
+          "label": "MGMT",
+          "position": {
+            "x": 290,
+            "y": 578,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Silver shield + dark interior + gold pins",
+          "material": "Nickel-plated shield + 8P8C polycarbonate + gold contacts",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"mgmt-eth\"; Interface subtype: rj45"
+        },
+        {
+          "id": "con-rj45",
+          "kind": "console",
+          "label": "CON",
+          "position": {
+            "x": 318,
+            "y": 578,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 13
+          },
+          "shape": "rect",
+          "color": "Light blue/silver shield + 8P8C interior",
+          "material": "Nickel-plated shield + polycarbonate",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"con-rj45\"; Interface subtype: console-rj45"
+        },
+        {
+          "id": "lpu-1",
+          "kind": "sfp-cage",
+          "label": "LPU-1",
+          "position": {
+            "x": 42,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum faceplate + black ejectors",
+          "material": "Aluminum extrusion + ABS levers",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Board/card code: LPU-1"
+        },
+        {
+          "id": "lpu-2",
+          "kind": "sfp-cage",
+          "label": "LPU-2",
+          "position": {
+            "x": 78,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum faceplate + black ejectors",
+          "material": "Aluminum extrusion + ABS levers",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Board/card code: LPU-2"
+        },
+        {
+          "id": "lpu-3",
+          "kind": "sfp-cage",
+          "label": "LPU-3",
+          "position": {
+            "x": 114,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum faceplate + black ejectors",
+          "material": "Aluminum extrusion + ABS levers",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Board/card code: LPU-3"
+        },
+        {
+          "id": "lpu-4",
+          "kind": "blank-panel",
+          "label": "BLANK-4",
+          "position": {
+            "x": 150,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated filler plate",
+          "material": "Stamped steel + captive thumbscrews",
+          "verified": true,
+          "confidence": "high",
+          "notes": "blank-panel element positioned on front face."
+        },
+        {
+          "id": "sru-9",
+          "kind": "sfp-cage",
+          "label": "SRUA",
+          "position": {
+            "x": 186,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum faceplate + black ejectors",
+          "material": "Aluminum extrusion + ABS levers",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Board/card code: SRUA"
+        },
+        {
+          "id": "sfu-11",
+          "kind": "sfp-cage",
+          "label": "SFU",
+          "position": {
+            "x": 222,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum faceplate + black ejectors",
+          "material": "Aluminum extrusion + ABS levers",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Board/card code: SFU"
+        },
+        {
+          "id": "sru-10",
+          "kind": "sfp-cage",
+          "label": "SRUB",
+          "position": {
+            "x": 258,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum faceplate + black ejectors",
+          "material": "Aluminum extrusion + ABS levers",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Board/card code: SRUB"
+        },
+        {
+          "id": "lpu-5",
+          "kind": "sfp-cage",
+          "label": "LPU-5",
+          "position": {
+            "x": 294,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum faceplate + black ejectors",
+          "material": "Aluminum extrusion + ABS levers",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Board/card code: LPU-5"
+        },
+        {
+          "id": "lpu-6",
+          "kind": "sfp-cage",
+          "label": "LPU-6",
+          "position": {
+            "x": 330,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Brushed aluminum faceplate + black ejectors",
+          "material": "Aluminum extrusion + ABS levers",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Board/card code: LPU-6"
+        },
+        {
+          "id": "lpu-7",
+          "kind": "blank-panel",
+          "label": "BLANK-7",
+          "position": {
+            "x": 366,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated filler plate",
+          "material": "Stamped steel + captive thumbscrews",
+          "verified": true,
+          "confidence": "high",
+          "notes": "blank-panel element positioned on front face."
+        },
+        {
+          "id": "lpu-8",
+          "kind": "blank-panel",
+          "label": "BLANK-8",
+          "position": {
+            "x": 402,
+            "y": 312,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 31,
+            "heightMM": 415
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated filler plate",
+          "material": "Stamped steel + captive thumbscrews",
+          "verified": true,
+          "confidence": "high",
+          "notes": "blank-panel element positioned on front face."
+        },
+        {
+          "id": "psu-bay-ab",
+          "kind": "psu",
+          "label": "PSU A/B -48V",
+          "position": {
+            "x": 140,
+            "y": 52,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 196,
+            "heightMM": 66
+          },
+          "shape": "rect",
+          "color": "Galvanized steel + blue pull latch",
+          "material": "Galvanized steel cartridge",
+          "verified": true,
+          "confidence": "high",
+          "notes": "psu-bay element positioned on front face."
+        },
+        {
+          "id": "psu-bay-cd",
+          "kind": "psu",
+          "label": "PSU C/D -48V",
+          "position": {
+            "x": 344,
+            "y": 52,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 164,
+            "heightMM": 66
+          },
+          "shape": "rect",
+          "color": "Galvanized steel + blue pull latch",
+          "material": "Galvanized steel cartridge",
+          "verified": true,
+          "confidence": "high",
+          "notes": "psu-bay element positioned on front face."
+        },
+        {
+          "id": "gnd-stud",
+          "kind": "ground-lug",
+          "label": "GND",
+          "position": {
+            "x": 40,
+            "y": 52,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 12
+          },
+          "shape": "round",
+          "color": "Brass hex stud",
+          "material": "Brass / nickel plating",
+          "verified": true,
+          "confidence": "high",
+          "notes": "groundStud element positioned on front face."
+        },
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 310,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 130
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element positioned on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 451,
+            "y": 310,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 130
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": true,
+          "confidence": "high",
+          "notes": "rackEar element positioned on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 442,
+      "heightMM": 620,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "fan-tray-1",
+          "kind": "fan",
+          "label": "FAN 1",
+          "position": {
+            "x": 132,
+            "y": 380,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 110,
+            "heightMM": 110
+          },
+          "shape": "round",
+          "color": "Black PBT impeller + nickel wire guard",
+          "material": "Glass-filled PBT + steel guard",
+          "verified": true,
+          "confidence": "high",
+          "notes": "fan element positioned on rear face."
+        },
+        {
+          "id": "fan-tray-2",
+          "kind": "fan",
+          "label": "FAN 2",
+          "position": {
+            "x": 310,
+            "y": 380,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 110,
+            "heightMM": 110
+          },
+          "shape": "round",
+          "color": "Black PBT impeller + nickel wire guard",
+          "material": "Glass-filled PBT + steel guard",
+          "verified": true,
+          "confidence": "high",
+          "notes": "fan element positioned on rear face."
+        },
+        {
+          "id": "vent-rear",
+          "kind": "vent",
+          "label": "VENT-REAR",
+          "position": {
+            "x": 221,
+            "y": 160,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 320,
+            "heightMM": 130
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "vent element positioned on rear face."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 650,
+      "heightMM": 620,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-l",
+          "kind": "vent",
+          "label": "VENT-L",
+          "position": {
+            "x": 325,
+            "y": 310,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 420,
+            "heightMM": 360
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "vent element positioned on left face."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 650,
+      "heightMM": 620,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Port/LED order and physical layout derived from reference specification; minor fastener pitches are illustrative.",
+      "elements": [
+        {
+          "id": "vent-r",
+          "kind": "vent",
+          "label": "VENT-R",
+          "position": {
+            "x": 325,
+            "y": 310,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 420,
+            "heightMM": 360
+          },
+          "shape": "slot",
+          "color": "Dark ventilation aperture",
+          "material": "Stamped chassis steel / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "vent element positioned on right face."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 442,
+      "heightMM": 650,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 442,
+      "heightMM": 650,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean enclosure face with no active external interfaces.",
+      "elements": []
+    }
+  }
+}

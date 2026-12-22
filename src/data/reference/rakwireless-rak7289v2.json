@@ -1,0 +1,256 @@
+{
+  "deviceId": "rakwireless-rak7289v2",
+  "brand": "rakwireless",
+  "model": "RAK7289V2",
+  "name": "RAKwireless WisGate Edge Pro (RAK7289V2) LoRaWAN Gateway",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 240,
+    "height": 240,
+    "depth": 89.5
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "RAKwireless WisGate Edge Pro RAK7289V2 Datasheet",
+      "url": "https://docs.rakwireless.com/Product-Categories/WisGate/RAK7289-V2/Datasheet/",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (240×240×89.5 mm), 4.6 kg weight, and IP67 rating match RAKwireless WisGate Edge Pro RAK7289V2 datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 240,
+      "heightMM": 240,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "3 physical element(s) placed from datasheet.",
+      "elements": [
+        {
+          "id": "lbl",
+          "kind": "label",
+          "label": "WisGate Edge Pro",
+          "position": {
+            "x": 120,
+            "y": 120,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 140,
+            "heightMM": 28
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "Steel / anodized aluminum",
+          "verified": true,
+          "confidence": "high",
+          "notes": "label element on front face."
+        },
+        {
+          "id": "pwr-led",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 100,
+            "y": 35,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 6,
+            "heightMM": 6
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; LED color: green"
+        },
+        {
+          "id": "lora-led",
+          "kind": "led",
+          "label": "LoRa",
+          "position": {
+            "x": 140,
+            "y": 35,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 6,
+            "heightMM": 6
+          },
+          "shape": "round",
+          "color": "blue status LED",
+          "material": "Translucent epoxy dome",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-lora\"; LED color: blue"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 240,
+      "heightMM": 240,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 89.5,
+      "heightMM": 240,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 89.5,
+      "heightMM": 240,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 240,
+      "heightMM": 89.5,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "3 physical element(s) placed from datasheet.",
+      "elements": [
+        {
+          "id": "ant-lora-1",
+          "kind": "antenna",
+          "label": "LoRa 1",
+          "position": {
+            "x": 60,
+            "y": 44.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 18,
+            "heightMM": 18
+          },
+          "shape": "round",
+          "color": "Dark outdoor N-type LoRa/LTE antenna",
+          "material": "Fiberglass radome + nickel N-type",
+          "verified": true,
+          "confidence": "high",
+          "notes": "antenna element on top face."
+        },
+        {
+          "id": "ant-lora-2",
+          "kind": "antenna",
+          "label": "LoRa 2",
+          "position": {
+            "x": 180,
+            "y": 44.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 18,
+            "heightMM": 18
+          },
+          "shape": "round",
+          "color": "Dark outdoor N-type LoRa/LTE antenna",
+          "material": "Fiberglass radome + nickel N-type",
+          "verified": true,
+          "confidence": "high",
+          "notes": "antenna element on top face."
+        },
+        {
+          "id": "ant-gps",
+          "kind": "antenna",
+          "label": "GPS",
+          "position": {
+            "x": 120,
+            "y": 44.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 16
+          },
+          "shape": "round",
+          "color": "Dark outdoor N-type LoRa/LTE antenna",
+          "material": "Fiberglass radome + nickel N-type",
+          "verified": true,
+          "confidence": "high",
+          "notes": "antenna element on top face."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 240,
+      "heightMM": 89.5,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "2 physical element(s) placed from datasheet.",
+      "elements": [
+        {
+          "id": "eth-poe",
+          "kind": "port",
+          "label": "PoE ETH",
+          "position": {
+            "x": 80,
+            "y": 44.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 18,
+            "heightMM": 18
+          },
+          "shape": "rect",
+          "color": "Black RJ45 jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"eth-1\"; Interface subtype: rj45"
+        },
+        {
+          "id": "gland-dc",
+          "kind": "ground-lug",
+          "label": "12V/GLAND",
+          "position": {
+            "x": 160,
+            "y": 44.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 20
+          },
+          "shape": "round",
+          "color": "Black rubber cable gland",
+          "material": "EPDM / brass",
+          "verified": true,
+          "confidence": "high",
+          "notes": "cable-gland"
+        }
+      ]
+    }
+  }
+}

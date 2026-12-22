@@ -1,0 +1,167 @@
+{
+  "deviceId": "exfo-max-730d",
+  "documentedLayout": true,
+  "disclaimer": {
+    "en": "Illustrative internal assembly (measurement PCB, battery pack, optical detector/laser bench).",
+    "bn": "উদাহরণস্বরূপ অভ্যন্তরীণ লেআউট (মেজারমেন্ট PCB, ব্যাটারি ও অপটিক্যাল মডিউল)।"
+  },
+  "sourceSummary": "EXFO MaxTester 730D (166×200×68 mm, 1.5 kg)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Rear Chassis & Li-Ion Pack",
+        "bn": "পিছনের চেসিস ও ব্যাটারি প্যাক"
+      },
+      "function": {
+        "en": "Structural rear/lower shell and battery bay housing.",
+        "bn": "পিছনের মূল কাঠামো ও ব্যাটারি চেম্বার।"
+      },
+      "keySpec": "200 × 166 × 68 mm",
+      "material": "Rubber-overmolded PC/ABS",
+      "fasteners": "Captive hex/Phillips screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        198,
+        12,
+        66
+      ],
+      "offsetMm": [
+        0,
+        -66.4,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -58.099999999999994,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": true,
+      "source": "EXFO MaxTester 730D (166×200×68 mm, 1.5 kg)",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "OTDR Pulse Laser & APD Receiver",
+        "bn": "OTDR লেজার ও APD রিসিভার"
+      },
+      "function": {
+        "en": "Measurement ADC/photodiode front-end, laser driver, or FPGA packet capture engine.",
+        "bn": "পরিমাপের সেন্সর/ফটোডায়োড, লেজার ড্রাইভার বা প্যাকেট ক্যাপচার বোর্ড।"
+      },
+      "keySpec": "1310/1550/1625 nm · 39 dB DR",
+      "material": "Multi-layer FR-4 PCB + shielded optical/RF module",
+      "fasteners": "Brass standoffs",
+      "tool": "ESD Wrist Strap",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        160,
+        16,
+        44.2
+      ],
+      "offsetMm": [
+        0,
+        -8.3,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        26.560000000000002,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": true,
+      "source": "EXFO MaxTester 730D (166×200×68 mm, 1.5 kg)",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "7\" Touchscreen & Control Deck",
+        "bn": "৭\" টাচস্ক্রিন ও বাটন প্যানেল"
+      },
+      "function": {
+        "en": "Front display bezel, sealed keypad membrane, and test port bulkhead.",
+        "bn": "ডিসপ্লে বেজেল, কি-প্যাড ও টেস্ট পোর্ট প্যানেল।"
+      },
+      "keySpec": "200 × 166 mm instrument front",
+      "material": "ABS + silicone keypad",
+      "fasteners": "Snap clips / screws",
+      "tool": "Plastic Spudger",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        192,
+        110,
+        9.520000000000001
+      ],
+      "offsetMm": [
+        0,
+        0,
+        30.6
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        28.56
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "Rugged Bumper Frame & Stand",
+        "bn": "রাগেড বাম্পার ও স্ট্যান্ড"
+      },
+      "function": {
+        "en": "Protective outer boot, dust cap, or rack chassis lid.",
+        "bn": "বাইরের সুরক্ষা কভার, ডাস্ট ক্যাপ বা র‍্যাক লিড।"
+      },
+      "keySpec": "200 × 68 mm shell",
+      "material": "TPU rubber boot / anodized aluminum",
+      "fasteners": "Friction fit / screws",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        198,
+        12,
+        66
+      ],
+      "offsetMm": [
+        0,
+        69.72,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        74.7,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

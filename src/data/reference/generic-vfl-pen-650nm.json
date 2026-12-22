@@ -1,0 +1,151 @@
+{
+  "deviceId": "generic-vfl-pen-650nm",
+  "brand": "netanatomy-lab",
+  "model": "REF-VFL-650",
+  "name": "Generic 650 nm Visual Fault Locator Pen (10 mW)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 26,
+    "height": 175,
+    "depth": 26
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Typical 10 mW 650 nm VFL Reference",
+      "url": "https://www.itu.int/rec/T-REC-G.652",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic pocket-pen VFL reference design (26×175×26 mm aluminum cylinder).",
+  "faces": {
+    "front": {
+      "widthMM": 26,
+      "heightMM": 175,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "2 physical element(s) placed from reference layout.",
+      "elements": [
+        {
+          "id": "vfl-led",
+          "kind": "led",
+          "label": "ON",
+          "position": {
+            "x": 13,
+            "y": 110,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 4,
+            "heightMM": 4
+          },
+          "shape": "round",
+          "color": "red status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; LED color: red"
+        },
+        {
+          "id": "vfl-sw",
+          "kind": "button",
+          "label": "CW/2Hz",
+          "position": {
+            "x": 13,
+            "y": 83,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 10,
+            "heightMM": 16
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "button element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 26,
+      "heightMM": 175,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 26,
+      "heightMM": 175,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 26,
+      "heightMM": 175,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 26,
+      "heightMM": 26,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "1 physical element(s) placed from reference layout.",
+      "elements": [
+        {
+          "id": "vfl-tip",
+          "kind": "button",
+          "label": "650 nm OUT",
+          "position": {
+            "x": 13,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vfl-emitter"
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 26,
+      "heightMM": 26,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    }
+  }
+}

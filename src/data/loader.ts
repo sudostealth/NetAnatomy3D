@@ -6,6 +6,11 @@ import ciscoJuniperRaw from './devices/cisco-juniper.json';
 import huaweiZteRaw from './devices/huawei-zte.json';
 import bangladeshOltOnuRaw from './devices/bangladesh-olt-onu.json';
 import accessMcSplittersRaw from './devices/access-mc-splitters.json';
+import batchANetworkSecurityRaw from './devices/batch-a-network-security.json';
+import batchBPassiveRaw from './devices/batch-b-passive.json';
+import batchCTestRaw from './devices/batch-c-test.json';
+import batchDInfraServiceRaw from './devices/batch-d-infra-service.json';
+import batchEServiceRaw from './devices/batch-e-service.json';
 import modulesRaw from './modules/index.json';
 import cablesRaw from './cables/index.json';
 import connectorsRaw from './connectors/index.json';
@@ -51,6 +56,11 @@ const rawDeviceList: unknown[] = [
   ...huaweiZteRaw,
   ...bangladeshOltOnuRaw,
   ...accessMcSplittersRaw,
+  ...batchANetworkSecurityRaw,
+  ...batchBPassiveRaw,
+  ...batchCTestRaw,
+  ...batchDInfraServiceRaw,
+  ...batchEServiceRaw,
   testCubeRaw,
 ];
 const devices: DeviceData[] = z.array(DeviceSchema).parse(rawDeviceList);

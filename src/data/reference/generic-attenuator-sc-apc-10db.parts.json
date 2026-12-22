@@ -1,0 +1,167 @@
+{
+  "deviceId": "generic-attenuator-sc-apc-10db",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Illustrative passive internal assembly (splice trays, cassettes, or RF PCB).",
+    "bn": "উদাহরণস্বরূপ প্যাসিভ অভ্যন্তরীণ লেআউট (স্প্লাইস ট্রে, ক্যাসেট বা RF PCB)।"
+  },
+  "sourceSummary": "Fixed SC/APC 10 dB optical attenuator",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Green PBT Housing Half",
+        "bn": "সবুজ PBT হাউজিং"
+      },
+      "function": {
+        "en": "Structural lower housing providing protection and cable anchoring.",
+        "bn": "সুরক্ষা ও কেবল অ্যাঙ্করিংয়ের জন্য নিচের মূল কাঠামো।"
+      },
+      "keySpec": "39 × 10 × 12.7 mm",
+      "material": "UV-stabilized PC/ABS or die-cast zinc",
+      "fasteners": "Integrated ribs / bosses",
+      "tool": "None",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        37,
+        2,
+        8
+      ],
+      "offsetMm": [
+        0,
+        -5.334,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -18,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": false,
+      "source": "Fixed SC/APC 10 dB optical attenuator",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "Doped Fiber 10 dB Element",
+        "bn": "ডোপড ফাইবার 10 dB উপাদান"
+      },
+      "function": {
+        "en": "Passive optical splice tray, filter bank, or RF splitting network.",
+        "bn": "প্যাসিভ স্প্লাইস ট্রে, ফিল্টার ব্যাংক বা RF স্প্লিটিং নেটওয়ার্ক।"
+      },
+      "keySpec": "10 dB ±0.5 dB · ≥60 dB RL",
+      "material": "ABS tray / optical glass / RF PCB",
+      "fasteners": "Clips or center screw",
+      "tool": "None",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        32.76,
+        3.175,
+        8
+      ],
+      "offsetMm": [
+        0,
+        -1.016,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        10,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": false,
+      "source": "Fixed SC/APC 10 dB optical attenuator",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "Zirconia Split Sleeve",
+        "bn": "জিরকোনিয়া স্প্লিট স্লিভ"
+      },
+      "function": {
+        "en": "Holds bulkhead adapters, F-connectors, or sealing cable glands in exact pitch.",
+        "bn": "নির্দিষ্ট দূরত্বে অ্যাডাপ্টার, F-কানেক্টর বা কেবল গ্ল্যান্ড ধারণ করে।"
+      },
+      "keySpec": "39 × 12.7 mm adapter plate",
+      "material": "Molded PC/ABS",
+      "fasteners": "Captive latches / screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        39,
+        12.7,
+        3
+      ],
+      "offsetMm": [
+        0,
+        0,
+        4.8
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        22
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "Latching Cap & Dust Plug",
+        "bn": "ল্যাচিং ক্যাপ ও ডাস্ট প্লাগ"
+      },
+      "function": {
+        "en": "Protects passive fiber/copper terminations from dust, bend abuse, and moisture.",
+        "bn": "ধুলাবালি, আর্দ্রতা ও বাঁকানো চাপ থেকে সংযোগ রক্ষা করে।"
+      },
+      "keySpec": "39 × 10 mm cover",
+      "material": "Sealed PC/ABS dome or cover",
+      "fasteners": "Slide latch / clamp ring",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        37,
+        2,
+        8
+      ],
+      "offsetMm": [
+        0,
+        5.334,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        24,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

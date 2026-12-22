@@ -13,6 +13,7 @@ import {
   LessonSchema,
   ModuleSchema,
 } from '../src/data/schemas';
+import { countDevicesByGroup } from '../src/data/categories';
 
 const DATA_ROOT = path.resolve(process.cwd(), 'src/data');
 
@@ -92,9 +93,13 @@ function main() {
 
   const unverifiedDevices = allDevices.filter((d) => d.unverified).length;
   const unverifiedModules = modules.filter((m) => m.unverified).length;
+  const groupCounts = countDevicesByGroup(allDevices);
 
   console.log(
     `[validate:data] OK — ${brands.length} brands, ${allDevices.length} devices (${unverifiedDevices} unverified), ${modules.length} modules (${unverifiedModules} unverified), ${cables.length} cables, ${connectors.length} connectors, ${rules.length} rules, ${lessons.length} lessons, ${faults.length} faults, ${glossary.length} glossary terms, ${parts.length} lab parts.`,
+  );
+  console.log(
+    `[validate:data] Groups — active: ${groupCounts.active}, passive: ${groupCounts.passive}, test: ${groupCounts.test}, infrastructure: ${groupCounts.infrastructure}, service: ${groupCounts.service}.`,
   );
 }
 

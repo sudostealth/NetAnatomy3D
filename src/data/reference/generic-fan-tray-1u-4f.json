@@ -1,0 +1,298 @@
+{
+  "deviceId": "generic-fan-tray-1u-4f",
+  "brand": "netanatomy-lab",
+  "model": "REF-FAN-1U4",
+  "name": "Generic 1U 4-Fan Rack Cooling Tray",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 482.6,
+    "height": 44.45,
+    "depth": 200
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "TIA-942 Rack Airflow Management Reference",
+      "url": "https://www.tiaonline.org",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic 1U 4-fan rack cooling tray reference design (482.6×44.45×200 mm).",
+  "faces": {
+    "front": {
+      "widthMM": 482.6,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "5 physical element(s) placed from reference design.",
+      "elements": [
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 22.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 491.6,
+            "y": 22.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "pwr-led",
+          "kind": "led",
+          "label": "RUN",
+          "position": {
+            "x": 46,
+            "y": 22.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; LED color: green"
+        },
+        {
+          "id": "alm-led",
+          "kind": "led",
+          "label": "ALM",
+          "position": {
+            "x": 74,
+            "y": 22.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "red status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-alm\"; LED color: red"
+        },
+        {
+          "id": "vent-f",
+          "kind": "vent",
+          "label": "VENT-F",
+          "position": {
+            "x": 260,
+            "y": 22.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 300,
+            "heightMM": 28
+          },
+          "shape": "rect",
+          "color": "Dark chassis cooling louver",
+          "material": "Stamped steel slot",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 482.6,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "1 physical element(s) placed from reference design.",
+      "elements": [
+        {
+          "id": "ac-in",
+          "kind": "psu",
+          "label": "AC IN",
+          "position": {
+            "x": 64,
+            "y": 22.45,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 42,
+            "heightMM": 26
+          },
+          "shape": "rect",
+          "color": "Black IEC C14/C20 AC power inlet",
+          "material": "Flame-retardant nylon + brass blades",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "psu-bay element on rear face."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 200,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 200,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 482.6,
+      "heightMM": 200,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "4 physical element(s) placed from reference design.",
+      "elements": [
+        {
+          "id": "fan-1",
+          "kind": "fan",
+          "label": "FAN 1",
+          "position": {
+            "x": 90,
+            "y": 100,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 80,
+            "heightMM": 80
+          },
+          "shape": "round",
+          "color": "Matte black axial cooling fan",
+          "material": "PBT fan frame + steel wire guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan element on top face."
+        },
+        {
+          "id": "fan-2",
+          "kind": "fan",
+          "label": "FAN 2",
+          "position": {
+            "x": 190,
+            "y": 100,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 80,
+            "heightMM": 80
+          },
+          "shape": "round",
+          "color": "Matte black axial cooling fan",
+          "material": "PBT fan frame + steel wire guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan element on top face."
+        },
+        {
+          "id": "fan-3",
+          "kind": "fan",
+          "label": "FAN 3",
+          "position": {
+            "x": 290,
+            "y": 100,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 80,
+            "heightMM": 80
+          },
+          "shape": "round",
+          "color": "Matte black axial cooling fan",
+          "material": "PBT fan frame + steel wire guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan element on top face."
+        },
+        {
+          "id": "fan-4",
+          "kind": "fan",
+          "label": "FAN 4",
+          "position": {
+            "x": 390,
+            "y": 100,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 80,
+            "heightMM": 80
+          },
+          "shape": "round",
+          "color": "Matte black axial cooling fan",
+          "material": "PBT fan frame + steel wire guard",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "fan element on top face."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 482.6,
+      "heightMM": 200,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    }
+  }
+}

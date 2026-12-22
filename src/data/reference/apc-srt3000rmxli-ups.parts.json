@@ -1,0 +1,167 @@
+{
+  "deviceId": "apc-srt3000rmxli-ups",
+  "documentedLayout": true,
+  "disclaimer": {
+    "en": "Illustrative internal assembly for infrastructure/server education.",
+    "bn": "অবকাঠামো ও সার্ভার শিক্ষার জন্য উদাহরণস্বরূপ অভ্যন্তরীণ লেআউট।"
+  },
+  "sourceSummary": "APC SRT3000RMXLI (85×432×635 mm, 2U)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Heavy 2U Steel Tray",
+        "bn": "হেভি 2U স্টিল ট্রে"
+      },
+      "function": {
+        "en": "Structural lower base plate / mounting chassis frame.",
+        "bn": "নিচের মূল স্টিল ফ্রেম ও মাউন্টিং বেস।"
+      },
+      "keySpec": "432 × 85 × 635 mm",
+      "material": "Powder-coated steel / die-cast aluminum",
+      "fasteners": "M6 cage nuts / hex screws",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        428,
+        11.9,
+        631
+      ],
+      "offsetMm": [
+        0,
+        -35.699999999999996,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -23.8,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": true,
+      "source": "APC SRT3000RMXLI (85×432×635 mm, 2U)",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "Hot-Swap Battery Pack + Inverter PCB",
+        "bn": "ব্যাটারি প্যাক ও ইনভার্টার বোর্ড"
+      },
+      "function": {
+        "en": "Primary internal assembly (motherboard, battery pack, busbar, fans, or rails).",
+        "bn": "অভ্যন্তরীণ মূল অ্যাসেম্বলি (মাদারবোর্ড, ব্যাটারি, বাসবার, ফ্যান বা রেল)।"
+      },
+      "keySpec": "3000 VA / 2700 W · Double-Conversion",
+      "material": "Steel / FR-4 / copper busbar / Li-Ion or VRLA",
+      "fasteners": "Standoffs / slide brackets",
+      "tool": "ESD Wrist Strap",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        362.88,
+        20.4,
+        457.2
+      ],
+      "offsetMm": [
+        0,
+        -4.25,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        12.75,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": true,
+      "source": "APC SRT3000RMXLI (85×432×635 mm, 2U)",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "Removable LCD Bezel & Air Filter",
+        "bn": "LCD বেজেল ও এয়ার ফিল্টার"
+      },
+      "function": {
+        "en": "Front interface door, outlet panel, drive sled array, or brush bezel.",
+        "bn": "সামনের ডোর, আউটলেট প্যানেল, ড্রাইভ বে বা ব্রাশ ফ্রেম।"
+      },
+      "keySpec": "432 × 85 mm front panel",
+      "material": "Perforated steel / ABS bezel",
+      "fasteners": "Thumbscrews / hinges",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        414.71999999999997,
+        68,
+        14
+      ],
+      "offsetMm": [
+        0,
+        0,
+        292.1
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        180
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "Top Steel Lid",
+        "bn": "টপ স্টিল কভার"
+      },
+      "function": {
+        "en": "Removable top roof / steel service lid.",
+        "bn": "উপরের অপসারণযোগ্য স্টিল কভার / রুফ প্যানেল।"
+      },
+      "keySpec": "432 × 635 mm cover",
+      "material": "Powder-coated steel",
+      "fasteners": "Latches / screws",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        428,
+        11.9,
+        631
+      ],
+      "offsetMm": [
+        0,
+        35.699999999999996,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        27.2,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

@@ -630,6 +630,10 @@ function mapElementKind(el: FaceElementData): ReferenceElementKind {
       return 'ground-lug';
     case 'stickerArea':
       return 'sticker';
+    case 'blank-panel':
+      return 'blank-panel';
+    case 'lcd':
+      return 'lcd';
   }
 }
 

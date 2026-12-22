@@ -1,0 +1,214 @@
+{
+  "deviceId": "generic-fiber-identifier",
+  "brand": "netanatomy-lab",
+  "model": "REF-OFI-1700",
+  "name": "Generic Live Optical Fiber Identifier (OFI)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 42,
+    "height": 195,
+    "depth": 30
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Typical Telecom Live Fiber Identifier Reference",
+      "url": "https://www.itu.int/rec/T-REC-G.657",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic handheld macrobend OFI reference design (42×195×30 mm).",
+  "faces": {
+    "front": {
+      "widthMM": 42,
+      "heightMM": 195,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "5 physical element(s) placed from reference layout.",
+      "elements": [
+        {
+          "id": "ofi-lcd",
+          "kind": "lcd",
+          "label": "OFI READOUT",
+          "position": {
+            "x": 21,
+            "y": 135,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 28
+          },
+          "shape": "rect",
+          "color": "Backlit instrument LCD display",
+          "material": "Glass LCD + dark ABS bezel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "LCD lines: -22 dBm | 2 kHz"
+        },
+        {
+          "id": "dir-l",
+          "kind": "led",
+          "label": "←",
+          "position": {
+            "x": 10,
+            "y": 103,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-left\"; LED color: green"
+        },
+        {
+          "id": "dir-r",
+          "kind": "led",
+          "label": "→",
+          "position": {
+            "x": 32,
+            "y": 103,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-right\"; LED color: green"
+        },
+        {
+          "id": "tone-led",
+          "kind": "led",
+          "label": "TONE",
+          "position": {
+            "x": 21,
+            "y": 83,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "amber status LED",
+          "material": "Translucent epoxy dome",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"led-tone\"; LED color: amber"
+        },
+        {
+          "id": "btn-trig",
+          "kind": "button",
+          "label": "CLAMP",
+          "position": {
+            "x": 21,
+            "y": 50,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 28,
+            "heightMM": 28
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "button element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 42,
+      "heightMM": 195,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 30,
+      "heightMM": 195,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 30,
+      "heightMM": 195,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 42,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "1 physical element(s) placed from reference layout.",
+      "elements": [
+        {
+          "id": "ofi-head",
+          "kind": "button",
+          "label": "CLAMP HEAD",
+          "position": {
+            "x": 21,
+            "y": 15,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 36,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "ofi-clamp"
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 42,
+      "heightMM": 30,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    }
+  }
+}

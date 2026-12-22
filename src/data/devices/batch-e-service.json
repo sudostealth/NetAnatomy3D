@@ -1,0 +1,3999 @@
+[
+  {
+    "id": "generic-aaa-radius-server-1u",
+    "brand": "netanatomy-lab",
+    "model": "REF-AAA-1U",
+    "name": "Generic 1U AAA / RADIUS / TACACS+ Server",
+    "category": "server-appliance",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 438,
+      "height": 43.2,
+      "depth": 480
+    },
+    "weightKg": 7.4,
+    "powerInput": "Dual AC 100–240V (1+1 Redundant C14 PSU)",
+    "powerW": 95,
+    "typicalIspRole": "ISP AAA / RADIUS / TACACS+ Subscriber Authentication Appliance",
+    "datasheetNote": "Generic 1U service appliance reference design (438×43.2×480 mm) — front locking bezel, hot-swap drive caddies, rear IPMI/iDRAC, dual C14 redundant PSUs, and PCIe expansion cards.",
+    "whatIsIt": "A dedicated 1U rack server hosting AAA services (RADIUS for PPPoE/IPoE subscriber authentication, accounting, and CoA bandwidth updates; TACACS+ for NOC admin command logging), equipped with front hot-swap RAID drives, locking bezel, rear IPMI/iDRAC, and dual redundant C14 PSUs.",
+    "useCases": [
+      "Authenticating 50,000+ PPPoE broadband subscribers from MikroTik/Huawei BRAS routers",
+      "Centralized RBAC & per-command auditing for NOC engineers via TACACS+"
+    ],
+    "commonFaults": [
+      "Mismatched shared secret between BRAS and RADIUS rejects every subscriber login attempt.",
+      "Clock drift breaks accounting timestamps and billing reconciliation (always enforce NTP sync).",
+      "Degraded RAID1 boot SSD leaves the server vulnerable to silent total outage on the next reboot.",
+      "Leaving IPMI/iDRAC exposed on a public subnet invites brute-force firmware compromise."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ipmi-1",
+        "label": "IPMI / iDRAC OOB MGMT",
+        "type": "RJ45",
+        "position": [
+          53,
+          0,
+          -240.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Dedicated out-of-band BMC / IPMI / iDRAC management interface (power control, KVM, sensors).",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-1",
+        "label": "LAN1 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          25,
+          0,
+          -240.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-2",
+        "label": "LAN2 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          3,
+          0,
+          -240.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "pcie-sfp28-1",
+        "label": "PCIe NIC1 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -63,
+          0,
+          -240.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 1."
+      },
+      {
+        "id": "pcie-sfp28-2",
+        "label": "PCIe NIC2 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -83,
+          0,
+          -240.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 2."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -77,
+          8,
+          240.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = redundant 1+1 power healthy.",
+        "faultMeaning": "Amber = single PSU feed lost or fault."
+      },
+      {
+        "id": "led-alm",
+        "label": "SYS",
+        "color": "amber",
+        "position": [
+          -77,
+          -8,
+          240.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Blinking = service traffic active.",
+        "faultMeaning": "Red = critical hardware/service alert."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-aaa-radius-server-1u-q1",
+        "question": "What do the three \"A\"s in AAA (RADIUS / TACACS+) stand for?",
+        "options": [
+          "Authentication, Authorization, Accounting",
+          "Access, Address, ARP",
+          "Async, Analog, Active",
+          "Backup, Mirror, Reset"
+        ],
+        "correctIndex": 0,
+        "explanation": "AAA verifies identity (Authentication), sets speed/VLAN (Authorization), and logs usage (Accounting)."
+      },
+      {
+        "id": "generic-aaa-radius-server-1u-q2",
+        "question": "Which protocol typically handles PPPoE ISP subscriber auth + CoA speed limits?",
+        "options": [
+          "RADIUS",
+          "SMTP",
+          "SNMP",
+          "DHCPv6"
+        ],
+        "correctIndex": 0,
+        "explanation": "RADIUS (UDP 1812/1813, CoA 3799) is universal across ISP BRAS platforms."
+      },
+      {
+        "id": "generic-aaa-radius-server-1u-q3",
+        "question": "Why do NOC teams wire the rear blue IPMI/iDRAC port to a dedicated out-of-band VLAN?",
+        "options": [
+          "Allows remote KVM and power cycling even if the OS crashes, isolated from public internet",
+          "Boosts PPPoE speed",
+          "Replaces fiber optics",
+          "Acts as a DHCP server"
+        ],
+        "correctIndex": 0,
+        "explanation": "OOB management separates hardware recovery control from subscriber traffic and threats."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 438,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 21.6,
+            "w": 20,
+            "h": 41.2
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 447,
+            "y": 21.6,
+            "w": 20,
+            "h": 41.2
+          },
+          {
+            "id": "front-lock",
+            "kind": "button",
+            "x": 20,
+            "y": 21.6,
+            "w": 22,
+            "h": 33.2,
+            "props": {
+              "buttonTag": "front-bezel",
+              "labelText": "LOCK"
+            }
+          },
+          {
+            "id": "lcd",
+            "kind": "lcd",
+            "x": 84,
+            "y": 21.6,
+            "w": 88,
+            "h": 29.200000000000003,
+            "props": {
+              "lcdLines": [
+                "AAA: ONLINE",
+                "REQ: 2,410/s"
+              ],
+              "labelText": "STATUS LCD"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 142,
+            "y": 13.600000000000001,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "alm-led",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 142,
+            "y": 29.6,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "nvme-1",
+            "kind": "button",
+            "x": 198,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD0"
+            }
+          },
+          {
+            "id": "nvme-2",
+            "kind": "button",
+            "x": 256,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD1"
+            }
+          },
+          {
+            "id": "nvme-3",
+            "kind": "button",
+            "x": 314,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD2"
+            }
+          },
+          {
+            "id": "nvme-4",
+            "kind": "button",
+            "x": 372,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD3"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 438,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "psu-1",
+            "kind": "psu-bay",
+            "x": 46,
+            "y": 21.6,
+            "w": 58,
+            "h": 33.2,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 1 (C14)"
+            }
+          },
+          {
+            "id": "psu-2",
+            "kind": "psu-bay",
+            "x": 112,
+            "y": 21.6,
+            "w": 58,
+            "h": 33.2,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 2 (C14)"
+            }
+          },
+          {
+            "id": "ipmi-1",
+            "kind": "port",
+            "portId": "ipmi-1",
+            "x": 166,
+            "y": 21.6,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "buttonTag": "ipmi-port",
+              "labelText": "IPMI"
+            }
+          },
+          {
+            "id": "rear-eth-1",
+            "kind": "port",
+            "portId": "rear-eth-1",
+            "x": 194,
+            "y": 21.6,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L1"
+            }
+          },
+          {
+            "id": "rear-eth-2",
+            "kind": "port",
+            "portId": "rear-eth-2",
+            "x": 216,
+            "y": 21.6,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L2"
+            }
+          },
+          {
+            "id": "pcie-nic-1",
+            "kind": "button",
+            "x": 292,
+            "y": 21.6,
+            "w": 64,
+            "h": 28,
+            "props": {
+              "buttonTag": "pcie-nic",
+              "labelText": "2× 25G SFP28 NIC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 368,
+            "y": 21.6,
+            "w": 31.200000000000003,
+            "h": 31.200000000000003,
+            "props": {
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 408,
+            "y": 21.6,
+            "w": 31.200000000000003,
+            "h": 31.200000000000003,
+            "props": {
+              "labelText": "FAN 2"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 480,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 480,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 438,
+        "heightMM": 480,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 438,
+        "heightMM": 480,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-cdn-mec-server-2u",
+    "brand": "netanatomy-lab",
+    "model": "REF-CDN-MEC-2U",
+    "name": "Generic 2U CDN Cache / MEC Edge Compute Server",
+    "category": "server-appliance",
+    "formFactor": "2U",
+    "ruSize": "2U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 438,
+      "height": 87,
+      "depth": 650
+    },
+    "weightKg": 19.2,
+    "powerInput": "Dual AC 100–240V (1+1 Redundant C14 PSU)",
+    "powerW": 360,
+    "typicalIspRole": "ISP Local CDN Cache & Multi-Access Edge Computing (MEC) Node",
+    "datasheetNote": "Generic 2U service appliance reference design (438×87×650 mm) — front locking bezel, hot-swap drive caddies, rear IPMI/iDRAC, dual C14 redundant PSUs, and PCIe expansion cards.",
+    "whatIsIt": "A high-throughput 2U NVMe edge server placed inside an ISP POP to cache video, OS updates, and gaming downloads locally—with 8 front hot-swap NVMe drive caddies, optional PCIe GPU/DPU compute card, dual 25G SFP28 NIC, IPMI/iDRAC, and dual redundant C14 PSUs.",
+    "useCases": [
+      "Local POP video streaming & CDN caching (reducing international transit cost and RTT <3 ms)",
+      "Multi-access Edge Computing (MEC) hosting GPU-accelerated transcoding, AR/VR, and IoT analytics"
+    ],
+    "commonFaults": [
+      "Missing BGP peering/route advertisement silently bypasses the cache node entirely.",
+      "Failing NVMe drives in cache pools degrade hit rate and cause sudden origin-bandwidth spikes.",
+      "GPU/CPU thermal throttling when front bezel dust filters clog in non-AC POP rooms.",
+      "Single C14 PSU plugged into a non-UPS wall socket drops cache traffic on utility sag."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ipmi-1",
+        "label": "IPMI / iDRAC OOB MGMT",
+        "type": "RJ45",
+        "position": [
+          53,
+          0,
+          -325.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Dedicated out-of-band BMC / IPMI / iDRAC management interface (power control, KVM, sensors).",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-1",
+        "label": "LAN1 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          25,
+          0,
+          -325.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-2",
+        "label": "LAN2 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          3,
+          0,
+          -325.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "pcie-sfp28-1",
+        "label": "PCIe NIC1 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -39,
+          -18,
+          -325.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 1."
+      },
+      {
+        "id": "pcie-sfp28-2",
+        "label": "PCIe NIC2 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -59,
+          -18,
+          -325.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 2."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -77,
+          8,
+          325.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = redundant 1+1 power healthy.",
+        "faultMeaning": "Amber = single PSU feed lost or fault."
+      },
+      {
+        "id": "led-alm",
+        "label": "SYS",
+        "color": "amber",
+        "position": [
+          -77,
+          -8,
+          325.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Blinking = service traffic active.",
+        "faultMeaning": "Red = critical hardware/service alert."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-cdn-mec-server-2u-q1",
+        "question": "Why do ISPs install CDN cache servers directly inside their POPs?",
+        "options": [
+          "Serves popular content locally, saving upstream transit bandwidth and cutting latency",
+          "Replaces the OLT",
+          "Generates IPv4 space",
+          "Powers subscriber ONUs"
+        ],
+        "correctIndex": 0,
+        "explanation": "Cache hits deliver content at multi-gigabit LAN speed without paying international transit costs."
+      },
+      {
+        "id": "generic-cdn-mec-server-2u-q2",
+        "question": "Why is a PCIe GPU/DPU option installed in MEC edge servers?",
+        "options": [
+          "Accelerates video transcoding, AI inference, and low-latency edge workloads locally",
+          "Replaces the rack ears",
+          "Powers PoE cameras",
+          "Cools the PSU"
+        ],
+        "correctIndex": 0,
+        "explanation": "Edge accelerators offload parallel compute close to end users."
+      },
+      {
+        "id": "generic-cdn-mec-server-2u-q3",
+        "question": "What does MEC stand for in modern telecom networks?",
+        "options": [
+          "Multi-access Edge Computing",
+          "Managed Ethernet Cable",
+          "Maximum Energy Control",
+          "Modular Error Code"
+        ],
+        "correctIndex": 0,
+        "explanation": "MEC places compute/storage close to subscribers at the metro/cell edge."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 438,
+        "heightMM": 87,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 43.5,
+            "w": 20,
+            "h": 85
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 447,
+            "y": 43.5,
+            "w": 20,
+            "h": 85
+          },
+          {
+            "id": "front-lock",
+            "kind": "button",
+            "x": 20,
+            "y": 43.5,
+            "w": 22,
+            "h": 34,
+            "props": {
+              "buttonTag": "front-bezel",
+              "labelText": "LOCK"
+            }
+          },
+          {
+            "id": "lcd",
+            "kind": "lcd",
+            "x": 84,
+            "y": 43.5,
+            "w": 88,
+            "h": 34,
+            "props": {
+              "lcdLines": [
+                "CDN: 34.2 Gbps",
+                "HIT RATE: 94%"
+              ],
+              "labelText": "STATUS LCD"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 142,
+            "y": 35.5,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "alm-led",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 142,
+            "y": 51.5,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "nvme-1",
+            "kind": "button",
+            "x": 194,
+            "y": 27,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe0"
+            }
+          },
+          {
+            "id": "nvme-2",
+            "kind": "button",
+            "x": 252,
+            "y": 27,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe1"
+            }
+          },
+          {
+            "id": "nvme-3",
+            "kind": "button",
+            "x": 310,
+            "y": 27,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe2"
+            }
+          },
+          {
+            "id": "nvme-4",
+            "kind": "button",
+            "x": 368,
+            "y": 27,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe3"
+            }
+          },
+          {
+            "id": "nvme-5",
+            "kind": "button",
+            "x": 194,
+            "y": 60,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe4"
+            }
+          },
+          {
+            "id": "nvme-6",
+            "kind": "button",
+            "x": 252,
+            "y": 60,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe5"
+            }
+          },
+          {
+            "id": "nvme-7",
+            "kind": "button",
+            "x": 310,
+            "y": 60,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe6"
+            }
+          },
+          {
+            "id": "nvme-8",
+            "kind": "button",
+            "x": 368,
+            "y": 60,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe7"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 438,
+        "heightMM": 87,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "psu-1",
+            "kind": "psu-bay",
+            "x": 46,
+            "y": 43.5,
+            "w": 58,
+            "h": 36,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 1 (C14)"
+            }
+          },
+          {
+            "id": "psu-2",
+            "kind": "psu-bay",
+            "x": 112,
+            "y": 43.5,
+            "w": 58,
+            "h": 36,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 2 (C14)"
+            }
+          },
+          {
+            "id": "ipmi-1",
+            "kind": "port",
+            "portId": "ipmi-1",
+            "x": 166,
+            "y": 43.5,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "buttonTag": "ipmi-port",
+              "labelText": "IPMI"
+            }
+          },
+          {
+            "id": "rear-eth-1",
+            "kind": "port",
+            "portId": "rear-eth-1",
+            "x": 194,
+            "y": 43.5,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L1"
+            }
+          },
+          {
+            "id": "rear-eth-2",
+            "kind": "port",
+            "portId": "rear-eth-2",
+            "x": 216,
+            "y": 43.5,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L2"
+            }
+          },
+          {
+            "id": "pcie-gpu-1",
+            "kind": "button",
+            "x": 268,
+            "y": 29.5,
+            "w": 58,
+            "h": 28,
+            "props": {
+              "buttonTag": "pcie-gpu",
+              "labelText": "PCIe GPU/DPU"
+            }
+          },
+          {
+            "id": "pcie-nic-1",
+            "kind": "button",
+            "x": 268,
+            "y": 61.5,
+            "w": 58,
+            "h": 28,
+            "props": {
+              "buttonTag": "pcie-nic",
+              "labelText": "2× 25G SFP28 NIC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 368,
+            "y": 43.5,
+            "w": 34,
+            "h": 34,
+            "props": {
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 408,
+            "y": 43.5,
+            "w": 34,
+            "h": 34,
+            "props": {
+              "labelText": "FAN 2"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 650,
+        "heightMM": 87,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 650,
+        "heightMM": 87,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 438,
+        "heightMM": 650,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 438,
+        "heightMM": 650,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-ids-ips-1u",
+    "brand": "netanatomy-lab",
+    "model": "REF-IPS-1U",
+    "name": "Generic 1U Inline IDS / IPS Security Appliance",
+    "category": "server-appliance",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 438,
+      "height": 44,
+      "depth": 460
+    },
+    "weightKg": 7.1,
+    "powerInput": "Dual AC 100–240V (1+1 Redundant C14 PSU)",
+    "powerW": 120,
+    "typicalIspRole": "1U Inline Intrusion Detection & Prevention System (IDS/IPS)",
+    "datasheetNote": "Generic 1U service appliance reference design (438×44×460 mm) — front locking bezel, hot-swap drive caddies, rear IPMI/iDRAC, dual C14 redundant PSUs, and PCIe expansion cards.",
+    "whatIsIt": "A 1U deep-packet inspection (DPI) security appliance supporting passive IDS mirroring and inline hardware-bypass IPS blocking—complete with locking front bezel, dual hot-swap SSDs, rear IPMI/iDRAC, PCIe capture NIC, and dual redundant C14 PSUs.",
+    "useCases": [
+      "Blocking known CVE exploits and botnet C2 traffic ahead of enterprise/bank server farms",
+      "Passive IDS visibility inside ISP SOC monitoring zones via SPAN/TAP feeds"
+    ],
+    "commonFaults": [
+      "Deploying inline IPS without a hardware fail-open bypass relay cuts traffic if power fails.",
+      "Outdated signature feeds miss active zero-day exploits and newly registered C2 beacons.",
+      "Full TLS inspection without proper certificate pinning breaks banking/mobile apps.",
+      "High packet drops during volumetric DDoS when CPU/DPI inspection rings saturate."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt-1",
+        "label": "MGMT RJ45",
+        "type": "RJ45",
+        "position": [
+          -53,
+          0,
+          230.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Front copper service interface.",
+        "unverified": true
+      },
+      {
+        "id": "eth-1",
+        "label": "ETH1 (1G/2.5G)",
+        "type": "RJ45",
+        "position": [
+          -31,
+          0,
+          230.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Front copper service interface.",
+        "unverified": true
+      },
+      {
+        "id": "eth-2",
+        "label": "ETH2 (1G/2.5G)",
+        "type": "RJ45",
+        "position": [
+          -9,
+          0,
+          230.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Front copper service interface.",
+        "unverified": true
+      },
+      {
+        "id": "ipmi-1",
+        "label": "IPMI / iDRAC OOB MGMT",
+        "type": "RJ45",
+        "position": [
+          53,
+          0,
+          -230.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Dedicated out-of-band BMC / IPMI / iDRAC management interface (power control, KVM, sensors).",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-1",
+        "label": "LAN1 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          25,
+          0,
+          -230.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp-1",
+        "label": "S1 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          21,
+          0,
+          230.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "10G fiber interface."
+      },
+      {
+        "id": "sfp-2",
+        "label": "S2 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          43,
+          0,
+          230.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "10G fiber interface."
+      },
+      {
+        "id": "sfp-3",
+        "label": "S3 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          65,
+          0,
+          230.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "10G fiber interface."
+      },
+      {
+        "id": "sfp-4",
+        "label": "S4 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          87,
+          0,
+          230.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "10G fiber interface."
+      },
+      {
+        "id": "pcie-sfp28-1",
+        "label": "PCIe NIC1 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -63,
+          0,
+          -230.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 1."
+      },
+      {
+        "id": "pcie-sfp28-2",
+        "label": "PCIe NIC2 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -83,
+          0,
+          -230.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 2."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -77,
+          8,
+          230.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = redundant 1+1 power healthy.",
+        "faultMeaning": "Amber = single PSU feed lost or fault."
+      },
+      {
+        "id": "led-alm",
+        "label": "SYS",
+        "color": "amber",
+        "position": [
+          -77,
+          -8,
+          230.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Blinking = service traffic active.",
+        "faultMeaning": "Red = critical hardware/service alert."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-ids-ips-1u-q1",
+        "question": "What is the core difference between IDS and IPS?",
+        "options": [
+          "IDS passively alerts on threats; IPS sits inline and actively drops malicious packets",
+          "IDS blocks traffic",
+          "IPS uses fiber only",
+          "They are identical"
+        ],
+        "correctIndex": 0,
+        "explanation": "Prevention (IPS) requires inline placement to drop attacks in real time."
+      },
+      {
+        "id": "generic-ids-ips-1u-q2",
+        "question": "Why do inline IPS appliances include hardware fail-open bypass relays?",
+        "options": [
+          "So legitimate traffic keeps flowing even if the IPS power supply or OS crashes",
+          "To boost Wi-Fi signal",
+          "To reduce VLAN tags",
+          "For PoE output"
+        ],
+        "correctIndex": 0,
+        "explanation": "Physical optical/relay bypass preserves network availability during maintenance or failure."
+      },
+      {
+        "id": "generic-ids-ips-1u-q3",
+        "question": "Which attack type does signature-based IPS excel at catching?",
+        "options": [
+          "Known CVEs, SQL injection, exploit payloads, and C2 beacons",
+          "A cut underground fiber",
+          "Bad RJ45 crimp",
+          "Overheated UPS"
+        ],
+        "correctIndex": 0,
+        "explanation": "Deep packet inspection matches L4–L7 byte patterns against threat signatures."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 438,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 447,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "front-lock",
+            "kind": "button",
+            "x": 20,
+            "y": 22,
+            "w": 22,
+            "h": 34,
+            "props": {
+              "buttonTag": "front-bezel",
+              "labelText": "LOCK"
+            }
+          },
+          {
+            "id": "lcd",
+            "kind": "lcd",
+            "x": 84,
+            "y": 22,
+            "w": 88,
+            "h": 30,
+            "props": {
+              "lcdLines": [
+                "IPS: INLINE",
+                "BLOCKS: 1,284/h"
+              ],
+              "labelText": "STATUS LCD"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 142,
+            "y": 14,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "alm-led",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 142,
+            "y": 30,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "mgmt-1",
+            "kind": "port",
+            "portId": "mgmt-1",
+            "x": 166,
+            "y": 22,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "eth-1",
+            "kind": "port",
+            "portId": "eth-1",
+            "x": 188,
+            "y": 22,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "E1"
+            }
+          },
+          {
+            "id": "eth-2",
+            "kind": "port",
+            "portId": "eth-2",
+            "x": 210,
+            "y": 22,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "E2"
+            }
+          },
+          {
+            "id": "sfp-1",
+            "kind": "port",
+            "portId": "sfp-1",
+            "x": 240,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "S1"
+            }
+          },
+          {
+            "id": "sfp-2",
+            "kind": "port",
+            "portId": "sfp-2",
+            "x": 262,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "S2"
+            }
+          },
+          {
+            "id": "sfp-3",
+            "kind": "port",
+            "portId": "sfp-3",
+            "x": 284,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "S3"
+            }
+          },
+          {
+            "id": "sfp-4",
+            "kind": "port",
+            "portId": "sfp-4",
+            "x": 306,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "S4"
+            }
+          },
+          {
+            "id": "nvme-1",
+            "kind": "button",
+            "x": 342,
+            "y": 22,
+            "w": 42,
+            "h": 26,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD0"
+            }
+          },
+          {
+            "id": "nvme-2",
+            "kind": "button",
+            "x": 390,
+            "y": 22,
+            "w": 42,
+            "h": 26,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD1"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 438,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "psu-1",
+            "kind": "psu-bay",
+            "x": 46,
+            "y": 22,
+            "w": 58,
+            "h": 34,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 1 (C14)"
+            }
+          },
+          {
+            "id": "psu-2",
+            "kind": "psu-bay",
+            "x": 112,
+            "y": 22,
+            "w": 58,
+            "h": 34,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 2 (C14)"
+            }
+          },
+          {
+            "id": "ipmi-1",
+            "kind": "port",
+            "portId": "ipmi-1",
+            "x": 166,
+            "y": 22,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "buttonTag": "ipmi-port",
+              "labelText": "IPMI"
+            }
+          },
+          {
+            "id": "rear-eth-1",
+            "kind": "port",
+            "portId": "rear-eth-1",
+            "x": 194,
+            "y": 22,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L1"
+            }
+          },
+          {
+            "id": "pcie-nic-1",
+            "kind": "button",
+            "x": 292,
+            "y": 22,
+            "w": 64,
+            "h": 28,
+            "props": {
+              "buttonTag": "pcie-nic",
+              "labelText": "2× 25G Bypass NIC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 368,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 408,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "labelText": "FAN 2"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 460,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 460,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 438,
+        "heightMM": 460,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 438,
+        "heightMM": 460,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-vpn-gateway-1u",
+    "brand": "netanatomy-lab",
+    "model": "REF-VPN-GW-1U",
+    "name": "Generic 1U Hardware VPN Gateway (IPsec / WireGuard)",
+    "category": "server-appliance",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 438,
+      "height": 44,
+      "depth": 320
+    },
+    "weightKg": 5.2,
+    "powerInput": "Dual AC 100–240V (1+1 Redundant C14 PSU)",
+    "powerW": 65,
+    "typicalIspRole": "1U Dedicated Hardware IPsec / WireGuard VPN Gateway Appliance",
+    "datasheetNote": "Generic 1U service appliance reference design (438×44×320 mm) — front locking bezel, hot-swap drive caddies, rear IPMI/iDRAC, dual C14 redundant PSUs, and PCIe expansion cards.",
+    "whatIsIt": "A dedicated 1U cryptographic VPN concentrator accelerating site-to-site IPsec/IKEv2 and WireGuard tunnels across public WAN links—with locking front bezel, hot-swap SSD caddies, rear IPMI/iDRAC, PCIe crypto/SFP28 NIC, and dual redundant C14 PSUs.",
+    "useCases": [
+      "Connecting bank branches, corporate offices, and remote POP NOCs via encrypted tunnels",
+      "Hardware crypto offload for high-throughput multi-site peering links"
+    ],
+    "commonFaults": [
+      "MTU/MSS clamping mismatches silently hang HTTPS downloads inside encrypted tunnels.",
+      "Expired X.509 certificates or mismatched Phase-1/2 lifetimes drop site-to-site links.",
+      "Symmetric NAT/CGNAT on a branch WAN blocks inbound UDP 500/4500/51820 handshakes.",
+      "Unbalanced routing between redundant C14-backed gateways causes asymmetric packet drops."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "mgmt-1",
+        "label": "MGMT RJ45",
+        "type": "RJ45",
+        "position": [
+          -53,
+          0,
+          160.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Front copper service interface.",
+        "unverified": true
+      },
+      {
+        "id": "eth-1",
+        "label": "ETH1 (1G/2.5G)",
+        "type": "RJ45",
+        "position": [
+          -31,
+          0,
+          160.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Front copper service interface.",
+        "unverified": true
+      },
+      {
+        "id": "eth-2",
+        "label": "ETH2 (1G/2.5G)",
+        "type": "RJ45",
+        "position": [
+          -9,
+          0,
+          160.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Front copper service interface.",
+        "unverified": true
+      },
+      {
+        "id": "ipmi-1",
+        "label": "IPMI / iDRAC OOB MGMT",
+        "type": "RJ45",
+        "position": [
+          53,
+          0,
+          -160.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Dedicated out-of-band BMC / IPMI / iDRAC management interface (power control, KVM, sensors).",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-1",
+        "label": "LAN1 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          25,
+          0,
+          -160.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp-1",
+        "label": "S1 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          21,
+          0,
+          160.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "10G fiber interface."
+      },
+      {
+        "id": "sfp-2",
+        "label": "S2 (10G SFP+)",
+        "acceptedModuleTypes": [
+          "SFP+",
+          "SFP"
+        ],
+        "position": [
+          43,
+          0,
+          160.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "notes": "10G fiber interface."
+      },
+      {
+        "id": "pcie-sfp28-1",
+        "label": "PCIe NIC1 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -63,
+          0,
+          -160.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 1."
+      },
+      {
+        "id": "pcie-sfp28-2",
+        "label": "PCIe NIC2 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -83,
+          0,
+          -160.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 2."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -77,
+          8,
+          160.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = redundant 1+1 power healthy.",
+        "faultMeaning": "Amber = single PSU feed lost or fault."
+      },
+      {
+        "id": "led-alm",
+        "label": "SYS",
+        "color": "amber",
+        "position": [
+          -77,
+          -8,
+          160.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Blinking = service traffic active.",
+        "faultMeaning": "Red = critical hardware/service alert."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-vpn-gateway-1u-q1",
+        "question": "Why do encrypted VPN tunnels often require TCP MSS clamping (e.g., 1360–1400 bytes)?",
+        "options": [
+          "IPsec/WireGuard headers add overhead that shrinks usable payload below 1500 bytes",
+          "To compress JPEGs",
+          "To save battery",
+          "Required for BGP"
+        ],
+        "correctIndex": 0,
+        "explanation": "Without MSS clamping, oversized packets fragment or black-hole when PMTUD is blocked."
+      },
+      {
+        "id": "generic-vpn-gateway-1u-q2",
+        "question": "Which modern VPN protocol uses minimal code, UDP, and Curve25519/ChaCha20 cryptography?",
+        "options": [
+          "WireGuard",
+          "Telnet",
+          "PPTP",
+          "HTTP"
+        ],
+        "correctIndex": 0,
+        "explanation": "WireGuard delivers lower handshake latency and higher throughput than legacy tunnels."
+      },
+      {
+        "id": "generic-vpn-gateway-1u-q3",
+        "question": "What does IKEv2 negotiate in a site-to-site IPsec VPN?",
+        "options": [
+          "Authenticated keys and encryption parameters (SA)",
+          "Fiber attenuation",
+          "MAC addresses",
+          "PoE wattage"
+        ],
+        "correctIndex": 0,
+        "explanation": "IKEv2 establishes mutual peer identity and rotates symmetric session keys automatically."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 438,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 447,
+            "y": 22,
+            "w": 20,
+            "h": 42
+          },
+          {
+            "id": "front-lock",
+            "kind": "button",
+            "x": 20,
+            "y": 22,
+            "w": 22,
+            "h": 34,
+            "props": {
+              "buttonTag": "front-bezel",
+              "labelText": "LOCK"
+            }
+          },
+          {
+            "id": "lcd",
+            "kind": "lcd",
+            "x": 84,
+            "y": 22,
+            "w": 88,
+            "h": 30,
+            "props": {
+              "lcdLines": [
+                "VPN: 412 TUNS",
+                "IPSEC: 14.2 Gbps"
+              ],
+              "labelText": "STATUS LCD"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 142,
+            "y": 14,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "alm-led",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 142,
+            "y": 30,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "mgmt-1",
+            "kind": "port",
+            "portId": "mgmt-1",
+            "x": 166,
+            "y": 22,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "MGMT"
+            }
+          },
+          {
+            "id": "eth-1",
+            "kind": "port",
+            "portId": "eth-1",
+            "x": 188,
+            "y": 22,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "E1"
+            }
+          },
+          {
+            "id": "eth-2",
+            "kind": "port",
+            "portId": "eth-2",
+            "x": 210,
+            "y": 22,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "E2"
+            }
+          },
+          {
+            "id": "sfp-1",
+            "kind": "port",
+            "portId": "sfp-1",
+            "x": 240,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "S1"
+            }
+          },
+          {
+            "id": "sfp-2",
+            "kind": "port",
+            "portId": "sfp-2",
+            "x": 262,
+            "y": 22,
+            "w": 16,
+            "h": 12,
+            "props": {
+              "subtype": "sfpPlus",
+              "labelText": "S2"
+            }
+          },
+          {
+            "id": "nvme-1",
+            "kind": "button",
+            "x": 342,
+            "y": 22,
+            "w": 42,
+            "h": 26,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD0"
+            }
+          },
+          {
+            "id": "nvme-2",
+            "kind": "button",
+            "x": 390,
+            "y": 22,
+            "w": 42,
+            "h": 26,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD1"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 438,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "psu-1",
+            "kind": "psu-bay",
+            "x": 46,
+            "y": 22,
+            "w": 58,
+            "h": 34,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 1 (C14)"
+            }
+          },
+          {
+            "id": "psu-2",
+            "kind": "psu-bay",
+            "x": 112,
+            "y": 22,
+            "w": 58,
+            "h": 34,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 2 (C14)"
+            }
+          },
+          {
+            "id": "ipmi-1",
+            "kind": "port",
+            "portId": "ipmi-1",
+            "x": 166,
+            "y": 22,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "buttonTag": "ipmi-port",
+              "labelText": "IPMI"
+            }
+          },
+          {
+            "id": "rear-eth-1",
+            "kind": "port",
+            "portId": "rear-eth-1",
+            "x": 194,
+            "y": 22,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L1"
+            }
+          },
+          {
+            "id": "pcie-nic-1",
+            "kind": "button",
+            "x": 292,
+            "y": 22,
+            "w": 64,
+            "h": 28,
+            "props": {
+              "buttonTag": "pcie-nic",
+              "labelText": "2× 25G Crypto NIC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 368,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 408,
+            "y": 22,
+            "w": 32,
+            "h": 32,
+            "props": {
+              "labelText": "FAN 2"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 320,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 320,
+        "heightMM": 44,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 438,
+        "heightMM": 320,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 438,
+        "heightMM": 320,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-5g-core-amf-1u",
+    "brand": "netanatomy-lab",
+    "model": "REF-5GC-AMF-1U",
+    "name": "Generic 1U 5G Core AMF Appliance (Control Plane)",
+    "category": "server-appliance",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 438,
+      "height": 43.2,
+      "depth": 540
+    },
+    "weightKg": 9.8,
+    "powerInput": "Dual AC 100–240V (1+1 Redundant C14 PSU)",
+    "powerW": 165,
+    "typicalIspRole": "5G Standalone Core AMF Server Appliance (Control Plane)",
+    "datasheetNote": "Generic 1U service appliance reference design (438×43.2×540 mm) — front locking bezel, hot-swap drive caddies, rear IPMI/iDRAC, dual C14 redundant PSUs, and PCIe expansion cards.",
+    "whatIsIt": "A 1U telco-cloud server hosting the containerized 5G Core AMF (Access and Mobility Management Function). Handles UE registration, security authentication, and mobility over logical interfaces N2 (from gNB radio nodes) and N11 (to SMF). Logical 3GPP interfaces run over standard Ethernet/SFP28 NICs—they are NOT separate physical connectors.",
+    "useCases": [
+      "Centralized 5G Standalone (SA) subscriber registration and handover control across regional gNBs",
+      "Control-plane termination for private 5G campus and ISP FWA networks"
+    ],
+    "commonFaults": [
+      "SCTP multi-homing firewall drops break N2 signaling associations to gNB cell sites.",
+      "Misconfigured NRF discovery URLs prevent AMF from locating SMF peers over N11.",
+      "NTP/PTP clock skew rejects mutual TLS certificates across the Service-Based Interface (SBI).",
+      "Overloaded control-plane worker threads cause registration storms after mass cell recovery."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ipmi-1",
+        "label": "IPMI / iDRAC OOB MGMT",
+        "type": "RJ45",
+        "position": [
+          53,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Dedicated out-of-band BMC / IPMI / iDRAC management interface (power control, KVM, sensors).",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-1",
+        "label": "LAN1 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          25,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-2",
+        "label": "LAN2 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          3,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "pcie-sfp28-1",
+        "label": "PCIe NIC1 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -63,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 1."
+      },
+      {
+        "id": "pcie-sfp28-2",
+        "label": "PCIe NIC2 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -83,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 2."
+      }
+    ],
+    "virtualFunctions": [
+      {
+        "code": "AMF",
+        "name": "Access & Mobility Mgmt",
+        "plane": "control",
+        "description": "Handles UE registration, authentication, and mobility state."
+      },
+      {
+        "code": "AUSF",
+        "name": "Auth Server Function",
+        "plane": "control",
+        "description": "Validates 5G-AKA subscriber credentials from UDM."
+      }
+    ],
+    "logicalInterfaces": [
+      {
+        "name": "N2",
+        "protocol": "NGAP / SCTP",
+        "from": "gNB",
+        "to": "AMF",
+        "plane": "control",
+        "description": "Radio-to-core control-plane signaling."
+      },
+      {
+        "name": "N11",
+        "protocol": "HTTP/2 SBI",
+        "from": "AMF",
+        "to": "SMF",
+        "plane": "control",
+        "description": "PDU session setup & modification control."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -77,
+          8,
+          270.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = redundant 1+1 power healthy.",
+        "faultMeaning": "Amber = single PSU feed lost or fault."
+      },
+      {
+        "id": "led-alm",
+        "label": "SYS",
+        "color": "amber",
+        "position": [
+          -77,
+          -8,
+          270.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Blinking = service traffic active.",
+        "faultMeaning": "Red = critical hardware/service alert."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-5g-core-amf-1u-q1",
+        "question": "Which 3GPP logical reference point connects a 5G gNB radio node to the AMF?",
+        "options": [
+          "N2 (NGAP over SCTP)",
+          "N6",
+          "SC/APC",
+          "RS-232"
+        ],
+        "correctIndex": 0,
+        "explanation": "N2 carries control-plane signaling between gNB and AMF over standard IP/Ethernet links."
+      },
+      {
+        "id": "generic-5g-core-amf-1u-q2",
+        "question": "Are N2 and N11 separate physical hardware connectors on the back of a 5G server?",
+        "options": [
+          "No — they are logical software interfaces running over standard SFP28/Ethernet NICs",
+          "Yes, circular coax jacks",
+          "Yes, USB-C ports",
+          "Yes, RJ11 jacks"
+        ],
+        "correctIndex": 0,
+        "explanation": "In 5GC cloud-native servers, 3GPP interfaces are virtualized protocols sharing redundant NICs."
+      },
+      {
+        "id": "generic-5g-core-amf-1u-q3",
+        "question": "What is the primary role of the AMF in 5G Standalone?",
+        "options": [
+          "UE registration, security signaling, and mobility/handover control",
+          "Forwarding YouTube video packets",
+          "Powering optical splitters",
+          "Terminating DSL lines"
+        ],
+        "correctIndex": 0,
+        "explanation": "AMF is strictly a control-plane function; UPF carries subscriber IP payloads."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 438,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 21.6,
+            "w": 20,
+            "h": 41.2
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 447,
+            "y": 21.6,
+            "w": 20,
+            "h": 41.2
+          },
+          {
+            "id": "front-lock",
+            "kind": "button",
+            "x": 20,
+            "y": 21.6,
+            "w": 22,
+            "h": 33.2,
+            "props": {
+              "buttonTag": "front-bezel",
+              "labelText": "LOCK"
+            }
+          },
+          {
+            "id": "lcd",
+            "kind": "lcd",
+            "x": 84,
+            "y": 21.6,
+            "w": 88,
+            "h": 29.200000000000003,
+            "props": {
+              "lcdLines": [
+                "5GC: AMF VNF",
+                "N2: NGAP/SCTP"
+              ],
+              "labelText": "STATUS LCD"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 142,
+            "y": 13.600000000000001,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "alm-led",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 142,
+            "y": 29.6,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "nvme-1",
+            "kind": "button",
+            "x": 198,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD0"
+            }
+          },
+          {
+            "id": "nvme-2",
+            "kind": "button",
+            "x": 256,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD1"
+            }
+          },
+          {
+            "id": "nvme-3",
+            "kind": "button",
+            "x": 314,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD2"
+            }
+          },
+          {
+            "id": "nvme-4",
+            "kind": "button",
+            "x": 372,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD3"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 438,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "psu-1",
+            "kind": "psu-bay",
+            "x": 46,
+            "y": 21.6,
+            "w": 58,
+            "h": 33.2,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 1 (C14)"
+            }
+          },
+          {
+            "id": "psu-2",
+            "kind": "psu-bay",
+            "x": 112,
+            "y": 21.6,
+            "w": 58,
+            "h": 33.2,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 2 (C14)"
+            }
+          },
+          {
+            "id": "ipmi-1",
+            "kind": "port",
+            "portId": "ipmi-1",
+            "x": 166,
+            "y": 21.6,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "buttonTag": "ipmi-port",
+              "labelText": "IPMI"
+            }
+          },
+          {
+            "id": "rear-eth-1",
+            "kind": "port",
+            "portId": "rear-eth-1",
+            "x": 194,
+            "y": 21.6,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L1"
+            }
+          },
+          {
+            "id": "rear-eth-2",
+            "kind": "port",
+            "portId": "rear-eth-2",
+            "x": 216,
+            "y": 21.6,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L2"
+            }
+          },
+          {
+            "id": "pcie-nic-1",
+            "kind": "button",
+            "x": 292,
+            "y": 21.6,
+            "w": 64,
+            "h": 28,
+            "props": {
+              "buttonTag": "pcie-nic",
+              "labelText": "2× 25G SFP28 NIC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 368,
+            "y": 21.6,
+            "w": 31.200000000000003,
+            "h": 31.200000000000003,
+            "props": {
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 408,
+            "y": 21.6,
+            "w": 31.200000000000003,
+            "h": 31.200000000000003,
+            "props": {
+              "labelText": "FAN 2"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 540,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 540,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 438,
+        "heightMM": 540,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 438,
+        "heightMM": 540,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-5g-core-smf-1u",
+    "brand": "netanatomy-lab",
+    "model": "REF-5GC-SMF-1U",
+    "name": "Generic 1U 5G Core SMF Appliance (Session Control)",
+    "category": "server-appliance",
+    "formFactor": "1U",
+    "ruSize": "1U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 438,
+      "height": 43.2,
+      "depth": 540
+    },
+    "weightKg": 9.8,
+    "powerInput": "Dual AC 100–240V (1+1 Redundant C14 PSU)",
+    "powerW": 160,
+    "typicalIspRole": "5G Standalone Core SMF Server Appliance (Session Management)",
+    "datasheetNote": "Generic 1U service appliance reference design (438×43.2×540 mm) — front locking bezel, hot-swap drive caddies, rear IPMI/iDRAC, dual C14 redundant PSUs, and PCIe expansion cards.",
+    "whatIsIt": "A 1U telco-cloud server hosting the containerized 5G Core SMF (Session Management Function). Allocates subscriber IP addresses, enforces QoS policies, and programs distributed UPFs via the logical N4 (PFCP) interface.",
+    "useCases": [
+      "Controlling multiple edge UPF user-plane nodes centrally using CUPS separation",
+      "Dynamic IPv4/IPv6 PDU session allocation and QoS slicing for broadband FWA subscribers"
+    ],
+    "commonFaults": [
+      "Blocked UDP port 8805 (PFCP) breaks N4 heartbeats and drops active subscriber data sessions.",
+      "Exhausted IPv4/IPv6 pool subnets prevent new UEs from establishing PDU sessions.",
+      "Mismatched DNN/APN slice parameters reject enterprise private-network devices.",
+      "Unpatched SBI HTTP/2 proxy leaks stale session contexts in memory."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ipmi-1",
+        "label": "IPMI / iDRAC OOB MGMT",
+        "type": "RJ45",
+        "position": [
+          53,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Dedicated out-of-band BMC / IPMI / iDRAC management interface (power control, KVM, sensors).",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-1",
+        "label": "LAN1 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          25,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-2",
+        "label": "LAN2 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          3,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "pcie-sfp28-1",
+        "label": "PCIe NIC1 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -63,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 1."
+      },
+      {
+        "id": "pcie-sfp28-2",
+        "label": "PCIe NIC2 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -83,
+          0,
+          -270.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 2."
+      }
+    ],
+    "virtualFunctions": [
+      {
+        "code": "SMF",
+        "name": "Session Mgmt Function",
+        "plane": "control",
+        "description": "Manages UE IP allocation, PDU sessions, and UPF steering."
+      },
+      {
+        "code": "PCF",
+        "name": "Policy Control",
+        "plane": "control",
+        "description": "Applies QoS bitrate rules and network slice policies."
+      }
+    ],
+    "logicalInterfaces": [
+      {
+        "name": "N4",
+        "protocol": "PFCP / UDP",
+        "from": "SMF",
+        "to": "UPF",
+        "plane": "control",
+        "description": "Programs forwarding & QoS rules into UPF."
+      },
+      {
+        "name": "N11",
+        "protocol": "HTTP/2 SBI",
+        "from": "AMF",
+        "to": "SMF",
+        "plane": "control",
+        "description": "Receives session lifecycle requests from AMF."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -77,
+          8,
+          270.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = redundant 1+1 power healthy.",
+        "faultMeaning": "Amber = single PSU feed lost or fault."
+      },
+      {
+        "id": "led-alm",
+        "label": "SYS",
+        "color": "amber",
+        "position": [
+          -77,
+          -8,
+          270.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Blinking = service traffic active.",
+        "faultMeaning": "Red = critical hardware/service alert."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-5g-core-smf-1u-q1",
+        "question": "Which logical protocol does SMF use over N4 to program forwarding rules into the UPF?",
+        "options": [
+          "PFCP (Packet Forwarding Control Protocol, UDP 8805)",
+          "BGP",
+          "OSPF",
+          "SNMP"
+        ],
+        "correctIndex": 0,
+        "explanation": "N4 PFCP is the core control-to-user-plane interface enabling 5G CUPS architecture."
+      },
+      {
+        "id": "generic-5g-core-smf-1u-q2",
+        "question": "Which 5G Core function allocates IPv4/IPv6 addresses to subscriber handsets/CPEs?",
+        "options": [
+          "SMF (Session Management Function)",
+          "UPF",
+          "ODF",
+          "UPS"
+        ],
+        "correctIndex": 0,
+        "explanation": "SMF owns PDU session state, IP pools, and QoS policy enforcement."
+      },
+      {
+        "id": "generic-5g-core-smf-1u-q3",
+        "question": "Why do redundant C14 power feeds matter on SMF control-plane nodes?",
+        "options": [
+          "Losing SMF halts new session setups and N4 rule updates for thousands of subscribers",
+          "Boosts fiber distance",
+          "Replaces radio antennas",
+          "Increases MTU"
+        ],
+        "correctIndex": 0,
+        "explanation": "1+1 PSU redundancy keeps critical signaling online across rack PDU maintenance."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 438,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 21.6,
+            "w": 20,
+            "h": 41.2
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 447,
+            "y": 21.6,
+            "w": 20,
+            "h": 41.2
+          },
+          {
+            "id": "front-lock",
+            "kind": "button",
+            "x": 20,
+            "y": 21.6,
+            "w": 22,
+            "h": 33.2,
+            "props": {
+              "buttonTag": "front-bezel",
+              "labelText": "LOCK"
+            }
+          },
+          {
+            "id": "lcd",
+            "kind": "lcd",
+            "x": 84,
+            "y": 21.6,
+            "w": 88,
+            "h": 29.200000000000003,
+            "props": {
+              "lcdLines": [
+                "5GC: SMF VNF",
+                "N4: PFCP UP"
+              ],
+              "labelText": "STATUS LCD"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 142,
+            "y": 13.600000000000001,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "alm-led",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 142,
+            "y": 29.6,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "nvme-1",
+            "kind": "button",
+            "x": 198,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD0"
+            }
+          },
+          {
+            "id": "nvme-2",
+            "kind": "button",
+            "x": 256,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD1"
+            }
+          },
+          {
+            "id": "nvme-3",
+            "kind": "button",
+            "x": 314,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD2"
+            }
+          },
+          {
+            "id": "nvme-4",
+            "kind": "button",
+            "x": 372,
+            "y": 21.6,
+            "w": 52,
+            "h": 28,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "SSD3"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 438,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "psu-1",
+            "kind": "psu-bay",
+            "x": 46,
+            "y": 21.6,
+            "w": 58,
+            "h": 33.2,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 1 (C14)"
+            }
+          },
+          {
+            "id": "psu-2",
+            "kind": "psu-bay",
+            "x": 112,
+            "y": 21.6,
+            "w": 58,
+            "h": 33.2,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 2 (C14)"
+            }
+          },
+          {
+            "id": "ipmi-1",
+            "kind": "port",
+            "portId": "ipmi-1",
+            "x": 166,
+            "y": 21.6,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "buttonTag": "ipmi-port",
+              "labelText": "IPMI"
+            }
+          },
+          {
+            "id": "rear-eth-1",
+            "kind": "port",
+            "portId": "rear-eth-1",
+            "x": 194,
+            "y": 21.6,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L1"
+            }
+          },
+          {
+            "id": "rear-eth-2",
+            "kind": "port",
+            "portId": "rear-eth-2",
+            "x": 216,
+            "y": 21.6,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L2"
+            }
+          },
+          {
+            "id": "pcie-nic-1",
+            "kind": "button",
+            "x": 292,
+            "y": 21.6,
+            "w": 64,
+            "h": 28,
+            "props": {
+              "buttonTag": "pcie-nic",
+              "labelText": "2× 25G SFP28 NIC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 368,
+            "y": 21.6,
+            "w": 31.200000000000003,
+            "h": 31.200000000000003,
+            "props": {
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 408,
+            "y": 21.6,
+            "w": 31.200000000000003,
+            "h": 31.200000000000003,
+            "props": {
+              "labelText": "FAN 2"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 540,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 540,
+        "heightMM": 43.2,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 438,
+        "heightMM": 540,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 438,
+        "heightMM": 540,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  },
+  {
+    "id": "generic-5g-core-upf-2u",
+    "brand": "netanatomy-lab",
+    "model": "REF-5GC-UPF-2U",
+    "name": "Generic 2U 5G Core Appliance (AMF / SMF / UPF)",
+    "category": "server-appliance",
+    "formFactor": "2U",
+    "ruSize": "2U",
+    "railType": "rack",
+    "powerSource": "AC",
+    "dimensionsMM": {
+      "width": 438,
+      "height": 87,
+      "depth": 680
+    },
+    "weightKg": 19.8,
+    "powerInput": "Dual AC 100–240V (1+1 Redundant C14 PSU)",
+    "powerW": 410,
+    "typicalIspRole": "5G Standalone Core Server Appliance (AMF, SMF, UPF Functions)",
+    "datasheetNote": "Generic 2U service appliance reference design (438×87×680 mm) — front locking bezel, hot-swap drive caddies, rear IPMI/iDRAC, dual C14 redundant PSUs, and PCIe expansion cards.",
+    "whatIsIt": "A carrier-grade 2U telco cloud server hosting containerized 5G Standalone (5GC) network functions—showcasing the flagship DPDK-accelerated UPF (User Plane Function) alongside co-located AMF/SMF VNFs for compact edge/private-5G deployments. Logical 3GPP interfaces (N2, N3, N4, N6) are shown strictly in the logical layer overlay, NOT as fake hardware jacks.",
+    "useCases": [
+      "Terminating N3 (gNB GTP-U) and N6 (ISP Data Network) 5G subscriber data at 100G+ line rates",
+      "All-in-one private 5G edge POP hosting AMF, SMF, and UPF VNFs with network slicing"
+    ],
+    "commonFaults": [
+      "Missing PTP/SyncE grandmaster clock timing causes radio handover drops.",
+      "Misconfigured SR-IOV/DPDK NIC pinning starves UPF packet forwarding throughput.",
+      "Broken N4 PFCP heartbeats cause UPF to flush active subscriber GTP-U tunnels.",
+      "Oversized inner GTP-U encapsulation over N3 fragments packets without Jumbo MTU (>=1600 B)."
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "ipmi-1",
+        "label": "IPMI / iDRAC OOB MGMT",
+        "type": "RJ45",
+        "position": [
+          53,
+          0,
+          -340.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "mgmt",
+        "passive": false,
+        "notes": "Dedicated out-of-band BMC / IPMI / iDRAC management interface (power control, KVM, sensors).",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-1",
+        "label": "LAN1 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          25,
+          0,
+          -340.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      },
+      {
+        "id": "rear-eth-2",
+        "label": "LAN2 (1G/10GBASE-T)",
+        "type": "RJ45",
+        "position": [
+          3,
+          0,
+          -340.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "speed": [
+          "1G",
+          "10G"
+        ],
+        "medium": "copper",
+        "polish": "N/A",
+        "role": "access",
+        "passive": false,
+        "notes": "Rear onboard copper data port.",
+        "unverified": true
+      }
+    ],
+    "slots": [
+      {
+        "id": "pcie-sfp28-1",
+        "label": "PCIe NIC1 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -39,
+          -18,
+          -340.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 1."
+      },
+      {
+        "id": "pcie-sfp28-2",
+        "label": "PCIe NIC2 (25G SFP28)",
+        "acceptedModuleTypes": [
+          "SFP28",
+          "SFP+"
+        ],
+        "position": [
+          -59,
+          -18,
+          -340.5
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "notes": "PCIe dual-port 25G/10G optical NIC slot 2."
+      }
+    ],
+    "virtualFunctions": [
+      {
+        "code": "AMF",
+        "name": "Access & Mobility",
+        "plane": "control",
+        "description": "Control-plane UE registration & mobility."
+      },
+      {
+        "code": "SMF",
+        "name": "Session Mgmt",
+        "plane": "control",
+        "description": "PDU session & IP pool control."
+      },
+      {
+        "code": "UPF",
+        "name": "User Plane Function",
+        "plane": "user",
+        "description": "DPDK-accelerated subscriber IP forwarding."
+      }
+    ],
+    "logicalInterfaces": [
+      {
+        "name": "N2",
+        "protocol": "NGAP / SCTP",
+        "from": "gNB",
+        "to": "AMF",
+        "plane": "control",
+        "description": "Control signaling from 5G radio node."
+      },
+      {
+        "name": "N3",
+        "protocol": "GTP-U / UDP",
+        "from": "gNB",
+        "to": "UPF",
+        "plane": "user",
+        "description": "Encapsulated subscriber user-plane tunnel."
+      },
+      {
+        "name": "N4",
+        "protocol": "PFCP / UDP",
+        "from": "SMF",
+        "to": "UPF",
+        "plane": "control",
+        "description": "Rule programming from SMF to UPF."
+      },
+      {
+        "name": "N6",
+        "protocol": "IPv4 / IPv6",
+        "from": "UPF",
+        "to": "DN",
+        "plane": "user",
+        "description": "Decapsulated traffic to Internet / ISP core."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -77,
+          8,
+          340.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Solid green = redundant 1+1 power healthy.",
+        "faultMeaning": "Amber = single PSU feed lost or fault."
+      },
+      {
+        "id": "led-alm",
+        "label": "SYS",
+        "color": "amber",
+        "position": [
+          -77,
+          -8,
+          340.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "meaning": "Blinking = service traffic active.",
+        "faultMeaning": "Red = critical hardware/service alert."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "generic-5g-core-upf-2u-q1",
+        "question": "Which 5G Core element forwards actual subscriber user-plane IP packets (like a mobile data gateway)?",
+        "options": [
+          "UPF (User Plane Function)",
+          "AMF",
+          "SMTP",
+          "ODF"
+        ],
+        "correctIndex": 0,
+        "explanation": "UPF sits on the N3/N6 user-plane path while AMF/SMF handle control-plane signaling."
+      },
+      {
+        "id": "generic-5g-core-upf-2u-q2",
+        "question": "What does CUPS (Control and User Plane Separation) enable in 5G networks?",
+        "options": [
+          "Placing lightweight UPFs closer to subscribers at the edge while keeping AMF/SMF centralized",
+          "Combining fiber and coax",
+          "Disabling encryption",
+          "Removing antennas"
+        ],
+        "correctIndex": 0,
+        "explanation": "Decoupling user plane from control plane slashes latency for edge services and FWA."
+      },
+      {
+        "id": "generic-5g-core-upf-2u-q3",
+        "question": "Which NIC technology bypasses the Linux kernel to achieve 100G+ UPF packet forwarding?",
+        "options": [
+          "DPDK / SR-IOV",
+          "Dial-up PPP",
+          "USB 2.0",
+          "Bluetooth"
+        ],
+        "correctIndex": 0,
+        "explanation": "DPDK polls NIC queues directly in user space for deterministic telco-grade packet rates."
+      }
+    ],
+    "faces": {
+      "front": {
+        "widthMM": 438,
+        "heightMM": 87,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "rack-ear-l",
+            "kind": "rackEar",
+            "x": -9,
+            "y": 43.5,
+            "w": 20,
+            "h": 85
+          },
+          {
+            "id": "rack-ear-r",
+            "kind": "rackEar",
+            "x": 447,
+            "y": 43.5,
+            "w": 20,
+            "h": 85
+          },
+          {
+            "id": "front-lock",
+            "kind": "button",
+            "x": 20,
+            "y": 43.5,
+            "w": 22,
+            "h": 34,
+            "props": {
+              "buttonTag": "front-bezel",
+              "labelText": "LOCK"
+            }
+          },
+          {
+            "id": "lcd",
+            "kind": "lcd",
+            "x": 84,
+            "y": 43.5,
+            "w": 88,
+            "h": 34,
+            "props": {
+              "lcdLines": [
+                "5GC: AMF/SMF/UPF",
+                "UPF: 88.4 Gbps"
+              ],
+              "labelText": "STATUS LCD"
+            }
+          },
+          {
+            "id": "pwr-led",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 142,
+            "y": 35.5,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "green",
+              "labelText": "PWR"
+            }
+          },
+          {
+            "id": "alm-led",
+            "kind": "led",
+            "portId": "led-alm",
+            "x": 142,
+            "y": 51.5,
+            "w": 5,
+            "h": 5,
+            "props": {
+              "ledColor": "amber",
+              "labelText": "SYS"
+            }
+          },
+          {
+            "id": "nvme-1",
+            "kind": "button",
+            "x": 194,
+            "y": 27,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe0"
+            }
+          },
+          {
+            "id": "nvme-2",
+            "kind": "button",
+            "x": 252,
+            "y": 27,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe1"
+            }
+          },
+          {
+            "id": "nvme-3",
+            "kind": "button",
+            "x": 310,
+            "y": 27,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe2"
+            }
+          },
+          {
+            "id": "nvme-4",
+            "kind": "button",
+            "x": 194,
+            "y": 60,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe3"
+            }
+          },
+          {
+            "id": "nvme-5",
+            "kind": "button",
+            "x": 252,
+            "y": 60,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe4"
+            }
+          },
+          {
+            "id": "nvme-6",
+            "kind": "button",
+            "x": 310,
+            "y": 60,
+            "w": 50,
+            "h": 24,
+            "props": {
+              "buttonTag": "drive-bay",
+              "labelText": "NVMe5"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 438,
+        "heightMM": 87,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": [
+          {
+            "id": "psu-1",
+            "kind": "psu-bay",
+            "x": 46,
+            "y": 43.5,
+            "w": 58,
+            "h": 36,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 1 (C14)"
+            }
+          },
+          {
+            "id": "psu-2",
+            "kind": "psu-bay",
+            "x": 112,
+            "y": 43.5,
+            "w": 58,
+            "h": 36,
+            "props": {
+              "buttonTag": "psu-c14",
+              "labelText": "PSU 2 (C14)"
+            }
+          },
+          {
+            "id": "ipmi-1",
+            "kind": "port",
+            "portId": "ipmi-1",
+            "x": 166,
+            "y": 43.5,
+            "w": 16,
+            "h": 14,
+            "props": {
+              "subtype": "rj45",
+              "buttonTag": "ipmi-port",
+              "labelText": "IPMI"
+            }
+          },
+          {
+            "id": "rear-eth-1",
+            "kind": "port",
+            "portId": "rear-eth-1",
+            "x": 194,
+            "y": 43.5,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L1"
+            }
+          },
+          {
+            "id": "rear-eth-2",
+            "kind": "port",
+            "portId": "rear-eth-2",
+            "x": 216,
+            "y": 43.5,
+            "w": 15,
+            "h": 13,
+            "props": {
+              "subtype": "rj45",
+              "labelText": "L2"
+            }
+          },
+          {
+            "id": "pcie-gpu-1",
+            "kind": "button",
+            "x": 268,
+            "y": 29.5,
+            "w": 58,
+            "h": 28,
+            "props": {
+              "buttonTag": "pcie-gpu",
+              "labelText": "PCIe GPU/DPU"
+            }
+          },
+          {
+            "id": "pcie-nic-1",
+            "kind": "button",
+            "x": 268,
+            "y": 61.5,
+            "w": 58,
+            "h": 28,
+            "props": {
+              "buttonTag": "pcie-nic",
+              "labelText": "2× 25G DPDK NIC"
+            }
+          },
+          {
+            "id": "fan-1",
+            "kind": "fan",
+            "x": 368,
+            "y": 43.5,
+            "w": 34,
+            "h": 34,
+            "props": {
+              "labelText": "FAN 1"
+            }
+          },
+          {
+            "id": "fan-2",
+            "kind": "fan",
+            "x": 408,
+            "y": 43.5,
+            "w": 34,
+            "h": 34,
+            "props": {
+              "labelText": "FAN 2"
+            }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 680,
+        "heightMM": 87,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "right": {
+        "widthMM": 680,
+        "heightMM": 87,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "top": {
+        "widthMM": 438,
+        "heightMM": 680,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      },
+      "bottom": {
+        "widthMM": 438,
+        "heightMM": 680,
+        "material": {
+          "finish": "blackAnodized",
+          "color": "#0f172a"
+        },
+        "elements": []
+      }
+    },
+    "shape": {
+      "type": "box"
+    }
+  }
+]

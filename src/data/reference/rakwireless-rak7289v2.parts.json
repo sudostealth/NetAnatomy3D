@@ -1,0 +1,167 @@
+{
+  "deviceId": "rakwireless-rak7289v2",
+  "documentedLayout": true,
+  "disclaimer": {
+    "en": "Illustrative internal assembly for infrastructure/server education.",
+    "bn": "অবকাঠামো ও সার্ভার শিক্ষার জন্য উদাহরণস্বরূপ অভ্যন্তরীণ লেআউট।"
+  },
+  "sourceSummary": "RAKwireless RAK7289V2 (240×240×89.5 mm, IP67)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Aluminum Alloy Heatsink Base",
+        "bn": "অ্যালুমিনিয়াম হিটসিঙ্ক বেস"
+      },
+      "function": {
+        "en": "Structural lower base plate / mounting chassis frame.",
+        "bn": "নিচের মূল স্টিল ফ্রেম ও মাউন্টিং বেস।"
+      },
+      "keySpec": "240 × 240 × 89.5 mm",
+      "material": "Powder-coated steel / die-cast aluminum",
+      "fasteners": "M6 cage nuts / hex screws",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        236,
+        18,
+        85.5
+      ],
+      "offsetMm": [
+        0,
+        -100.8,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -67.2,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": true,
+      "source": "RAKwireless RAK7289V2 (240×240×89.5 mm, IP67)",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "LoRaWAN Concentrator & PoE Mainboard",
+        "bn": "LoRaWAN কনসেনট্রেটর বোর্ড"
+      },
+      "function": {
+        "en": "Primary internal assembly (motherboard, battery pack, busbar, fans, or rails).",
+        "bn": "অভ্যন্তরীণ মূল অ্যাসেম্বলি (মাদারবোর্ড, ব্যাটারি, বাসবার, ফ্যান বা রেল)।"
+      },
+      "keySpec": "8/16-ch LoRa · GPS · PoE+ IP67",
+      "material": "Steel / FR-4 / copper busbar / Li-Ion or VRLA",
+      "fasteners": "Standoffs / slide brackets",
+      "tool": "ESD Wrist Strap",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        201.6,
+        28,
+        64.44
+      ],
+      "offsetMm": [
+        0,
+        -12,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        36,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": true,
+      "source": "RAKwireless RAK7289V2 (240×240×89.5 mm, IP67)",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "Sealed IP67 Top Radome Cover",
+        "bn": "IP67 সিলড কভার"
+      },
+      "function": {
+        "en": "Front interface door, outlet panel, drive sled array, or brush bezel.",
+        "bn": "সামনের ডোর, আউটলেট প্যানেল, ড্রাইভ বে বা ব্রাশ ফ্রেম।"
+      },
+      "keySpec": "240 × 240 mm front panel",
+      "material": "Perforated steel / ABS bezel",
+      "fasteners": "Thumbscrews / hinges",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        230.39999999999998,
+        180,
+        8.950000000000001
+      ],
+      "offsetMm": [
+        0,
+        0,
+        41.17
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        32.22
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "N-Type Arrestor & Gland Deck",
+        "bn": "N-টাইপ অ্যারেস্টর ও গ্ল্যান্ড ডেক"
+      },
+      "function": {
+        "en": "Removable top roof / steel service lid.",
+        "bn": "উপরের অপসারণযোগ্য স্টিল কভার / রুফ প্যানেল।"
+      },
+      "keySpec": "240 × 89.5 mm cover",
+      "material": "Powder-coated steel",
+      "fasteners": "Latches / screws",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        236,
+        18,
+        85.5
+      ],
+      "offsetMm": [
+        0,
+        100.8,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        76.8,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

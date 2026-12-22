@@ -12,6 +12,9 @@ import { ConnectPage } from './features/connect/ConnectPage';
 import { LearnPage } from './features/learn/LearnPage';
 import { ComparePage } from './features/compare/ComparePage';
 import { LabPage } from './features/lab/LabPage';
+import { RackLabPage } from './features/rack/RackLabPage';
+import { NetworkSimLabPage } from './features/network/NetworkSimLabPage';
+import { PonLabPage } from './features/pon/PonLabPage';
 import { DevicesGalleryPage } from './features/gallery/DevicesGalleryPage';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { PageTransition } from './ui/Feedback';
@@ -33,6 +36,7 @@ function AppShell() {
   const isFullViewport3D =
     location.pathname.startsWith('/device/') ||
     location.pathname === '/lab' ||
+    location.pathname === '/labs/rack' ||
     location.pathname === '/connect';
 
   return (
@@ -50,6 +54,9 @@ function AppShell() {
             <Route path="/devices-gallery" element={<DevicesGalleryPage />} />
             <Route path="/device/:id" element={<DeviceInspectorPage />} />
             <Route path="/lab" element={<LabPage />} />
+            <Route path="/labs/rack" element={<RackLabPage />} />
+            <Route path="/labs/network" element={<NetworkSimLabPage />} />
+            <Route path="/labs/pon" element={<PonLabPage />} />
             <Route path="/connect" element={<ConnectPage />} />
             <Route path="/learn" element={<LearnPage />} />
             <Route path="/compare" element={<ComparePage />} />

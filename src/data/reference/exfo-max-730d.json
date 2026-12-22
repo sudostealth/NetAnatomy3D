@@ -1,0 +1,298 @@
+{
+  "deviceId": "exfo-max-730d",
+  "brand": "exfo",
+  "model": "MaxTester 730D",
+  "name": "EXFO MaxTester 730D PON/FTTH OTDR",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 200,
+    "height": 166,
+    "depth": 68
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "EXFO MaxTester 730D OTDR Datasheet",
+      "url": "https://www.exfo.com/en/products/field-network-testing/otdr-iolm/maxtester-730d/",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (166×200×68 mm), weight (1.5 kg), 2× USB 2.0, RJ45 LAN, and Swap-Out optical port match EXFO MaxTester 730D datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 200,
+      "heightMM": 166,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "6 physical element(s) placed from datasheet/guide.",
+      "elements": [
+        {
+          "id": "otdr-lcd",
+          "kind": "lcd",
+          "label": "7\" TOUCHSCREEN",
+          "position": {
+            "x": 100,
+            "y": 92,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 162,
+            "heightMM": 102
+          },
+          "shape": "rect",
+          "color": "Backlit instrument LCD display",
+          "material": "Glass LCD + dark ABS bezel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screen:otdr"
+        },
+        {
+          "id": "pwr-led",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 26,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 6,
+            "heightMM": 6
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; LED color: green"
+        },
+        {
+          "id": "chg-led",
+          "kind": "led",
+          "label": "CHG",
+          "position": {
+            "x": 48,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 6,
+            "heightMM": 6
+          },
+          "shape": "round",
+          "color": "amber status LED",
+          "material": "Translucent epoxy dome",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-chg\"; LED color: amber"
+        },
+        {
+          "id": "btn-pwr",
+          "kind": "button",
+          "label": "PWR",
+          "position": {
+            "x": 82,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        },
+        {
+          "id": "btn-home",
+          "kind": "button",
+          "label": "HOME",
+          "position": {
+            "x": 114,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        },
+        {
+          "id": "btn-shot",
+          "kind": "button",
+          "label": "TEST",
+          "position": {
+            "x": 152,
+            "y": 22,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 14
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 200,
+      "heightMM": 166,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 68,
+      "heightMM": 166,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 68,
+      "heightMM": 166,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 200,
+      "heightMM": 68,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "4 physical element(s) placed from datasheet/guide.",
+      "elements": [
+        {
+          "id": "otdr-sm",
+          "kind": "port",
+          "label": "OTDR SM",
+          "position": {
+            "x": 52,
+            "y": 34,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 20
+          },
+          "shape": "rect",
+          "color": "Green SC/APC test adapter",
+          "material": "PBT green housing + zirconia ferrule sleeve",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"otdr-port\"; Interface subtype: scApc"
+        },
+        {
+          "id": "otdr-lan",
+          "kind": "port",
+          "label": "LAN",
+          "position": {
+            "x": 100,
+            "y": 34,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 14
+          },
+          "shape": "rect",
+          "color": "Black RJ45 / shielded jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"lan-mgmt\"; Interface subtype: rj45"
+        },
+        {
+          "id": "otdr-usb1",
+          "kind": "usb",
+          "label": "USB1",
+          "position": {
+            "x": 132,
+            "y": 34,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 8
+          },
+          "shape": "rect",
+          "color": "Silver USB shell",
+          "material": "Nickel-plated steel shell",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"usb-1\"; Interface subtype: usbA"
+        },
+        {
+          "id": "otdr-usb2",
+          "kind": "usb",
+          "label": "USB2",
+          "position": {
+            "x": 158,
+            "y": 34,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 14,
+            "heightMM": 8
+          },
+          "shape": "rect",
+          "color": "Silver USB shell",
+          "material": "Nickel-plated steel shell",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"usb-2\"; Interface subtype: usbA"
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 200,
+      "heightMM": 68,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    }
+  }
+}

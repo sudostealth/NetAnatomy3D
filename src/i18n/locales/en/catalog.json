@@ -12,11 +12,21 @@
   "resultsCount": "{{count}} items",
   "emptyTitle": "No matching hardware found",
   "emptyDesc": "Try clearing search terms or removing active filters.",
+  "emptyGroupDesc": "No 3D models are published in this group yet. Clear filters to browse existing hardware.",
   "tabs": {
     "devices": "Devices",
     "optics": "Optics",
     "cables": "Cables",
     "connectors": "Connectors"
+  },
+  "groups": {
+    "all": "All groups",
+    "active": "Active",
+    "passive": "Passive and cabling",
+    "test": "Test and measurement",
+    "infrastructure": "Rack and power",
+    "service": "Service nodes",
+    "reference": "Reference"
   },
   "categories": {
     "all": "All",
@@ -27,7 +37,29 @@
     "media-converter": "Media Converters",
     "splitter": "Splitters",
     "access-point": "Access Points",
-    "calibration": "Reference"
+    "calibration": "Reference",
+    "firewall": "Firewalls",
+    "bras": "BRAS / BNG",
+    "wlc": "WLC / Controllers",
+    "load-balancer": "Load Balancers",
+    "modem": "Modems / CPE",
+    "hub-repeater-bridge": "Hubs / Repeaters / Bridges",
+    "sdn-controller": "SDN Controllers",
+    "odf": "ODF",
+    "patch-panel": "Patch Panels",
+    "attenuator": "Optical Attenuators",
+    "wdm": "WDM Couplers",
+    "splice-closure": "Splice Closures",
+    "fdb-box": "FDB / NAP Boxes",
+    "coax-splitter": "Coaxial Splitters",
+    "test-instrument": "Test Instruments",
+    "rack": "19-inch Racks",
+    "pdu": "PDUs",
+    "ups": "UPS",
+    "fan-tray": "Fan Trays",
+    "cable-management": "Cable Management",
+    "iot-gateway": "IoT Gateways",
+    "server-appliance": "Service Appliances"
   },
   "filters": {
     "minSpeed": "Minimum Speed",

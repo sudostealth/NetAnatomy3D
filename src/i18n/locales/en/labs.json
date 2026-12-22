@@ -592,5 +592,129 @@
     "title": "6-Face Blueprint Gallery",
     "subtitle": "Orthographic engineering views of every hardware model across front, rear, left, right, top, and bottom faces.",
     "backToCatalog": "Back to Catalog"
+  },
+  "rack": {
+    "title": "Rack & Cabinet Lab",
+    "subtitle": "Build 42U/24U cabinets with power, cooling, cabling, and BOM.",
+    "tabs": {
+      "build": "Build",
+      "power": "Power",
+      "cooling": "Cooling",
+      "cables": "Cables",
+      "bom": "BOM"
+    },
+    "hud": {
+      "indoorRack": "Indoor Rack",
+      "outdoorFtth": "Outdoor FTTH",
+      "view": {
+        "iso": "ISO",
+        "front": "Front",
+        "rear": "Rear"
+      },
+      "door": "Door",
+      "doorToggle": "Open or close front door",
+      "sides": "Sides",
+      "sidePanels": "Show or hide side panels",
+      "airflow": "Airflow",
+      "labels": "Labels"
+    },
+    "presets": {
+      "smallIspPop": "Small ISP POP",
+      "oltRoomOdf": "OLT room with ODF",
+      "coreBrasFw": "Core router + BRAS + firewall",
+      "dcRowPduUps": "Data center row with PDU/UPS"
+    },
+    "actions": {
+      "save": "Save scene to browser",
+      "load": "Load saved scene",
+      "share": "Copy shareable URL",
+      "mount": "Mount in next free U",
+      "remove": "Remove from rack"
+    },
+    "build": {
+      "presets": "Preset scenes",
+      "catalogHint": "Drag or click + to mount hardware",
+      "searchPlaceholder": "Search routers, OLTs, ODF, servers…",
+      "allSizes": "All U",
+      "rail": {
+        "all": "All mounts",
+        "rack": "19\" Rack",
+        "wall-pole": "Wall/Pole"
+      },
+      "elevation": "Rack elevation",
+      "empty": "Open U",
+      "deepRails": "Deep slide rails",
+      "labelPlaceholder": "Port or asset label tag"
+    },
+    "power": {
+      "masterBreaker": "Master PDU Breaker",
+      "energized": "Cabinet AC feed energized",
+      "tripped": "Main breaker switched OFF",
+      "pduLoad": "PDU Load",
+      "upsLoad": "UPS Output Load",
+      "upsRuntime": "UPS Battery Runtime",
+      "estimate": "estimate",
+      "outletsTitle": "C13 / C14 Outlet Control",
+      "unassigned": "Unassigned"
+    },
+    "cooling": {
+      "intake": "Front Intake",
+      "exhaust": "Est. Exhaust",
+      "airflowPattern": "Airflow Direction",
+      "frontToBack": "Front-to-back containment",
+      "mixed": "Mixed side + front-to-back",
+      "arrowsOn": "Hide arrows",
+      "arrowsOff": "Show arrows",
+      "fanFailure": "Top Fan Tray",
+      "fanFailureDesc": "Simulate fan tray failure to inspect heat rise.",
+      "failed": "Failed",
+      "healthy": "Healthy",
+      "alertsTitle": "Thermal Alerts",
+      "noAlerts": "No thermal warnings detected.",
+      "blankingTitle": "Blanking Panel Suggestions",
+      "insertBlank": "Insert 1U"
+    },
+    "cables": {
+      "addTitle": "Connect Rack Ports",
+      "kind": {
+        "fiber": "Fiber",
+        "copper": "Copper",
+        "power-c13": "C13 Power"
+      },
+      "lengthKm": "Length (km)",
+      "splitterDb": "Splitter (dB)",
+      "routeBrush": "Via brush panel",
+      "routeDirect": "Direct front patch",
+      "addBtn": "Add link",
+      "activeLinks": "Active Links",
+      "fix": "Fix"
+    },
+    "bom": {
+      "devices": "Devices",
+      "cables": "Cables",
+      "uUsed": "U Used",
+      "copyText": "Copy Text",
+      "copyCsv": "Copy CSV",
+      "colItem": "Item",
+      "colQty": "Qty",
+      "totalWeight": "Total Weight",
+      "freeU": "Free Space"
+    },
+    "toast": {
+      "loadedPreset": "Loaded preset: {{name}}",
+      "noSpace": "No contiguous U space available in this rack.",
+      "overflow": "U{{u}} ({{h}}U tall) overflows the {{max}}U rack.",
+      "collision": "Collision with {{name}}.",
+      "mounted": "Mounted {{model}} at U{{u}}.",
+      "saved": "Scene saved to localStorage.",
+      "saveError": "Could not access browser storage or clipboard.",
+      "noSaved": "No saved rack scene found.",
+      "loaded": "Saved rack scene loaded.",
+      "shared": "Shareable URL copied and updated.",
+      "selectTwoDevices": "Select two different devices to connect.",
+      "linkAdded": "Link added and checked.",
+      "copiedText": "BOM copied as plain text.",
+      "copiedCsv": "BOM copied as CSV."
+    }
   }
 }

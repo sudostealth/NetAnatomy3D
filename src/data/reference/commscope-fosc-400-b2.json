@@ -1,0 +1,172 @@
+{
+  "deviceId": "commscope-fosc-400-b2",
+  "brand": "commscope",
+  "model": "FOSC 400 B2",
+  "name": "CommScope FOSC 400 B2 Dome Splice Closure",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 150,
+    "height": 540,
+    "depth": 150
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "CommScope FOSC 400 B2 Datasheet",
+      "url": "https://www.commscope.com/product-type/cabinets-panels-enclosures/closures-terminals/fiber-optic-splice-closures/itemfosc-400-b2/",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (540 mm H × 150 mm body dia), port layout (1 oval + 2 round), and 96-splice rating match CommScope FOSC 400 B2 datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 150,
+      "heightMM": 540,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "clamp-lbl",
+          "kind": "label",
+          "label": "FOSC 400 B2",
+          "position": {
+            "x": 75,
+            "y": 70,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 92,
+            "heightMM": 18
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "Steel / ABS enclosure hardware",
+          "verified": true,
+          "confidence": "high",
+          "notes": "label element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 150,
+      "heightMM": 540,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 150,
+      "heightMM": 540,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 150,
+      "heightMM": 540,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 150,
+      "heightMM": 150,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 150,
+      "heightMM": 150,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "oval-port",
+          "kind": "ground-lug",
+          "label": "OVAL MAIN",
+          "position": {
+            "x": 52,
+            "y": 75,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 32,
+            "heightMM": 24
+          },
+          "shape": "round",
+          "color": "Black rubber cable gland",
+          "material": "EPDM rubber + nylon locknut",
+          "verified": true,
+          "confidence": "high",
+          "notes": "cable-gland"
+        },
+        {
+          "id": "round-1",
+          "kind": "ground-lug",
+          "label": "DROP 1",
+          "position": {
+            "x": 102,
+            "y": 98,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 22
+          },
+          "shape": "round",
+          "color": "Black rubber cable gland",
+          "material": "EPDM rubber + nylon locknut",
+          "verified": true,
+          "confidence": "high",
+          "notes": "cable-gland"
+        },
+        {
+          "id": "round-2",
+          "kind": "ground-lug",
+          "label": "DROP 2",
+          "position": {
+            "x": 102,
+            "y": 52,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 22
+          },
+          "shape": "round",
+          "color": "Black rubber cable gland",
+          "material": "EPDM rubber + nylon locknut",
+          "verified": true,
+          "confidence": "high",
+          "notes": "cable-gland"
+        }
+      ]
+    }
+  }
+}

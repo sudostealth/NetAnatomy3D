@@ -1,0 +1,167 @@
+{
+  "deviceId": "generic-vfl-pen-650nm",
+  "documentedLayout": false,
+  "disclaimer": {
+    "en": "Illustrative internal assembly (measurement PCB, battery pack, optical detector/laser bench).",
+    "bn": "উদাহরণস্বরূপ অভ্যন্তরীণ লেআউট (মেজারমেন্ট PCB, ব্যাটারি ও অপটিক্যাল মডিউল)।"
+  },
+  "sourceSummary": "Generic 650 nm VFL pen (26×175 mm)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "Tail Cap & AA Battery Tube",
+        "bn": "টেইল ক্যাপ ও ব্যাটারি টিউব"
+      },
+      "function": {
+        "en": "Structural rear/lower shell and battery bay housing.",
+        "bn": "পিছনের মূল কাঠামো ও ব্যাটারি চেম্বার।"
+      },
+      "keySpec": "26 × 175 × 26 mm",
+      "material": "Rubber-overmolded PC/ABS",
+      "fasteners": "Captive hex/Phillips screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        24,
+        12,
+        24
+      ],
+      "offsetMm": [
+        0,
+        -70,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -61.24999999999999,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": false,
+      "source": "Generic 650 nm VFL pen (26×175 mm)",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "650 nm Laser Diode & Driver",
+        "bn": "650 nm লেজার ডায়োড ও ড্রাইভার"
+      },
+      "function": {
+        "en": "Measurement ADC/photodiode front-end, laser driver, or FPGA packet capture engine.",
+        "bn": "পরিমাপের সেন্সর/ফটোডায়োড, লেজার ড্রাইভার বা প্যাকেট ক্যাপচার বোর্ড।"
+      },
+      "keySpec": "10 mW visible red · CW / 2 Hz",
+      "material": "Multi-layer FR-4 PCB + shielded optical/RF module",
+      "fasteners": "Brass standoffs",
+      "tool": "ESD Wrist Strap",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        20.8,
+        16,
+        16.900000000000002
+      ],
+      "offsetMm": [
+        0,
+        -8.75,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        28,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": false,
+      "source": "Generic 650 nm VFL pen (26×175 mm)",
+      "qty": 1
+    },
+    {
+      "id": "faceplate",
+      "order": 3,
+      "name": {
+        "en": "Knurled Grip & Slide Switch",
+        "bn": "গ্রিপ ও স্লাইড সুইচ"
+      },
+      "function": {
+        "en": "Front display bezel, sealed keypad membrane, and test port bulkhead.",
+        "bn": "ডিসপ্লে বেজেল, কি-প্যাড ও টেস্ট পোর্ট প্যানেল।"
+      },
+      "keySpec": "26 × 175 mm instrument front",
+      "material": "ABS + silicone keypad",
+      "fasteners": "Snap clips / screws",
+      "tool": "Plastic Spudger",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        24.96,
+        110,
+        3.6400000000000006
+      ],
+      "offsetMm": [
+        0,
+        0,
+        11.700000000000001
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        24
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 4,
+      "name": {
+        "en": "2.5 mm Ferrule Head & Dust Cap",
+        "bn": "২.৫ mm ফেরুল হেড ও ক্যাপ"
+      },
+      "function": {
+        "en": "Protective outer boot, dust cap, or rack chassis lid.",
+        "bn": "বাইরের সুরক্ষা কভার, ডাস্ট ক্যাপ বা র‍্যাক লিড।"
+      },
+      "keySpec": "26 × 26 mm shell",
+      "material": "TPU rubber boot / anodized aluminum",
+      "fasteners": "Friction fit / screws",
+      "tool": "None",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        24,
+        12,
+        24
+      ],
+      "offsetMm": [
+        0,
+        73.5,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        78.75,
+        0
+      ],
+      "assemblyOrder": 4,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

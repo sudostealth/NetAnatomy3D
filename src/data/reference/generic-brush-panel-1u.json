@@ -1,0 +1,151 @@
+{
+  "deviceId": "generic-brush-panel-1u",
+  "brand": "netanatomy-lab",
+  "model": "REF-BRUSH-1U",
+  "name": "Generic 1U Brush Strip Cable Management Panel",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 482.6,
+    "height": 44.45,
+    "depth": 12
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "EIA-310 1U Brush Panel Reference",
+      "url": "https://www.tiaonline.org",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic 1U brush strip cable organizer panel reference design.",
+  "faces": {
+    "front": {
+      "widthMM": 482.6,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "3 physical element(s) placed from reference design.",
+      "elements": [
+        {
+          "id": "rack-ear-l",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-L",
+          "position": {
+            "x": -9,
+            "y": 22.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "rack-ear-r",
+          "kind": "rack-ear",
+          "label": "RACK-EAR-R",
+          "position": {
+            "x": 491.6,
+            "y": 22.23,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 42.45
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "EIA-310 steel bracket",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "rackEar element on front face."
+        },
+        {
+          "id": "brush",
+          "kind": "button",
+          "label": "BRUSH PANEL",
+          "position": {
+            "x": 241.3,
+            "y": 22.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 432,
+            "heightMM": 32
+          },
+          "shape": "rect",
+          "color": "Industrial hardware sub-assembly",
+          "material": "Steel / ABS / elastomer",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "brush-strip"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 482.6,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 12,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 12,
+      "heightMM": 44.45,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 482.6,
+      "heightMM": 12,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    },
+    "bottom": {
+      "widthMM": 482.6,
+      "heightMM": 12,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean steel/enclosure panel.",
+      "elements": []
+    }
+  }
+}

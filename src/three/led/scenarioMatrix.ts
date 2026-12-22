@@ -176,6 +176,36 @@ export function mapCategoryToLedDeviceType(category: string): LedDeviceType {
       return 'media-converter';
     case 'access-point':
       return 'access-point';
+    case 'firewall':
+      return 'firewall';
+    case 'bras':
+      return 'bras';
+    case 'wlc':
+      return 'wlc';
+    case 'load-balancer':
+      return 'load-balancer';
+    case 'modem':
+      return 'modem';
+    case 'hub-repeater-bridge':
+      return 'hub-repeater-bridge';
+    case 'sdn-controller':
+      return 'sdn-controller';
+    case 'test-instrument':
+      return 'test-instrument';
+    case 'rack':
+      return 'rack';
+    case 'pdu':
+      return 'pdu';
+    case 'ups':
+      return 'ups';
+    case 'fan-tray':
+      return 'fan-tray';
+    case 'cable-management':
+      return 'cable-management';
+    case 'iot-gateway':
+      return 'iot-gateway';
+    case 'server-appliance':
+      return 'server-appliance';
     default:
       return 'switch';
   }
@@ -288,7 +318,15 @@ export function resolveLedBehavior(
   if (role === 'pwr') {
     if (scenario === 'psu-fail') {
       return makeSpec(
-        deviceType === 'router' || deviceType === 'olt' || deviceType === 'switch' ? 'amber' : 'red',
+        deviceType === 'router' ||
+          deviceType === 'olt' ||
+          deviceType === 'switch' ||
+          deviceType === 'firewall' ||
+          deviceType === 'bras' ||
+          deviceType === 'load-balancer' ||
+          deviceType === 'sdn-controller'
+          ? 'amber'
+          : 'red',
         'slow',
         'warn',
         'Slow Blink (Degraded)',

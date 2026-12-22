@@ -1,0 +1,235 @@
+{
+  "deviceId": "fluke-microscanner2",
+  "brand": "fluke-networks",
+  "model": "MicroScanner2",
+  "name": "Fluke Networks MicroScanner2 Cable Tester",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 76,
+    "height": 163,
+    "depth": 36
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "Fluke Networks MicroScanner2 Datasheet",
+      "url": "https://www.flukenetworks.com/datacom-cabling/copper-testing/microscanner-cable-verifier",
+      "retrievedAt": "2026-12-22",
+      "sourceType": "datasheet-pdf"
+    }
+  ],
+  "notes": "Dimensions (163×76×36 mm), weight (363 g), RJ45/RJ11/coax ports, and PoE/wiremap testing match Fluke Networks MicroScanner2 datasheet.",
+  "faces": {
+    "front": {
+      "widthMM": 76,
+      "heightMM": 163,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "5 physical element(s) placed from datasheet/guide.",
+      "elements": [
+        {
+          "id": "ms-lcd",
+          "kind": "lcd",
+          "label": "WIREMAP LCD",
+          "position": {
+            "x": 38,
+            "y": 105,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 60,
+            "heightMM": 52
+          },
+          "shape": "rect",
+          "color": "Backlit instrument LCD display",
+          "material": "Glass LCD + dark ABS bezel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "screen:cable"
+        },
+        {
+          "id": "pwr-led",
+          "kind": "led",
+          "label": "OK",
+          "position": {
+            "x": 18,
+            "y": 65,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 5,
+            "heightMM": 5
+          },
+          "shape": "round",
+          "color": "green status LED",
+          "material": "Translucent epoxy dome",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"led-pwr\"; LED color: green"
+        },
+        {
+          "id": "btn-pwr",
+          "kind": "button",
+          "label": "PWR",
+          "position": {
+            "x": 22,
+            "y": 43,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        },
+        {
+          "id": "btn-mode",
+          "kind": "button",
+          "label": "MODE",
+          "position": {
+            "x": 54,
+            "y": 43,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 20,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        },
+        {
+          "id": "btn-tone",
+          "kind": "button",
+          "label": "TONE",
+          "position": {
+            "x": 38,
+            "y": 21,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 30,
+            "heightMM": 12
+          },
+          "shape": "rect",
+          "color": "Rubberized tactile keypad button",
+          "material": "Silicone elastomer / ABS",
+          "verified": true,
+          "confidence": "high",
+          "notes": "button element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 76,
+      "heightMM": 163,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 36,
+      "heightMM": 163,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 36,
+      "heightMM": 163,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 76,
+      "heightMM": 36,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "2 physical element(s) placed from datasheet/guide.",
+      "elements": [
+        {
+          "id": "ms-rj45",
+          "kind": "port",
+          "label": "RJ45",
+          "position": {
+            "x": 26,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 16,
+            "heightMM": 14
+          },
+          "shape": "rect",
+          "color": "Black RJ45 / shielded jack + gold pins",
+          "material": "8P8C polycarbonate + gold-plated bronze pins",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"test-rj45\"; Interface subtype: rj45"
+        },
+        {
+          "id": "ms-coax",
+          "kind": "port",
+          "label": "COAX",
+          "position": {
+            "x": 56,
+            "y": 18,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 12
+          },
+          "shape": "round",
+          "color": "Nickel-plated F-type barrel + white PTFE",
+          "material": "Nickel-plated zinc/brass + PTFE",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Linked device port/LED ID: \"test-coax\"; Interface subtype: coax"
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 76,
+      "heightMM": 36,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "intentionallyEmpty": true,
+      "notes": "Clean protective test instrument surface.",
+      "elements": []
+    }
+  }
+}

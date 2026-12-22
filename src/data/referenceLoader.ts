@@ -56,6 +56,7 @@ export type ResolvedPortSubtype =
   | 'dc-barrel'
   | 'dc-terminal'
   | 'iec-c14'
+  | 'coax'
   | 'sim-microsd'
   | 'kensington';
 
@@ -115,7 +116,8 @@ export function resolveElementSubtype(el: ReferenceElement): ResolvedPortSubtype
       s === 'usbC' ||
       s === 'dc-barrel' ||
       s === 'dc-terminal' ||
-      s === 'iec-c14'
+      s === 'iec-c14' ||
+      s === 'coax'
     ) {
       return s;
     }
@@ -145,7 +147,8 @@ export function resolveElementSubtype(el: ReferenceElement): ResolvedPortSubtype
   if (combined.includes('sc/upc') || combined.includes('scupc') || (combined.includes('ceramic sleeve') && combined.includes('blue'))) {
     return 'scUpc';
   }
-  if (combined.includes('6p2c') || combined.includes('rj11') || combined.includes('pots')) return 'pots-rj11';
+  if (combined.includes('6p2c') || combined.includes('rj11') || combined.includes('pots') || combined.includes('dsl')) return 'pots-rj11';
+  if (combined.includes('coax') || combined.includes('f-connector') || combined.includes('docsis')) return 'coax';
   return 'rj45';
 }
 

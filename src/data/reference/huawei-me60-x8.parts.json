@@ -1,0 +1,363 @@
+{
+  "deviceId": "huawei-me60-x8",
+  "documentedLayout": true,
+  "disclaimer": {
+    "en": "Illustrative internal assembly layout based on published hardware specs. Screw positions and PCB routing are generic.",
+    "bn": "প্রকাশিত স্পেসিফিকেশনের ওপর ভিত্তি করে উদাহরণস্বরূপ অভ্যন্তরীণ লেআউট। স্ক্রু ও PCB রাউটিং সাধারণীকৃত।"
+  },
+  "sourceSummary": "Huawei ME60-X8 hardware description (14U, 8× LPU, 2× SRU, 1× SFU, -48V DC)",
+  "parts": [
+    {
+      "id": "bottom-plate",
+      "order": 1,
+      "name": {
+        "en": "14U Subrack Frame & Backplane",
+        "bn": "14U সাবর‍্যাক ফ্রেম ও ব্যাকপ্লেন"
+      },
+      "function": {
+        "en": "Structural lower enclosure supporting PCB standoffs, grounding, and EMI shielding.",
+        "bn": "PCB স্ট্যান্ডঅফ, গ্রাউন্ডিং এবং EMI শিল্ডিংয়ের জন্য নিচের মূল কাঠামো।"
+      },
+      "keySpec": "442 × 650 × 620 mm",
+      "material": "Powder-coated steel",
+      "fasteners": "M3 standoffs",
+      "tool": "ESD Wrist Strap",
+      "connections": [
+        "pcb",
+        "psu"
+      ],
+      "kind": "bottom-plate",
+      "sizeMm": [
+        438,
+        8,
+        646
+      ],
+      "offsetMm": [
+        0,
+        -279,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        -279,
+        0
+      ],
+      "assemblyOrder": 1,
+      "documented": true,
+      "source": "Huawei ME60-X8 hardware description (14U, 8× LPU, 2× SRU, 1× SFU, -48V DC)",
+      "qty": 1
+    },
+    {
+      "id": "pcb",
+      "order": 2,
+      "name": {
+        "en": "High-Speed Passive Backplane",
+        "bn": "হাই-স্পিড প্যাসিভ ব্যাকপ্লেন"
+      },
+      "function": {
+        "en": "Main multi-layer circuit board integrating switching/routing logic, PHYs, and power regulation.",
+        "bn": "সুইচিং/রাউটিং লজিক, PHY এবং পাওয়ার রেগুলেশন ধারণকারী মূল সার্কিট বোর্ড।"
+      },
+      "keySpec": "Dual SRU + SFU + 8× LPU slots",
+      "material": "FR-4 multi-layer PCB",
+      "fasteners": "M3 mounting screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate",
+        "soc-heatsink",
+        "psu"
+      ],
+      "kind": "pcb",
+      "sizeMm": [
+        388.96,
+        4,
+        520
+      ],
+      "offsetMm": [
+        0,
+        -124,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        49.6,
+        0
+      ],
+      "assemblyOrder": 2,
+      "documented": true,
+      "source": "Huawei ME60-X8 hardware description (14U, 8× LPU, 2× SRU, 1× SFU, -48V DC)",
+      "qty": 1
+    },
+    {
+      "id": "soc-heatsink",
+      "order": 3,
+      "name": {
+        "en": "Main Processor & Heatsink",
+        "bn": "মূল প্রসেসর ও হিটসিঙ্ক"
+      },
+      "function": {
+        "en": "Extruded aluminum cooling block dissipating heat from the control/forwarding silicon.",
+        "bn": "প্রসেসর ও ফরওয়ার্ডিং চিপের তাপ নির্গমনের জন্য অ্যালুমিনিয়াম হিটসিঙ্ক।"
+      },
+      "keySpec": "Dual SRU + SFU + 8× LPU slots",
+      "material": "Extruded aluminum 6063",
+      "fasteners": "Spring clips / thermal pad",
+      "tool": "ESD Tweezers",
+      "connections": [
+        "pcb"
+      ],
+      "kind": "soc-heatsink",
+      "sizeMm": [
+        78,
+        26,
+        74
+      ],
+      "offsetMm": [
+        -61.88,
+        0,
+        -32.5
+      ],
+      "explodeVectorMm": [
+        -44.2,
+        279,
+        0
+      ],
+      "assemblyOrder": 3,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "psu",
+      "order": 4,
+      "name": {
+        "en": "2+2 Redundant -48V DC Shelves",
+        "bn": "২+২ রিডানডেন্ট -৪৮V DC শেলফ"
+      },
+      "function": {
+        "en": "Converts incoming mains/DC power into regulated internal voltage rails.",
+        "bn": "ইনপুট AC/DC পাওয়ারকে অভ্যন্তরীণ নিয়ন্ত্রিত ভোল্টেজে রূপান্তর করে।"
+      },
+      "keySpec": "-48V DC · ~2340 W typical max",
+      "material": "Galvanized steel cage / SMPS PCB",
+      "fasteners": "Captive latch or screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate",
+        "pcb"
+      ],
+      "kind": "psu",
+      "sizeMm": [
+        123.76,
+        85,
+        140
+      ],
+      "offsetMm": [
+        123.76,
+        -62,
+        -117
+      ],
+      "explodeVectorMm": [
+        97.24,
+        93,
+        -130
+      ],
+      "assemblyOrder": 4,
+      "documented": true,
+      "source": "Huawei ME60-X8 hardware description (14U, 8× LPU, 2× SRU, 1× SFU, -48V DC)",
+      "qty": 2
+    },
+    {
+      "id": "sfp-cages",
+      "order": 5,
+      "name": {
+        "en": "Optical SFP/SFP28 Cage Bank",
+        "bn": "অপটিক্যাল SFP/SFP28 কেজ ব্যাংক"
+      },
+      "function": {
+        "en": "EMI-shielded cages accepting pluggable optical and DAC transceivers.",
+        "bn": "প্লাগেবল অপটিক্যাল ও DAC মডিউল ধারণ করার EMI-শিল্ডেড কেজ।"
+      },
+      "keySpec": "MSA compliant pluggable cages",
+      "material": "Nickel-plated zinc alloy",
+      "fasteners": "Press-fit EMI pins",
+      "tool": "Factory press fixture",
+      "connections": [
+        "pcb",
+        "faceplate"
+      ],
+      "kind": "sfp-cages",
+      "sizeMm": [
+        120,
+        18,
+        48
+      ],
+      "offsetMm": [
+        61.88,
+        0,
+        221.00000000000003
+      ],
+      "explodeVectorMm": [
+        0,
+        12,
+        162.5
+      ],
+      "assemblyOrder": 5,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "fan",
+      "order": 6,
+      "name": {
+        "en": "PWM Cooling Fan Assembly",
+        "bn": "PWM কুলিং ফ্যান অ্যাসেম্বলি"
+      },
+      "function": {
+        "en": "Provides front-to-back or side forced-air cooling across heatsinks and optics.",
+        "bn": "হিটসিঙ্ক ও অপটিক্যাল মডিউলের ভেতর দিয়ে বায়ু প্রবাহ নিশ্চিত করে।"
+      },
+      "keySpec": "Hot-swap / internal DC fan tray",
+      "material": "Glass-filled PBT",
+      "fasteners": "M3 screws / slide tray",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "bottom-plate",
+        "pcb"
+      ],
+      "kind": "fan",
+      "sizeMm": [
+        106.08,
+        60,
+        36
+      ],
+      "offsetMm": [
+        -141.44,
+        0,
+        -221.00000000000003
+      ],
+      "explodeVectorMm": [
+        -66.3,
+        14,
+        -156
+      ],
+      "assemblyOrder": 6,
+      "documented": false,
+      "qty": 2
+    },
+    {
+      "id": "rack-ears",
+      "order": 7,
+      "name": {
+        "en": "19-inch Rack Mount Ears",
+        "bn": "১৯-ইঞ্চি র‍্যাক মাউন্ট ইয়ার"
+      },
+      "function": {
+        "en": "EIA-310 steel L-brackets for mounting in standard ISP cabinets.",
+        "bn": "১৯-ইঞ্চি ISP র‍্যাকে মাউন্ট করার EIA-310 ব্র্যাকেট।"
+      },
+      "keySpec": "EIA-310 · 465.1 mm hole center",
+      "material": "Powder-coated steel",
+      "fasteners": "M4 countersunk screws",
+      "tool": "#2 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "rack-ears",
+      "sizeMm": [
+        20,
+        88,
+        28
+      ],
+      "offsetMm": [
+        -231,
+        0,
+        273
+      ],
+      "explodeVectorMm": [
+        -61.88,
+        0,
+        20
+      ],
+      "assemblyOrder": 7,
+      "documented": true,
+      "qty": 2
+    },
+    {
+      "id": "faceplate",
+      "order": 8,
+      "name": {
+        "en": "Front Silkscreen Faceplate",
+        "bn": "সামনের ফেসপ্লেট"
+      },
+      "function": {
+        "en": "Provides port labeling, LED light pipes, and EMI front bezel framing.",
+        "bn": "পোর্ট লেবেল, LED লাইট পাইপ এবং সামনের EMI ফ্রেম।"
+      },
+      "keySpec": "442 × 620 mm front bezel",
+      "material": "Anodized aluminum",
+      "fasteners": "Clip tabs / side screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate"
+      ],
+      "kind": "faceplate",
+      "sizeMm": [
+        442,
+        618,
+        4.5
+      ],
+      "offsetMm": [
+        0,
+        0,
+        325
+      ],
+      "explodeVectorMm": [
+        0,
+        0,
+        227.49999999999997
+      ],
+      "assemblyOrder": 8,
+      "documented": false,
+      "qty": 1
+    },
+    {
+      "id": "top-cover",
+      "order": 9,
+      "name": {
+        "en": "Top Enclosure Lid",
+        "bn": "উপরের ঢাকনা"
+      },
+      "function": {
+        "en": "Protects internal electronics from dust/ESD and directs cooling airflow.",
+        "bn": "ভেতরের যন্ত্রাংশকে ধুলাবালি ও ESD থেকে রক্ষা করে।"
+      },
+      "keySpec": "442 × 650 mm vented lid",
+      "material": "Powder-coated steel",
+      "fasteners": "M3 perimeter screws",
+      "tool": "#1 Phillips Driver",
+      "connections": [
+        "bottom-plate",
+        "faceplate"
+      ],
+      "kind": "top-cover",
+      "sizeMm": [
+        438,
+        6,
+        646
+      ],
+      "offsetMm": [
+        0,
+        279,
+        0
+      ],
+      "explodeVectorMm": [
+        0,
+        341,
+        0
+      ],
+      "assemblyOrder": 9,
+      "documented": false,
+      "qty": 1
+    }
+  ]
+}

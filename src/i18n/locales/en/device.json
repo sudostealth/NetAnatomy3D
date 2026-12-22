@@ -140,5 +140,16 @@
     "move": "Move",
     "recenter": "Re-center",
     "panHint": "Left drag: Rotate · Shift/Right drag or Move: Pan · Arrows: Nudge · R: Reset"
+  },
+  "vnf": {
+    "toggle": "Logical Layer (VNF)",
+    "hide": "Hide Logical Layer",
+    "title": "Virtual Functions & Logical Interfaces",
+    "note": "Logical software plane only — not physical front-panel ports.",
+    "functions": "Hosted VNFs",
+    "interfaces": "3GPP Reference Points",
+    "controlPlane": "Control",
+    "userPlane": "User",
+    "mgmtPlane": "Mgmt"
   }
 }

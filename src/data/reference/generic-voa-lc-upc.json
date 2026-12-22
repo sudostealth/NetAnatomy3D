@@ -1,0 +1,151 @@
+{
+  "deviceId": "generic-voa-lc-upc",
+  "brand": "netanatomy-lab",
+  "model": "REF-VOA-LCUPC",
+  "name": "Generic Variable Optical Attenuator (VOA · 0–30 dB)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 68,
+    "height": 14,
+    "depth": 26
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "Variable Optical Attenuator Test Bench Reference",
+      "url": "https://www.itu.int/",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic inline manual LC/UPC Variable Optical Attenuator reference design.",
+  "faces": {
+    "front": {
+      "widthMM": 68,
+      "heightMM": 14,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "rear": {
+      "widthMM": 68,
+      "heightMM": 14,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 26,
+      "heightMM": 14,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "lc-in",
+          "kind": "port",
+          "label": "IN",
+          "position": {
+            "x": 13,
+            "y": 7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 9
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lc-in\"; Interface subtype: lc"
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 26,
+      "heightMM": 14,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "lc-out",
+          "kind": "port",
+          "label": "OUT",
+          "position": {
+            "x": 13,
+            "y": 7,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 9
+          },
+          "shape": "rect",
+          "color": "Blue LC/UPC duplex adapter",
+          "material": "PBT blue housing + 1.25 mm ceramic sleeve",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"lc-out\"; Interface subtype: lc"
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 68,
+      "heightMM": 26,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "voa-dial",
+          "kind": "button",
+          "label": "0-30dB",
+          "position": {
+            "x": 34,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 18,
+            "heightMM": 18
+          },
+          "shape": "round",
+          "color": "Brass collar + matte black dial",
+          "material": "ABS / brass mechanical hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "voa-dial"
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 68,
+      "heightMM": 26,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    }
+  }
+}

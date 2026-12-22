@@ -1,0 +1,235 @@
+{
+  "deviceId": "generic-coax-splitter-4way",
+  "brand": "netanatomy-lab",
+  "model": "REF-COAX-1X4",
+  "name": "Generic 4-Way Coaxial RF Splitter (5–1002 MHz)",
+  "priorityGroup": "standard",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 86,
+    "height": 49,
+    "depth": 16.5
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "SCTE Coaxial RF Splitter Reference",
+      "url": "https://www.scte.org/",
+      "retrievedAt": "2026-12-21",
+      "sourceType": "catalog-spec"
+    }
+  ],
+  "notes": "Generic 4-way 5–1002 MHz F-type coaxial splitter matching standard zinc die-cast enclosure (~86 × 49 × 16.5 mm).",
+  "faces": {
+    "front": {
+      "widthMM": 86,
+      "heightMM": 49,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "lbl",
+          "kind": "label",
+          "label": "4-WAY · 5-1002 MHz",
+          "position": {
+            "x": 43,
+            "y": 24.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 66,
+            "heightMM": 16
+          },
+          "shape": "rect",
+          "color": "Slate powder-coated steel",
+          "material": "Steel / ABS enclosure hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label element on front face."
+        },
+        {
+          "id": "gnd",
+          "kind": "ground-lug",
+          "label": "GND",
+          "position": {
+            "x": 74,
+            "y": 37,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 7,
+            "heightMM": 7
+          },
+          "shape": "round",
+          "color": "Brass grounding stud",
+          "material": "Brass hex stud",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "groundStud element on front face."
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 86,
+      "heightMM": 49,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "left": {
+      "widthMM": 16.5,
+      "heightMM": 49,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "right": {
+      "widthMM": 16.5,
+      "heightMM": 49,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "intentionallyEmpty": true,
+      "notes": "Clean passive enclosure surface.",
+      "elements": []
+    },
+    "top": {
+      "widthMM": 86,
+      "heightMM": 16.5,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "rf-in",
+          "kind": "port",
+          "label": "IN",
+          "position": {
+            "x": 43,
+            "y": 8.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 12
+          },
+          "shape": "round",
+          "color": "Nickel-plated threaded barrel + white PTFE",
+          "material": "Nickel-plated zinc/brass + PTFE",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"rf-in\"; Interface subtype: coax"
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 86,
+      "heightMM": 16.5,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Passive adapter/enclosure layout derived from datasheet/industry reference.",
+      "elements": [
+        {
+          "id": "rf-out-1",
+          "kind": "port",
+          "label": "OUT 1",
+          "position": {
+            "x": 14,
+            "y": 8.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 12
+          },
+          "shape": "round",
+          "color": "Nickel-plated threaded barrel + white PTFE",
+          "material": "Nickel-plated zinc/brass + PTFE",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"rf-out-1\"; Interface subtype: coax"
+        },
+        {
+          "id": "rf-out-2",
+          "kind": "port",
+          "label": "OUT 2",
+          "position": {
+            "x": 33.3,
+            "y": 8.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 12
+          },
+          "shape": "round",
+          "color": "Nickel-plated threaded barrel + white PTFE",
+          "material": "Nickel-plated zinc/brass + PTFE",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"rf-out-2\"; Interface subtype: coax"
+        },
+        {
+          "id": "rf-out-3",
+          "kind": "port",
+          "label": "OUT 3",
+          "position": {
+            "x": 52.6,
+            "y": 8.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 12
+          },
+          "shape": "round",
+          "color": "Nickel-plated threaded barrel + white PTFE",
+          "material": "Nickel-plated zinc/brass + PTFE",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"rf-out-3\"; Interface subtype: coax"
+        },
+        {
+          "id": "rf-out-4",
+          "kind": "port",
+          "label": "OUT 4",
+          "position": {
+            "x": 71.9,
+            "y": 8.25,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 12,
+            "heightMM": 12
+          },
+          "shape": "round",
+          "color": "Nickel-plated threaded barrel + white PTFE",
+          "material": "Nickel-plated zinc/brass + PTFE",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Linked device port/LED ID: \"rf-out-4\"; Interface subtype: coax"
+        }
+      ]
+    }
+  }
+}

@@ -98,6 +98,48 @@
     "bangladeshRelevance": "Known across NTTN and telecom builds for low-loss PLC splitters and optical cables."
   },
   {
+    "id": "fortinet",
+    "name": "Fortinet",
+    "country": "USA",
+    "focus": "Next-Generation Firewalls (NGFW), SD-WAN & Edge Security Appliances",
+    "bangladeshRelevance": "Widely deployed at enterprise branches, banks, and corporate ISP WAN edges for firewalling and IPsec VPN."
+  },
+  {
+    "id": "f5",
+    "name": "F5",
+    "country": "USA",
+    "focus": "Application Delivery Controllers (ADC) & Hardware Load Balancers",
+    "bangladeshRelevance": "Used in telecom cores, banks, and high-availability data centers for L4–L7 traffic balancing and SSL offload."
+  },
+  {
+    "id": "exfo",
+    "name": "EXFO",
+    "country": "Canada",
+    "focus": "Optical Power Meters, Light Sources, OTDRs & Fiber Test Instruments",
+    "bangladeshRelevance": "Widely used by NTTN operators, telecom engineers, and ISP NOCs for FTTH loss testing and fault location."
+  },
+  {
+    "id": "fluke-networks",
+    "name": "Fluke Networks",
+    "country": "USA",
+    "focus": "Copper & Fiber Cabling Certifiers, Verifiers & Network Testers",
+    "bangladeshRelevance": "Industry standard tool for verifying Cat6/Cat6a patch runs, PoE delivery, and enterprise LAN faults."
+  },
+  {
+    "id": "apc",
+    "name": "APC by Schneider Electric",
+    "country": "USA",
+    "focus": "19-Inch Rack Cabinets, PDUs & Online Double-Conversion UPS Systems",
+    "bangladeshRelevance": "Standard power protection, rack enclosures, and PDUs in ISP NOCs, POPs, and Tier-3 data centers."
+  },
+  {
+    "id": "rakwireless",
+    "name": "RAKwireless",
+    "country": "China",
+    "focus": "LoRaWAN Gateways, Industrial IoT Enclosures & WisGate Platforms",
+    "bangladeshRelevance": "Deployed for smart agriculture, utility metering, and outdoor LoRaWAN telemetry backhaul."
+  },
+  {
     "id": "netanatomy-lab",
     "name": "NetAnatomy Reference Lab",
     "country": "Engineering Reference",

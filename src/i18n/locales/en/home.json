@@ -10,7 +10,12 @@
     "devices": "Devices",
     "ports": "Ports",
     "modules": "Modules",
-    "rules": "Rules"
+    "rules": "Rules",
+    "active": "Active",
+    "passive": "Passive & cabling",
+    "test": "Test & measurement",
+    "infrastructure": "Rack & power",
+    "service": "Service nodes"
   },
   "rackNav": {
     "ariaLabel": "Home sections",

@@ -26,8 +26,24 @@ import { PSUModule } from './PSUModule';
 import { LedIndicator } from './LedIndicator';
 import {
   ArticulatedAntenna,
+  BlankPanelPlate,
   BlueprintDimensionsOverlay,
+  BrushStripMesh,
+  CableGlandMesh,
+  CoaxFConnectorMesh,
+  EnclosureLatchMesh,
+  FrontBezelLockMesh,
+  IecC13OutletMesh,
+  IpmiPortMesh,
+  LcdStatusDisplay,
   LineCardCarrier,
+  NvmeDriveBayMesh,
+  OfiClampHeadMesh,
+  PcieCardMesh,
+  RackCabinetFrontMesh,
+  RedundantPsuC14Mesh,
+  VflLaserEmitterMesh,
+  VoaDialMesh,
 } from './SpecialtyParts';
 import {
   REF_FACE_NAMES,
@@ -122,6 +138,11 @@ export function ReferenceChassisBuilder({
   const isBlueprint = renderMode === 'blueprint';
   const deviceType = useMemo(() => mapCategoryToLedDeviceType(device.category), [device.category]);
   const partsTree = useMemo(() => getDevicePartsTree(device), [device]);
+  const isPen =
+    device.category === 'test-instrument' &&
+    dims.width <= 32 &&
+    dims.depth <= 32 &&
+    dims.height >= 120;
 
   const clippingPlanes = useMemo(() => {
     if (sectionCutAxis === 'off') return undefined;
@@ -275,11 +296,12 @@ export function ReferenceChassisBuilder({
 
         // Copper RJ45 / Console / POTS RJ11
         if (
-          el.kind === 'console' ||
-          (el.kind === 'port' &&
-            (parsed.subtype === 'rj45' ||
-              parsed.subtype === 'console-rj45' ||
-              parsed.subtype === 'pots-rj11'))
+          !parsed.isLineCardCarrier &&
+          (el.kind === 'console' ||
+            (el.kind === 'port' &&
+              (parsed.subtype === 'rj45' ||
+                parsed.subtype === 'console-rj45' ||
+                parsed.subtype === 'pots-rj11')))
         ) {
           const list = parsed.instances.map((inst) => ({
             key: `${face}-${el.id}-${inst.instanceIndex}`,
@@ -419,12 +441,16 @@ export function ReferenceChassisBuilder({
         />
       )}
 
-      {layers.body && !xrayMode && !isTeardownActive && (
+      {layers.body && !xrayMode && !isTeardownActive && device.category !== 'splice-closure' && !isPen && (
         <Faceplate
           reference={reference}
           showLabels={layers.labels}
           showMissingOverlay={true}
-          isPlastic={profile.isPlastic}
+          isPlastic={
+            profile.isPlastic ||
+            device.faces?.front?.material?.finish === 'whiteAbsMatte' ||
+            device.faces?.front?.material?.finish === 'whitePolycarbonate'
+          }
           isDisc={profile.isDisc}
           blueprintMode={isBlueprint}
           onMeasureClick={handleMeasureClick}
@@ -506,7 +532,23 @@ export function ReferenceChassisBuilder({
           );
         }
 
-        if (kind === 'port') {
+        if (kind === 'port' && parsed.subtype === 'coax') {
+          if (!layers.ports) return null;
+          return (
+            <CoaxFConnectorMesh
+              key={key}
+              position={position}
+              rotation={rotation}
+              linkedId={parsed.linkedId}
+              elementId={parsed.element.id}
+              onSelect={handleSelect}
+              onHover={handleHover}
+              onMeasureClick={handleMeasureClick as never}
+            />
+          );
+        }
+
+        if (kind === 'port' && !parsed.isLineCardCarrier) {
           if (!layers.ports) return null;
           return (
             <FiberCouplerPort
@@ -556,9 +598,182 @@ export function ReferenceChassisBuilder({
 
         if (!layers.body) return null;
 
-        if (kind === 'sfp-cage' && parsed.isLineCardCarrier) {
+        if ((kind === 'sfp-cage' || kind === 'port') && parsed.isLineCardCarrier) {
           return (
             <LineCardCarrier
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+              powerOn={ledState.powerOn}
+            />
+          );
+        }
+
+        if (kind === 'blank-panel') {
+          return (
+            <BlankPanelPlate
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+            />
+          );
+        }
+
+        if (kind === 'lcd') {
+          return (
+            <LcdStatusDisplay
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+              powerOn={ledState.powerOn}
+            />
+          );
+        }
+
+        if (kind === 'ground-lug' && parsed.element.notes.includes('cable-gland')) {
+          return (
+            <CableGlandMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+            />
+          );
+        }
+
+        if (kind === 'button' && parsed.element.notes.includes('voa-dial')) {
+          return (
+            <VoaDialMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+            />
+          );
+        }
+
+        if (kind === 'button' && parsed.element.notes.includes('enclosure-latch')) {
+          return (
+            <EnclosureLatchMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+            />
+          );
+        }
+
+        if (kind === 'button' && parsed.element.notes.includes('vfl-emitter')) {
+          return (
+            <VflLaserEmitterMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+              powerOn={ledState.powerOn}
+            />
+          );
+        }
+
+        if (kind === 'button' && parsed.element.notes.includes('ofi-clamp')) {
+          return (
+            <OfiClampHeadMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+            />
+          );
+        }
+
+        if (kind === 'button' && parsed.element.notes.includes('iec-c13')) {
+          return (
+            <IecC13OutletMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+            />
+          );
+        }
+
+        if (kind === 'button' && parsed.element.notes.includes('brush-strip')) {
+          return (
+            <BrushStripMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+            />
+          );
+        }
+
+        if (kind === 'button' && parsed.element.notes.includes('drive-bay')) {
+          return (
+            <NvmeDriveBayMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+              powerOn={ledState.powerOn}
+            />
+          );
+        }
+
+        if (kind === 'button' && (parsed.element.notes.includes('pcie-gpu') || parsed.element.notes.includes('pcie-nic'))) {
+          return (
+            <PcieCardMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+              mode={parsed.element.notes.includes('pcie-gpu') ? 'gpu' : 'nic'}
+              powerOn={ledState.powerOn}
+            />
+          );
+        }
+
+        if ((kind === 'button' || kind === 'port') && parsed.element.notes.includes('ipmi-port')) {
+          return (
+            <IpmiPortMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+              powerOn={ledState.powerOn}
+            />
+          );
+        }
+
+        if ((kind === 'button' || kind === 'psu') && parsed.element.notes.includes('psu-c14')) {
+          return (
+            <RedundantPsuC14Mesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+              powerOn={ledState.powerOn}
+            />
+          );
+        }
+
+        if (kind === 'button' && parsed.element.notes.includes('front-bezel')) {
+          return (
+            <FrontBezelLockMesh
+              key={key}
+              parsed={parsed}
+              position={position}
+              rotation={rotation}
+            />
+          );
+        }
+
+        if (kind === 'button' && parsed.element.notes.includes('rack-door')) {
+          return (
+            <RackCabinetFrontMesh
               key={key}
               parsed={parsed}
               position={position}

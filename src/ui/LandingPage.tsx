@@ -25,6 +25,7 @@ import {
   getDevices,
   getModules,
 } from '../data/loader';
+import { CATALOG_GROUPS, countDevicesByGroup } from '../data/categories';
 import { useLocale } from '../lib/i18nFormat';
 import { HeroTopology3D } from '../three/HeroTopology3D';
 import { Card } from './primitives';
@@ -250,15 +251,38 @@ function LandingPageContent() {
 
           <div
             data-testid="hero-stats"
-            className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-[14px] border-t border-white/[0.08] bg-[#0B0F17]/86 px-4 py-5 text-[15px] text-[var(--text-secondary)]"
+            className="mt-10 space-y-3 rounded-[14px] border-t border-white/[0.08] bg-[#0B0F17]/86 px-4 py-5 text-[15px] text-[var(--text-secondary)]"
           >
-            <SignalStat target={devices.length} label={t('stats.devices')} strength={0.92} delay={0} />
-            <span className="hidden h-1 w-1 rounded-full bg-slate-500 sm:inline-block" aria-hidden="true" />
-            <SignalStat target={totalPorts} label={t('stats.ports')} strength={0.96} delay={0.08} />
-            <span className="hidden h-1 w-1 rounded-full bg-slate-500 sm:inline-block" aria-hidden="true" />
-            <SignalStat target={modules.length} label={t('stats.modules')} strength={0.78} delay={0.16} />
-            <span className="hidden h-1 w-1 rounded-full bg-slate-500 sm:inline-block" aria-hidden="true" />
-            <SignalStat target={rules.length} label={t('stats.rules')} strength={0.85} delay={0.24} />
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+              <SignalStat target={devices.length} label={t('stats.devices')} strength={0.92} delay={0} />
+              <span className="hidden h-1 w-1 rounded-full bg-slate-500 sm:inline-block" aria-hidden="true" />
+              <SignalStat target={totalPorts} label={t('stats.ports')} strength={0.96} delay={0.08} />
+              <span className="hidden h-1 w-1 rounded-full bg-slate-500 sm:inline-block" aria-hidden="true" />
+              <SignalStat target={modules.length} label={t('stats.modules')} strength={0.78} delay={0.16} />
+              <span className="hidden h-1 w-1 rounded-full bg-slate-500 sm:inline-block" aria-hidden="true" />
+              <SignalStat target={rules.length} label={t('stats.rules')} strength={0.85} delay={0.24} />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-white/[0.06] pt-3">
+              {(() => {
+                const groupCounts = countDevicesByGroup(devices);
+                return CATALOG_GROUPS.map((group) => (
+                  <Link
+                    key={group.id}
+                    to={`/catalog?group=${group.id}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#111827]/85 px-3 py-1 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[#5EEAD4]/40 hover:text-[#5EEAD4]"
+                  >
+                    <span>{t(group.homeStatKey)}</span>
+                    <span
+                      data-readout
+                      className="font-mono text-[13px] font-semibold text-[#5EEAD4] tabular-nums"
+                    >
+                      {n(groupCounts[group.id])}
+                    </span>
+                  </Link>
+                ));
+              })()}
+            </div>
           </div>
         </section>
 
