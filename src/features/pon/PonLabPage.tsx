@@ -7,6 +7,8 @@ import {
   RotateCcw,
   Terminal,
 } from 'lucide-react';
+import { SimTerminalPanel } from '../cli/SimTerminalPanel';
+import { LabFaultDrawer } from '../sim-teach/LabFaultDrawer';
 import {
   PonSimulator,
   SPLITTER_TYPICAL_LOSS_DB,
@@ -319,6 +321,18 @@ export function PonLabPage() {
           </div>
         </div>
       </div>
+
+      {/* Interactive OLT CLI Terminal (Phase SIM-4) */}
+      <div className="space-y-2">
+        <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+          <Terminal className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+          <span>Interactive OLT CLI Terminal (BDCOM / VSOL)</span>
+        </div>
+        <SimTerminalPanel defaultVendor="olt" hostname="BDCOM-OLT" model="GP3600-08" compact />
+      </div>
+
+      {/* Shared 17-Fault Injection Panel */}
+      <LabFaultDrawer labTitle="PON Fiber Lab" />
     </div>
   );
 }

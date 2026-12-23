@@ -5,9 +5,21 @@ import { buildVendorCliPlaybook } from '../../engine/devicePhaseU3';
 import { SourceBadge } from '../../ui/SourceBadge';
 import { GlossaryText } from '../../ui/GlossaryTerm';
 import { useLocale } from '../../lib/i18nFormat';
+import { SimTerminalPanel } from '../cli/SimTerminalPanel';
+import type { CliVendor } from '../../sim/cli';
 
 interface ConfigCliPanelProps {
   device: DeviceData;
+}
+
+function inferCliVendor(device: DeviceData): CliVendor {
+  const brand = device.brand.toLowerCase();
+  if (device.category === 'olt' || brand === 'vsol' || brand === 'bdcom' || brand === 'cdata' || brand === 'fiberhome') {
+    return 'olt';
+  }
+  if (brand === 'cisco') return 'cisco';
+  if (brand === 'huawei' || brand === 'zte') return 'huawei';
+  return 'routeros';
 }
 
 export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
@@ -15,6 +27,7 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
   const playbook = useMemo(() => buildVendorCliPlaybook(device), [device]);
   const [selectedFamily, setSelectedFamily] = useState<string>(playbook.primaryFamily);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const defaultVendor = useMemo(() => inferCliVendor(device), [device]);
 
   const activeFamily = playbook.families.includes(selectedFamily)
     ? selectedFamily
@@ -46,6 +59,14 @@ export function ConfigCliPanel({ device }: ConfigCliPanelProps) {
           {t('config.note')}
         </p>
       </div>
+
+      {/* Live Interactive CLI Terminal (Phase SIM-4) */}
+      <SimTerminalPanel
+        defaultVendor={defaultVendor}
+        hostname={device.model.replaceAll(' ', '-').toUpperCase().slice(0, 18)}
+        model={device.model}
+        compact
+      />
 
       {/* Vendor Family Selector */}
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Vendor CLI family">

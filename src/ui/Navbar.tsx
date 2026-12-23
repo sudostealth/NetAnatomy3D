@@ -6,6 +6,8 @@ import {
   Box,
   Cable,
   ChevronDown,
+  ClipboardCheck,
+  Gauge,
   Globe,
   Menu,
   Network,
@@ -151,7 +153,9 @@ export function Navbar() {
     location.pathname === '/lab' ||
     location.pathname === '/labs/rack' ||
     location.pathname === '/labs/network' ||
-    location.pathname === '/labs/pon';
+    location.pathname === '/labs/pon' ||
+    location.pathname === '/labs/services' ||
+    location.pathname === '/labs/missions';
 
   // Close menus on navigation
   useEffect(() => {
@@ -250,6 +254,20 @@ export function Navbar() {
       description: t('nav.ponLabDesc'),
       icon: Cable,
       accent: 'text-[#38BDF8]',
+    },
+    {
+      to: '/labs/services',
+      title: t('nav.servicesLab'),
+      description: t('nav.servicesLabDesc'),
+      icon: Gauge,
+      accent: 'text-[#C084FC]',
+    },
+    {
+      to: '/labs/missions',
+      title: t('nav.missionsLab'),
+      description: t('nav.missionsLabDesc'),
+      icon: ClipboardCheck,
+      accent: 'text-[#FB7185]',
     },
   ];
 

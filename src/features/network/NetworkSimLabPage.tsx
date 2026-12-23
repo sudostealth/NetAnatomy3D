@@ -10,6 +10,8 @@ import {
   Users,
   WifiOff,
 } from 'lucide-react';
+import { SimTerminalPanel } from '../cli/SimTerminalPanel';
+import { LabFaultDrawer } from '../sim-teach/LabFaultDrawer';
 import {
   ISP_NOC_ACCESS_VLANS,
   ISP_NOC_LAYOUT,
@@ -798,6 +800,18 @@ export function NetworkSimLabPage() {
           </div>
         </div>
       </div>
+
+      {/* Interactive Multi-Vendor CLI Terminal + WinBox GUI (Phase SIM-4) */}
+      <div className="space-y-2">
+        <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+          <Terminal className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+          <span>Live CLI Terminal & WinBox GUI (POP-RTR)</span>
+        </div>
+        <SimTerminalPanel defaultVendor="routeros" hostname="POP-RTR" model="CCR2116-12G-4S+" />
+      </div>
+
+      {/* Shared 17-Fault Injection Panel */}
+      <LabFaultDrawer labTitle="ISP NOC Sim Lab" />
     </div>
   );
 }
