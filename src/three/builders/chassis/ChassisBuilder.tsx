@@ -22,6 +22,7 @@ import {
   AntennaMesh,
   BlankPanelMesh,
   ButtonElementMesh,
+  DipSwitchBankMesh,
   FanElementMesh,
   FootMesh,
   GroundStudMesh,
@@ -53,6 +54,7 @@ const LABELABLE_KINDS = new Set([
   'rackEar',
   'wallBracket',
   'stickerArea',
+  'dip-switch',
 ]);
 
 function getElementOutwardOffsetMm(
@@ -85,6 +87,7 @@ function getCalloutTitle(el: FaceElementData): string {
   if (el.kind === 'antenna') return 'Wi-Fi Antenna';
   if (el.kind === 'groundStud') return 'GND Stud';
   if (el.kind === 'stickerArea') return 'MAC / S/N Label';
+  if (el.kind === 'dip-switch') return 'DIP Switch';
   return el.id;
 }
 
@@ -368,6 +371,7 @@ export function ChassisBuilder({ device }: ChassisBuilderProps) {
                       {el.kind === 'foot' && <FootMesh element={el} />}
                       {el.kind === 'antenna' && <AntennaMesh element={el} />}
                       {el.kind === 'groundStud' && <GroundStudMesh />}
+                      {el.kind === 'dip-switch' && <DipSwitchBankMesh element={el} />}
                     </group>
                   </group>
                 );

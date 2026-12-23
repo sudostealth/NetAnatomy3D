@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23",
+  "policy": "PRIVATE REFERENCE ONLY for measuring layout/proportions in dev. Never ship reference photos as textures, never use brand logos or copyrighted artwork.",
+  "userPhotos": [
+    {
+      "path": "/reference-intake/_user-photos/mc-dual-sc-utp.png",
+      "description": "Dark metal MC, front: SC TX + SC RX, LED matrix (1000M, 100M, Link/Act, FDX, PWR), RJ45 UTP",
+      "status": "awaiting-local-file",
+      "linkedDeviceId": "generic-mc-1g-dual-sc-utp"
+    },
+    {
+      "path": "/reference-intake/_user-photos/mc-atop-10gtek.png",
+      "description": "Two MC brands: dark metal, TX/RX SC, LED cluster, RJ45, side vent slots",
+      "status": "awaiting-local-file",
+      "linkedDeviceId": "generic-mc-1g-dual-sc-utp"
+    },
+    {
+      "path": "/reference-intake/_user-photos/mc-sfp-to-sfp.png",
+      "description": "Two SFP cages (Fiber A MM / Fiber B SM), LINKA, LINKB, PWR LEDs, side vent slots, screws, printed text on top",
+      "status": "awaiting-local-file",
+      "linkedDeviceId": "generic-mc-sfp-to-sfp"
+    }
+  ],
+  "entries": [
+    {
+      "deviceId": "mikrotik-ccr2004-1g-12s-2xs",
+      "status": "found",
+      "retrievedAt": "2026-12-23",
+      "sources": [
+        { "kind": "product-page", "url": "https://mikrotik.com/product/ccr2004_1g_12s_2xs", "httpStatus": 200, "note": "443 x 224 x 44 mm" },
+        { "kind": "quick-guide", "url": "https://manual.mikrotik.com/hardware/quick-guide-ccr2004-1g-12s-plus-2xs", "httpStatus": 200, "note": "Panel diagram, ports, LEDs" },
+        { "kind": "hardware-manual", "url": "https://manual.mikrotik.com/hardware/ccr2004-1g-12s-plus-2xs", "httpStatus": 200 },
+        { "kind": "help-docs", "url": "https://help.mikrotik.com/docs/spaces/UM/pages/23396361/CCR2004-1G-12S%2B2XS", "httpStatus": 200 },
+        { "kind": "retailer", "url": "https://www.pbtech.co.nz/product/NETMKT10201/MikroTik-RouterBOARD-CCR2004-1G-12S2XS-Cloud-Core", "httpStatus": 200, "note": "2 fans, 12 SFP+, 2 SFP28, 1 GbE, RJ45 serial, 2.4 kg, 32 W" }
+      ],
+      "checklist": { "frontRearSides": "partial", "panelDiagram": true, "ledTable": true, "dimensionsWeight": true, "powerInput": true, "namingMatchesSku": true }
+    },
+    {
+      "deviceId": "tp-link-mc220l",
+      "status": "found",
+      "retrievedAt": "2026-12-23",
+      "sources": [
+        { "kind": "catalog", "url": "https://tp-link.com/uk/business-networking/all-omada-accessory/", "httpStatus": 200 },
+        { "kind": "product-page", "url": "https://tp-link.com/us/products/details/MC220L.html", "httpStatus": 200 },
+        { "kind": "installation-guide", "url": "https://static.tp-link.com/MC220L%28UN%29_V3_IG_1478854463310u.pdf", "httpStatus": 200, "note": "LED table: PWR, FX Link, TP Link, RX + FORCE/AUTO switch" },
+        { "kind": "datasheet", "url": "https://static.tp-link.com/Media%20Converters%20datasheet(new).pdf", "httpStatus": 200 }
+      ],
+      "checklist": { "frontRearSides": "found", "panelDiagram": true, "ledTable": true, "dimensionsWeight": true, "powerInput": true, "namingMatchesSku": true }
+    },
+    {
+      "deviceId": "vsol-v1600d4",
+      "status": "partial",
+      "retrievedAt": "2026-12-23",
+      "variantConflict": "V1600D4-L lists 2 RJ45 + 2 SFP uplinks; V1600D4-DP lists 4 RJ45 + 4 SFP/SFP+ uplinks. Keep separate exact variant entries.",
+      "sources": [
+        { "kind": "datasheet", "url": "https://cdn.shopify.com/s/files/1/0858/1703/3003/files/V1600D4-Datasheet-V1.3-EN-1.pdf", "httpStatus": 200, "note": "AC 100-240V, 30W" },
+        { "kind": "datasheet", "url": "https://flytecdatablob.blob.core.windows.net/item/V1600D4-L-Datasheet-V1.3-EN.pdf", "httpStatus": 200 },
+        { "kind": "product-page", "url": "https://www.vsolcn.com/product/layer3-4-ports-epon-olt-v1600d4-dp-bt", "httpStatus": 200, "note": "442 x 200 x 43 mm" },
+        { "kind": "datasheet", "url": "https://www.vsolcn.com/wp-content/uploads/2023/05/V1601E04-DPBT-V1.2-Datasheet-V1.0-EN.pdf", "httpStatus": 200 }
+      ],
+      "checklist": { "frontRearSides": "partial", "panelDiagram": true, "ledTable": false, "dimensionsWeight": true, "powerInput": true, "namingMatchesSku": false }
+    },
+    {
+      "deviceId": "huawei-ma5608t",
+      "status": "found",
+      "retrievedAt": "2026-12-23",
+      "sources": [
+        { "kind": "support-page", "url": "https://support.huawei.com/enterprise/en/access-network/smartax-ma5608t-pid-9121152", "httpStatus": 200 },
+        { "kind": "brochure", "url": "https://lanmarket.ua/upload/iblock/89b/89bfe080aa4fe71b6a44af567a9ec819.pdf", "httpStatus": 200, "note": "442 x 233.5 x 88 mm, 2 service slots" },
+        { "kind": "manuals", "url": "https://www.manualslib.com/products/Huawei-Smartax-Ma5608t-6924610.html", "httpStatus": 200 }
+      ],
+      "checklist": { "frontRearSides": "partial", "panelDiagram": true, "ledTable": true, "dimensionsWeight": true, "powerInput": true, "namingMatchesSku": true }
+    },
+    {
+      "deviceId": "generic-mc-1g-dual-sc-utp",
+      "status": "found",
+      "retrievedAt": "2026-12-23",
+      "sources": [{ "kind": "user-photo", "url": "file:///reference-intake/_user-photos/mc-dual-sc-utp.png", "note": "Highest trust private user reference photo" }],
+      "checklist": { "frontRearSides": "partial", "panelDiagram": false, "ledTable": true, "dimensionsWeight": true, "powerInput": true, "namingMatchesSku": true }
+    },
+    {
+      "deviceId": "generic-mc-sfp-to-sfp",
+      "status": "found",
+      "retrievedAt": "2026-12-23",
+      "sources": [{ "kind": "user-photo", "url": "file:///reference-intake/_user-photos/mc-sfp-to-sfp.png", "note": "Highest trust private user reference photo" }],
+      "checklist": { "frontRearSides": "partial", "panelDiagram": false, "ledTable": true, "dimensionsWeight": true, "powerInput": true, "namingMatchesSku": true }
+    }
+  ],
+  "pendingDiscovery": [
+    { "vendor": "Huawei", "domain": "support.huawei.com/enterprise", "models": ["HG8145V5", "HG8310M", "S5720-28P-LI-AC"] },
+    { "vendor": "ZTE", "domain": "zte.com.cn", "models": ["ZXA10 C320", "ZXHN F660", "ZXHN F670L"] },
+    { "vendor": "BDCOM", "domain": "bdcom.com.cn", "models": ["P3310C", "GP3600-08", "GP1702-1G"] },
+    { "vendor": "C-Data", "domain": "cdatatec.com", "models": ["FD1104S", "FD1608S-B0", "FD511G-X"] },
+    { "vendor": "Fiberhome", "domain": "fiberhomegroup.com", "models": ["AN5516-04", "AN5006-04", "HG6143D"] },
+    { "vendor": "Cisco", "domain": "cisco.com", "models": ["Catalyst 2960X-24TS-L", "ISR 4331", "ASR 1001-X"] },
+    { "vendor": "Juniper", "domain": "juniper.net", "models": ["MX204"] },
+    { "vendor": "TP-Link", "domain": "tp-link.com", "models": ["EAP610", "TL-SG108", "TL-MC1400", "MC210CS", "MC111CS"] },
+    { "vendor": "Ubiquiti", "domain": "ui.com", "models": ["U6-Pro", "UISP-R-Pro"] },
+    { "vendor": "Standards", "domain": "iec.ch / sff-committee", "models": ["IEC 61754 SC/LC", "SFF-8431 SFP+", "EIA-310 19-inch Rack"] }
+  ]
+}

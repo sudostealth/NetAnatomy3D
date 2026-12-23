@@ -1,0 +1,586 @@
+{
+  "standardNote": "Based on ISO/IEC 7498-1 (OSI Basic Reference Model) and RFC 1122 (Internet Host Requirements / TCP-IP suite). Real-world ISP protocols that span layers are explicitly marked as boundary cases.",
+  "layers": [
+    {
+      "number": 1,
+      "code": "L1",
+      "name": "Physical Layer",
+      "shortName": "Physical",
+      "colorToken": "#38BDF8",
+      "tcpipGroup": "link",
+      "hybridGroup": "physical",
+      "pdu": "Bits (electrical pulses, light pulses, radio waves)",
+      "addressing": "None (physical port / wavelength / medium)",
+      "purpose": "Moves raw bits over copper wires, optical fibers, or radio waves between adjacent hardware.",
+      "functions": [
+        "Defines voltage levels, optical wavelengths (1310/1490/1550 nm), and RF modulation",
+        "Controls connector shape, polish (APC vs UPC), pinout, and cable category limits",
+        "Handles auto-negotiation, link pulse detection, and bit-rate clocking",
+        "Determines optical power budget, attenuation (dB/km), and signal regeneration"
+      ],
+      "protocols": [
+        "IEEE 802.3 PHY (1000BASE-T, 10GBASE-SR/LR)",
+        "ITU-T G.984.2 (GPON PMD)",
+        "ITU-T G.9807.1 (XGS-PON PMD)",
+        "IEEE 802.11 PHY (OFDM/OFDMA)",
+        "SFF-8472 (DDM/DOM optics)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.7", "IEEE 802.3", "ITU-T G.652D", "TIA/EIA-568"],
+      "ispExamples": [
+        "OLT B+/C+ SFP sending 1490 nm downstream light through a 1:32 PLC splitter",
+        "Dirty SC/APC connector adding +5 dB loss and causing ONU LOS",
+        "Cat5e patch cord failing to negotiate stable 10 Gbps link over 80 m"
+      ],
+      "components": [
+        { "name": "RJ45 / 8P8C connector", "kind": "connector", "detail": "Terminates 4 twisted pairs for Ethernet copper links (T568A/T568B pinout)." },
+        { "name": "SC/APC & LC/UPC fiber connectors", "kind": "connector", "detail": "8° angled APC lowers return reflection for PON; UPC suits flat duplex patch cords." },
+        { "name": "SFP / SFP+ / QSFP transceivers", "kind": "optic", "detail": "Converts electrical SerDes signals to laser light with DDM telemetry." },
+        { "name": "Single-mode / Multi-mode fiber & UTP", "kind": "medium", "detail": "SMF (9/125 µm) carries long-haul ISP links; MMF (50/125 µm) serves short rack runs." },
+        { "name": "PLC splitters, ODF, attenuators, WDM", "kind": "mechanism", "detail": "Passive optical components that split, patch, attenuate, or multiplex wavelengths." }
+      ],
+      "faults": [
+        {
+          "id": "l1-los",
+          "title": "Fiber cut or high attenuation (LOS)",
+          "symptom": "Link LED dark or red LOS lamp blinking; Rx power below sensitivity.",
+          "likelyCause": "Cut drop cable, dirty SC/APC ferrule, or tight macro-bend.",
+          "checkTool": "Optical Power Meter (OPM), VFL, OTDR",
+          "missionCategory": "optical"
+        },
+        {
+          "id": "l1-duplex",
+          "title": "Cable fault or 100M fallback",
+          "symptom": "Gigabit port negotiates down to 100 Mbps or shows CRC errors.",
+          "likelyCause": "Open pair on pins 4, 5, 7, 8 or forced speed/duplex mismatch.",
+          "checkTool": "Cable wiremap tester & port counters",
+          "missionCategory": "performance"
+        },
+        {
+          "id": "l1-optic",
+          "title": "Wrong optic wavelength or polish mismatch",
+          "symptom": "Both devices powered on with transceivers inserted, yet zero link.",
+          "likelyCause": "BiDi A paired with BiDi A (both Tx 1310 nm) or APC mated into UPC.",
+          "checkTool": "DDM readout & visual connector inspection",
+          "missionCategory": "optical"
+        }
+      ],
+      "testTools": ["Optical Power Meter (OPM)", "OTDR", "Visual Fault Locator (VFL)", "Cable wiremap tester", "Fiber identifier"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/interface ethernet monitor sfp-sfpplus1 once", "purpose": "Read link speed, duplex, SFP vendor, Tx/Rx dBm." },
+        { "vendor": "OLT CLI", "command": "show pon optical-transceiver-diagnosis", "purpose": "Check OLT Tx power, temperature, and ONU Rx level." },
+        { "vendor": "Cisco IOS", "command": "show interfaces status", "purpose": "Inspect link state, speed, duplex, and media type." }
+      ],
+      "relatedLessons": ["cables-connectors", "optics-sfp", "mc-access-points"],
+      "boundaryNotes": [
+        {
+          "item": "Auto-negotiation & PoE",
+          "classification": "boundary case",
+          "layers": [1, 2],
+          "explanation": "Electrical FLP signaling and PD power classification happen in L1, while speed/duplex and LLDP power negotiation touch L2."
+        }
+      ],
+      "headerIds": []
+    },
+    {
+      "number": 2,
+      "code": "L2",
+      "name": "Data Link Layer",
+      "shortName": "Data Link",
+      "colorToken": "#22D3EE",
+      "tcpipGroup": "link",
+      "hybridGroup": "data-link",
+      "pdu": "Frame (header + payload + FCS trailer)",
+      "addressing": "MAC address (48-bit IEEE EUI-48), VLAN ID, GEM/LLID",
+      "purpose": "Delivers frames reliably across a single local network segment using MAC addresses and error detection.",
+      "functions": [
+        "Frames bits into structured units with source/destination MAC addresses and FCS checksum",
+        "Learns MAC addresses dynamically and floods unknown unicast or broadcast frames",
+        "Separates broadcast domains using 802.1Q VLAN tags and QinQ stacking",
+        "Prevents switching loops with STP/RSTP and aggregates links with LACP"
+      ],
+      "protocols": [
+        "Ethernet II / IEEE 802.3 MAC",
+        "IEEE 802.1Q (VLAN) & 802.1ad (QinQ)",
+        "IEEE 802.1w (RSTP) & 802.3ad (LACP)",
+        "ITU-T G.984.3 (GPON TC / GEM)",
+        "IEEE 802.3ah (EPON MPCP / LLID)",
+        "PPPoE Discovery/Session (RFC 2516)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.6", "IEEE 802.1Q", "IEEE 802.1w", "RFC 2516"],
+      "ispExamples": [
+        "OLT mapping customer ONU traffic into VLAN 202 and forwarding up a tagged trunk",
+        "Switch learning client MACs and blocking a redundant ring port via RSTP",
+        "PPPoE discovery (PADI/PADO/PADR/PADS) establishing a session before IP assignment"
+      ],
+      "components": [
+        { "name": "Ethernet II header & 4-byte FCS", "kind": "header", "detail": "Carries Destination MAC, Source MAC, EtherType, and CRC-32 error check trailer." },
+        { "name": "802.1Q VLAN tag (4 bytes)", "kind": "header", "detail": "Adds TPID 0x8100, PCP priority bits, and 12-bit VLAN ID (1–4094)." },
+        { "name": "MAC / CAM forwarding table", "kind": "mechanism", "detail": "Maps learned 48-bit MAC addresses and VLAN IDs to egress switch ports." },
+        { "name": "GPON GEM Port / EPON LLID", "kind": "mechanism", "detail": "Logical L2 containers carrying customer frames over shared PON fiber." }
+      ],
+      "faults": [
+        {
+          "id": "l2-vlan",
+          "title": "VLAN tag mismatch on trunk or ONU",
+          "symptom": "Physical link is UP with good dBm, yet zero MACs or DHCP/PPPoE responses pass.",
+          "likelyCause": "Access/trunk VLAN ID mismatch or missing tag on OLT uplink.",
+          "checkTool": "MAC address table & VLAN port membership",
+          "missionCategory": "l2"
+        },
+        {
+          "id": "l2-loop",
+          "title": "Switching loop / broadcast storm",
+          "symptom": "Switch CPU spikes, LEDs flash solid, and customer latency surges.",
+          "likelyCause": "Unblocked loop cable with RSTP disabled or rogue unmanaged switch.",
+          "checkTool": "STP port states & broadcast packet counters",
+          "missionCategory": "l2"
+        },
+        {
+          "id": "l2-auth",
+          "title": "ONU unauthenticated or rogue laser",
+          "symptom": "Optical Rx is healthy, yet ONU never reaches O5 Operational state.",
+          "likelyCause": "Wrong GPON serial/LOID, blacklist entry, or rogue ONU jamming upstream.",
+          "checkTool": "OLT inactive-ONU log & rogue detection",
+          "missionCategory": "pon"
+        }
+      ],
+      "testTools": ["MAC address table", "STP/RSTP status", "Protocol analyzer (pcap)", "OLT ONU state table"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/interface bridge host print", "purpose": "View learned MAC addresses and bridge ports." },
+        { "vendor": "OLT CLI", "command": "show mac address-table", "purpose": "Check learned subscriber MACs and VLAN IDs." },
+        { "vendor": "Cisco IOS", "command": "show vlan brief", "purpose": "Verify VLAN IDs and assigned switchports." }
+      ],
+      "relatedLessons": ["switches-routers", "pon-architecture"],
+      "boundaryNotes": [
+        {
+          "item": "ARP (Address Resolution Protocol)",
+          "classification": "boundary case",
+          "layers": [2, 3],
+          "explanation": "ARP runs directly inside Ethernet frames (EtherType 0x0806) with no IP header, yet it resolves Layer 3 IP addresses to Layer 2 MAC addresses."
+        },
+        {
+          "item": "PPPoE (RFC 2516)",
+          "classification": "boundary case",
+          "layers": [2, 3],
+          "explanation": "PPPoE encapsulates PPP inside Ethernet frames (L2), while negotiating IP addresses, DNS, and authentication (L3/L7)."
+        },
+        {
+          "item": "MPLS (Label Switching)",
+          "classification": "boundary case",
+          "layers": [2, 3],
+          "explanation": "Often called Layer 2.5 because its 32-bit shim header sits between the L2 frame header and the L3 IP packet header."
+        }
+      ],
+      "headerIds": ["eth2", "vlan-8021q", "pon-gem"]
+    },
+    {
+      "number": 3,
+      "code": "L3",
+      "name": "Network Layer",
+      "shortName": "Network",
+      "colorToken": "#34D399",
+      "tcpipGroup": "internet",
+      "hybridGroup": "network",
+      "pdu": "Packet (IP header + payload)",
+      "addressing": "IPv4 (32-bit) / IPv6 (128-bit) logical address",
+      "purpose": "Routes packets across multiple interconnected networks using logical IP addresses and routing tables.",
+      "functions": [
+        "Provides global logical addressing (IPv4/IPv6) and subnetting (CIDR)",
+        "Forwards packets hop-by-hop using longest-prefix match lookup",
+        "Decrements TTL at each router hop to stop endless routing loops",
+        "Exchanges dynamic routes (OSPF, BGP) and reports errors via ICMP"
+      ],
+      "protocols": [
+        "IPv4 (RFC 791) & IPv6 (RFC 8200)",
+        "ICMP / ICMPv6 (ping, traceroute)",
+        "OSPF (RFC 2328) & BGP-4 (RFC 4271)",
+        "GRE (RFC 2784) & IPsec ESP",
+        "ARP (boundary case, RFC 826)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.5", "RFC 791", "RFC 1122 §3", "RFC 8200"],
+      "ispExamples": [
+        "Core router running BGP with upstream IIG and OSPF across PoP sites",
+        "BNG terminating subscriber IPv4 subnets and pointing default route 0.0.0.0/0 upstream",
+        "ICMP traceroute revealing which hop drops packets when TTL expires"
+      ],
+      "components": [
+        { "name": "IPv4 header (20 bytes min)", "kind": "header", "detail": "Holds source IP, destination IP, TTL, protocol number, and header checksum." },
+        { "name": "Routing table (RIB / FIB)", "kind": "mechanism", "detail": "Stores connected, static, OSPF, and BGP prefixes for longest-prefix match." },
+        { "name": "ARP cache (L2/L3 bridge)", "kind": "mechanism", "detail": "Maps next-hop IPv4 addresses to local segment MAC addresses." }
+      ],
+      "faults": [
+        {
+          "id": "l3-route",
+          "title": "Missing default route or asymmetric return",
+          "symptom": "Link and ARP are healthy, but ping to external IP returns Destination Unreachable or times out.",
+          "likelyCause": "Default gateway missing or upstream lacks a return route for the prefix.",
+          "checkTool": "Routing table & traceroute",
+          "missionCategory": "l3"
+        },
+        {
+          "id": "l3-mtu",
+          "title": "MTU mismatch / fragmentation drop",
+          "symptom": "Small pings succeed, while large packets or web pages stall mid-load.",
+          "likelyCause": "PPPoE 1492-byte MTU or tunnel overhead without proper MSS clamping.",
+          "checkTool": "Ping with Don't Fragment (DF) flag",
+          "missionCategory": "l3"
+        },
+        {
+          "id": "l3-fw",
+          "title": "Firewall filter blocking IP traffic",
+          "symptom": "Traceroute stops sharply at the gateway router despite valid routing.",
+          "likelyCause": "Explicit drop rule in forward or input chain matching source subnet.",
+          "checkTool": "Firewall rule hit counters & packet trace",
+          "missionCategory": "l3"
+        }
+      ],
+      "testTools": ["ping", "traceroute", "Routing table lookup", "ARP table"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/ip route print", "purpose": "Inspect connected, static, OSPF, and BGP routes." },
+        { "vendor": "RouterOS", "command": "/tool traceroute 1.1.1.1", "purpose": "Trace each L3 hop and detect TTL drop points." },
+        { "vendor": "Cisco IOS", "command": "show ip route", "purpose": "Verify best-path prefix selection and next hops." }
+      ],
+      "relatedLessons": ["switches-routers", "full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "NAT / CGNAT (RFC 3022 / 6598)",
+          "classification": "boundary case",
+          "layers": [3, 4],
+          "explanation": "Rewrites IPv4 addresses (L3) together with TCP/UDP port numbers (L4) to share public IPs among many subscribers."
+        },
+        {
+          "item": "VPNs & IPsec",
+          "classification": "boundary case",
+          "layers": [3, 4],
+          "explanation": "IPsec operates directly at L3, whereas WireGuard, OpenVPN, and SSTP encapsulate tunnels over UDP or TCP (L4)."
+        }
+      ],
+      "headerIds": ["ipv4"]
+    },
+    {
+      "number": 4,
+      "code": "L4",
+      "name": "Transport Layer",
+      "shortName": "Transport",
+      "colorToken": "#A78BFA",
+      "tcpipGroup": "transport",
+      "hybridGroup": "transport",
+      "pdu": "Segment (TCP) / Datagram (UDP)",
+      "addressing": "Port number (16-bit, 0–65535)",
+      "purpose": "Connects specific applications end-to-end using port numbers, optionally guaranteeing order and reliability.",
+      "functions": [
+        "Multiplexes many concurrent apps on one host using source and destination ports",
+        "TCP builds connections (SYN, SYN-ACK, ACK), tracks sequence/ACK numbers, and retransmits lost segments",
+        "UDP sends lightweight datagrams without handshake for DNS, VoIP, and streaming",
+        "Enables flow control (windowing), congestion control, and stateful firewall tracking"
+      ],
+      "protocols": [
+        "TCP (RFC 9293)",
+        "UDP (RFC 768)",
+        "QUIC (RFC 9000, over UDP)",
+        "SCTP (RFC 4960)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.4", "RFC 9293", "RFC 768", "RFC 1122 §4"],
+      "ispExamples": [
+        "CGNAT allocating 1024-port blocks per customer IP so sessions do not collide",
+        "Stateful firewall blocking inbound TCP port 443 while allowing established replies",
+        "Queue/QoS rules prioritizing UDP voice packets over bulk TCP downloads"
+      ],
+      "components": [
+        { "name": "TCP header (20 bytes min)", "kind": "header", "detail": "Carries ports, 32-bit sequence/ACK numbers, flags (SYN/ACK/FIN/RST), and window size." },
+        { "name": "UDP header (8 bytes)", "kind": "header", "detail": "Minimal header with source port, destination port, length, and checksum." },
+        { "name": "Connection tracking table", "kind": "mechanism", "detail": "Tracks TCP/UDP flows (NEW, ESTABLISHED, RELATED) for NAT and stateful firewalls." }
+      ],
+      "faults": [
+        {
+          "id": "l4-port-block",
+          "title": "TCP port blocked by firewall",
+          "symptom": "ICMP ping works fine, but HTTP/HTTPS (80/443) or SSH (22) fails to connect.",
+          "likelyCause": "Firewall forward/input rule dropping destination TCP port.",
+          "checkTool": "TCP port connect test & firewall counters",
+          "missionCategory": "l3"
+        },
+        {
+          "id": "l4-cgnat",
+          "title": "CGNAT port block exhausted",
+          "symptom": "Existing sessions keep working briefly, but new websites fail to open.",
+          "likelyCause": "Too many simultaneous TCP/UDP connections exceeding subscriber port allocation.",
+          "checkTool": "Conntrack table & CGNAT port utilization",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l4-retransmit",
+          "title": "TCP retransmissions / slow downloads",
+          "symptom": "Speedtest drops far below plan bandwidth despite healthy link rate.",
+          "likelyCause": "Packet loss or upstream congestion triggering TCP window backoff.",
+          "checkTool": "Packet capture (retransmit count) & queue stats",
+          "missionCategory": "performance"
+        }
+      ],
+      "testTools": ["TCP connect test", "Conntrack table", "Protocol analyzer (pcap)", "Queue/QoS monitor"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/ip firewall connection print where protocol=tcp", "purpose": "Inspect live TCP flows and NAT reply mappings." },
+        { "vendor": "RouterOS", "command": "/queue simple print stats", "purpose": "Check bandwidth caps, drops, and queue congestion." },
+        { "vendor": "Diagnostic", "command": "nc -vz example.com 443", "purpose": "Verify TCP 3-way handshake succeeds to port 443." }
+      ],
+      "relatedLessons": ["switches-routers", "full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "QUIC / HTTP3",
+          "classification": "boundary case",
+          "layers": [4, 6, 7],
+          "explanation": "Runs over UDP (L4) while embedding TLS 1.3 encryption (L6) and stream multiplexing right beneath HTTP/3 (L7)."
+        }
+      ],
+      "headerIds": ["tcp", "udp"]
+    },
+    {
+      "number": 5,
+      "code": "L5",
+      "name": "Session Layer",
+      "shortName": "Session",
+      "colorToken": "#F59E0B",
+      "tcpipGroup": "application",
+      "hybridGroup": "application",
+      "pdu": "Data (dialog / session context)",
+      "addressing": "Session ID / call ID / tunnel session",
+      "purpose": "Opens, maintains, synchronizes, and cleanly closes logical communication sessions between endpoints.",
+      "functions": [
+        "Establishes and tears down dialog checkpoints between client and server",
+        "Coordinates half-duplex or full-duplex turn control for structured exchanges",
+        "Recovers broken dialogs without losing the entire higher-level transaction",
+        "In TCP/IP stacks, these duties are mostly absorbed into the Application layer"
+      ],
+      "protocols": [
+        "SIP (RFC 3261, VoIP call dialogs)",
+        "NetBIOS Session Service",
+        "RPC / SOCKS",
+        "TLS session resumption tickets (conceptually spans L5/L6)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.3", "RFC 3261", "RFC 1122 (merged into Application)"],
+      "ispExamples": [
+        "VoIP IP-PBX establishing and tearing down SIP call sessions over ISP broadband",
+        "AAA/RADIUS accounting keeping track of subscriber session start, interim updates, and stop",
+        "Management SSH/Winbox session timeout after idle period"
+      ],
+      "components": [
+        { "name": "SIP Call-ID & dialog state", "kind": "mechanism", "detail": "Identifies voice calls across INVITE, 200 OK, ACK, and BYE signaling." },
+        { "name": "RADIUS Accounting-Session-Id", "kind": "mechanism", "detail": "Correlates ISP subscriber login duration, bytes, and disconnect reason." }
+      ],
+      "faults": [
+        {
+          "id": "l5-session-drop",
+          "title": "Premature session timeout",
+          "symptom": "VoIP calls drop after 30 seconds or SSH terminals freeze when idle.",
+          "likelyCause": "Aggressive NAT/firewall session timer or missing keepalive.",
+          "checkTool": "Session log & SIP/RADIUS accounting trace",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l5-sip",
+          "title": "SIP ALG breaking call setup",
+          "symptom": "Phone rings normally, yet call drops or one-way audio occurs.",
+          "likelyCause": "Router ALG rewriting SIP dialog headers incorrectly behind NAT.",
+          "checkTool": "SIP ladder diagram & router ALG setting",
+          "missionCategory": "service"
+        }
+      ],
+      "testTools": ["RADIUS session log", "SIP trace", "NAT timeout monitor"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/ppp active print", "purpose": "List active PPPoE subscriber sessions and uptime." },
+        { "vendor": "RouterOS", "command": "/ip firewall service-port print", "purpose": "Inspect SIP/FTP session helper ALG status." }
+      ],
+      "relatedLessons": ["full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "Session layer in TCP/IP",
+          "classification": "boundary case",
+          "layers": [5, 6, 7],
+          "explanation": "RFC 1122 intentionally omits standalone Session and Presentation layers; application protocols handle these duties directly."
+        }
+      ],
+      "headerIds": []
+    },
+    {
+      "number": 6,
+      "code": "L6",
+      "name": "Presentation Layer",
+      "shortName": "Presentation",
+      "colorToken": "#F472B6",
+      "tcpipGroup": "application",
+      "hybridGroup": "application",
+      "pdu": "Data (encoded / encrypted / compressed)",
+      "addressing": "MIME type, character set, cipher suite",
+      "purpose": "Translates, compresses, and encrypts data so both sides interpret the exact same meaning securely.",
+      "functions": [
+        "Encodes characters and structured data (UTF-8, JSON, ASN.1, Base64)",
+        "Encrypts and authenticates payloads for privacy (TLS/SSL)",
+        "Compresses large payloads (gzip, Brotli) to save link bandwidth",
+        "Ensures consistent byte ordering and media format negotiation"
+      ],
+      "protocols": [
+        "TLS 1.2 / TLS 1.3 (RFC 8446)",
+        "MIME / UTF-8 / JSON",
+        "gzip / Brotli compression",
+        "X.509 certificates"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.2", "RFC 8446 (TLS 1.3)", "RFC 5280 (X.509)"],
+      "ispExamples": [
+        "HTTPS browser performing a TLS 1.3 handshake to verify the web server certificate",
+        "SNMPv3 encrypting management polling between NOC server and core router",
+        "Brotli compression reducing web page payloads across congested rural links"
+      ],
+      "components": [
+        { "name": "TLS record & X.509 certificate", "kind": "mechanism", "detail": "Verifies server identity and negotiates symmetric AES/ChaCha20 encryption keys." },
+        { "name": "UTF-8 / JSON / MIME codecs", "kind": "mechanism", "detail": "Ensures Bangla/English text and API payloads decode identically on any OS." }
+      ],
+      "faults": [
+        {
+          "id": "l6-cert",
+          "title": "Expired certificate or TLS mismatch",
+          "symptom": "TCP port 443 connects, but browser refuses the page with a security warning.",
+          "likelyCause": "Expired X.509 certificate, wrong system clock, or unsupported TLS cipher.",
+          "checkTool": "TLS handshake inspector / openssl s_client",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l6-encoding",
+          "title": "Character encoding corruption",
+          "symptom": "Bangla text renders as garbled question marks or unreadable symbols.",
+          "likelyCause": "Missing UTF-8 charset header or mismatched legacy font encoding.",
+          "checkTool": "HTTP Content-Type header inspection",
+          "missionCategory": "service"
+        }
+      ],
+      "testTools": ["TLS certificate inspector", "Browser DevTools", "Packet analyzer (TLS ClientHello)"],
+      "cliCommands": [
+        { "vendor": "Diagnostic", "command": "openssl s_client -connect example.com:443", "purpose": "Check TLS version, cipher suite, and certificate expiry." },
+        { "vendor": "RouterOS", "command": "/system clock print", "purpose": "Verify router NTP time so certificates validate properly." }
+      ],
+      "relatedLessons": ["full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "TLS 1.3 placement",
+          "classification": "boundary case",
+          "layers": [4, 6, 7],
+          "explanation": "Conceptually TLS provides L6 encryption, yet in TCP/IP implementations it sits cleanly between TCP (L4) and HTTP (L7)."
+        }
+      ],
+      "headerIds": []
+    },
+    {
+      "number": 7,
+      "code": "L7",
+      "name": "Application Layer",
+      "shortName": "Application",
+      "colorToken": "#FB7185",
+      "tcpipGroup": "application",
+      "hybridGroup": "application",
+      "pdu": "Data (HTTP message, DNS query, RADIUS packet)",
+      "addressing": "URL, domain name (FQDN), username, OID",
+      "purpose": "Exposes network services directly to user apps and ISP management tools such as web, DNS, email, and AAA.",
+      "functions": [
+        "Provides user-facing services like HTTP/HTTPS, DNS name resolution, and SMTP email",
+        "Authenticates ISP subscribers and admins via RADIUS, TACACS+, and SNMP",
+        "Delivers cached video and web assets locally through CDN nodes (GGC, FNA, OCA)",
+        "Carries remote device management via SSH, Winbox, RESTCONF, and NETCONF"
+      ],
+      "protocols": [
+        "HTTP/1.1, HTTP/2, HTTP/3 (RFC 9110)",
+        "DNS (RFC 1035)",
+        "DHCP (RFC 2131, boundary L4/L7)",
+        "RADIUS (RFC 2865) & TACACS+",
+        "SNMPv3, SSH (RFC 4253), SMTP, NTP"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.1", "RFC 1122", "RFC 9110", "RFC 1035"],
+      "ispExamples": [
+        "Subscriber browser sending DNS query to ISP resolver before opening HTTPS website",
+        "BNG checking PPPoE username/password against central FreeRADIUS/AAA server",
+        "Local CDN cache node returning YouTube/Facebook traffic with sub-5 ms latency"
+      ],
+      "components": [
+        { "name": "DNS query / response header", "kind": "header", "detail": "Translates human domain names into IPv4 (A) or IPv6 (AAAA) addresses." },
+        { "name": "HTTP request / response message", "kind": "header", "detail": "Contains method (GET/POST), Host header, status code (200/404/502), and body." },
+        { "name": "AAA / DNS / CDN service nodes", "kind": "server", "detail": "Core ISP backend appliances handling auth, name lookup, and local caching." }
+      ],
+      "faults": [
+        {
+          "id": "l7-dns",
+          "title": "DNS resolution failure",
+          "symptom": "Ping to 8.8.8.8 succeeds, yet domain names fail to load in browsers.",
+          "likelyCause": "Unreachable DNS resolver, wrong DNS IP pushed via DHCP/PPPoE, or blocked UDP 53.",
+          "checkTool": "DNS lookup (dig / nslookup)",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l7-aaa",
+          "title": "RADIUS Access-Reject (PPPoE auth fail)",
+          "symptom": "OLT/ONU is online and PPPoE discovery finishes, but login is rejected.",
+          "likelyCause": "Wrong subscriber password, expired billing package, or AAA shared secret mismatch.",
+          "checkTool": "RADIUS log & PPP active/secret table",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l7-http",
+          "title": "HTTP 502 / upstream service down",
+          "symptom": "TCP 443 and TLS succeed, but page returns an application error code.",
+          "likelyCause": "Origin server crashed, proxy timeout, or misconfigured CDN rule.",
+          "checkTool": "HTTP status check & CDN health log",
+          "missionCategory": "service"
+        }
+      ],
+      "testTools": ["DNS lookup (dig)", "HTTP status probe", "RADIUS auth log", "SNMP walk"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/put [:resolve example.com]", "purpose": "Verify router DNS resolver returns an IP." },
+        { "vendor": "RouterOS", "command": "/log print where topics~\"pppoe\"", "purpose": "Read PPPoE authentication accept/reject events." },
+        { "vendor": "Diagnostic", "command": "curl -I https://example.com", "purpose": "Inspect HTTP response status code and headers." }
+      ],
+      "relatedLessons": ["full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "DHCP (RFC 2131)",
+          "classification": "boundary case",
+          "layers": [2, 3, 4, 7],
+          "explanation": "DHCP messages use UDP ports 67/68 (L4/L7) with broadcast L2 frames to assign L3 IP addresses and gateways."
+        }
+      ],
+      "headerIds": ["dns", "http"]
+    }
+  ],
+  "models": {
+    "osi": {
+      "title": "OSI 7-Layer Model",
+      "standard": "ISO/IEC 7498-1",
+      "groups": [
+        { "id": "osi-7", "name": "7 · Application", "layers": [7], "pdu": "Data", "summary": "User apps, DNS, HTTP, AAA, SNMP" },
+        { "id": "osi-6", "name": "6 · Presentation", "layers": [6], "pdu": "Data", "summary": "Encoding, compression, TLS encryption" },
+        { "id": "osi-5", "name": "5 · Session", "layers": [5], "pdu": "Data", "summary": "Dialog setup, SIP, session control" },
+        { "id": "osi-4", "name": "4 · Transport", "layers": [4], "pdu": "Segment / Datagram", "summary": "TCP/UDP ports, reliability, flow control" },
+        { "id": "osi-3", "name": "3 · Network", "layers": [3], "pdu": "Packet", "summary": "IP addressing, routing, TTL, ICMP" },
+        { "id": "osi-2", "name": "2 · Data Link", "layers": [2], "pdu": "Frame", "summary": "MAC, VLAN, STP, GEM/LLID framing" },
+        { "id": "osi-1", "name": "1 · Physical", "layers": [1], "pdu": "Bits", "summary": "Copper, fiber light, optics, RF signals" }
+      ]
+    },
+    "hybrid": {
+      "title": "5-Layer Hybrid Model",
+      "standard": "Modern ISP / Textbook Hybrid",
+      "groups": [
+        { "id": "hyb-app", "name": "5 · Application", "layers": [5, 6, 7], "pdu": "Data", "summary": "Combines OSI 5–7 (HTTP, DNS, TLS, SIP, AAA)" },
+        { "id": "hyb-tr", "name": "4 · Transport", "layers": [4], "pdu": "Segment / Datagram", "summary": "TCP/UDP ports and reliability" },
+        { "id": "hyb-net", "name": "3 · Network", "layers": [3], "pdu": "Packet", "summary": "IPv4/IPv6 addressing and routing" },
+        { "id": "hyb-dl", "name": "2 · Data Link", "layers": [2], "pdu": "Frame", "summary": "Ethernet MAC, 802.1Q VLAN, PON framing" },
+        { "id": "hyb-phy", "name": "1 · Physical", "layers": [1], "pdu": "Bits", "summary": "Cables, SFP optics, splitters, RF" }
+      ]
+    },
+    "tcpip": {
+      "title": "TCP/IP 4-Layer Model",
+      "standard": "RFC 1122 (DoD Suite)",
+      "groups": [
+        { "id": "tcp-app", "name": "Application", "layers": [5, 6, 7], "pdu": "Data", "summary": "Maps to OSI layers 5, 6, and 7" },
+        { "id": "tcp-tr", "name": "Transport", "layers": [4], "pdu": "Segment / Datagram", "summary": "Maps to OSI layer 4 (TCP/UDP)" },
+        { "id": "tcp-int", "name": "Internet", "layers": [3], "pdu": "Packet", "summary": "Maps to OSI layer 3 (IP/ICMP)" },
+        { "id": "tcp-lnk", "name": "Link (Network Access)", "layers": [1, 2], "pdu": "Frame / Bits", "summary": "Maps to OSI layers 1 and 2" }
+      ]
+    }
+  }
+}

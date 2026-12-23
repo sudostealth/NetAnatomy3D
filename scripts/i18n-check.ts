@@ -17,6 +17,7 @@ const NAMESPACES = [
   'glossary',
   'footer',
   'errors',
+  'layers',
 ] as const;
 
 type FlatMap = Record<string, string>;

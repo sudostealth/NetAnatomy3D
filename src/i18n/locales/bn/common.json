@@ -25,6 +25,8 @@
     "servicesLabDesc": "OPM/OTDR/কেবল টেস্টার, Wi-Fi/WLC, PDU/UPS, AAA/CDN/5G VNF।",
     "missionsLab": "ট্রাবলশুটিং মিশন ল্যাব",
     "missionsLabDesc": "৩০টি টিকিট, ১৭-ফল্ট প্যানেল, প্যাকেট ট্রেস ও লাইভ ড্যাশবোর্ড।",
+    "layersLab": "নেটওয়ার্ক লেয়ার্স ল্যাব",
+    "layersLabDesc": "OSI ৭-লেয়ার ও TCP/IP অ্যানিমেটেড প্যাকেট ফ্লো, হেডার ও লেয়ার ফল্ট।",
     "exploreHardware": "হার্ডওয়্যার দেখুন",
     "search": "খুঁজুন",
     "openSearch": "দ্রুত সার্চ কমান্ড প্যালেট খুলুন",

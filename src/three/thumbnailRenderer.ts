@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { DeviceData } from '../data/schemas';
 import { detectSoftwareWebGL } from './glSupport';
+import { buildDeviceThumbnailDataUrl } from './thumbnailSvg';
 
 const THUMB_WIDTH = 360;
 const THUMB_HEIGHT = 180;
@@ -22,8 +23,9 @@ function categoryAccentHex(category: DeviceData['category']): string {
     case 'onu':
       return '#10b981';
     case 'splitter':
+      return '#64748b';
     case 'media-converter':
-      return '#8b5cf6';
+      return '#38bdf8';
     case 'access-point':
       return '#f59e0b';
     default:
@@ -32,130 +34,7 @@ function categoryAccentHex(category: DeviceData['category']): string {
 }
 
 function buildFallbackSvgDataUrl(device: DeviceData): string {
-  const accent = categoryAccentHex(device.category);
-  const isLightBody =
-    device.category === 'onu' ||
-    device.category === 'access-point' ||
-    device.brand === 'mikrotik';
-  const isAp = device.category === 'access-point';
-  const isRack = device.formFactor === '1U' || device.formFactor === '2U';
-
-  const topFill = isLightBody ? '#334155' : '#1e293b';
-  const frontFill = isLightBody ? '#1e293b' : '#111827';
-  const sideFill = isLightBody ? '#0f172a' : '#0b101b';
-  const stroke = isLightBody ? '#64748b' : '#334155';
-
-  let chassisMarkup = '';
-
-  if (isAp) {
-    // Saucer / ceiling-mount AP isometric ellipse
-    chassisMarkup = `
-      <ellipse cx="180" cy="118" rx="82" ry="26" fill="rgba(0,0,0,0.45)" />
-      <ellipse cx="180" cy="100" rx="84" ry="26" fill="#1e293b" stroke="${stroke}" stroke-width="1.2" />
-      <ellipse cx="180" cy="88" rx="84" ry="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
-      <ellipse cx="180" cy="88" rx="34" ry="10.5" fill="none" stroke="${accent}" stroke-width="2.4" opacity="0.95" />
-      <ellipse cx="180" cy="88" rx="34" ry="10.5" fill="none" stroke="${accent}" stroke-width="6" opacity="0.18" />
-    `;
-  } else {
-    // Perspective 3D chassis (rackmount 1U/2U, OLT, desktop ONU, splitter, media converter)
-    const rawW = Math.max(116, Math.min(238, device.dimensionsMM.width * 0.56));
-    const rawH = isRack
-      ? Math.max(30, Math.min(54, device.dimensionsMM.height * 0.78))
-      : Math.max(34, Math.min(60, device.dimensionsMM.height * 1.15));
-    const cx = 180;
-    const cy = 96;
-    const x0 = cx - rawW / 2;
-    const y0 = cy - rawH / 2 + 12;
-    const x1 = x0 + rawW;
-    const y1 = y0 + rawH;
-    const skewX = isRack ? 26 : 30;
-    const skewY = isRack ? -24 : -26;
-
-    // Ground shadow polygon
-    const shadow = `<polygon points="${(x0 - 8).toFixed(1)},${(y1 + 6).toFixed(1)} ${(x1 + 10).toFixed(1)},${(y1 + 6).toFixed(1)} ${(x1 + skewX + 12).toFixed(1)},${(y1 + skewY + 12).toFixed(1)} ${(x0 + skewX - 6).toFixed(1)},${(y1 + skewY + 12).toFixed(1)}" fill="rgba(0,0,0,0.48)" />`;
-
-    // Rack ears
-    const ears = isRack
-      ? `
-        <rect x="${(x0 - 11).toFixed(1)}" y="${(y0 + 1).toFixed(1)}" width="11" height="${(rawH - 2).toFixed(1)}" rx="1.5" fill="#1e293b" stroke="${stroke}" stroke-width="1"/>
-        <rect x="${x1.toFixed(1)}" y="${(y0 + 1).toFixed(1)}" width="11" height="${(rawH - 2).toFixed(1)}" rx="1.5" fill="#1e293b" stroke="${stroke}" stroke-width="1"/>
-        <circle cx="${(x0 - 5.5).toFixed(1)}" cy="${(y0 + 8).toFixed(1)}" r="1.6" fill="#0B0F17"/>
-        <circle cx="${(x0 - 5.5).toFixed(1)}" cy="${(y1 - 8).toFixed(1)}" r="1.6" fill="#0B0F17"/>
-        <circle cx="${(x1 + 5.5).toFixed(1)}" cy="${(y0 + 8).toFixed(1)}" r="1.6" fill="#0B0F17"/>
-        <circle cx="${(x1 + 5.5).toFixed(1)}" cy="${(y1 - 8).toFixed(1)}" r="1.6" fill="#0B0F17"/>
-      `
-      : '';
-
-    // Top face & side face
-    const topFace = `<polygon points="${x0.toFixed(1)},${y0.toFixed(1)} ${x1.toFixed(1)},${y0.toFixed(1)} ${(x1 + skewX).toFixed(1)},${(y0 + skewY).toFixed(1)} ${(x0 + skewX).toFixed(1)},${(y0 + skewY).toFixed(1)}" fill="${topFill}" stroke="${stroke}" stroke-width="1"/>`;
-    const sideFace = `<polygon points="${x1.toFixed(1)},${y0.toFixed(1)} ${(x1 + skewX).toFixed(1)},${(y0 + skewY).toFixed(1)} ${(x1 + skewX).toFixed(1)},${(y1 + skewY).toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}" fill="${sideFill}" stroke="${stroke}" stroke-width="1"/>`;
-    const frontFace = `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${rawW.toFixed(1)}" height="${rawH.toFixed(1)}" rx="2.5" fill="${frontFill}" stroke="${stroke}" stroke-width="1.2"/>`;
-
-    // Subtle vent lines on top face
-    const vents = Array.from({ length: 6 }, (_, i) => {
-      const t = 0.2 + i * 0.1;
-      const vx0 = x0 + 20 + t * skewX;
-      const vx1 = x1 - 24 + t * skewX;
-      const vy = y0 + t * skewY;
-      return `<line x1="${vx0.toFixed(1)}" y1="${vy.toFixed(1)}" x2="${vx1.toFixed(1)}" y2="${vy.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
-    }).join('');
-
-    // Accent strip along front top edge
-    const accentBar = `<rect x="${(x0 + 1).toFixed(1)}" y="${(y0 + 1).toFixed(1)}" width="${(rawW - 2).toFixed(1)}" height="2.4" fill="${accent}" opacity="0.88"/>`;
-
-    // Ports along front faceplate
-    const totalCount = Math.max(2, device.ports.length + device.slots.length);
-    const drawCount = Math.min(14, totalCount);
-    const padX = 16;
-    const usableW = rawW - padX * 2 - 14;
-    const step = usableW / Math.max(1, drawCount);
-    const portW = Math.max(5.5, Math.min(11, step * 0.68));
-    const portH = Math.max(7, Math.min(13, rawH * 0.36));
-    const portY = y0 + (rawH - portH) / 2 + 2;
-
-    const portsMarkup = Array.from({ length: drawCount }, (_, idx) => {
-      const px = x0 + padX + 12 + idx * step;
-      const isFiber = idx < device.slots.length || device.category === 'olt' || device.category === 'splitter';
-      const portStroke = isFiber ? accent : '#475569';
-      return `<rect x="${px.toFixed(1)}" y="${portY.toFixed(1)}" width="${portW.toFixed(1)}" height="${portH.toFixed(1)}" rx="1" fill="#070b14" stroke="${portStroke}" stroke-width="0.9"/>`;
-    }).join('');
-
-    // Status LED dots on left of faceplate
-    const leds = `
-      <circle cx="${(x0 + 9).toFixed(1)}" cy="${(y0 + rawH * 0.38).toFixed(1)}" r="1.7" fill="#34D399"/>
-      <circle cx="${(x0 + 9).toFixed(1)}" cy="${(y0 + rawH * 0.62).toFixed(1)}" r="1.7" fill="${accent}"/>
-    `;
-
-    chassisMarkup = `${shadow}${ears}${topFace}${vents}${sideFace}${frontFace}${accentBar}${leds}${portsMarkup}`;
-  }
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${THUMB_WIDTH}" height="${THUMB_HEIGHT}" viewBox="0 0 ${THUMB_WIDTH} ${THUMB_HEIGHT}">
-    <defs>
-      <radialGradient id="glow" cx="50%" cy="46%" r="54%">
-        <stop offset="0%" stop-color="${accent}" stop-opacity="0.16"/>
-        <stop offset="65%" stop-color="#172033" stop-opacity="0.12"/>
-        <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0D1422"/>
-        <stop offset="100%" stop-color="#090D16"/>
-      </linearGradient>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#bg)"/>
-    <rect width="100%" height="100%" fill="url(#glow)"/>
-    <g stroke="rgba(148,163,184,0.08)" stroke-width="1">
-      <line x1="0" y1="142" x2="${THUMB_WIDTH}" y2="142"/>
-      <line x1="0" y1="162" x2="${THUMB_WIDTH}" y2="162"/>
-      <line x1="60" y1="126" x2="0" y2="180"/>
-      <line x1="120" y1="126" x2="80" y2="180"/>
-      <line x1="180" y1="126" x2="180" y2="180"/>
-      <line x1="240" y1="126" x2="280" y2="180"/>
-      <line x1="300" y1="126" x2="${THUMB_WIDTH}" y2="180"/>
-    </g>
-    ${chassisMarkup}
-  </svg>`;
-
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  return buildDeviceThumbnailDataUrl(device);
 }
 
 function ensureOffscreenContext() {
@@ -215,11 +94,12 @@ function renderDeviceIntoOffscreen(device: DeviceData): string {
     device.category === 'onu' ||
     device.category === 'access-point' ||
     device.brand === 'mikrotik';
+  const isSheetMetal = device.faces?.front?.material?.finish === 'sheetMetalBlack';
 
   const bodyMat = new THREE.MeshStandardMaterial({
-    color: isLightBody ? '#e2e8f0' : '#1b263b',
-    metalness: isLightBody ? 0.15 : 0.65,
-    roughness: isLightBody ? 0.4 : 0.35,
+    color: isSheetMetal ? '#171b21' : isLightBody ? '#e2e8f0' : '#1b263b',
+    metalness: isSheetMetal ? 0.76 : isLightBody ? 0.15 : 0.65,
+    roughness: isSheetMetal ? 0.48 : isLightBody ? 0.4 : 0.35,
   });
 
   const accentHex = categoryAccentHex(device.category);

@@ -6,3 +6,10 @@ coverage/
 *.log
 .env*
 !.env.example
+reference-intake/**/*.png
+reference-intake/**/*.jpg
+reference-intake/**/*.jpeg
+reference-intake/**/*.webp
+reference-intake/**/*.pdf
+!reference-intake/registry.json
+

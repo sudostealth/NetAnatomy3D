@@ -25,6 +25,8 @@
     "servicesLabDesc": "OPM/OTDR/cable tester, Wi-Fi/WLC, PDU/UPS, AAA/CDN/5G VNFs.",
     "missionsLab": "Troubleshooting Missions",
     "missionsLabDesc": "30 ticket-style drills, 17-fault injector, trace & live dashboard.",
+    "layersLab": "Network Layers Lab",
+    "layersLabDesc": "OSI 7-layer & TCP/IP animated packet flow, headers, and layer faults.",
     "exploreHardware": "Explore Hardware",
     "search": "Search",
     "openSearch": "Open quick search command palette",

@@ -606,6 +606,8 @@ function mapElementKind(el: FaceElementData): ReferenceElementKind {
     }
     case 'led':
       return 'led';
+    case 'dip-switch':
+      return 'switch';
     case 'vent':
       return 'vent';
     case 'fan':

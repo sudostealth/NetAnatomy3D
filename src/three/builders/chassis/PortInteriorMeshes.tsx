@@ -256,7 +256,7 @@ export function PortInteriorMeshes({
             subtype === 'pon-sc') && (
             <SingleSfpCage
               subtype={subtype}
-              withOptic={idx < 2 || Boolean(props.withOptic)}
+              withOptic={props.withOptic === undefined ? idx < 2 : Boolean(props.withOptic)}
             />
           )}
 
@@ -345,14 +345,17 @@ export function PortInteriorMeshes({
 
           {subtype === 'dc-barrel' && (
             <group>
-              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(0.4)]} material={mats.darkAbsMatte}>
-                <cylinderGeometry args={[mm(4.6), mm(4.6), mm(2.0), 18]} />
+              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(0.2)]} material={mats.nickelPlated}>
+                <cylinderGeometry args={[mm(4.9), mm(4.9), mm(1.1), 20]} />
               </mesh>
-              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(0.7)]} material={mats.cavityDark}>
-                <cylinderGeometry args={[mm(3.0), mm(3.0), mm(2.1), 16]} />
+              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(0.5)]} material={mats.darkAbsMatte}>
+                <cylinderGeometry args={[mm(4.1), mm(4.1), mm(1.8), 20]} />
               </mesh>
-              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(0.9)]} material={mats.brassTerminal}>
-                <cylinderGeometry args={[mm(0.9), mm(0.9), mm(2.2), 12]} />
+              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(0.8)]} material={mats.cavityDark}>
+                <cylinderGeometry args={[mm(2.8), mm(2.8), mm(2.0), 18]} />
+              </mesh>
+              <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, mm(1.0)]} material={mats.brassTerminal}>
+                <cylinderGeometry args={[mm(0.85), mm(0.85), mm(2.2), 12]} />
               </mesh>
             </group>
           )}

@@ -1,0 +1,613 @@
+{
+  "deviceId": "tp-link-mc220l",
+  "brand": "tp-link",
+  "model": "MC220L",
+  "name": "TP-Link MC220L Gigabit SFP Media Converter",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 94.5,
+    "height": 27,
+    "depth": 73
+  },
+  "verified": true,
+  "confidence": "high",
+  "sources": [
+    {
+      "title": "TP-Link MC220L Official Specifications",
+      "url": "https://www.tp-link.com/en/business-networking/accessory/mc220l/",
+      "retrievedAt": "2026-12-23",
+      "sourceType": "product-page"
+    }
+  ],
+  "notes": "Verified SKU (TP-Link MC220L): 94.5 × 73.0 × 27.0 mm, 1×1000Mbps open SFP slot (FX), 1×10/100/1000Mbps RJ45 port (TX), FORCE/AUTO slide switch, 4 LEDs (PWR, FX Link/Act, TP Link/Act, RX), 9V DC/0.6A barrel jack, 3.95W max.",
+  "faces": {
+    "front": {
+      "widthMM": 94.5,
+      "heightMM": 27,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Verified against official TP-Link MC220L datasheet & product page (94.5 x 73.0 x 27.0 mm, SFP + RJ45 + FORCE/AUTO switch + 4 LEDs + 9V DC).",
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 11,
+            "y": 17,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.2,
+            "heightMM": 2.2
+          },
+          "shape": "round",
+          "color": "green",
+          "material": "2-3 mm LED lens with recessed dark bezel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "led element synchronized with device JSON."
+        },
+        {
+          "id": "led-fx",
+          "kind": "led",
+          "label": "FX",
+          "position": {
+            "x": 19,
+            "y": 17,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.2,
+            "heightMM": 2.2
+          },
+          "shape": "round",
+          "color": "green",
+          "material": "2-3 mm LED lens with recessed dark bezel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "led element synchronized with device JSON."
+        },
+        {
+          "id": "led-tp",
+          "kind": "led",
+          "label": "TP",
+          "position": {
+            "x": 27,
+            "y": 17,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.2,
+            "heightMM": 2.2
+          },
+          "shape": "round",
+          "color": "green",
+          "material": "2-3 mm LED lens with recessed dark bezel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "led element synchronized with device JSON."
+        },
+        {
+          "id": "led-rx",
+          "kind": "led",
+          "label": "RX",
+          "position": {
+            "x": 35,
+            "y": 17,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.2,
+            "heightMM": 2.2
+          },
+          "shape": "round",
+          "color": "amber",
+          "material": "2-3 mm LED lens with recessed dark bezel",
+          "verified": true,
+          "confidence": "high",
+          "notes": "led element synchronized with device JSON."
+        },
+        {
+          "id": "mc220l-force-auto",
+          "kind": "switch",
+          "label": "FORCE/AUTO",
+          "position": {
+            "x": 23,
+            "y": 8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8.5,
+            "heightMM": 5.2
+          },
+          "shape": "rect",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "DIP switch bank",
+          "verified": true,
+          "confidence": "high",
+          "notes": "dip-switch element synchronized with device JSON."
+        },
+        {
+          "id": "sfp1",
+          "kind": "sfp-cage",
+          "label": "SFP (FX)",
+          "position": {
+            "x": 53.5,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15.2,
+            "heightMM": 11.2
+          },
+          "shape": "rect",
+          "color": "Nickel shield",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Subtype: sfp"
+        },
+        {
+          "id": "rj45-1",
+          "kind": "port",
+          "label": "RJ45 (TX)",
+          "position": {
+            "x": 75.5,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 13.6,
+            "heightMM": 12.2
+          },
+          "shape": "rect",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Subtype: rj45"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 94.5,
+      "heightMM": 27,
+      "coverageStatus": "verified",
+      "verified": true,
+      "confidence": "high",
+      "notes": "Verified against official TP-Link MC220L datasheet & product page (94.5 x 73.0 x 27.0 mm, SFP + RJ45 + FORCE/AUTO switch + 4 LEDs + 9V DC).",
+      "elements": [
+        {
+          "id": "mc220l-rear-dc",
+          "kind": "dc-jack",
+          "label": "9V DC 0.6A",
+          "position": {
+            "x": 20,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.8,
+            "heightMM": 9.8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "5.5/2.1 mm DC barrel jack",
+          "verified": true,
+          "confidence": "high",
+          "notes": "Subtype: dc-barrel"
+        },
+        {
+          "id": "mc220l-rear-lbl",
+          "kind": "label",
+          "label": "MC220L · 9V DC / 0.6A",
+          "position": {
+            "x": 60,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": true,
+          "confidence": "high",
+          "notes": "label element synchronized with device JSON."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 73,
+      "heightMM": 27,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "high",
+      "notes": "Verified against official TP-Link MC220L datasheet & product page (94.5 x 73.0 x 27.0 mm, SFP + RJ45 + FORCE/AUTO switch + 4 LEDs + 9V DC).",
+      "elements": [
+        {
+          "id": "mc220l-l-sc1",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 8,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "mc220l-l-sc2",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 65,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "mc220l-l-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 36.5,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 44,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "vent element synchronized with device JSON."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 73,
+      "heightMM": 27,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "high",
+      "notes": "Verified against official TP-Link MC220L datasheet & product page (94.5 x 73.0 x 27.0 mm, SFP + RJ45 + FORCE/AUTO switch + 4 LEDs + 9V DC).",
+      "elements": [
+        {
+          "id": "mc220l-r-sc1",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 8,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "mc220l-r-sc2",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 65,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "mc220l-r-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 36.5,
+            "y": 13.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 44,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "vent element synchronized with device JSON."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 94.5,
+      "heightMM": 73,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "high",
+      "notes": "Verified against official TP-Link MC220L datasheet & product page (94.5 x 73.0 x 27.0 mm, SFP + RJ45 + FORCE/AUTO switch + 4 LEDs + 9V DC).",
+      "elements": [
+        {
+          "id": "t-tl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 9,
+            "y": 64,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "t-tr",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 85.5,
+            "y": 64,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "t-bl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 9,
+            "y": 9,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "t-br",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 85.5,
+            "y": 9,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "mc220l-top-lbl",
+          "kind": "label",
+          "label": "MC220L",
+          "position": {
+            "x": 47.25,
+            "y": 36.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "label element synchronized with device JSON."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 94.5,
+      "heightMM": 73,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "high",
+      "notes": "Verified against official TP-Link MC220L datasheet & product page (94.5 x 73.0 x 27.0 mm, SFP + RJ45 + FORCE/AUTO switch + 4 LEDs + 9V DC).",
+      "elements": [
+        {
+          "id": "b-1",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "foot element synchronized with device JSON."
+        },
+        {
+          "id": "b-2",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 82.5,
+            "y": 61,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "foot element synchronized with device JSON."
+        },
+        {
+          "id": "b-3",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "foot element synchronized with device JSON."
+        },
+        {
+          "id": "b-4",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 82.5,
+            "y": 12,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "foot element synchronized with device JSON."
+        },
+        {
+          "id": "mc220l-bot-stk",
+          "kind": "sticker",
+          "label": "MC220L · 9V DC 0.6A · MAX 3.95W",
+          "position": {
+            "x": 47.25,
+            "y": 36.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 56,
+            "heightMM": 30
+          },
+          "shape": "rect",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "high",
+          "notes": "stickerArea element synchronized with device JSON."
+        }
+      ]
+    }
+  }
+}

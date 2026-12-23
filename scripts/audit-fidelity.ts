@@ -1,0 +1,169 @@
+import fs from 'fs';
+import path from 'path';
+
+interface RawFaceEl {
+  id?: string;
+  kind?: string;
+  props?: Record<string, unknown>;
+}
+interface RawFace {
+  elements?: RawFaceEl[];
+  material?: { finish?: string };
+  intentionallyEmpty?: boolean;
+}
+interface RawDevice {
+  id: string;
+  brand: string;
+  model: string;
+  name: string;
+  category: string;
+  unverified?: boolean;
+  dimensionsMM?: { width: number; height: number; depth: number };
+  ports?: Array<{ id: string; type: string }>;
+  slots?: Array<{ id: string }>;
+  leds?: Array<{ id: string; label: string }>;
+  faces?: Record<string, RawFace>;
+}
+
+const PRIORITY_ORDER: Record<string, number> = {
+  'media-converter': 1,
+  onu: 2,
+  modem: 2,
+  olt: 3,
+  switch: 4,
+  router: 5,
+  bras: 5,
+  firewall: 5,
+  'access-point': 6,
+  wlc: 6,
+  splitter: 7,
+  wdm: 7,
+  odf: 7,
+  'patch-panel': 7,
+  attenuator: 7,
+  'splice-closure': 7,
+  'fdb-box': 7,
+  'test-instrument': 9,
+  rack: 10,
+  pdu: 10,
+  ups: 10,
+  'fan-tray': 10,
+};
+
+function hasKind(face: RawFace | undefined, kind: string): boolean {
+  return Boolean(face?.elements?.some((e) => e.kind === kind));
+}
+
+function hasSubtype(face: RawFace | undefined, subtype: string): boolean {
+  return Boolean(face?.elements?.some((e) => e.props?.subtype === subtype));
+}
+
+function checkNamingStatus(d: RawDevice): 'OK' | 'FLAG (hybrid/invented)' | 'unverified' {
+  const m = `${d.model} ${d.name}`;
+  if (d.brand !== 'generic' && /BiDi-[AB]|-Hybrid|Custom/i.test(m)) {
+    return 'FLAG (hybrid/invented)';
+  }
+  if (d.unverified) return 'unverified';
+  return 'OK';
+}
+
+function faceStatus(face: RawFace | undefined, category: string): string {
+  if (!face) return 'missing';
+  if (face.intentionallyEmpty) return 'empty(ok)';
+  const els = face.elements ?? [];
+  if (els.length === 0) return 'missing';
+  const tags: string[] = [];
+  if (hasKind(face, 'port')) tags.push('P');
+  if (hasKind(face, 'led')) tags.push('L');
+  if (hasKind(face, 'button')) tags.push('B');
+  if (hasKind(face, 'vent')) tags.push('V');
+  if (hasKind(face, 'screw')) tags.push('S');
+  if (hasKind(face, 'label') || hasKind(face, 'stickerArea')) tags.push('T');
+  if (hasSubtype(face, 'dc-barrel')) tags.push('DC');
+  if (hasKind(face, 'dip-switch')) tags.push('DIP');
+  if (hasKind(face, 'foot')) tags.push('F');
+  const expectedMin = category === 'media-converter' ? 2 : 1;
+  return tags.length >= expectedMin ? `verified(${tags.join('/')})` : `generic(${tags.join('/') || 'raw'})`;
+}
+
+function main() {
+  const devicesDir = path.resolve('src/data/devices');
+  const refDir = path.resolve('src/data/reference');
+  const thumbsDir = path.resolve('public/thumbs');
+
+  const devices: RawDevice[] = [];
+  for (const file of fs.readdirSync(devicesDir).sort()) {
+    if (!file.endsWith('.json')) continue;
+    const parsed = JSON.parse(fs.readFileSync(path.join(devicesDir, file), 'utf8'));
+    if (Array.isArray(parsed)) devices.push(...parsed);
+    else devices.push(parsed);
+  }
+
+  devices.sort((a, b) => {
+    const pa = PRIORITY_ORDER[a.category] ?? 8;
+    const pb = PRIORITY_ORDER[b.category] ?? 8;
+    return pa !== pb ? pa - pb : a.id.localeCompare(b.id);
+  });
+
+  const catTotals = new Map<string, { total: number; verified: number }>();
+  const rows: string[] = [];
+  let namingFlags = 0;
+
+  for (const d of devices) {
+    const refPath = path.join(refDir, `${d.id}.json`);
+    const hasRef = fs.existsSync(refPath);
+    const thumbOk = fs.existsSync(path.join(thumbsDir, `${d.id}-360.svg`));
+    const naming = checkNamingStatus(d);
+    if (naming.startsWith('FLAG')) namingFlags++;
+
+    const isVerified = !d.unverified && hasRef && naming === 'OK';
+    const cur = catTotals.get(d.category) ?? { total: 0, verified: 0 };
+    cur.total++;
+    if (isVerified) cur.verified++;
+    catTotals.set(d.category, cur);
+
+    const f = d.faces ?? {};
+    const finish = f.front?.material?.finish ?? 'generic';
+    const dipRear = hasKind(f.rear, 'dip-switch') || hasKind(f.front, 'dip-switch') ? 'DIP' : '-';
+    const dcJack = hasSubtype(f.rear, 'dc-barrel') || hasSubtype(f.front, 'dc-barrel') ? 'DC' : '-';
+    rows.push(
+      `| \`${d.id}\` | ${d.category} | ${d.model} | ${naming} | ${finish} | ${faceStatus(f.front, d.category)} | ${faceStatus(f.rear, d.category)} | ${faceStatus(f.left, d.category)} | ${faceStatus(f.right, d.category)} | ${faceStatus(f.top, d.category)} | ${faceStatus(f.bottom, d.category)} | ${dcJack}/${dipRear} | ${thumbOk ? 'OK' : 'bad'} | ${isVerified ? 'verified' : 'unverified'} |`,
+    );
+  }
+
+  const summaryLines = [
+    '| Category | Verified | Total | Verified % |',
+    '| :--- | ---: | ---: | ---: |',
+    ...Array.from(catTotals.entries())
+      .sort((a, b) => (PRIORITY_ORDER[a[0]] ?? 8) - (PRIORITY_ORDER[b[0]] ?? 8))
+      .map(([cat, s]) => `| ${cat} | ${s.verified} | ${s.total} | ${((s.verified / s.total) * 100).toFixed(1)}% |`),
+  ];
+
+  const md = [
+    '# Hardware Fidelity Audit (`docs/fidelity-audit.md`)',
+    '',
+    `Generated by \`npm run audit:fidelity\` on ${new Date().toISOString().slice(0, 10)}.`,
+    '',
+    'Legend: `P`=ports, `L`=LEDs, `B`=buttons, `V`=vents, `S`=screws, `T`=labels/stickers, `DC`=DC jack, `DIP`=DIP switch, `F`=feet.',
+    '',
+    `- Total catalog devices: **${devices.length}**`,
+    `- Naming flags (hybrid/invented SKU beside real brand): **${namingFlags}**`,
+    '',
+    '## Verified Percent by Category',
+    '',
+    ...summaryLines,
+    '',
+    '## Device-by-Device Matrix (Priority Ranked)',
+    '',
+    '| Device ID | Category | Model SKU | Naming | Finish | Front | Rear | Left | Right | Top | Bottom | DC/DIP | Thumb | Status |',
+    '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
+    ...rows,
+    '',
+  ].join('\n');
+
+  fs.mkdirSync('docs', { recursive: true });
+  fs.writeFileSync('docs/fidelity-audit.md', md);
+  console.log(`audit:fidelity OK — ${devices.length} devices audited, ${namingFlags} naming flags -> docs/fidelity-audit.md`);
+}
+
+main();

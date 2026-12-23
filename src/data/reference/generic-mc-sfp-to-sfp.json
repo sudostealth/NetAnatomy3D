@@ -1,0 +1,593 @@
+{
+  "deviceId": "generic-mc-sfp-to-sfp",
+  "brand": "generic",
+  "model": "Generic-MC-SFP-to-SFP (reference design)",
+  "name": "Generic Dual-SFP Fiber-to-Fiber Media Converter (reference design)",
+  "priorityGroup": "top-15",
+  "units": "mm",
+  "coordinateSystem": "mm-bottom-left-front-y-up",
+  "mediaUsagePolicy": "diagrams-data-only-no-photo-textures",
+  "dimensionsMM": {
+    "width": 94,
+    "height": 26,
+    "depth": 70
+  },
+  "verified": false,
+  "confidence": "medium",
+  "sources": [
+    {
+      "title": "TP-Link MC Series Form Factor Reference",
+      "url": "https://www.tp-link.com/en/business-networking/accessory/mc220l/",
+      "retrievedAt": "2026-12-23",
+      "sourceType": "catalog-spec",
+      "notes": "Form factor reference only; generic SKU is not a TP-Link branded unit."
+    }
+  ],
+  "notes": "Reference design: 2× open 1G/1.25G SFP cages (Fiber A / Fiber B), 3 LEDs (LINKA, LINKB, PWR), 2-pin DIP switch, 5V DC barrel jack, dark steel ventilated enclosure.",
+  "faces": {
+    "front": {
+      "widthMM": 94,
+      "heightMM": 26,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Generic dark sheet-metal reference design aligned to standard MC housing layout; confirm exact mm coordinates with local photo in /dev/fidelity.",
+      "elements": [
+        {
+          "id": "led-linka",
+          "kind": "led",
+          "label": "LINKA",
+          "position": {
+            "x": 12,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.2,
+            "heightMM": 2.2
+          },
+          "shape": "round",
+          "color": "green",
+          "material": "2-3 mm LED lens with recessed dark bezel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "led element synchronized with device JSON."
+        },
+        {
+          "id": "led-linkb",
+          "kind": "led",
+          "label": "LINKB",
+          "position": {
+            "x": 22.5,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.2,
+            "heightMM": 2.2
+          },
+          "shape": "round",
+          "color": "green",
+          "material": "2-3 mm LED lens with recessed dark bezel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "led element synchronized with device JSON."
+        },
+        {
+          "id": "led-pwr",
+          "kind": "led",
+          "label": "PWR",
+          "position": {
+            "x": 33,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 2.2,
+            "heightMM": 2.2
+          },
+          "shape": "round",
+          "color": "green",
+          "material": "2-3 mm LED lens with recessed dark bezel",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "led element synchronized with device JSON."
+        },
+        {
+          "id": "sfp-a",
+          "kind": "sfp-cage",
+          "label": "Fiber A",
+          "position": {
+            "x": 51.5,
+            "y": 12.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15.2,
+            "heightMM": 11.2
+          },
+          "shape": "rect",
+          "color": "Nickel shield",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Subtype: sfp"
+        },
+        {
+          "id": "sfp-b",
+          "kind": "sfp-cage",
+          "label": "Fiber B",
+          "position": {
+            "x": 72.5,
+            "y": 12.5,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 15.2,
+            "heightMM": 11.2
+          },
+          "shape": "rect",
+          "color": "Nickel shield",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Subtype: sfp"
+        }
+      ]
+    },
+    "rear": {
+      "widthMM": 94,
+      "heightMM": 26,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Generic dark sheet-metal reference design aligned to standard MC housing layout; confirm exact mm coordinates with local photo in /dev/fidelity.",
+      "elements": [
+        {
+          "id": "sfp2sfp-rear-dc",
+          "kind": "dc-jack",
+          "label": "DC 5V",
+          "position": {
+            "x": 18,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 9.8,
+            "heightMM": 9.8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "5.5/2.1 mm DC barrel jack",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "Subtype: dc-barrel"
+        },
+        {
+          "id": "sfp2sfp-rear-dip",
+          "kind": "switch",
+          "label": "DIP LFP",
+          "position": {
+            "x": 38,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 6.2
+          },
+          "shape": "rect",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "DIP switch bank",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "dip-switch element synchronized with device JSON."
+        },
+        {
+          "id": "sfp2sfp-rear-lbl",
+          "kind": "label",
+          "label": "SFP to SFP · 5V DC",
+          "position": {
+            "x": 69,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label element synchronized with device JSON."
+        }
+      ]
+    },
+    "left": {
+      "widthMM": 70,
+      "heightMM": 26,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Generic dark sheet-metal reference design aligned to standard MC housing layout; confirm exact mm coordinates with local photo in /dev/fidelity.",
+      "elements": [
+        {
+          "id": "sfp2sfp-l-sc1",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 7,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "sfp2sfp-l-sc2",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 63,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "sfp2sfp-l-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 35,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 42,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element synchronized with device JSON."
+        }
+      ]
+    },
+    "right": {
+      "widthMM": 70,
+      "heightMM": 26,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Generic dark sheet-metal reference design aligned to standard MC housing layout; confirm exact mm coordinates with local photo in /dev/fidelity.",
+      "elements": [
+        {
+          "id": "sfp2sfp-r-sc1",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 7,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "sfp2sfp-r-sc2",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 63,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "sfp2sfp-r-vent",
+          "kind": "vent",
+          "label": "",
+          "position": {
+            "x": 35,
+            "y": 13,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 42,
+            "heightMM": 14
+          },
+          "shape": "slot",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "vent element synchronized with device JSON."
+        }
+      ]
+    },
+    "top": {
+      "widthMM": 94,
+      "heightMM": 70,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Generic dark sheet-metal reference design aligned to standard MC housing layout; confirm exact mm coordinates with local photo in /dev/fidelity.",
+      "elements": [
+        {
+          "id": "t-tl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 8,
+            "y": 62,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "t-tr",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 86,
+            "y": 62,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "t-bl",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 8,
+            "y": 8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "t-br",
+          "kind": "screw",
+          "label": "",
+          "position": {
+            "x": 86,
+            "y": 8,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 3.5,
+            "heightMM": 3.5
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "screw element synchronized with device JSON."
+        },
+        {
+          "id": "sfp2sfp-top-lbl",
+          "kind": "label",
+          "label": "SFP-to-SFP Converter",
+          "position": {
+            "x": 47,
+            "y": 35,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 22,
+            "heightMM": 5
+          },
+          "shape": "rect",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "label element synchronized with device JSON."
+        }
+      ]
+    },
+    "bottom": {
+      "widthMM": 94,
+      "heightMM": 70,
+      "coverageStatus": "partial",
+      "verified": false,
+      "confidence": "medium",
+      "notes": "Generic dark sheet-metal reference design aligned to standard MC housing layout; confirm exact mm coordinates with local photo in /dev/fidelity.",
+      "elements": [
+        {
+          "id": "b-1",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 59,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element synchronized with device JSON."
+        },
+        {
+          "id": "b-2",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 82,
+            "y": 59,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element synchronized with device JSON."
+        },
+        {
+          "id": "b-3",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 12,
+            "y": 11,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element synchronized with device JSON."
+        },
+        {
+          "id": "b-4",
+          "kind": "mounting-hole",
+          "label": "",
+          "position": {
+            "x": 82,
+            "y": 11,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 8,
+            "heightMM": 8
+          },
+          "shape": "round",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "foot element synchronized with device JSON."
+        },
+        {
+          "id": "sfp2sfp-bot-stk",
+          "kind": "sticker",
+          "label": "Generic-MC-SFP-to-SFP · 5V DC 1A",
+          "position": {
+            "x": 47,
+            "y": 35,
+            "origin": "face-bottom-left",
+            "anchor": "element-center"
+          },
+          "size": {
+            "widthMM": 54,
+            "heightMM": 30
+          },
+          "shape": "rect",
+          "color": "Dark sheet metal (#171b21)",
+          "material": "Powder-coated sheet metal / hardware",
+          "verified": false,
+          "confidence": "medium",
+          "notes": "stickerArea element synchronized with device JSON."
+        }
+      ]
+    }
+  }
+}

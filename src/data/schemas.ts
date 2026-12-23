@@ -249,6 +249,7 @@ export const FaceMaterialSchema = z.object({
     'whitePolycarbonate',
     'galvanizedSteel',
     'clearPolycarbonate',
+    'sheetMetalBlack',
   ]),
   color: z.string().optional(),
 });
@@ -272,6 +273,7 @@ export const FaceElementKindSchema = z.enum([
   'antenna',
   'groundStud',
   'stickerArea',
+  'dip-switch',
 ]);
 export type FaceElementKind = z.infer<typeof FaceElementKindSchema>;
 

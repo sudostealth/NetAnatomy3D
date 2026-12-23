@@ -314,7 +314,7 @@
     "sections": [
       {
         "heading": "Media Converter Side-A vs Side-B Pairing",
-        "body": "A simplex single-fiber Gigabit Media Converter (like TP-Link MC220L-BiDi or HTB-GS-03) uses fixed WDM optics: Side A transmits 1310 nm and receives 1550 nm, while Side B transmits 1550 nm and receives 1310 nm. Unlike smart switches, basic unmanaged MCs lack DDM diagnostics and pass link-loss states only if LFP (Link Fault Pass-through) DIP switches are enabled.",
+        "body": "A simplex single-fiber Gigabit Media Converter (such as generic SC-SM BiDi WDM units; contrast with TP-Link MC220L which uses an open SFP slot) uses fixed WDM optics: Side A transmits 1310 nm and receives 1550 nm, while Side B transmits 1550 nm and receives 1310 nm. Unlike smart switches, basic unmanaged MCs lack DDM diagnostics and pass link-loss states only if LFP (Link Fault Pass-through) DIP switches are enabled.",
         "keyRule": "Always deploy one Side-A (1310T/1550R) with one Side-B (1550T/1310R); two Side-A boxes will never link."
       },
       {

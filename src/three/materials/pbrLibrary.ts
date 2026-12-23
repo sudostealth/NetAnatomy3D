@@ -29,6 +29,7 @@ export interface PbrMaterialLibrary {
   darkAbsMatte: THREE.MeshStandardMaterial;
   whitePolycarbonate: THREE.MeshPhysicalMaterial;
   galvanizedSteel: THREE.MeshStandardMaterial;
+  sheetMetalBlack: THREE.MeshStandardMaterial;
   cavityDark: THREE.MeshStandardMaterial;
   brassTerminal: THREE.MeshStandardMaterial;
   laserPulseCyan: THREE.MeshBasicMaterial;
@@ -350,6 +351,14 @@ export function getPbrMaterialLibrary(): PbrMaterialLibrary {
       normalScale: new THREE.Vector2(0.12, 0.12),
       envMapIntensity: 0.75,
     }),
+    sheetMetalBlack: new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#171b21'),
+      metalness: 0.76,
+      roughness: 0.48,
+      normalMap: microGrainNormal,
+      normalScale: new THREE.Vector2(0.16, 0.16),
+      envMapIntensity: 0.65,
+    }),
     cavityDark: new THREE.MeshStandardMaterial({
       color: new THREE.Color('#090c11'),
       metalness: 0.1,
@@ -382,7 +391,8 @@ export function getFinishMaterial(
     | 'darkAbsMatte'
     | 'whitePolycarbonate'
     | 'galvanizedSteel'
-    | 'clearPolycarbonate',
+    | 'clearPolycarbonate'
+    | 'sheetMetalBlack',
 ): THREE.Material {
   const lib = getPbrMaterialLibrary();
   return lib[finish] ?? lib.brushedAluminium;
@@ -409,12 +419,12 @@ export function getLedMaterial(
 
   const hex = palette[color];
   const mat = new THREE.MeshStandardMaterial({
-    color: active ? new THREE.Color(hex) : new THREE.Color('#1e252e'),
+    color: active ? new THREE.Color(hex) : new THREE.Color('#181d24'),
     emissive: active ? new THREE.Color(hex) : new THREE.Color('#000000'),
-    emissiveIntensity: active ? 4.8 : 0,
-    roughness: 0.22,
-    metalness: 0.08,
-    toneMapped: false,
+    emissiveIntensity: active ? 1.55 : 0,
+    roughness: 0.24,
+    metalness: 0.06,
+    toneMapped: true,
   });
 
   ledMaterialCache.set(key, mat);

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 360 180">
+  <defs>
+    <radialGradient id="studio" cx="50%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1520"/>
+      <stop offset="100%" stop-color="#090d14"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#studio)"/>
+  <g stroke="rgba(148,163,184,0.06)" stroke-width="1">
+    <line x1="0" y1="142" x2="360" y2="142"/>
+    <line x1="0" y1="162" x2="360" y2="162"/>
+    <line x1="60" y1="126" x2="0" y2="180"/>
+    <line x1="120" y1="126" x2="80" y2="180"/>
+    <line x1="180" y1="126" x2="180" y2="180"/>
+    <line x1="240" y1="126" x2="280" y2="180"/>
+    <line x1="300" y1="126" x2="360" y2="180"/>
+  </g>
+  <polygon points="43.0,132.6 303.0,132.6 333.0,113.6 73.0,113.6" fill="rgba(0,0,0,0.52)" />
+        <rect x="38.0" y="93.4" width="11" height="33.2" rx="1.5" fill="#10141a" stroke="#364152" stroke-width="1"/>
+        <rect x="295.0" y="93.4" width="11" height="33.2" rx="1.5" fill="#10141a" stroke="#364152" stroke-width="1"/>
+        <circle cx="43.5" cy="100.4" r="1.6" fill="#0B0F17"/>
+        <circle cx="43.5" cy="119.6" r="1.6" fill="#0B0F17"/>
+        <circle cx="300.5" cy="100.4" r="1.6" fill="#0B0F17"/>
+        <circle cx="300.5" cy="119.6" r="1.6" fill="#0B0F17"/>
+      <polygon points="49.0,92.4 295.0,92.4 323.0,68.4 77.0,68.4" fill="#242b36" stroke="#364152" stroke-width="1"/><polygon points="295.0,92.4 323.0,68.4 323.0,103.6 295.0,127.6" fill="#10141a" stroke="#364152" stroke-width="1"/><rect x="49.0" y="92.4" width="246.0" height="35.2" rx="1.8" fill="#181e26" stroke="#364152" stroke-width="1.2"/><circle cx="72.1" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="90.3" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="108.4" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="126.6" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="144.8" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="162.9" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="181.1" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="199.2" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="217.4" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="235.6" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="253.7" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/><circle cx="271.9" cy="110.0" r="4.2" fill="#070a0f" stroke="#475569" stroke-width="0.7"/>
+</svg>

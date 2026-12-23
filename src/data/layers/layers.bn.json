@@ -1,0 +1,586 @@
+{
+  "standardNote": "ISO/IEC 7498-1 (OSI বেসিক রেফারেন্স মডেল) এবং RFC 1122 (TCP/IP ইন্টারনেট স্ট্যান্ডার্ড) অনুসারে প্রস্তুত। যেসব ISP প্রোটোকল একাধিক লেয়ার জুড়ে কাজ করে, সেগুলোকে স্পষ্টভাবে 'boundary case' হিসেবে চিহ্নিত করা হয়েছে।",
+  "layers": [
+    {
+      "number": 1,
+      "code": "L1",
+      "name": "ফিজিক্যাল লেয়ার",
+      "shortName": "ফিজিক্যাল",
+      "colorToken": "#38BDF8",
+      "tcpipGroup": "link",
+      "hybridGroup": "physical",
+      "pdu": "বিট (বিদ্যুৎ সিগন্যাল, আলোর পালস, রেডিও তরঙ্গ)",
+      "addressing": "নেই (ভৌত পোর্ট / ওয়েভলেংথ / মাধ্যম)",
+      "purpose": "তামার তার, অপটিক্যাল ফাইবার বা রেডিও তরঙ্গের মাধ্যমে পাশাপাশি দুটি ডিভাইসের মধ্যে কাঁচা বিট আদান-প্রদান করে।",
+      "functions": [
+        "ভোল্টেজ লেভেল, অপটিক্যাল ওয়েভলেংথ (1310/1490/1550 nm) ও RF মডুলেশন নির্ধারণ করে",
+        "কানেক্টরের ধরন, পলিশ (APC বনাম UPC), পিনআউট ও কেবলের দূরত্বের সীমা নির্ধারণ করে",
+        "অটো-নেগোসিয়েশন, লিংক পালস শনাক্তকরণ ও বিট-রেট ক্লকিং পরিচালনা করে",
+        "অপটিক্যাল পাওয়ার বাজেট, লস (dB/km) এবং সিগন্যাল রিজেনারেশন নিয়ন্ত্রণ করে"
+      ],
+      "protocols": [
+        "IEEE 802.3 PHY (1000BASE-T, 10GBASE-SR/LR)",
+        "ITU-T G.984.2 (GPON PMD)",
+        "ITU-T G.9807.1 (XGS-PON PMD)",
+        "IEEE 802.11 PHY (OFDM/OFDMA)",
+        "SFF-8472 (DDM/DOM অপটিক্স)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.7", "IEEE 802.3", "ITU-T G.652D", "TIA/EIA-568"],
+      "ispExamples": [
+        "OLT B+/C+ SFP থেকে 1:32 PLC স্প্লিটার দিয়ে 1490 nm ডাউনস্ট্রিম আলো পাঠানো",
+        "ময়লা SC/APC কানেক্টরে +5 dB লস বেড়ে গিয়ে ONU-তে LOS দেখা দেওয়া",
+        "Cat5e প্যাচ কেবলে ৮০ মিটার দূরত্বে 10 Gbps লিংক স্থির না হওয়া"
+      ],
+      "components": [
+        { "name": "RJ45 / 8P8C কানেক্টর", "kind": "connector", "detail": "ইথারনেট কপার লিংকের জন্য ৪ জোড়া টুইস্টেড পেয়ার সংযুক্ত করে (T568A/T568B)।" },
+        { "name": "SC/APC ও LC/UPC ফাইবার কানেক্টর", "kind": "connector", "detail": "৮° কোণের APC রিফ্লেকশন কমায়; সমতল UPC ডুপ্লেক্স প্যাচ কর্ডে ব্যবহৃত হয়।" },
+        { "name": "SFP / SFP+ / QSFP ট্রান্সসিভার", "kind": "optic", "detail": "ইলেকট্রিক্যাল সিগন্যালকে লেজার আলোতে রূপান্তর করে এবং DDM তথ্য দেয়।" },
+        { "name": "সিঙ্গেল-মোড / মাল্টি-মোড ফাইবার ও UTP", "kind": "medium", "detail": "দীর্ঘ দূরত্বের ISP লিংকে SMF (9/125 µm) ও র‍্যাকের ভেতরে MMF (50/125 µm) ব্যবহৃত হয়।" },
+        { "name": "PLC স্প্লিটার, ODF, অ্যাটেনুয়েটর, WDM", "kind": "mechanism", "detail": "আলো ভাগ, সংযোগ, কমানো বা ওয়েভলেংথ একত্রিত করার প্যাসিভ যন্ত্র।" }
+      ],
+      "faults": [
+        {
+          "id": "l1-los",
+          "title": "ফাইবার কাটা বা অতিরিক্ত লস (LOS)",
+          "symptom": "লিংক LED বন্ধ বা লাল LOS বাতি জ্বলছে; Rx পাওয়ার সেনসিটিভিটির নিচে।",
+          "likelyCause": "ড্রপ কেবল কাটা, ময়লা SC/APC ফেরুল বা অতিরিক্ত বাঁক (ম্যাক্রো-বেন্ড)।",
+          "checkTool": "অপটিক্যাল পাওয়ার মিটার (OPM), VFL, OTDR",
+          "missionCategory": "optical"
+        },
+        {
+          "id": "l1-duplex",
+          "title": "কেবল ফল্ট বা 100M গতিতে নেমে আসা",
+          "symptom": "গিগাবিট পোর্ট 100 Mbps-এ চলছে অথবা CRC এরর বাড়ছে।",
+          "likelyCause": "৪, ৫, ৭ বা ৮ নম্বর পিন খোলা থাকা অথবা স্পিড/ডুপ্লেক্স অমিল।",
+          "checkTool": "কেবল ওয়্যারম্যাপ টেস্টার ও পোর্ট কাউন্টার",
+          "missionCategory": "performance"
+        },
+        {
+          "id": "l1-optic",
+          "title": "ভুল ওয়েভলেংথ বা পলিশ অমিল",
+          "symptom": "উভয় ডিভাইসে পাওয়ার ও SFP লাগানো আছে, তবুও লিংক আপ হচ্ছে না।",
+          "likelyCause": "BiDi A-এর সাথে BiDi A লাগানো অথবা APC-এর সাথে UPC সংযুক্ত করা।",
+          "checkTool": "DDM মান ও কানেক্টর ভিজ্যুয়াল পরীক্ষা",
+          "missionCategory": "optical"
+        }
+      ],
+      "testTools": ["অপটিক্যাল পাওয়ার মিটার (OPM)", "OTDR", "VFL লাইট পেন", "কেবল ওয়্যারম্যাপ টেস্টার", "ফাইবার আইডেন্টিফায়ার"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/interface ethernet monitor sfp-sfpplus1 once", "purpose": "লিংক স্পিড, ডুপ্লেক্স, SFP ভেন্ডর ও Tx/Rx dBm দেখুন।" },
+        { "vendor": "OLT CLI", "command": "show pon optical-transceiver-diagnosis", "purpose": "OLT Tx পাওয়ার, তাপমাত্রা ও ONU Rx লেভেল যাচাই করুন।" },
+        { "vendor": "Cisco IOS", "command": "show interfaces status", "purpose": "পোর্টের লিংক স্ট্যাটাস, স্পিড ও মিডিয়া টাইপ দেখুন।" }
+      ],
+      "relatedLessons": ["cables-connectors", "optics-sfp", "mc-access-points"],
+      "boundaryNotes": [
+        {
+          "item": "অটো-নেগোসিয়েশন ও PoE",
+          "classification": "boundary case",
+          "layers": [1, 2],
+          "explanation": "FLP সিগন্যালিং ও পাওয়ার ক্লাসিফিকেশন L1-এ ঘটে, তবে স্পিড/ডুপ্লেক্স ও LLDP পাওয়ার আলোচনা L2 স্পর্শ করে।"
+        }
+      ],
+      "headerIds": []
+    },
+    {
+      "number": 2,
+      "code": "L2",
+      "name": "ডেটা লিংক লেয়ার",
+      "shortName": "ডেটা লিংক",
+      "colorToken": "#22D3EE",
+      "tcpipGroup": "link",
+      "hybridGroup": "data-link",
+      "pdu": "ফ্রেম (হেডার + পে-লোড + FCS ট্রেইলার)",
+      "addressing": "MAC অ্যাড্রেস (৪৮-বিট), VLAN ID, GEM/LLID",
+      "purpose": "MAC অ্যাড্রেস ও এরর চেকিংয়ের মাধ্যমে একই লোকাল নেটওয়ার্ক সেগমেন্টে ফ্রেম পৌঁছে দেয়।",
+      "functions": [
+        "সোর্স/ডেস্টিনেশন MAC ও FCS চেকসামসহ বিটগুলোকে ফ্রেমে সাজায়",
+        "MAC অ্যাড্রেস শিখে টেবিল বানায় এবং অজানা ইউনিকাস্ট বা ব্রডকাস্ট ফ্লাড করে",
+        "802.1Q VLAN ট্যাগ ও QinQ স্ট্যাকিংয়ের মাধ্যমে ব্রডকাস্ট ডোমেইন ভাগ করে",
+        "STP/RSTP দিয়ে লুপ আটকায় এবং LACP দিয়ে একাধিক লিংক একত্রিত করে"
+      ],
+      "protocols": [
+        "Ethernet II / IEEE 802.3 MAC",
+        "IEEE 802.1Q (VLAN) ও 802.1ad (QinQ)",
+        "IEEE 802.1w (RSTP) ও 802.3ad (LACP)",
+        "ITU-T G.984.3 (GPON TC / GEM)",
+        "IEEE 802.3ah (EPON MPCP / LLID)",
+        "PPPoE ডিসকভারি/সেশন (RFC 2516)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.6", "IEEE 802.1Q", "IEEE 802.1w", "RFC 2516"],
+      "ispExamples": [
+        "OLT গ্রাহকের ONU ট্রাফিক VLAN 202-এ ট্যাগ করে আপলিংক ট্রাঙ্কে পাঠায়",
+        "সুইচ গ্রাহকের MAC শিখে RSTP দিয়ে অতিরিক্ত রিং পোর্ট ব্লক করে রাখে",
+        "IP পাওয়ার আগে PPPoE ডিসকভারি (PADI/PADO/PADR/PADS) সেশন তৈরি করে"
+      ],
+      "components": [
+        { "name": "Ethernet II হেডার ও ৪-বাইট FCS", "kind": "header", "detail": "ডেস্টিনেশন MAC, সোর্স MAC, EtherType ও CRC-32 এরর চেক বহন করে।" },
+        { "name": "802.1Q VLAN ট্যাগ (৪ বাইট)", "kind": "header", "detail": "TPID 0x8100, PCP প্রায়োরিটি এবং ১২-বিট VLAN ID (১–৪০৯৪) যোগ করে।" },
+        { "name": "MAC / CAM ফরওয়ার্ডিং টেবিল", "kind": "mechanism", "detail": "শেখা ৪৮-বিট MAC ও VLAN-কে নির্দিষ্ট সুইচ পোর্টের সাথে ম্যাপ করে।" },
+        { "name": "GPON GEM Port / EPON LLID", "kind": "mechanism", "detail": "শেয়ার্ড PON ফাইবারে গ্রাহকের ফ্রেম বহনের লজিক্যাল L2 চ্যানেল।" }
+      ],
+      "faults": [
+        {
+          "id": "l2-vlan",
+          "title": "ট্রাঙ্ক বা ONU-তে VLAN ট্যাগ অমিল",
+          "symptom": "ফিজিক্যাল লিংক UP ও dBm ভালো, কিন্তু কোনো MAC বা PPPoE যাচ্ছে না।",
+          "likelyCause": "অ্যাক্সেস/ট্রাঙ্ক VLAN ID অমিল বা OLT আপলিংকে ট্যাগ অনুপস্থিত।",
+          "checkTool": "MAC টেবিল ও VLAN পোর্ট তালিকা",
+          "missionCategory": "l2"
+        },
+        {
+          "id": "l2-loop",
+          "title": "সুইচিং লুপ / ব্রডকাস্ট স্টর্ম",
+          "symptom": "সুইচের CPU ১০০%, সব LED একসাথে জ্বলছে ও ল্যাটেন্সি অনেক বেড়েছে।",
+          "likelyCause": "RSTP বন্ধ অবস্থায় লুপ কেবল বা গ্রাহকের আনম্যানেজড সুইচ লুপ।",
+          "checkTool": "STP পোর্ট স্টেট ও ব্রডকাস্ট কাউন্টার",
+          "missionCategory": "l2"
+        },
+        {
+          "id": "l2-auth",
+          "title": "ONU অথেন্টিকেশন ফেল বা রোগ লেজার",
+          "symptom": "অপটিক্যাল Rx ভালো থাকলেও ONU কখনো O5 অপারেশনাল স্টেটে আসে না।",
+          "likelyCause": "ভুল GPON সিরিয়াল/LOID, ব্ল্যাকলিস্ট বা রোগ ONU-এর ক্রমাগত লেজার।",
+          "checkTool": "OLT inactive-ONU লগ ও রোগ ডিটেকশন",
+          "missionCategory": "pon"
+        }
+      ],
+      "testTools": ["MAC অ্যাড্রেস টেবিল", "STP/RSTP স্ট্যাটাস", "প্রটোকল অ্যানালাইজার (pcap)", "OLT ONU স্টেট টেবিল"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/interface bridge host print", "purpose": "শেখা MAC অ্যাড্রেস ও ব্রিজ পোর্ট দেখুন।" },
+        { "vendor": "OLT CLI", "command": "show mac address-table", "purpose": "গ্রাহকের MAC ও VLAN ID যাচাই করুন।" },
+        { "vendor": "Cisco IOS", "command": "show vlan brief", "purpose": "VLAN ID ও নির্ধারিত সুইচপোর্ট পরীক্ষা করুন।" }
+      ],
+      "relatedLessons": ["switches-routers", "pon-architecture"],
+      "boundaryNotes": [
+        {
+          "item": "ARP (Address Resolution Protocol)",
+          "classification": "boundary case",
+          "layers": [2, 3],
+          "explanation": "ARP সরাসরি ইথারনেট ফ্রেমের ভেতরে চলে (EtherType 0x0806), কিন্তু এটি L3 IP অ্যাড্রেসকে L2 MAC অ্যাড্রেসে অনুবাদ করে।"
+        },
+        {
+          "item": "PPPoE (RFC 2516)",
+          "classification": "boundary case",
+          "layers": [2, 3],
+          "explanation": "PPPoE ইথারনেট ফ্রেমের ভেতরে PPP বহন করে (L2), আর এর মাধ্যমে IP, DNS ও অথেন্টিকেশন নির্ধারিত হয় (L3/L7)।"
+        },
+        {
+          "item": "MPLS (লেবেল সুইচিং)",
+          "classification": "boundary case",
+          "layers": [2, 3],
+          "explanation": "এটিকে লেয়ার ২.৫ বলা হয় কারণ এর ৩২-বিট লেবেল হেডার L2 ফ্রেম ও L3 IP হেডারের মাঝখানে বসে।"
+        }
+      ],
+      "headerIds": ["eth2", "vlan-8021q", "pon-gem"]
+    },
+    {
+      "number": 3,
+      "code": "L3",
+      "name": "নেটওয়ার্ক লেয়ার",
+      "shortName": "নেটওয়ার্ক",
+      "colorToken": "#34D399",
+      "tcpipGroup": "internet",
+      "hybridGroup": "network",
+      "pdu": "প্যাকেট (IP হেডার + পে-লোড)",
+      "addressing": "IPv4 (৩২-বিট) / IPv6 (১২৮-বিট) লজিক্যাল অ্যাড্রেস",
+      "purpose": "লজিক্যাল IP অ্যাড্রেস ও রাউটিং টেবিল ব্যবহার করে একাধিক নেটওয়ার্কের ভেতর দিয়ে প্যাকেট পৌঁছে দেয়।",
+      "functions": [
+        "গ্লোবাল লজিক্যাল অ্যাড্রেসিং (IPv4/IPv6) এবং সাবনেটিং (CIDR) প্রদান করে",
+        "লঙ্গেস্ট-প্রিফিক্স ম্যাচ ব্যবহার করে হপ-বাই-হপ প্যাকেট ফরওয়ার্ড করে",
+        "রাউটিং লুপ ঠেকাতে প্রতিটি রাউটার হপে TTL মান ১ করে কমায়",
+        "OSPF ও BGP দিয়ে ডাইনামিক রাউট বিনিময় করে এবং ICMP দিয়ে এরর জানায়"
+      ],
+      "protocols": [
+        "IPv4 (RFC 791) ও IPv6 (RFC 8200)",
+        "ICMP / ICMPv6 (ping, traceroute)",
+        "OSPF (RFC 2328) ও BGP-4 (RFC 4271)",
+        "GRE (RFC 2784) ও IPsec ESP",
+        "ARP (boundary case, RFC 826)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.5", "RFC 791", "RFC 1122 §3", "RFC 8200"],
+      "ispExamples": [
+        "কোর রাউটার আপস্ট্রিম IIG-এর সাথে BGP এবং PoP সাইটে OSPF চালাচ্ছে",
+        "BNG গ্রাহকের IPv4 সাবনেট টার্মিনেট করে 0.0.0.0/0 ডিফল্ট রাউটে পাঠাচ্ছে",
+        "TTL শেষ হলে ICMP traceroute দেখায় ঠিক কোন হপে প্যাকেট ড্রপ হচ্ছে"
+      ],
+      "components": [
+        { "name": "IPv4 হেডার (ন্যূনতম ২০ বাইট)", "kind": "header", "detail": "সোর্স IP, ডেস্টিনেশন IP, TTL, প্রটোকল নম্বর ও হেডার চেকসাম ধারণ করে।" },
+        { "name": "রাউটিং টেবিল (RIB / FIB)", "kind": "mechanism", "detail": "কানেক্টেড, স্ট্যাটিক, OSPF ও BGP প্রিফিক্স সংরক্ষণ করে।" },
+        { "name": "ARP ক্যাশ (L2/L3 সেতু)", "kind": "mechanism", "detail": "নেক্সট-হপ IPv4 অ্যাড্রেসকে লোকাল MAC অ্যাড্রেসের সাথে ম্যাপ করে।" }
+      ],
+      "faults": [
+        {
+          "id": "l3-route",
+          "title": "ডিফল্ট রাউট নেই বা রিটার্ন রাউট অনুপস্থিত",
+          "symptom": "লিংক ও ARP ঠিক থাকলেও বাইরের IP-তে ping করলে টাইমআউট হয়।",
+          "likelyCause": "ডিফল্ট গেটওয়ে নেই বা আপস্ট্রিমে রিটার্ন রাউট কনফিগার করা হয়নি।",
+          "checkTool": "রাউটিং টেবিল ও traceroute",
+          "missionCategory": "l3"
+        },
+        {
+          "id": "l3-mtu",
+          "title": "MTU অমিল / ফ্র্যাগমেন্টেশন ড্রপ",
+          "symptom": "ছোট ping সফল হয়, কিন্তু বড় প্যাকেট বা ওয়েবসাইট মাঝপথে আটকে যায়।",
+          "likelyCause": "PPPoE ১৪৯২ MTU বা টানেল ওভারহেডে MSS ক্ল্যাম্পিং না থাকা।",
+          "checkTool": "DF ফ্ল্যাগসহ ping পরীক্ষা",
+          "missionCategory": "l3"
+        },
+        {
+          "id": "l3-fw",
+          "title": "ফায়ারওয়াল ফিল্টারে IP ট্রাফিক ব্লক",
+          "symptom": "রাউটিং ঠিক থাকলেও গেটওয়ে রাউটারে গিয়ে traceroute থেমে যায়।",
+          "likelyCause": "forward বা input চেইনে সোর্স সাবনেটের জন্য drop রুল।",
+          "checkTool": "ফায়ারওয়াল কাউন্টার ও প্যাকেট ট্রেস",
+          "missionCategory": "l3"
+        }
+      ],
+      "testTools": ["ping", "traceroute", "রাউটিং টেবিল লুকআপ", "ARP টেবিল"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/ip route print", "purpose": "কানেক্টেড, স্ট্যাটিক, OSPF ও BGP রাউট দেখুন।" },
+        { "vendor": "RouterOS", "command": "/tool traceroute 1.1.1.1", "purpose": "প্রতিটি L3 হপ অনুসরণ করে ড্রপ পয়েন্ট খুঁজুন।" },
+        { "vendor": "Cisco IOS", "command": "show ip route", "purpose": "সেরা প্রিফিক্স পাথ ও নেক্সট-হপ যাচাই করুন।" }
+      ],
+      "relatedLessons": ["switches-routers", "full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "NAT / CGNAT (RFC 3022 / 6598)",
+          "classification": "boundary case",
+          "layers": [3, 4],
+          "explanation": "এটি IPv4 অ্যাড্রেস (L3) এবং TCP/UDP পোর্ট নম্বর (L4) একসাথে পরিবর্তন করে অনেক গ্রাহকের মধ্যে পাবলিক IP শেয়ার করে।"
+        },
+        {
+          "item": "VPN ও IPsec",
+          "classification": "boundary case",
+          "layers": [3, 4],
+          "explanation": "IPsec সরাসরি L3-এ কাজ করে, তবে WireGuard বা OpenVPN UDP/TCP পোর্টের (L4) ওপর দিয়ে টানেল চালায়।"
+        }
+      ],
+      "headerIds": ["ipv4"]
+    },
+    {
+      "number": 4,
+      "code": "L4",
+      "name": "ট্রান্সপোর্ট লেয়ার",
+      "shortName": "ট্রান্সপোর্ট",
+      "colorToken": "#A78BFA",
+      "tcpipGroup": "transport",
+      "hybridGroup": "transport",
+      "pdu": "সেগমেন্ট (TCP) / ডেটাগ্রাম (UDP)",
+      "addressing": "পোর্ট নম্বর (১৬-বিট, ০–৬৫৫৩৫)",
+      "purpose": "পোর্ট নম্বর ব্যবহার করে নির্দিষ্ট অ্যাপ্লিকেশনকে এন্ড-টু-এন্ড যুক্ত করে এবং প্রয়োজনমতো নির্ভরযোগ্যতা নিশ্চিত করে।",
+      "functions": [
+        "সোর্স ও ডেস্টিনেশন পোর্ট দিয়ে একই ডিভাইসের অনেক অ্যাপ আলাদাভাবে চালায়",
+        "TCP হ্যান্ডশেক (SYN, SYN-ACK, ACK), সিকোয়েন্স/ACK ও হারানো সেগমেন্ট রিট্রান্সমিট করে",
+        "DNS, VoIP ও স্ট্রিমিংয়ের জন্য UDP হালকা ডেটাগ্রাম পাঠায়",
+        "ফ্লো কন্ট্রোল, কনজেশন কন্ট্রোল ও স্টেটফুল ফায়ারওয়াল ট্র্যাকিং চালু রাখে"
+      ],
+      "protocols": [
+        "TCP (RFC 9293)",
+        "UDP (RFC 768)",
+        "QUIC (RFC 9000, UDP-এর ওপর)",
+        "SCTP (RFC 4960)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.4", "RFC 9293", "RFC 768", "RFC 1122 §4"],
+      "ispExamples": [
+        "CGNAT প্রতি গ্রাহকের জন্য ১০২৪টি পোর্টের ব্লক ভাগ করে দেয়",
+        "স্টেটফুল ফায়ারওয়াল বাইরের অজানা TCP পোর্ট 443 আটকে রাখে কিন্তু চালু রিপ্লাই ঢুকতে দেয়",
+        "QoS কিউ সাধারণ TCP ডাউনলোডের আগে UDP ভয়েস কলকে অগ্রাধিকার দেয়"
+      ],
+      "components": [
+        { "name": "TCP হেডার (ন্যূনতম ২০ বাইট)", "kind": "header", "detail": "পোর্ট, সিকোয়েন্স/ACK নম্বর, ফ্ল্যাগ (SYN/ACK/FIN/RST) ও উইন্ডো সাইজ বহন করে।" },
+        { "name": "UDP হেডার (৮ বাইট)", "kind": "header", "detail": "সোর্স পোর্ট, ডেস্টিনেশন পোর্ট, লেন্থ ও চেকসামসহ হালকা হেডার।" },
+        { "name": "কানেকশন ট্র্যাকিং টেবিল", "kind": "mechanism", "detail": "NAT ও স্টেটফুল ফায়ারওয়ালের জন্য ফ্লোর অবস্থা (NEW/ESTABLISHED) ধরে রাখে।" }
+      ],
+      "faults": [
+        {
+          "id": "l4-port-block",
+          "title": "ফায়ারওয়ালে TCP পোর্ট ব্লক",
+          "symptom": "ping কাজ করে, কিন্তু HTTP/HTTPS (80/443) বা SSH (22) কানেক্ট হয় না।",
+          "likelyCause": "ফায়ারওয়ালের forward/input রুলে নির্দিষ্ট TCP পোর্ট ড্রপ করা।",
+          "checkTool": "TCP পোর্ট কানেক্ট টেস্ট ও ফায়ারওয়াল কাউন্টার",
+          "missionCategory": "l3"
+        },
+        {
+          "id": "l4-cgnat",
+          "title": "CGNAT পোর্ট ব্লক শেষ হয়ে যাওয়া",
+          "symptom": "আগের সাইট কিছুক্ষণ চলে, কিন্তু নতুন কোনো ওয়েবসাইট খোলে না।",
+          "likelyCause": "গ্রাহকের বরাদ্দকৃত পোর্টের চেয়ে বেশি একযোগে TCP/UDP সেশন তৈরি।",
+          "checkTool": "Conntrack টেবিল ও CGNAT পোর্ট ব্যবহার",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l4-retransmit",
+          "title": "TCP রিট্রান্সমিশন / ধীরগতির ডাউনলোড",
+          "symptom": "লিংক স্পিড ভালো থাকলেও স্পিডটেস্ট প্যাকেজের তুলনায় অনেক কম আসে।",
+          "likelyCause": "প্যাকেট লস বা আপস্ট্রিম জ্যামে TCP উইন্ডো কমে যাওয়া।",
+          "checkTool": "pcap রিট্রান্সমিট কাউন্ট ও কিউ স্ট্যাটাস",
+          "missionCategory": "performance"
+        }
+      ],
+      "testTools": ["TCP কানেক্ট টেস্ট", "Conntrack টেবিল", "প্রটোকল অ্যানালাইজার (pcap)", "কিউ/QoS মনিটর"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/ip firewall connection print where protocol=tcp", "purpose": "চলমান TCP ফ্লো ও NAT ম্যাপিং দেখুন।" },
+        { "vendor": "RouterOS", "command": "/queue simple print stats", "purpose": "ব্যান্ডউইথ সীমা, ড্রপ ও কনজেশন পরীক্ষা করুন।" },
+        { "vendor": "Diagnostic", "command": "nc -vz example.com 443", "purpose": "পোর্ট 443-এ TCP হ্যান্ডশেক সফল হয় কিনা দেখুন।" }
+      ],
+      "relatedLessons": ["switches-routers", "full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "QUIC / HTTP3",
+          "classification": "boundary case",
+          "layers": [4, 6, 7],
+          "explanation": "UDP (L4)-এর ওপর চলে, তবে এর ভেতরেই TLS 1.3 এনক্রিপশন (L6) ও HTTP/3 মাল্টিপ্লেক্সিং (L7) যুক্ত থাকে।"
+        }
+      ],
+      "headerIds": ["tcp", "udp"]
+    },
+    {
+      "number": 5,
+      "code": "L5",
+      "name": "সেশন লেয়ার",
+      "shortName": "সেশন",
+      "colorToken": "#F59E0B",
+      "tcpipGroup": "application",
+      "hybridGroup": "application",
+      "pdu": "ডেটা (ডায়ালগ / সেশন কনটেক্সট)",
+      "addressing": "সেশন ID / কল ID / টানেল সেশন",
+      "purpose": "দুটি ডিভাইসের মধ্যে লজিক্যাল যোগাযোগ সেশন শুরু, বজায় রাখা, সমন্বয় ও নিরাপদে শেষ করে।",
+      "functions": [
+        "ক্লায়েন্ট ও সার্ভারের মধ্যে চেকপয়েন্ট ও ডায়ালগ তৈরি/সমাপ্ত করে",
+        "কথোপকথনের পালা ও সিঙ্ক্রোনাইজেশন নিয়ন্ত্রণ করে",
+        "সংযোগ সাময়িক বিচ্ছিন্ন হলে পুরো কাজ না হারিয়ে সেশন রিকভার করে",
+        "TCP/IP মডেলে এই কাজগুলো বেশিরভাগ অ্যাপ্লিকেশন লেয়ারে একীভূত থাকে"
+      ],
+      "protocols": [
+        "SIP (RFC 3261, VoIP কল ডায়ালগ)",
+        "NetBIOS সেশন সার্ভিস",
+        "RPC / SOCKS",
+        "TLS সেশন রিজাম্পশন টিকিট (L5/L6 ধারণা)"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.3", "RFC 3261", "RFC 1122 (অ্যাপ্লিকেশনে একীভূত)"],
+      "ispExamples": [
+        "ISP ব্রডব্যান্ডের ওপর দিয়ে VoIP IP-PBX SIP কল সেশন তৈরি ও সমাপ্ত করছে",
+        "AAA/RADIUS অ্যাকাউন্টিং গ্রাহকের সেশন শুরু, সময় ও ডেটা হিসাব রাখছে",
+        "SSH/Winbox নিষ্ক্রিয় থাকলে আইডল টাইমআউটে সেশন বন্ধ হয়ে যাওয়া"
+      ],
+      "components": [
+        { "name": "SIP Call-ID ও ডায়ালগ স্টেট", "kind": "mechanism", "detail": "INVITE, 200 OK, ACK ও BYE সিগন্যালিংয়ে ভয়েস কল শনাক্ত করে।" },
+        { "name": "RADIUS Accounting-Session-Id", "kind": "mechanism", "detail": "গ্রাহকের লগইন স্থায়িত্ব, ডেটা ও ডিসকানেক্ট কারণ ট্র্যাক করে।" }
+      ],
+      "faults": [
+        {
+          "id": "l5-session-drop",
+          "title": "অসময়ে সেশন টাইমআউট",
+          "symptom": "VoIP কল ৩০ সেকেন্ডে কেটে যায় অথবা SSH টার্মিনাল ফ্রিজ হয়ে যায়।",
+          "likelyCause": "কম NAT/ফায়ারওয়াল টাইমআউট অথবা কিপ-অ্যালাইভ না থাকা।",
+          "checkTool": "সেশন লগ ও SIP/RADIUS ট্রেস",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l5-sip",
+          "title": "SIP ALG এর কারণে কল ভেঙে যাওয়া",
+          "symptom": "ফোন বাজে, কিন্তু রিসিভ করলে একপাশ থেকে শব্দ আসে না।",
+          "likelyCause": "NAT-এর পেছনে রাউটার ALG ভুলভাবে SIP হেডার বদলে দিচ্ছে।",
+          "checkTool": "SIP ল্যাডার ডায়াগ্রাম ও ALG সেটিং",
+          "missionCategory": "service"
+        }
+      ],
+      "testTools": ["RADIUS সেশন লগ", "SIP ট্রেস", "NAT টাইমআউট মনিটর"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/ppp active print", "purpose": "সক্রিয় PPPoE গ্রাহক সেশন ও আপটাইম দেখুন।" },
+        { "vendor": "RouterOS", "command": "/ip firewall service-port print", "purpose": "SIP/FTP সেশন হেল্পার ALG অবস্থা যাচাই করুন।" }
+      ],
+      "relatedLessons": ["full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "TCP/IP মডেলে সেশন লেয়ার",
+          "classification": "boundary case",
+          "layers": [5, 6, 7],
+          "explanation": "RFC 1122 আলাদা সেশন ও প্রেজেন্টেশন লেয়ার রাখে না; অ্যাপ্লিকেশন প্রটোকলই এগুলো পরিচালনা করে।"
+        }
+      ],
+      "headerIds": []
+    },
+    {
+      "number": 6,
+      "code": "L6",
+      "name": "প্রেজেন্টেশন লেয়ার",
+      "shortName": "প্রেজেন্টেশন",
+      "colorToken": "#F472B6",
+      "tcpipGroup": "application",
+      "hybridGroup": "application",
+      "pdu": "ডেটা (এনকোডেড / এনক্রিপ্টেড / কম্প্রেসড)",
+      "addressing": "MIME টাইপ, ক্যারেক্টার সেট, সাইফার সুইট",
+      "purpose": "ডেটা অনুবাদ, কম্প্রেস ও এনক্রিপ্ট করে যাতে দুই প্রান্তই একই অর্থ নিরাপদে বুঝতে পারে।",
+      "functions": [
+        "অক্ষর ও স্ট্রাকচার্ড ডেটা এনকোড করে (UTF-8, JSON, ASN.1, Base64)",
+        "গোপনীয়তার জন্য ডেটা এনক্রিপ্ট ও যাচাই করে (TLS/SSL)",
+        "ব্যান্ডউইথ বাঁচাতে ডেটা কম্প্রেস করে (gzip, Brotli)",
+        "বাইট অর্ডার ও মিডিয়া ফরম্যাট সামঞ্জস্য নিশ্চিত করে"
+      ],
+      "protocols": [
+        "TLS 1.2 / TLS 1.3 (RFC 8446)",
+        "MIME / UTF-8 / JSON",
+        "gzip / Brotli কম্প্রেশন",
+        "X.509 সার্টিফিকেট"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.2", "RFC 8446 (TLS 1.3)", "RFC 5280 (X.509)"],
+      "ispExamples": [
+        "HTTPS ব্রাউজার TLS 1.3 হ্যান্ডশেক করে ওয়েব সার্ভারের সার্টিফিকেট যাচাই করছে",
+        "NOC সার্ভার ও কোর রাউটারের মধ্যে SNMPv3 এনক্রিপ্টেড পোলিং",
+        "দুর্বল গ্রামীণ লিংকে Brotli কম্প্রেশন ওয়েব পেজের আকার কমিয়ে দিচ্ছে"
+      ],
+      "components": [
+        { "name": "TLS রেকর্ড ও X.509 সার্টিফিকেট", "kind": "mechanism", "detail": "সার্ভারের পরিচয় যাচাই করে ও AES/ChaCha20 এনক্রিপশন কি তৈরি করে।" },
+        { "name": "UTF-8 / JSON / MIME কোডেক", "kind": "mechanism", "detail": "যেকোনো OS-এ বাংলা/ইংরেজি লেখা ও API ডেটা সঠিকভাবে দেখায়।" }
+      ],
+      "faults": [
+        {
+          "id": "l6-cert",
+          "title": "মেয়াদোত্তীর্ণ সার্টিফিকেট বা TLS অমিল",
+          "symptom": "TCP 443 কানেক্ট হয়, কিন্তু ব্রাউজার সিকিউরিটি এরর দেখিয়ে পেজ আটকে দেয়।",
+          "likelyCause": "মেয়াদোত্তীর্ণ X.509 সার্টিফিকেট, ভুল সিস্টেম ঘড়ি বা পুরোনো সাইফার।",
+          "checkTool": "TLS হ্যান্ডশেক ইন্সপেক্টর / openssl s_client",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l6-encoding",
+          "title": "ক্যারেক্টার এনকোডিং ভেঙে যাওয়া",
+          "symptom": "বাংলা লেখা অস্পষ্ট চিহ্ন বা প্রশ্নবোধক আকারে দেখাচ্ছে।",
+          "likelyCause": "UTF-8 হেডার না থাকা বা পুরোনো এনকোডিং অমিল।",
+          "checkTool": "HTTP Content-Type হেডার পরীক্ষা",
+          "missionCategory": "service"
+        }
+      ],
+      "testTools": ["TLS সার্টিফিকেট ইন্সপেক্টর", "ব্রাউজার DevTools", "প্রটোকল অ্যানালাইজার (TLS ClientHello)"],
+      "cliCommands": [
+        { "vendor": "Diagnostic", "command": "openssl s_client -connect example.com:443", "purpose": "TLS ভার্সন, সাইফার ও সার্টিফিকেটের মেয়াদ দেখুন।" },
+        { "vendor": "RouterOS", "command": "/system clock print", "purpose": "সার্টিফিকেট যাচাইয়ের জন্য NTP সময় ঠিক আছে কিনা দেখুন।" }
+      ],
+      "relatedLessons": ["full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "TLS 1.3-এর অবস্থান",
+          "classification": "boundary case",
+          "layers": [4, 6, 7],
+          "explanation": "ধারণাগতভাবে TLS L6 এনক্রিপশন দেয়, কিন্তু TCP/IP-তে এটি TCP (L4) ও HTTP (L7)-এর মাঝখানে বসে।"
+        }
+      ],
+      "headerIds": []
+    },
+    {
+      "number": 7,
+      "code": "L7",
+      "name": "অ্যাপ্লিকেশন লেয়ার",
+      "shortName": "অ্যাপ্লিকেশন",
+      "colorToken": "#FB7185",
+      "tcpipGroup": "application",
+      "hybridGroup": "application",
+      "pdu": "ডেটা (HTTP মেসেজ, DNS কোয়েরি, RADIUS প্যাকেট)",
+      "addressing": "URL, ডোমেইন নাম (FQDN), ইউজারনেম, OID",
+      "purpose": "ওয়েব, DNS, ইমেইল ও AAA-এর মতো সরাসরি ব্যবহারযোগ্য নেটওয়ার্ক সার্ভিস অ্যাপ ও ISP টুলে পৌঁছে দেয়।",
+      "functions": [
+        "HTTP/HTTPS, DNS নাম রেজোলিউশন ও SMTP ইমেইলের মতো ইউজার সার্ভিস চালায়",
+        "RADIUS, TACACS+ ও SNMP দিয়ে গ্রাহক ও অ্যাডমিন অথেন্টিকেশন করে",
+        "লোকাল CDN নোড (GGC, FNA, OCA) থেকে কম ল্যাটেন্সিতে ভিডিও/ওয়েব দেয়",
+        "SSH, Winbox, RESTCONF ও NETCONF দিয়ে রিমোট ম্যানেজমেন্ট চালু রাখে"
+      ],
+      "protocols": [
+        "HTTP/1.1, HTTP/2, HTTP/3 (RFC 9110)",
+        "DNS (RFC 1035)",
+        "DHCP (RFC 2131, boundary L4/L7)",
+        "RADIUS (RFC 2865) ও TACACS+",
+        "SNMPv3, SSH (RFC 4253), SMTP, NTP"
+      ],
+      "standards": ["ISO/IEC 7498-1 §7.1", "RFC 1122", "RFC 9110", "RFC 1035"],
+      "ispExamples": [
+        "ওয়েবসাইট খোলার আগে গ্রাহকের ব্রাউজার ISP রিজলভারে DNS কোয়েরি পাঠাচ্ছে",
+        "BNG কেন্দ্রীয় FreeRADIUS/AAA সার্ভারে PPPoE ইউজারনেম ও পাসওয়ার্ড যাচাই করছে",
+        "লোকাল CDN ক্যাশ নোড ৫ ms-এর কম ল্যাটেন্সিতে YouTube/Facebook ট্রাফিক দিচ্ছে"
+      ],
+      "components": [
+        { "name": "DNS কোয়েরি / রেসপন্স হেডার", "kind": "header", "detail": "ডোমেইন নামকে IPv4 (A) বা IPv6 (AAAA) অ্যাড্রেসে রূপান্তর করে।" },
+        { "name": "HTTP রিকোয়েস্ট / রেসপন্স মেসেজ", "kind": "header", "detail": "মেথড (GET/POST), Host হেডার, স্ট্যাটাস কোড (200/404/502) ও বডি ধারণ করে।" },
+        { "name": "AAA / DNS / CDN সার্ভিস নোড", "kind": "server", "detail": "অথেন্টিকেশন, নাম লুকআপ ও লোকাল ক্যাশিং চালানো মূল ISP অ্যাপ্লায়েন্স।" }
+      ],
+      "faults": [
+        {
+          "id": "l7-dns",
+          "title": "DNS রেজোলিউশন ব্যর্থতা",
+          "symptom": "8.8.8.8-এ ping কাজ করে, কিন্তু ব্রাউজারে কোনো ডোমেইন নাম খোলে না।",
+          "likelyCause": "DNS সার্ভার বন্ধ, DHCP/PPPoE-তে ভুল DNS IP বা UDP 53 ব্লক।",
+          "checkTool": "DNS লুকআপ (dig / nslookup)",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l7-aaa",
+          "title": "RADIUS Access-Reject (PPPoE লগইন ফেল)",
+          "symptom": "ONU অনলাইন ও PPPoE ডিসকভারি শেষ, কিন্তু পাসওয়ার্ড রিজেক্ট হচ্ছে।",
+          "likelyCause": "ভুল পাসওয়ার্ড, মেয়াদোত্তীর্ণ প্যাকেজ বা AAA শেয়ার্ড সিক্রেট অমিল।",
+          "checkTool": "RADIUS লগ ও PPP অ্যাক্টিভ/সিক্রেট টেবিল",
+          "missionCategory": "service"
+        },
+        {
+          "id": "l7-http",
+          "title": "HTTP 502 / আপস্ট্রিম সার্ভিস ডাউন",
+          "symptom": "TCP 443 ও TLS সফল, কিন্তু পেজ ৫02 এরর দেখাচ্ছে।",
+          "likelyCause": "অরিজিন সার্ভার ডাউন, প্রক্সি টাইমআউট বা CDN রুল ত্রুটি।",
+          "checkTool": "HTTP স্ট্যাটাস চেক ও CDN হেলথ লগ",
+          "missionCategory": "service"
+        }
+      ],
+      "testTools": ["DNS লুকআপ (dig)", "HTTP স্ট্যাটাস প্রোব", "RADIUS অথ লগ", "SNMP walk"],
+      "cliCommands": [
+        { "vendor": "RouterOS", "command": "/put [:resolve example.com]", "purpose": "রাউটারের DNS রিজলভার IP দেয় কিনা দেখুন।" },
+        { "vendor": "RouterOS", "command": "/log print where topics~\"pppoe\"", "purpose": "PPPoE অথেন্টিকেশন সফল/ব্যর্থ লগ দেখুন।" },
+        { "vendor": "Diagnostic", "command": "curl -I https://example.com", "purpose": "HTTP স্ট্যাটাস কোড ও হেডার পরীক্ষা করুন।" }
+      ],
+      "relatedLessons": ["full-isp-chain"],
+      "boundaryNotes": [
+        {
+          "item": "DHCP (RFC 2131)",
+          "classification": "boundary case",
+          "layers": [2, 3, 4, 7],
+          "explanation": "UDP পোর্ট ৬৭/৬৮ (L4/L7) ও ব্রডকাস্ট L2 ফ্রেম ব্যবহার করে L3 IP অ্যাড্রেস ও গেটওয়ে বিতরণ করে।"
+        }
+      ],
+      "headerIds": ["dns", "http"]
+    }
+  ],
+  "models": {
+    "osi": {
+      "title": "OSI ৭-লেয়ার মডেল",
+      "standard": "ISO/IEC 7498-1",
+      "groups": [
+        { "id": "osi-7", "name": "৭ · অ্যাপ্লিকেশন", "layers": [7], "pdu": "ডেটা", "summary": "ইউজার অ্যাপ, DNS, HTTP, AAA, SNMP" },
+        { "id": "osi-6", "name": "৬ · প্রেজেন্টেশন", "layers": [6], "pdu": "ডেটা", "summary": "এনকোডিং, কম্প্রেশন, TLS এনক্রিপশন" },
+        { "id": "osi-5", "name": "৫ · সেশন", "layers": [5], "pdu": "ডেটা", "summary": "ডায়ালগ সেটআপ, SIP, সেশন কন্ট্রোল" },
+        { "id": "osi-4", "name": "৪ · ট্রান্সপোর্ট", "layers": [4], "pdu": "সেগমেন্ট / ডেটাগ্রাম", "summary": "TCP/UDP পোর্ট, নির্ভরযোগ্যতা, ফ্লো কন্ট্রোল" },
+        { "id": "osi-3", "name": "৩ · নেটওয়ার্ক", "layers": [3], "pdu": "প্যাকেট", "summary": "IP অ্যাড্রেসিং, রাউটিং, TTL, ICMP" },
+        { "id": "osi-2", "name": "২ · ডেটা লিংক", "layers": [2], "pdu": "ফ্রেম", "summary": "MAC, VLAN, STP, GEM/LLID ফ্রেমিং" },
+        { "id": "osi-1", "name": "১ · ফিজিক্যাল", "layers": [1], "pdu": "বিট", "summary": "কপার, ফাইবার আলো, অপটিক্স, RF সিগন্যাল" }
+      ]
+    },
+    "hybrid": {
+      "title": "৫-লেয়ার হাইব্রিড মডেল",
+      "standard": "আধুনিক ISP / পাঠ্যবই হাইব্রিড",
+      "groups": [
+        { "id": "hyb-app", "name": "৫ · অ্যাপ্লিকেশন", "layers": [5, 6, 7], "pdu": "ডেটা", "summary": "OSI ৫–৭ একসাথে (HTTP, DNS, TLS, SIP, AAA)" },
+        { "id": "hyb-tr", "name": "৪ · ট্রান্সপোর্ট", "layers": [4], "pdu": "সেগমেন্ট / ডেটাগ্রাম", "summary": "TCP/UDP পোর্ট ও নির্ভরযোগ্যতা" },
+        { "id": "hyb-net", "name": "৩ · নেটওয়ার্ক", "layers": [3], "pdu": "প্যাকেট", "summary": "IPv4/IPv6 অ্যাড্রেসিং ও রাউটিং" },
+        { "id": "hyb-dl", "name": "২ · ডেটা লিংক", "layers": [2], "pdu": "ফ্রেম", "summary": "ইথারনেট MAC, 802.1Q VLAN, PON ফ্রেমিং" },
+        { "id": "hyb-phy", "name": "১ · ফিজিক্যাল", "layers": [1], "pdu": "বিট", "summary": "কেবল, SFP অপটিক্স, স্প্লিটার, RF" }
+      ]
+    },
+    "tcpip": {
+      "title": "TCP/IP ৪-লেয়ার মডেল",
+      "standard": "RFC 1122 (DoD সুইট)",
+      "groups": [
+        { "id": "tcp-app", "name": "অ্যাপ্লিকেশন", "layers": [5, 6, 7], "pdu": "ডেটা", "summary": "OSI লেয়ার ৫, ৬ ও ৭-কে অন্তর্ভুক্ত করে" },
+        { "id": "tcp-tr", "name": "ট্রান্সপোর্ট", "layers": [4], "pdu": "সেগমেন্ট / ডেটাগ্রাম", "summary": "OSI লেয়ার ৪ (TCP/UDP)" },
+        { "id": "tcp-int", "name": "ইন্টারনেট", "layers": [3], "pdu": "প্যাকেট", "summary": "OSI লেয়ার ৩ (IP/ICMP)" },
+        { "id": "tcp-lnk", "name": "লিংক (নেটওয়ার্ক অ্যাক্সেস)", "layers": [1, 2], "pdu": "ফ্রেম / বিট", "summary": "OSI লেয়ার ১ ও ২-কে অন্তর্ভুক্ত করে" }
+      ]
+    }
+  }
+}

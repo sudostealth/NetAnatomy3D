@@ -12,6 +12,7 @@ import enFaults from './locales/en/faults.json';
 import enGlossary from './locales/en/glossary.json';
 import enFooter from './locales/en/footer.json';
 import enErrors from './locales/en/errors.json';
+import enLayers from './locales/en/layers.json';
 
 export const I18N_NAMESPACES = [
   'common',
@@ -24,6 +25,7 @@ export const I18N_NAMESPACES = [
   'glossary',
   'footer',
   'errors',
+  'layers',
 ] as const;
 
 export type I18nNamespace = (typeof I18N_NAMESPACES)[number];
@@ -39,6 +41,7 @@ const bnLoaders: Record<I18nNamespace, () => Promise<{ default: Record<string, u
   glossary: () => import('./locales/bn/glossary.json'),
   footer: () => import('./locales/bn/footer.json'),
   errors: () => import('./locales/bn/errors.json'),
+  layers: () => import('./locales/bn/layers.json'),
 };
 
 const loadedBnNamespaces = new Set<I18nNamespace>();
@@ -129,6 +132,7 @@ void i18n.use(initReactI18next).init({
       glossary: enGlossary,
       footer: enFooter,
       errors: enErrors,
+      layers: enLayers,
     },
   },
   ns: [...I18N_NAMESPACES],

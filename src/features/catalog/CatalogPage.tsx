@@ -43,26 +43,22 @@ type CatalogSection = 'devices' | 'modules' | 'cables' | 'connectors';
 const CATEGORY_IDS: Array<'all' | DeviceCategory> = ['all', ...ALL_DEVICE_CATEGORIES];
 
 function DeviceThumbnail({ device, openLabel }: { device: DeviceData; openLabel: string }) {
+  const staticThumb = `/thumbs/${device.id}-360.svg`;
   const [src, setSrc] = useState<string | undefined>(() =>
-    getCachedDeviceThumbnail(device.id),
+    getCachedDeviceThumbnail(device.id) ?? staticThumb,
   );
+  const [triedFallback, setTriedFallback] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
-    const cached = getCachedDeviceThumbnail(device.id);
-    if (cached) {
-      setSrc(cached);
-      return;
-    }
-    requestDeviceThumbnail(device).then((url) => {
-      if (!cancelled) {
-        setSrc(url);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [device]);
+    setTriedFallback(false);
+    setSrc(getCachedDeviceThumbnail(device.id) ?? `/thumbs/${device.id}-360.svg`);
+  }, [device.id]);
+
+  const handleImgError = () => {
+    if (triedFallback) return;
+    setTriedFallback(true);
+    requestDeviceThumbnail(device).then((url) => setSrc(url));
+  };
 
   return (
     <div className="relative h-48 w-full overflow-hidden rounded-[12px] bg-[#090D16]">
@@ -70,6 +66,7 @@ function DeviceThumbnail({ device, openLabel }: { device: DeviceData; openLabel:
         <img
           src={src}
           alt={`${device.name} 3D preview`}
+          onError={handleImgError}
           className="h-full w-full object-cover transition-transform duration-[320ms] ease-out group-hover:scale-[1.04]"
         />
       ) : (

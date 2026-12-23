@@ -1,0 +1,346 @@
+[
+  {
+    "id": "eth2",
+    "layer": 2,
+    "name": "Ethernet II Frame Header & FCS",
+    "standard": "IEEE 802.3",
+    "isTrailer": true,
+    "summary": "Wraps every local LAN packet with MAC addresses for hop-by-hop delivery and a CRC-32 trailer.",
+    "summaryBn": "প্রতিটি লোকাল LAN প্যাকেটকে MAC অ্যাড্রেস ও CRC-32 ট্রেইলারসহ ফ্রেমে মোড়ানো হয়।",
+    "fields": [
+      {
+        "name": "Destination MAC",
+        "bits": "48 bits",
+        "example": "64:d1:54:00:b1:01",
+        "explanation": "Next-hop NIC, switch port target, or broadcast FF:FF:FF:FF:FF:FF. Rewritten at every router hop.",
+        "explanationBn": "পরবর্তী হপের MAC অ্যাড্রেস অথবা ব্রডকাস্ট; প্রতিটি রাউটার হপে পরিবর্তিত হয়।",
+        "rewriteOnHop": true
+      },
+      {
+        "name": "Source MAC",
+        "bits": "48 bits",
+        "example": "c4:ad:34:aa:10:02",
+        "explanation": "Sender interface MAC on the current link segment. Rewritten at every router hop.",
+        "explanationBn": "বর্তমান লিংক সেগমেন্টের প্রেরক ইন্টারফেসের MAC; প্রতিটি রাউটার হপে পরিবর্তিত হয়।",
+        "rewriteOnHop": true
+      },
+      {
+        "name": "EtherType",
+        "bits": "16 bits",
+        "example": "0x0800 (IPv4) / 0x8100 (VLAN)",
+        "explanation": "Tells the receiver which protocol payload sits inside the frame (IPv4, IPv6, ARP, PPPoE, 802.1Q).",
+        "explanationBn": "ফ্রেমের ভেতরে কোন প্রটোকল (IPv4, IPv6, ARP, PPPoE বা 802.1Q) আছে তা জানায়।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "FCS (CRC-32 Trailer)",
+        "bits": "32 bits",
+        "example": "0x8F4A21C0",
+        "explanation": "Frame Check Sequence appended at the end; receivers drop corrupted frames silently.",
+        "explanationBn": "ফ্রেমের শেষে যুক্ত ত্রুটি-যাচাই চেকসাম; নষ্ট ফ্রেম রিসিভার ড্রপ করে।",
+        "rewriteOnHop": true
+      }
+    ]
+  },
+  {
+    "id": "vlan-8021q",
+    "layer": 2,
+    "name": "IEEE 802.1Q VLAN Tag",
+    "standard": "IEEE 802.1Q",
+    "isTrailer": false,
+    "summary": "Inserts a 4-byte tag inside an Ethernet header to separate subscriber, management, and voice traffic.",
+    "summaryBn": "গ্রাহক, ম্যানেজমেন্ট ও ভয়েস ট্রাফিক আলাদা করতে ইথারনেট হেডারে ৪-বাইট ট্যাগ বসানো হয়।",
+    "fields": [
+      {
+        "name": "TPID",
+        "bits": "16 bits",
+        "example": "0x8100",
+        "explanation": "Tag Protocol Identifier marking the frame as 802.1Q tagged (0x88a8 for QinQ S-Tag).",
+        "explanationBn": "ফ্রেমটি 802.1Q ট্যাগযুক্ত কিনা তা চিহ্নিত করে (QinQ S-Tag হলে 0x88a8)।",
+        "rewriteOnHop": true
+      },
+      {
+        "name": "PCP",
+        "bits": "3 bits",
+        "example": "5 (Voice) / 0 (Best Effort)",
+        "explanation": "Priority Code Point (0–7) used for L2 QoS queuing on switches and OLTs.",
+        "explanationBn": "সুইচ ও OLT-তে L2 QoS অগ্রাধিকার নির্ধারণের ৩-বিট মান (০–৭)।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "DEI",
+        "bits": "1 bit",
+        "example": "0",
+        "explanation": "Drop Eligible Indicator marking frames safe to drop first during congestion.",
+        "explanationBn": "জ্যামের সময় কোন ফ্রেম আগে ড্রপ করা যাবে তা নির্দেশ করে।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "VID (VLAN ID)",
+        "bits": "12 bits",
+        "example": "202",
+        "explanation": "Identifies the VLAN broadcast domain (usable IDs 1–4094). Pushed/popped on trunks and ONU ports.",
+        "explanationBn": "VLAN ব্রডকাস্ট ডোমেইন নম্বর (১–৪০৯৪); ট্রাঙ্ক ও ONU পোর্টে যোগ বা বাদ হয়।",
+        "rewriteOnHop": true
+      }
+    ]
+  },
+  {
+    "id": "pon-gem",
+    "layer": 2,
+    "name": "GPON GEM Header",
+    "standard": "ITU-T G.984.3",
+    "isTrailer": false,
+    "summary": "Encapsulates Ethernet frames inside GPON Encapsulation Method headers over shared PON fiber.",
+    "summaryBn": "শেয়ার্ড PON ফাইবারের ওপর দিয়ে ইথারনেট ফ্রেমকে GEM হেডারে মুড়ে পাঠানো হয়।",
+    "fields": [
+      {
+        "name": "PLI",
+        "bits": "12 bits",
+        "example": "1518 bytes",
+        "explanation": "Payload Length Indicator specifying how many bytes belong to this GEM fragment.",
+        "explanationBn": "এই GEM ফ্রেমের পে-লোডে কত বাইট ডেটা আছে তা নির্দেশ করে।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Port-ID (GEM)",
+        "bits": "12 bits",
+        "example": "256",
+        "explanation": "Identifies the logical traffic channel bound to a subscriber T-CONT/service profile.",
+        "explanationBn": "গ্রাহকের T-CONT ও সার্ভিস প্রোফাইলের সাথে যুক্ত লজিক্যাল ট্রাফিক চ্যানেল।",
+        "rewriteOnHop": true
+      },
+      {
+        "name": "PTI",
+        "bits": "3 bits",
+        "example": "0b010 (End of frame)",
+        "explanation": "Payload Type Indicator showing user data vs OMCI and congestion/end-of-frame markers.",
+        "explanationBn": "এটি ইউজার ডেটা নাকি OMCI এবং ফ্রেমের শেষ অংশ কিনা তা জানায়।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "HEC",
+        "bits": "13 bits",
+        "example": "0x0A31",
+        "explanation": "Header Error Control correcting single-bit errors inside the GEM header.",
+        "explanationBn": "GEM হেডারের একক বিট ত্রুটি শনাক্ত ও সংশোধন করার চেকসাম।",
+        "rewriteOnHop": false
+      }
+    ]
+  },
+  {
+    "id": "ipv4",
+    "layer": 3,
+    "name": "IPv4 Packet Header",
+    "standard": "RFC 791",
+    "isTrailer": false,
+    "summary": "Provides end-to-end logical addressing and loop prevention across routed ISP networks.",
+    "summaryBn": "একাধিক রাউটেড ISP নেটওয়ার্কের ভেতরে এন্ড-টু-এন্ড লজিক্যাল অ্যাড্রেসিং ও লুপ প্রতিরোধ করে।",
+    "fields": [
+      {
+        "name": "Version & IHL",
+        "bits": "8 bits",
+        "example": "4 / 5 (20 bytes)",
+        "explanation": "Marks IPv4 and header length in 32-bit words (5 × 4 = 20 bytes minimum).",
+        "explanationBn": "IPv4 ভার্সন এবং হেডারের দৈর্ঘ্য (ন্যূনতম ২০ বাইট) নির্দেশ করে।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "TTL",
+        "bits": "8 bits",
+        "example": "64 → 63 → 62",
+        "explanation": "Time To Live decremented by 1 at every L3 router hop; packet drops at 0 with ICMP Time Exceeded.",
+        "explanationBn": "প্রতিটি L3 রাউটার হপে ১ করে কমে; ০ হলে ICMP Time Exceeded দিয়ে ড্রপ হয়।",
+        "rewriteOnHop": true
+      },
+      {
+        "name": "Protocol",
+        "bits": "8 bits",
+        "example": "6 (TCP) / 17 (UDP) / 1 (ICMP)",
+        "explanation": "Identifies the L4 transport protocol carried inside the IPv4 payload.",
+        "explanationBn": "IPv4 প্যাকেটের ভেতরে থাকা L4 প্রটোকল (TCP, UDP বা ICMP) নির্দেশ করে।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Source IP",
+        "bits": "32 bits",
+        "example": "100.64.10.25",
+        "explanation": "Sender logical address. Preserved across normal routing, rewritten only by NAT/CGNAT.",
+        "explanationBn": "প্রেরকের IP অ্যাড্রেস; সাধারণ রাউটিংয়ে অপরিবর্তিত থাকে, শুধু NAT/CGNAT-এ বদলায়।",
+        "rewriteOnHop": true
+      },
+      {
+        "name": "Destination IP",
+        "bits": "32 bits",
+        "example": "93.184.216.34",
+        "explanation": "Target logical address used by routers for longest-prefix match lookup.",
+        "explanationBn": "গন্তব্যের IP অ্যাড্রেস; রাউটার লঙ্গেস্ট-প্রিফিক্স ম্যাচের জন্য এটি দেখে।",
+        "rewriteOnHop": false
+      }
+    ]
+  },
+  {
+    "id": "tcp",
+    "layer": 4,
+    "name": "TCP Segment Header",
+    "standard": "RFC 9293",
+    "isTrailer": false,
+    "summary": "Tracks byte streams, acknowledgments, and port numbers for reliable ordered delivery.",
+    "summaryBn": "নির্ভরযোগ্য ও ক্রমানুসারে ডেটা পৌঁছাতে পোর্ট নম্বর, সিকোয়েন্স ও ACK ট্র্যাক করে।",
+    "fields": [
+      {
+        "name": "Source Port",
+        "bits": "16 bits",
+        "example": "54210",
+        "explanation": "Ephemeral client port identifying the sender app (may be rewritten by CGNAT).",
+        "explanationBn": "ক্লায়েন্ট অ্যাপ শনাক্ত করার অস্থায়ী পোর্ট (CGNAT এটি পরিবর্তন করতে পারে)।",
+        "rewriteOnHop": true
+      },
+      {
+        "name": "Destination Port",
+        "bits": "16 bits",
+        "example": "443 (HTTPS)",
+        "explanation": "Well-known server port identifying the target service (80 HTTP, 443 HTTPS, 22 SSH).",
+        "explanationBn": "সার্ভারের নির্দিষ্ট সার্ভিস পোর্ট (৮০ HTTP, ৪৪৩ HTTPS, ২২ SSH)।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Sequence / ACK Number",
+        "bits": "32 + 32 bits",
+        "example": "Seq=1001, Ack=501",
+        "explanation": "Orders bytes accurately and confirms which segments arrived without loss.",
+        "explanationBn": "ডেটা বাইটের ক্রম ঠিক রাখে এবং কোন সেগমেন্ট পৌঁছেছে তা নিশ্চিত করে।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Flags (SYN/ACK/FIN/RST)",
+        "bits": "9 bits",
+        "example": "SYN → SYN-ACK → ACK",
+        "explanation": "Controls connection setup, acknowledgments, graceful close, and forced resets.",
+        "explanationBn": "সংযোগ শুরু, নিশ্চিতকরণ, বন্ধ ও রিসেট নিয়ন্ত্রণ করে।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Window Size",
+        "bits": "16 bits",
+        "example": "64240",
+        "explanation": "Flow-control buffer advertised by the receiver to prevent overwhelming the host.",
+        "explanationBn": "রিসিভার একসাথে কতটুকু ডেটা নিতে পারবে তার ফ্লো-কন্ট্রোল সীমা।",
+        "rewriteOnHop": false
+      }
+    ]
+  },
+  {
+    "id": "udp",
+    "layer": 4,
+    "name": "UDP Datagram Header",
+    "standard": "RFC 768",
+    "isTrailer": false,
+    "summary": "Lightweight 8-byte header with no handshake or retransmission for fast DNS, VoIP, and QUIC.",
+    "summaryBn": "হ্যান্ডশেক ও রিট্রান্সমিশন ছাড়া দ্রুত DNS, VoIP ও QUIC-এর জন্য ৮-বাইটের হালকা হেডার।",
+    "fields": [
+      {
+        "name": "Source Port",
+        "bits": "16 bits",
+        "example": "51842",
+        "explanation": "Client port expecting the response datagram (e.g., DNS reply).",
+        "explanationBn": "যে ক্লায়েন্ট পোর্টে সার্ভার উত্তর পাঠাবে।",
+        "rewriteOnHop": true
+      },
+      {
+        "name": "Destination Port",
+        "bits": "16 bits",
+        "example": "53 (DNS) / 1812 (RADIUS)",
+        "explanation": "Target service port (53 DNS, 67/68 DHCP, 123 NTP, 1812 RADIUS).",
+        "explanationBn": "টার্গেট সার্ভিস পোর্ট (৫৩ DNS, ৬৭/৬৮ DHCP, ১২৩ NTP, ১৮১২ RADIUS)।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Length",
+        "bits": "16 bits",
+        "example": "42 bytes",
+        "explanation": "Total size of the UDP header plus payload data.",
+        "explanationBn": "UDP হেডার ও ডেটার মোট আকার।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Checksum",
+        "bits": "16 bits",
+        "example": "0x3B12",
+        "explanation": "Optional in IPv4, mandatory in IPv6 to catch corrupted datagrams.",
+        "explanationBn": "ক্ষতিগ্রস্ত ডেটাগ্রাম শনাক্ত করার চেকসাম (IPv6-এ বাধ্যতামূলক)।",
+        "rewriteOnHop": false
+      }
+    ]
+  },
+  {
+    "id": "dns",
+    "layer": 7,
+    "name": "DNS Message Format",
+    "standard": "RFC 1035",
+    "isTrailer": false,
+    "summary": "Carries domain lookup queries and IP address answers between hosts and ISP resolvers.",
+    "summaryBn": "গ্রাহকের ডিভাইস ও ISP রিজলভারের মধ্যে ডোমেইন নাম খোঁজা ও IP উত্তর বহন করে।",
+    "fields": [
+      {
+        "name": "Transaction ID",
+        "bits": "16 bits",
+        "example": "0x4F2A",
+        "explanation": "Matches incoming DNS answers back to the exact query that triggered them.",
+        "explanationBn": "কোন কোয়েরির উত্তর এসেছে তা মিলিয়ে দেখার নম্বর।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Question (QNAME / QTYPE)",
+        "bits": "Variable",
+        "example": "example.com · Type A",
+        "explanation": "The domain name and record type (A, AAAA, MX, TXT) requested by the client.",
+        "explanationBn": "যে ডোমেইন নাম ও রেকর্ড টাইপ (A, AAAA, MX, TXT) খোঁজা হচ্ছে।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Answer & TTL",
+        "bits": "Variable",
+        "example": "93.184.216.34 · TTL 300s",
+        "explanation": "Resolved IP address and cache lifetime in seconds.",
+        "explanationBn": "প্রাপ্ত IP অ্যাড্রেস ও কত সেকেন্ড ক্যাশ করে রাখা যাবে।",
+        "rewriteOnHop": false
+      }
+    ]
+  },
+  {
+    "id": "http",
+    "layer": 7,
+    "name": "HTTP Request / Response",
+    "standard": "RFC 9110",
+    "isTrailer": false,
+    "summary": "Structured application message carrying web requests, headers, status codes, and page data.",
+    "summaryBn": "ওয়েব রিকোয়েস্ট, হেডার, স্ট্যাটাস কোড ও পেজ কনটেন্ট বহনকারী অ্যাপ্লিকেশন মেসেজ।",
+    "fields": [
+      {
+        "name": "Request Line",
+        "bits": "Text / Binary frame",
+        "example": "GET /index.html HTTP/1.1",
+        "explanation": "Method (GET/POST), resource path, and HTTP protocol version.",
+        "explanationBn": "মেথড (GET/POST), পাথ এবং HTTP ভার্সন।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Host & Headers",
+        "bits": "Text / HPACK",
+        "example": "Host: example.com · Accept-Encoding: br",
+        "explanation": "Carries virtual host name, encoding, cookies, and caching rules.",
+        "explanationBn": "হোস্ট নাম, এনকোডিং, কুকি ও ক্যাশিং তথ্য।",
+        "rewriteOnHop": false
+      },
+      {
+        "name": "Status & Body",
+        "bits": "Variable",
+        "example": "200 OK · HTML/JSON payload",
+        "explanation": "Server outcome code (200, 301, 404, 502) followed by page content.",
+        "explanationBn": "সার্ভারের ফলাফল কোড (200, 301, 404, 502) ও মূল কনটেন্ট।",
+        "rewriteOnHop": false
+      }
+    ]
+  }
+]

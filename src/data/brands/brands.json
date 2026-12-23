@@ -145,5 +145,12 @@
     "country": "Engineering Reference",
     "focus": "Physical Layer Calibration & Port Standards",
     "bangladeshRelevance": "Standardized reference geometries matching MSA, TIA-568, and ITU-T G.984 FTTH specifications."
+  },
+  {
+    "id": "generic",
+    "name": "Generic (Reference Design)",
+    "country": "Multi-Vendor OEM",
+    "focus": "Standard Commodity Optical Media Converters & Reference Hardware",
+    "bangladeshRelevance": "Represents widely deployed unbranded OEM designs without misattributing invented SKU names to trademarked vendors."
   }
 ]

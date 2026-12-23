@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="180" viewBox="0 0 360 180">
+  <defs>
+    <radialGradient id="studio" cx="50%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1520"/>
+      <stop offset="100%" stop-color="#090d14"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#studio)"/>
+  <g stroke="rgba(148,163,184,0.06)" stroke-width="1">
+    <line x1="0" y1="142" x2="360" y2="142"/>
+    <line x1="0" y1="162" x2="360" y2="162"/>
+    <line x1="60" y1="126" x2="0" y2="180"/>
+    <line x1="120" y1="126" x2="80" y2="180"/>
+    <line x1="180" y1="126" x2="180" y2="180"/>
+    <line x1="240" y1="126" x2="280" y2="180"/>
+    <line x1="300" y1="126" x2="360" y2="180"/>
+  </g>
+  <polygon points="43.0,147.0 303.0,147.0 347.0,118.0 87.0,118.0" fill="rgba(0,0,0,0.52)" /><polygon points="49.0,78.0 295.0,78.0 337.0,44.0 91.0,44.0" fill="#2d3541" stroke="#3e4857" stroke-width="1"/><polygon points="295.0,78.0 337.0,44.0 337.0,108.0 295.0,142.0" fill="#12171e" stroke="#3e4857" stroke-width="1"/><line x1="301.7" y1="87.9" x2="301.7" y2="121.2" stroke="#05070a" stroke-width="2.1" stroke-linecap="round"/><line x1="307.0" y1="83.7" x2="307.0" y2="117.0" stroke="#05070a" stroke-width="2.1" stroke-linecap="round"/><line x1="312.2" y1="79.4" x2="312.2" y2="112.7" stroke="#05070a" stroke-width="2.1" stroke-linecap="round"/><line x1="317.5" y1="75.2" x2="317.5" y2="108.5" stroke="#05070a" stroke-width="2.1" stroke-linecap="round"/><line x1="322.7" y1="70.9" x2="322.7" y2="104.2" stroke="#05070a" stroke-width="2.1" stroke-linecap="round"/><line x1="328.0" y1="66.7" x2="328.0" y2="100.0" stroke="#05070a" stroke-width="2.1" stroke-linecap="round"/><rect x="49.0" y="78.0" width="246.0" height="64.0" rx="1.8" fill="#1d242e" stroke="#3e4857" stroke-width="1.2"/><rect x="69.0" y="80.6" width="66.8" height="3.5" rx="1.2" fill="#091f28" stroke="#38bdf8" stroke-width="0.8" opacity="0.9"/><circle cx="152.5" cy="81.5" r="1.7" fill="#070a0f" stroke="#2c3543" stroke-width="0.6"/><circle cx="152.5" cy="81.5" r="1.2" fill="#22c55e" opacity="0.95"/><text x="152.5" y="79.0" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="4.8">PWR</text><circle cx="163.7" cy="81.5" r="1.7" fill="#070a0f" stroke="#2c3543" stroke-width="0.6"/><circle cx="163.7" cy="81.5" r="1.2" fill="#22c55e" opacity="0.95"/><text x="163.7" y="79.0" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="4.8">RUN</text><circle cx="174.8" cy="81.5" r="1.7" fill="#070a0f" stroke="#2c3543" stroke-width="0.6"/><circle cx="174.8" cy="81.5" r="1.2" fill="#ef4444" opacity="0.95"/><text x="174.8" y="79.0" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="4.8">ALM</text><rect x="206.5" y="80.3" width="7.8" height="4.0" rx="1" fill="#070a0f" stroke="#8b95a5" stroke-width="1"/><rect x="207.9" y="83.1" width="5.0" height="1.2" fill="#d4a644" opacity="0.88"/><rect x="209.1" y="80.7" width="2.5" height="1.2" fill="#030507"/><rect x="222.1" y="80.3" width="7.8" height="4.0" rx="1" fill="#070a0f" stroke="#8b95a5" stroke-width="1"/><rect x="223.5" y="83.1" width="5.0" height="1.2" fill="#d4a644" opacity="0.88"/><rect x="224.7" y="80.7" width="2.5" height="1.2" fill="#030507"/>
+</svg>

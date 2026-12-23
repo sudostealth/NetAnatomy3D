@@ -1211,22 +1211,22 @@
   },
   {
     "id": "mc-1000-sc-sm-bidi-a",
-    "brand": "tp-link",
-    "model": "MC220L-BiDi-A (1310/1550)",
-    "name": "1G SC-SM BiDi Media Converter (Side A · Tx 1310 / Rx 1550)",
+    "brand": "generic",
+    "model": "Generic-MC-1G-WDM-A (reference design)",
+    "name": "Generic 1G SC-SM BiDi Media Converter — Side A (Tx 1310 / Rx 1550)",
     "category": "media-converter",
     "formFactor": "compact",
     "dimensionsMM": {
-      "width": 94.5,
-      "height": 27,
-      "depth": 73
+      "width": 94,
+      "height": 26,
+      "depth": 70
     },
     "weightKg": 0.18,
-    "powerInput": "9V DC 0.6A",
+    "powerInput": "5V DC 1A",
     "powerW": 3.5,
-    "typicalIspRole": "Single-Fiber P2P Dedicated Link Media Converter (POP Side A)",
-    "datasheetNote": "1×1G SC/UPC Single-Mode BiDi (Tx 1310 nm / Rx 1550 nm, 20 km), 1×10/100/1000M RJ45.",
-    "whatIsIt": "Single-strand optical-to-copper Gigabit media converter transmitting at 1310 nm and receiving at 1550 nm.",
+    "typicalIspRole": "Single-Fiber P2P Dedicated Link Media Converter (POP Side A, reference design)",
+    "datasheetNote": "Reference design: 1×1G SC/UPC Single-Mode BiDi (Tx 1310 nm / Rx 1550 nm, ~20 km typical), 1×10/100/1000M RJ45, 6-LED status matrix, 2-pin DIP (LFP/Mode), 5V DC barrel jack.",
+    "whatIsIt": "Single-strand optical-to-copper Gigabit media converter transmitting at 1310 nm and receiving at 1550 nm in a dark sheet-metal desktop housing.",
     "useCases": [
       "Point-to-point corporate fiber link over 1 single-mode core paired with Side B (1550/1310)"
     ],
@@ -1241,9 +1241,9 @@
         "label": "FX · SC/UPC (Tx 1310 / Rx 1550)",
         "type": "SC/UPC",
         "position": [
-          -3.6,
+          -4.5,
           0,
-          36.5
+          35
         ],
         "normal": [
           0,
@@ -1263,12 +1263,12 @@
       },
       {
         "id": "tx",
-        "label": "TP · 10/100/1000M RJ45",
+        "label": "UTP · 10/100/1000M RJ45",
         "type": "RJ45",
         "position": [
-          10.8,
+          18.5,
           0,
-          36.5
+          35
         ],
         "normal": [
           0,
@@ -1289,267 +1289,314 @@
     "leds": [
       {
         "id": "led-fx",
-        "label": "PWR / FX-Link / TP-Link",
+        "label": "FX",
         "color": "green",
         "position": [
-          -36,
-          4.3,
-          36.5
+          -34,
+          4.5,
+          35
         ],
-        "normal": [
-          0,
-          0,
-          1
+        "normal": [0, 0, 1],
+        "meaning": "Optical link up / blinking on activity"
+      },
+      {
+        "id": "led-tx",
+        "label": "TX",
+        "color": "green",
+        "position": [
+          -26,
+          4.5,
+          35
         ],
-        "meaning": "FX-Link solid = optical partner synchronized"
+        "normal": [0, 0, 1],
+        "meaning": "UTP copper link up / blinking on activity"
+      },
+      {
+        "id": "led-1000",
+        "label": "1000M",
+        "color": "amber",
+        "position": [
+          -18,
+          4.5,
+          35
+        ],
+        "normal": [0, 0, 1],
+        "meaning": "Gigabit (1000 Mbps) copper speed negotiated"
+      },
+      {
+        "id": "led-100",
+        "label": "100M",
+        "color": "green",
+        "position": [
+          -34,
+          -4.5,
+          35
+        ],
+        "normal": [0, 0, 1],
+        "meaning": "Fast Ethernet (100 Mbps) speed negotiated"
+      },
+      {
+        "id": "led-fdx",
+        "label": "FDX",
+        "color": "green",
+        "position": [
+          -26,
+          -4.5,
+          35
+        ],
+        "normal": [0, 0, 1],
+        "meaning": "Full-duplex copper mode active"
+      },
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [
+          -18,
+          -4.5,
+          35
+        ],
+        "normal": [0, 0, 1],
+        "meaning": "5V DC power rail active"
       }
     ],
     "shape": {
       "type": "box",
-      "cornerRadiusMM": 1.5
+      "cornerRadiusMM": 0.8
     },
     "faces": {
       "front": {
-        "widthMM": 94.5,
-        "heightMM": 27,
+        "widthMM": 94,
+        "heightMM": 26,
         "material": {
-          "finish": "slatePowderCoat"
+          "finish": "sheetMetalBlack"
         },
         "elements": [
           {
             "id": "led-fx",
             "kind": "led",
             "portId": "led-fx",
-            "x": 11.3,
-            "y": 9.2,
-            "w": 12,
-            "h": 4,
-            "props": {
-              "portCount": 2,
-              "pitchMM": 4.5,
-              "ledColor": "green",
-              "ledRole": "pwr",
-              "labelText": "PWR"
-            }
+            "x": 12.5,
+            "y": 8.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "FX" }
           },
           {
-            "id": "mc-1000-sc-sm-bidi-a-rst",
-            "kind": "button",
-            "x": 11.3,
-            "y": 19.4,
-            "w": 4,
-            "h": 4,
-            "props": {
-              "buttonStyle": "recessed-pinhole",
-              "labelText": "RST"
-            }
+            "id": "led-tx",
+            "kind": "led",
+            "portId": "led-tx",
+            "x": 20.5,
+            "y": 8.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "TX" }
+          },
+          {
+            "id": "led-1000",
+            "kind": "led",
+            "portId": "led-1000",
+            "x": 28.5,
+            "y": 8.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "amber", "ledRole": "link", "labelText": "1000M" }
+          },
+          {
+            "id": "led-100",
+            "kind": "led",
+            "portId": "led-100",
+            "x": 12.5,
+            "y": 17.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "100M" }
+          },
+          {
+            "id": "led-fdx",
+            "kind": "led",
+            "portId": "led-fdx",
+            "x": 20.5,
+            "y": 17.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "FDX" }
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 28.5,
+            "y": 17.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "pwr", "labelText": "PWR" }
           },
           {
             "id": "fx",
             "kind": "port",
             "portId": "fx",
-            "x": 43.6,
+            "x": 47.5,
             "y": 13.5,
-            "w": 13.6,
-            "h": 12.2,
+            "w": 13.2,
+            "h": 11.8,
             "props": {
               "subtype": "scUpc",
               "portCount": 1,
               "cols": 1,
               "rows": 1,
-              "pitchMM": 14.21,
               "withOptic": false,
-              "labelText": "FX"
+              "labelText": "FX A"
             }
           },
           {
             "id": "tx",
             "kind": "port",
             "portId": "tx",
-            "x": 58,
+            "x": 72,
             "y": 13.5,
-            "w": 12.9,
+            "w": 13.6,
             "h": 12.2,
             "props": {
               "subtype": "rj45",
               "portCount": 1,
               "cols": 1,
               "rows": 1,
-              "pitchMM": 13.44,
               "withOptic": false,
-              "labelText": "TX"
+              "labelText": "UTP"
             }
           }
         ]
       },
       "rear": {
-        "widthMM": 94.5,
-        "heightMM": 27,
+        "widthMM": 94,
+        "heightMM": 26,
         "material": {
-          "finish": "slatePowderCoat"
+          "finish": "sheetMetalBlack"
         },
         "elements": [
           {
             "id": "mc-1000-sc-sm-bidi-a-rear-dc",
             "kind": "port",
-            "x": 23.6,
-            "y": 14,
-            "w": 9,
-            "h": 9,
+            "x": 18,
+            "y": 13,
+            "w": 9.8,
+            "h": 9.8,
             "props": {
               "subtype": "dc-barrel",
-              "labelText": "DC IN"
+              "labelText": "DC 5V"
+            }
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-a-rear-dip",
+            "kind": "dip-switch",
+            "x": 38,
+            "y": 13,
+            "w": 8,
+            "h": 6.2,
+            "props": {
+              "cols": 2,
+              "positions": [true, false],
+              "labelText": "DIP LFP/FX"
             }
           },
           {
             "id": "mc-1000-sc-sm-bidi-a-rear-lbl",
             "kind": "label",
-            "x": 60.5,
-            "y": 14,
+            "x": 69,
+            "y": 13,
             "props": {
-              "labelText": "MC220L-BiDi-A (1",
-              "fontSizeMM": 2.4
+              "labelText": "Tx1310 / Rx1550 · 5V DC",
+              "fontSizeMM": 2.2
             }
           }
         ]
       },
       "top": {
-        "widthMM": 94.5,
-        "heightMM": 73,
+        "widthMM": 94,
+        "heightMM": 70,
         "material": {
-          "finish": "slatePowderCoat"
+          "finish": "sheetMetalBlack"
         },
         "elements": [
-          {
-            "id": "t-tl",
-            "kind": "screw",
-            "x": 12,
-            "y": 12
-          },
-          {
-            "id": "t-tr",
-            "kind": "screw",
-            "x": 82.5,
-            "y": 12
-          },
-          {
-            "id": "t-bl",
-            "kind": "screw",
-            "x": 12,
-            "y": 61
-          },
-          {
-            "id": "t-br",
-            "kind": "screw",
-            "x": 82.5,
-            "y": 61
-          },
+          { "id": "t-tl", "kind": "screw", "x": 8, "y": 8 },
+          { "id": "t-tr", "kind": "screw", "x": 86, "y": 8 },
+          { "id": "t-bl", "kind": "screw", "x": 8, "y": 62 },
+          { "id": "t-br", "kind": "screw", "x": 86, "y": 62 },
           {
             "id": "mc-1000-sc-sm-bidi-a-top-model",
             "kind": "label",
-            "x": 47.3,
-            "y": 36.5,
+            "x": 47,
+            "y": 35,
             "props": {
-              "labelText": "MC220L-BiDi-A (1310/1550)",
-              "subLabel": "MEDIA-CONVERTER",
-              "fontSizeMM": 2.6
+              "labelText": "10/100/1000M BiDi Side A",
+              "subLabel": "SC/UPC Tx1310 / Rx1550 nm · Ref Design",
+              "fontSizeMM": 2.8
             }
           }
         ]
       },
       "bottom": {
-        "widthMM": 94.5,
-        "heightMM": 73,
+        "widthMM": 94,
+        "heightMM": 70,
         "material": {
-          "finish": "slatePowderCoat"
+          "finish": "sheetMetalBlack"
         },
         "elements": [
-          {
-            "id": "b-1",
-            "kind": "foot",
-            "x": 15.1,
-            "y": 11.7,
-            "w": 7.5600000000000005,
-            "h": 7.5600000000000005
-          },
-          {
-            "id": "b-2",
-            "kind": "foot",
-            "x": 79.4,
-            "y": 11.7,
-            "w": 7.5600000000000005,
-            "h": 7.5600000000000005
-          },
-          {
-            "id": "b-3",
-            "kind": "foot",
-            "x": 15.1,
-            "y": 61.3,
-            "w": 7.5600000000000005,
-            "h": 7.5600000000000005
-          },
-          {
-            "id": "b-4",
-            "kind": "foot",
-            "x": 79.4,
-            "y": 61.3,
-            "w": 7.5600000000000005,
-            "h": 7.5600000000000005
-          },
+          { "id": "b-1", "kind": "foot", "x": 12, "y": 11, "w": 8, "h": 8 },
+          { "id": "b-2", "kind": "foot", "x": 82, "y": 11, "w": 8, "h": 8 },
+          { "id": "b-3", "kind": "foot", "x": 12, "y": 59, "w": 8, "h": 8 },
+          { "id": "b-4", "kind": "foot", "x": 82, "y": 59, "w": 8, "h": 8 },
           {
             "id": "mc-1000-sc-sm-bidi-a-bot-stk",
             "kind": "stickerArea",
-            "x": 47.3,
-            "y": 36.5,
-            "w": 51,
-            "h": 30.7,
+            "x": 47,
+            "y": 35,
+            "w": 54,
+            "h": 30,
             "props": {
-              "labelText": "MC220L-BiDi-A (1310/1550)"
+              "labelText": "Generic-MC-1G-WDM-A · 5V DC 1A"
             }
           }
         ]
       },
       "left": {
-        "widthMM": 73,
-        "heightMM": 27,
+        "widthMM": 70,
+        "heightMM": 26,
         "material": {
-          "finish": "slatePowderCoat"
+          "finish": "sheetMetalBlack"
         },
         "elements": [
+          { "id": "mc-bidi-a-l-sc1", "kind": "screw", "x": 7, "y": 13 },
+          { "id": "mc-bidi-a-l-sc2", "kind": "screw", "x": 63, "y": 13 },
           {
             "id": "mc-1000-sc-sm-bidi-a-l-vent",
             "kind": "vent",
-            "x": 36.5,
-            "y": 13.5,
-            "w": 45.3,
-            "h": 15.1,
-            "props": {
-              "ventPattern": "slots",
-              "cols": 5,
-              "rows": 1
-            }
+            "x": 35,
+            "y": 13,
+            "w": 42,
+            "h": 14,
+            "props": { "ventPattern": "slots", "cols": 6, "rows": 1 }
           }
         ]
       },
       "right": {
-        "widthMM": 73,
-        "heightMM": 27,
+        "widthMM": 70,
+        "heightMM": 26,
         "material": {
-          "finish": "slatePowderCoat"
+          "finish": "sheetMetalBlack"
         },
         "elements": [
+          { "id": "mc-bidi-a-r-sc1", "kind": "screw", "x": 7, "y": 13 },
+          { "id": "mc-bidi-a-r-sc2", "kind": "screw", "x": 63, "y": 13 },
           {
             "id": "mc-1000-sc-sm-bidi-a-r-vent",
             "kind": "vent",
-            "x": 36.5,
-            "y": 13.5,
-            "w": 45.3,
-            "h": 15.1,
-            "props": {
-              "ventPattern": "slots",
-              "cols": 5,
-              "rows": 1
-            }
+            "x": 35,
+            "y": 13,
+            "w": 42,
+            "h": 14,
+            "props": { "ventPattern": "slots", "cols": 6, "rows": 1 }
           }
         ]
       }
@@ -1557,22 +1604,22 @@
   },
   {
     "id": "mc-1000-sc-sm-bidi-b",
-    "brand": "tp-link",
-    "model": "MC220L-BiDi-B (1550/1310)",
-    "name": "1G SC-SM BiDi Media Converter (Side B · Tx 1550 / Rx 1310)",
+    "brand": "generic",
+    "model": "Generic-MC-1G-WDM-B (reference design)",
+    "name": "Generic 1G SC-SM BiDi Media Converter — Side B (Tx 1550 / Rx 1310)",
     "category": "media-converter",
     "formFactor": "compact",
     "dimensionsMM": {
-      "width": 94.5,
-      "height": 27,
-      "depth": 73
+      "width": 94,
+      "height": 26,
+      "depth": 70
     },
     "weightKg": 0.18,
-    "powerInput": "9V DC 0.6A",
+    "powerInput": "5V DC 1A",
     "powerW": 3.5,
-    "typicalIspRole": "Single-Fiber P2P Dedicated Link Media Converter (Remote Side B)",
-    "datasheetNote": "1×1G SC/UPC Single-Mode BiDi (Tx 1550 nm / Rx 1310 nm, 20 km), 1×10/100/1000M RJ45.",
-    "whatIsIt": "Partner Side-B single-strand Gigabit media converter transmitting at 1550 nm and receiving at 1310 nm.",
+    "typicalIspRole": "Single-Fiber P2P Dedicated Link Media Converter (Remote Side B, reference design)",
+    "datasheetNote": "Reference design: 1×1G SC/UPC Single-Mode BiDi (Tx 1550 nm / Rx 1310 nm, ~20 km typical), 1×10/100/1000M RJ45, 6-LED status matrix, 2-pin DIP (LFP/Mode), 5V DC barrel jack.",
+    "whatIsIt": "Partner Side-B single-strand Gigabit media converter transmitting at 1550 nm and receiving at 1310 nm in a dark sheet-metal housing.",
     "useCases": [
       "Remote customer premises end paired with Side A (1310/1550) at the POP"
     ],
@@ -1586,45 +1633,28 @@
         "label": "FX · SC/UPC (Tx 1550 / Rx 1310)",
         "type": "SC/UPC",
         "position": [
-          -3.6,
+          -4.5,
           0,
-          36.5
+          35
         ],
-        "normal": [
-          0,
-          0,
-          1
-        ],
-        "speed": [
-          "1G"
-        ],
+        "normal": [0, 0, 1],
+        "speed": ["1G"],
         "medium": "smf",
         "polish": "UPC",
-        "wavelengthNm": [
-          1550,
-          1310
-        ],
+        "wavelengthNm": [1550, 1310],
         "notes": "Single-fiber BiDi Side B: Tx 1550 nm / Rx 1310 nm."
       },
       {
         "id": "tx",
-        "label": "TP · 10/100/1000M RJ45",
+        "label": "UTP · 10/100/1000M RJ45",
         "type": "RJ45",
         "position": [
-          10.8,
+          18.5,
           0,
-          36.5
+          35
         ],
-        "normal": [
-          0,
-          0,
-          1
-        ],
-        "speed": [
-          "10M",
-          "100M",
-          "1G"
-        ],
+        "normal": [0, 0, 1],
+        "speed": ["10M", "100M", "1G"],
         "medium": "copper",
         "polish": "N/A",
         "notes": "Gigabit copper handoff."
@@ -1634,95 +1664,456 @@
     "leds": [
       {
         "id": "led-fx",
-        "label": "PWR / FX-Link / TP-Link",
+        "label": "FX",
         "color": "green",
-        "position": [
-          -36,
-          4.3,
-          36.5
-        ],
-        "normal": [
-          0,
-          0,
-          1
-        ],
-        "meaning": "FX-Link solid = optical partner synchronized"
+        "position": [-34, 4.5, 35],
+        "normal": [0, 0, 1],
+        "meaning": "Optical link up / blinking on activity"
+      },
+      {
+        "id": "led-tx",
+        "label": "TX",
+        "color": "green",
+        "position": [-26, 4.5, 35],
+        "normal": [0, 0, 1],
+        "meaning": "UTP copper link up / blinking on activity"
+      },
+      {
+        "id": "led-1000",
+        "label": "1000M",
+        "color": "amber",
+        "position": [-18, 4.5, 35],
+        "normal": [0, 0, 1],
+        "meaning": "Gigabit (1000 Mbps) copper speed negotiated"
+      },
+      {
+        "id": "led-100",
+        "label": "100M",
+        "color": "green",
+        "position": [-34, -4.5, 35],
+        "normal": [0, 0, 1],
+        "meaning": "Fast Ethernet (100 Mbps) speed negotiated"
+      },
+      {
+        "id": "led-fdx",
+        "label": "FDX",
+        "color": "green",
+        "position": [-26, -4.5, 35],
+        "normal": [0, 0, 1],
+        "meaning": "Full-duplex copper mode active"
+      },
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [-18, -4.5, 35],
+        "normal": [0, 0, 1],
+        "meaning": "5V DC power rail active"
       }
     ],
     "shape": {
       "type": "box",
-      "cornerRadiusMM": 1.5
+      "cornerRadiusMM": 0.8
     },
     "faces": {
       "front": {
-        "widthMM": 94.5,
-        "heightMM": 27,
-        "material": {
-          "finish": "slatePowderCoat"
-        },
+        "widthMM": 94,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
         "elements": [
           {
             "id": "led-fx",
             "kind": "led",
             "portId": "led-fx",
-            "x": 11.3,
-            "y": 9.2,
-            "w": 12,
-            "h": 4,
-            "props": {
-              "portCount": 2,
-              "pitchMM": 4.5,
-              "ledColor": "green",
-              "ledRole": "pwr",
-              "labelText": "PWR"
-            }
+            "x": 12.5,
+            "y": 8.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "FX" }
           },
           {
-            "id": "mc-1000-sc-sm-bidi-b-rst",
-            "kind": "button",
-            "x": 11.3,
-            "y": 19.4,
-            "w": 4,
-            "h": 4,
-            "props": {
-              "buttonStyle": "recessed-pinhole",
-              "labelText": "RST"
-            }
+            "id": "led-tx",
+            "kind": "led",
+            "portId": "led-tx",
+            "x": 20.5,
+            "y": 8.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "TX" }
+          },
+          {
+            "id": "led-1000",
+            "kind": "led",
+            "portId": "led-1000",
+            "x": 28.5,
+            "y": 8.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "amber", "ledRole": "link", "labelText": "1000M" }
+          },
+          {
+            "id": "led-100",
+            "kind": "led",
+            "portId": "led-100",
+            "x": 12.5,
+            "y": 17.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "100M" }
+          },
+          {
+            "id": "led-fdx",
+            "kind": "led",
+            "portId": "led-fdx",
+            "x": 20.5,
+            "y": 17.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "FDX" }
+          },
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 28.5,
+            "y": 17.5,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "pwr", "labelText": "PWR" }
           },
           {
             "id": "fx",
             "kind": "port",
             "portId": "fx",
-            "x": 43.6,
+            "x": 47.5,
             "y": 13.5,
-            "w": 13.6,
-            "h": 12.2,
+            "w": 13.2,
+            "h": 11.8,
             "props": {
               "subtype": "scUpc",
               "portCount": 1,
               "cols": 1,
               "rows": 1,
-              "pitchMM": 14.21,
               "withOptic": false,
-              "labelText": "FX"
+              "labelText": "FX B"
             }
           },
           {
             "id": "tx",
             "kind": "port",
             "portId": "tx",
-            "x": 58,
+            "x": 72,
             "y": 13.5,
-            "w": 12.9,
+            "w": 13.6,
             "h": 12.2,
             "props": {
               "subtype": "rj45",
               "portCount": 1,
               "cols": 1,
               "rows": 1,
-              "pitchMM": 13.44,
               "withOptic": false,
-              "labelText": "TX"
+              "labelText": "UTP"
+            }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 94,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          {
+            "id": "mc-1000-sc-sm-bidi-b-rear-dc",
+            "kind": "port",
+            "x": 18,
+            "y": 13,
+            "w": 9.8,
+            "h": 9.8,
+            "props": { "subtype": "dc-barrel", "labelText": "DC 5V" }
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-rear-dip",
+            "kind": "dip-switch",
+            "x": 38,
+            "y": 13,
+            "w": 8,
+            "h": 6.2,
+            "props": { "cols": 2, "positions": [true, false], "labelText": "DIP LFP/FX" }
+          },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-rear-lbl",
+            "kind": "label",
+            "x": 69,
+            "y": 13,
+            "props": { "labelText": "Tx1550 / Rx1310 · 5V DC", "fontSizeMM": 2.2 }
+          }
+        ]
+      },
+      "top": {
+        "widthMM": 94,
+        "heightMM": 70,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "t-tl", "kind": "screw", "x": 8, "y": 8 },
+          { "id": "t-tr", "kind": "screw", "x": 86, "y": 8 },
+          { "id": "t-bl", "kind": "screw", "x": 8, "y": 62 },
+          { "id": "t-br", "kind": "screw", "x": 86, "y": 62 },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-top-model",
+            "kind": "label",
+            "x": 47,
+            "y": 35,
+            "props": {
+              "labelText": "10/100/1000M BiDi Side B",
+              "subLabel": "SC/UPC Tx1550 / Rx1310 nm · Ref Design",
+              "fontSizeMM": 2.8
+            }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 94,
+        "heightMM": 70,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "b-1", "kind": "foot", "x": 12, "y": 11, "w": 8, "h": 8 },
+          { "id": "b-2", "kind": "foot", "x": 82, "y": 11, "w": 8, "h": 8 },
+          { "id": "b-3", "kind": "foot", "x": 12, "y": 59, "w": 8, "h": 8 },
+          { "id": "b-4", "kind": "foot", "x": 82, "y": 59, "w": 8, "h": 8 },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-bot-stk",
+            "kind": "stickerArea",
+            "x": 47,
+            "y": 35,
+            "w": 54,
+            "h": 30,
+            "props": { "labelText": "Generic-MC-1G-WDM-B · 5V DC 1A" }
+          }
+        ]
+      },
+      "left": {
+        "widthMM": 70,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "mc-bidi-b-l-sc1", "kind": "screw", "x": 7, "y": 13 },
+          { "id": "mc-bidi-b-l-sc2", "kind": "screw", "x": 63, "y": 13 },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-l-vent",
+            "kind": "vent",
+            "x": 35,
+            "y": 13,
+            "w": 42,
+            "h": 14,
+            "props": { "ventPattern": "slots", "cols": 6, "rows": 1 }
+          }
+        ]
+      },
+      "right": {
+        "widthMM": 70,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "mc-bidi-b-r-sc1", "kind": "screw", "x": 7, "y": 13 },
+          { "id": "mc-bidi-b-r-sc2", "kind": "screw", "x": 63, "y": 13 },
+          {
+            "id": "mc-1000-sc-sm-bidi-b-r-vent",
+            "kind": "vent",
+            "x": 35,
+            "y": 13,
+            "w": 42,
+            "h": 14,
+            "props": { "ventPattern": "slots", "cols": 6, "rows": 1 }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tp-link-mc220l",
+    "brand": "tp-link",
+    "model": "MC220L",
+    "name": "TP-Link MC220L Gigabit SFP Media Converter",
+    "category": "media-converter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 94.5,
+      "height": 27,
+      "depth": 73
+    },
+    "weightKg": 0.25,
+    "powerInput": "9V DC 0.6A",
+    "powerW": 3.95,
+    "typicalIspRole": "Modular Gigabit SFP-to-Copper Media Converter (SMF/MMF/BiDi via pluggable SFP)",
+    "datasheetNote": "Verified SKU (TP-Link MC220L): 94.5 × 73.0 × 27.0 mm, 1×1000Mbps open SFP slot (FX), 1×10/100/1000Mbps RJ45 port (TX), FORCE/AUTO slide switch, 4 LEDs (PWR, FX Link/Act, TP Link/Act, RX), 9V DC/0.6A barrel jack, 3.95W max.",
+    "whatIsIt": "Industry-standard steel-cased Gigabit media converter with an open SFP bay allowing swap between dual-fiber MMF/SMF or single-fiber BiDi optics.",
+    "useCases": [
+      "POP-to-enterprise handoff when transceiver reach or wavelength needs to be field-swappable",
+      "Mounting inside a TP-Link MC1400 14-slot media converter rack chassis"
+    ],
+    "commonFaults": [
+      "Setting FORCE/AUTO switch to FORCE against an AUTO-negotiating switch port can cause link-down or duplex mismatch",
+      "Inserting a 10G SFP+ optic into a 1G-only SFP cage fails to link"
+    ],
+    "ports": [
+      {
+        "id": "sfp1",
+        "label": "FX · 1G SFP Slot",
+        "type": "SFP",
+        "position": [6, 0, 36.5],
+        "normal": [0, 0, 1],
+        "speed": ["1G"],
+        "medium": "smf",
+        "polish": "N/A",
+        "notes": "Empty standard SFP cage supporting 1000BASE-SX/LX/BX modules (FX)."
+      },
+      {
+        "id": "rj45-1",
+        "label": "TX · 10/100/1000M RJ45",
+        "type": "RJ45",
+        "position": [27, 0, 36.5],
+        "normal": [0, 0, 1],
+        "speed": ["10M", "100M", "1G"],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Auto-MDI/MDIX Gigabit copper port."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp1",
+        "label": "FX SFP Cage",
+        "acceptedModuleTypes": ["SFP"],
+        "position": [6, 0, 36.5],
+        "normal": [0, 0, 1],
+        "notes": "Accepts standard 1G SFP transceivers (does not support 10G SFP+)."
+      }
+    ],
+    "leds": [
+      {
+        "id": "led-pwr",
+        "label": "PWR",
+        "color": "green",
+        "position": [-35, 3, 36.5],
+        "normal": [0, 0, 1],
+        "meaning": "Power on (9V DC)"
+      },
+      {
+        "id": "led-fx",
+        "label": "FX Link",
+        "color": "green",
+        "position": [-26, 3, 36.5],
+        "normal": [0, 0, 1],
+        "meaning": "Fiber SFP link up / activity"
+      },
+      {
+        "id": "led-tp",
+        "label": "TP Link",
+        "color": "green",
+        "position": [-17, 3, 36.5],
+        "normal": [0, 0, 1],
+        "meaning": "Copper RJ45 link up / activity"
+      },
+      {
+        "id": "led-rx",
+        "label": "RX",
+        "color": "amber",
+        "position": [-8, 3, 36.5],
+        "normal": [0, 0, 1],
+        "meaning": "Fiber receive data activity"
+      }
+    ],
+    "shape": {
+      "type": "box",
+      "cornerRadiusMM": 1.0
+    },
+    "faces": {
+      "front": {
+        "widthMM": 94.5,
+        "heightMM": 27,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          {
+            "id": "led-pwr",
+            "kind": "led",
+            "portId": "led-pwr",
+            "x": 11,
+            "y": 10,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "pwr", "labelText": "PWR" }
+          },
+          {
+            "id": "led-fx",
+            "kind": "led",
+            "portId": "led-fx",
+            "x": 19,
+            "y": 10,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "FX" }
+          },
+          {
+            "id": "led-tp",
+            "kind": "led",
+            "portId": "led-tp",
+            "x": 27,
+            "y": 10,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "green", "ledRole": "link", "labelText": "TP" }
+          },
+          {
+            "id": "led-rx",
+            "kind": "led",
+            "portId": "led-rx",
+            "x": 35,
+            "y": 10,
+            "w": 2.2,
+            "h": 2.2,
+            "props": { "ledColor": "amber", "ledRole": "link", "labelText": "RX" }
+          },
+          {
+            "id": "mc220l-force-auto",
+            "kind": "dip-switch",
+            "x": 23,
+            "y": 19,
+            "w": 8.5,
+            "h": 5.2,
+            "props": { "cols": 1, "positions": [true], "labelText": "FORCE/AUTO" }
+          },
+          {
+            "id": "sfp1",
+            "kind": "port",
+            "portId": "sfp1",
+            "x": 53.5,
+            "y": 13.5,
+            "w": 15.2,
+            "h": 11.2,
+            "props": {
+              "subtype": "sfp",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "withOptic": false,
+              "labelText": "SFP (FX)"
+            }
+          },
+          {
+            "id": "rj45-1",
+            "kind": "port",
+            "portId": "rj45-1",
+            "x": 75.5,
+            "y": 13.5,
+            "w": 13.6,
+            "h": 12.2,
+            "props": {
+              "subtype": "rj45",
+              "portCount": 1,
+              "cols": 1,
+              "rows": 1,
+              "withOptic": false,
+              "labelText": "RJ45 (TX)"
             }
           }
         ]
@@ -1730,74 +2121,44 @@
       "rear": {
         "widthMM": 94.5,
         "heightMM": 27,
-        "material": {
-          "finish": "slatePowderCoat"
-        },
+        "material": { "finish": "sheetMetalBlack" },
         "elements": [
           {
-            "id": "mc-1000-sc-sm-bidi-b-rear-dc",
+            "id": "mc220l-rear-dc",
             "kind": "port",
-            "x": 23.6,
-            "y": 14,
-            "w": 9,
-            "h": 9,
-            "props": {
-              "subtype": "dc-barrel",
-              "labelText": "DC IN"
-            }
+            "x": 20,
+            "y": 13.5,
+            "w": 9.8,
+            "h": 9.8,
+            "props": { "subtype": "dc-barrel", "labelText": "9V DC 0.6A" }
           },
           {
-            "id": "mc-1000-sc-sm-bidi-b-rear-lbl",
+            "id": "mc220l-rear-lbl",
             "kind": "label",
-            "x": 60.5,
-            "y": 14,
-            "props": {
-              "labelText": "MC220L-BiDi-B (1",
-              "fontSizeMM": 2.4
-            }
+            "x": 60,
+            "y": 13.5,
+            "props": { "labelText": "MC220L · 9V DC / 0.6A", "fontSizeMM": 2.4 }
           }
         ]
       },
       "top": {
         "widthMM": 94.5,
         "heightMM": 73,
-        "material": {
-          "finish": "slatePowderCoat"
-        },
+        "material": { "finish": "sheetMetalBlack" },
         "elements": [
+          { "id": "t-tl", "kind": "screw", "x": 9, "y": 9 },
+          { "id": "t-tr", "kind": "screw", "x": 85.5, "y": 9 },
+          { "id": "t-bl", "kind": "screw", "x": 9, "y": 64 },
+          { "id": "t-br", "kind": "screw", "x": 85.5, "y": 64 },
           {
-            "id": "t-tl",
-            "kind": "screw",
-            "x": 12,
-            "y": 12
-          },
-          {
-            "id": "t-tr",
-            "kind": "screw",
-            "x": 82.5,
-            "y": 12
-          },
-          {
-            "id": "t-bl",
-            "kind": "screw",
-            "x": 12,
-            "y": 61
-          },
-          {
-            "id": "t-br",
-            "kind": "screw",
-            "x": 82.5,
-            "y": 61
-          },
-          {
-            "id": "mc-1000-sc-sm-bidi-b-top-model",
+            "id": "mc220l-top-lbl",
             "kind": "label",
-            "x": 47.3,
+            "x": 47.25,
             "y": 36.5,
             "props": {
-              "labelText": "MC220L-BiDi-B (1550/1310)",
-              "subLabel": "MEDIA-CONVERTER",
-              "fontSizeMM": 2.6
+              "labelText": "MC220L",
+              "subLabel": "Gigabit SFP Media Converter",
+              "fontSizeMM": 3.4
             }
           }
         ]
@@ -1805,97 +2166,403 @@
       "bottom": {
         "widthMM": 94.5,
         "heightMM": 73,
-        "material": {
-          "finish": "slatePowderCoat"
-        },
+        "material": { "finish": "sheetMetalBlack" },
         "elements": [
+          { "id": "b-1", "kind": "foot", "x": 12, "y": 12, "w": 8, "h": 8 },
+          { "id": "b-2", "kind": "foot", "x": 82.5, "y": 12, "w": 8, "h": 8 },
+          { "id": "b-3", "kind": "foot", "x": 12, "y": 61, "w": 8, "h": 8 },
+          { "id": "b-4", "kind": "foot", "x": 82.5, "y": 61, "w": 8, "h": 8 },
           {
-            "id": "b-1",
-            "kind": "foot",
-            "x": 15.1,
-            "y": 11.7,
-            "w": 7.5600000000000005,
-            "h": 7.5600000000000005
-          },
-          {
-            "id": "b-2",
-            "kind": "foot",
-            "x": 79.4,
-            "y": 11.7,
-            "w": 7.5600000000000005,
-            "h": 7.5600000000000005
-          },
-          {
-            "id": "b-3",
-            "kind": "foot",
-            "x": 15.1,
-            "y": 61.3,
-            "w": 7.5600000000000005,
-            "h": 7.5600000000000005
-          },
-          {
-            "id": "b-4",
-            "kind": "foot",
-            "x": 79.4,
-            "y": 61.3,
-            "w": 7.5600000000000005,
-            "h": 7.5600000000000005
-          },
-          {
-            "id": "mc-1000-sc-sm-bidi-b-bot-stk",
+            "id": "mc220l-bot-stk",
             "kind": "stickerArea",
-            "x": 47.3,
+            "x": 47.25,
             "y": 36.5,
-            "w": 51,
-            "h": 30.7,
-            "props": {
-              "labelText": "MC220L-BiDi-B (1550/1310)"
-            }
+            "w": 56,
+            "h": 30,
+            "props": { "labelText": "MC220L · 9V DC 0.6A · MAX 3.95W" }
           }
         ]
       },
       "left": {
         "widthMM": 73,
         "heightMM": 27,
-        "material": {
-          "finish": "slatePowderCoat"
-        },
+        "material": { "finish": "sheetMetalBlack" },
         "elements": [
+          { "id": "mc220l-l-sc1", "kind": "screw", "x": 8, "y": 13.5 },
+          { "id": "mc220l-l-sc2", "kind": "screw", "x": 65, "y": 13.5 },
           {
-            "id": "mc-1000-sc-sm-bidi-b-l-vent",
+            "id": "mc220l-l-vent",
             "kind": "vent",
             "x": 36.5,
             "y": 13.5,
-            "w": 45.3,
-            "h": 15.1,
-            "props": {
-              "ventPattern": "slots",
-              "cols": 5,
-              "rows": 1
-            }
+            "w": 44,
+            "h": 14,
+            "props": { "ventPattern": "slots", "cols": 6, "rows": 1 }
           }
         ]
       },
       "right": {
         "widthMM": 73,
         "heightMM": 27,
-        "material": {
-          "finish": "slatePowderCoat"
-        },
+        "material": { "finish": "sheetMetalBlack" },
         "elements": [
+          { "id": "mc220l-r-sc1", "kind": "screw", "x": 8, "y": 13.5 },
+          { "id": "mc220l-r-sc2", "kind": "screw", "x": 65, "y": 13.5 },
           {
-            "id": "mc-1000-sc-sm-bidi-b-r-vent",
+            "id": "mc220l-r-vent",
             "kind": "vent",
             "x": 36.5,
             "y": 13.5,
-            "w": 45.3,
-            "h": 15.1,
-            "props": {
-              "ventPattern": "slots",
-              "cols": 5,
-              "rows": 1
-            }
+            "w": 44,
+            "h": 14,
+            "props": { "ventPattern": "slots", "cols": 6, "rows": 1 }
           }
+        ]
+      }
+    }
+  },
+  {
+    "id": "generic-mc-1g-dual-sc-utp",
+    "brand": "generic",
+    "model": "Generic-MC-1G-DualSC (reference design)",
+    "name": "Generic 1G Dual-SC to RJ45 Media Converter (reference design)",
+    "category": "media-converter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 94,
+      "height": 26,
+      "depth": 70
+    },
+    "weightKg": 0.2,
+    "powerInput": "5V DC 1A",
+    "powerW": 3.5,
+    "typicalIspRole": "Dual-Fiber (Tx/Rx) Gigabit Ethernet Media Converter (reference design)",
+    "datasheetNote": "Reference design: 1× dual SC/UPC fiber pair (TX + RX, 1310 nm SMF typical), 1×10/100/1000M RJ45 (UTP), 6-LED matrix (FX, TX, 1000M, 100M, FDX, PWR), 4-pin DIP switch, 5V DC barrel jack.",
+    "whatIsIt": "Classic dark steel desktop fiber media converter with separate SC TX and SC RX optical ports alongside a Gigabit UTP RJ45 jack and 6 status LEDs.",
+    "useCases": [
+      "Campus / building-to-building dual-fiber backbone link",
+      "Enterprise copper handoff where two SMF cores are available"
+    ],
+    "commonFaults": [
+      "Swapping TX and RX patch fibers leaves FX LED dark on both converters",
+      "Dirty SC ferrules drop link margin below sensitivity"
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "fx-tx",
+        "label": "TX · SC/UPC (Fiber Out)",
+        "type": "SC/UPC",
+        "position": [-12, 0, 35],
+        "normal": [0, 0, 1],
+        "speed": ["1G"],
+        "medium": "smf",
+        "polish": "UPC",
+        "wavelengthNm": [1310],
+        "notes": "Optical transmit strand (connect to remote RX)."
+      },
+      {
+        "id": "fx-rx",
+        "label": "RX · SC/UPC (Fiber In)",
+        "type": "SC/UPC",
+        "position": [2, 0, 35],
+        "normal": [0, 0, 1],
+        "speed": ["1G"],
+        "medium": "smf",
+        "polish": "UPC",
+        "wavelengthNm": [1310],
+        "notes": "Optical receive strand (connect to remote TX)."
+      },
+      {
+        "id": "utp",
+        "label": "UTP · 10/100/1000M RJ45",
+        "type": "RJ45",
+        "position": [26, 0, 35],
+        "normal": [0, 0, 1],
+        "speed": ["10M", "100M", "1G"],
+        "medium": "copper",
+        "polish": "N/A",
+        "notes": "Gigabit copper handoff."
+      }
+    ],
+    "slots": [],
+    "leds": [
+      { "id": "led-fx", "label": "FX", "color": "green", "position": [-36, 4.5, 35], "normal": [0, 0, 1], "meaning": "Fiber link up" },
+      { "id": "led-tx", "label": "TX", "color": "green", "position": [-28, 4.5, 35], "normal": [0, 0, 1], "meaning": "UTP link up" },
+      { "id": "led-1000", "label": "1000M", "color": "amber", "position": [-20, 4.5, 35], "normal": [0, 0, 1], "meaning": "1000 Mbps speed" },
+      { "id": "led-100", "label": "100M", "color": "green", "position": [-36, -4.5, 35], "normal": [0, 0, 1], "meaning": "100 Mbps speed" },
+      { "id": "led-fdx", "label": "FDX", "color": "green", "position": [-28, -4.5, 35], "normal": [0, 0, 1], "meaning": "Full-duplex mode" },
+      { "id": "led-pwr", "label": "PWR", "color": "green", "position": [-20, -4.5, 35], "normal": [0, 0, 1], "meaning": "5V DC power active" }
+    ],
+    "shape": { "type": "box", "cornerRadiusMM": 0.8 },
+    "faces": {
+      "front": {
+        "widthMM": 94,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "led-fx", "kind": "led", "portId": "led-fx", "x": 11, "y": 8.5, "w": 2.2, "h": 2.2, "props": { "ledColor": "green", "ledRole": "link", "labelText": "FX" } },
+          { "id": "led-tx", "kind": "led", "portId": "led-tx", "x": 18.5, "y": 8.5, "w": 2.2, "h": 2.2, "props": { "ledColor": "green", "ledRole": "link", "labelText": "TX" } },
+          { "id": "led-1000", "kind": "led", "portId": "led-1000", "x": 26, "y": 8.5, "w": 2.2, "h": 2.2, "props": { "ledColor": "amber", "ledRole": "link", "labelText": "1000M" } },
+          { "id": "led-100", "kind": "led", "portId": "led-100", "x": 11, "y": 17.5, "w": 2.2, "h": 2.2, "props": { "ledColor": "green", "ledRole": "link", "labelText": "100M" } },
+          { "id": "led-fdx", "kind": "led", "portId": "led-fdx", "x": 18.5, "y": 17.5, "w": 2.2, "h": 2.2, "props": { "ledColor": "green", "ledRole": "link", "labelText": "FDX" } },
+          { "id": "led-pwr", "kind": "led", "portId": "led-pwr", "x": 26, "y": 17.5, "w": 2.2, "h": 2.2, "props": { "ledColor": "green", "ledRole": "pwr", "labelText": "PWR" } },
+          {
+            "id": "fx-tx",
+            "kind": "port",
+            "portId": "fx-tx",
+            "x": 40,
+            "y": 13.5,
+            "w": 12.6,
+            "h": 11.4,
+            "props": { "subtype": "scUpc", "portCount": 1, "cols": 1, "rows": 1, "withOptic": false, "labelText": "TX" }
+          },
+          {
+            "id": "fx-rx",
+            "kind": "port",
+            "portId": "fx-rx",
+            "x": 54,
+            "y": 13.5,
+            "w": 12.6,
+            "h": 11.4,
+            "props": { "subtype": "scUpc", "portCount": 1, "cols": 1, "rows": 1, "withOptic": false, "labelText": "RX" }
+          },
+          {
+            "id": "utp",
+            "kind": "port",
+            "portId": "utp",
+            "x": 75.5,
+            "y": 13.5,
+            "w": 13.6,
+            "h": 12.2,
+            "props": { "subtype": "rj45", "portCount": 1, "cols": 1, "rows": 1, "withOptic": false, "labelText": "UTP" }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 94,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "dualsc-rear-dc", "kind": "port", "x": 18, "y": 13, "w": 9.8, "h": 9.8, "props": { "subtype": "dc-barrel", "labelText": "DC 5V" } },
+          { "id": "dualsc-rear-dip", "kind": "dip-switch", "x": 42, "y": 13, "w": 13, "h": 6.4, "props": { "cols": 4, "positions": [false, true, false, true], "labelText": "DIP 1-4" } },
+          { "id": "dualsc-rear-lbl", "kind": "label", "x": 71, "y": 13, "props": { "labelText": "5V DC · LFP / Auto", "fontSizeMM": 2.2 } }
+        ]
+      },
+      "top": {
+        "widthMM": 94,
+        "heightMM": 70,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "t-tl", "kind": "screw", "x": 8, "y": 8 },
+          { "id": "t-tr", "kind": "screw", "x": 86, "y": 8 },
+          { "id": "t-bl", "kind": "screw", "x": 8, "y": 62 },
+          { "id": "t-br", "kind": "screw", "x": 86, "y": 62 },
+          {
+            "id": "dualsc-top-lbl",
+            "kind": "label",
+            "x": 47,
+            "y": 35,
+            "props": { "labelText": "10/100/1000M Dual-SC", "subLabel": "Fiber Media Converter · Ref Design", "fontSizeMM": 2.8 }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 94,
+        "heightMM": 70,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "b-1", "kind": "foot", "x": 12, "y": 11, "w": 8, "h": 8 },
+          { "id": "b-2", "kind": "foot", "x": 82, "y": 11, "w": 8, "h": 8 },
+          { "id": "b-3", "kind": "foot", "x": 12, "y": 59, "w": 8, "h": 8 },
+          { "id": "b-4", "kind": "foot", "x": 82, "y": 59, "w": 8, "h": 8 },
+          { "id": "dualsc-bot-stk", "kind": "stickerArea", "x": 47, "y": 35, "w": 54, "h": 30, "props": { "labelText": "Generic-MC-1G-DualSC · 5V DC 1A" } }
+        ]
+      },
+      "left": {
+        "widthMM": 70,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "dualsc-l-sc1", "kind": "screw", "x": 7, "y": 13 },
+          { "id": "dualsc-l-sc2", "kind": "screw", "x": 63, "y": 13 },
+          { "id": "dualsc-l-vent", "kind": "vent", "x": 35, "y": 13, "w": 42, "h": 14, "props": { "ventPattern": "slots", "cols": 6, "rows": 1 } }
+        ]
+      },
+      "right": {
+        "widthMM": 70,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "dualsc-r-sc1", "kind": "screw", "x": 7, "y": 13 },
+          { "id": "dualsc-r-sc2", "kind": "screw", "x": 63, "y": 13 },
+          { "id": "dualsc-r-vent", "kind": "vent", "x": 35, "y": 13, "w": 42, "h": 14, "props": { "ventPattern": "slots", "cols": 6, "rows": 1 } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "generic-mc-sfp-to-sfp",
+    "brand": "generic",
+    "model": "Generic-MC-SFP-to-SFP (reference design)",
+    "name": "Generic Dual-SFP Fiber-to-Fiber Media Converter (reference design)",
+    "category": "media-converter",
+    "formFactor": "compact",
+    "dimensionsMM": {
+      "width": 94,
+      "height": 26,
+      "depth": 70
+    },
+    "weightKg": 0.21,
+    "powerInput": "5V DC 1A",
+    "powerW": 3.5,
+    "typicalIspRole": "Fiber Repeater / MMF-to-SMF Mode Converter (OEO Regeneration, reference design)",
+    "datasheetNote": "Reference design: 2× open 1G/1.25G SFP cages (Fiber A / Fiber B), 3 LEDs (LINKA, LINKB, PWR), 2-pin DIP switch, 5V DC barrel jack, dark steel ventilated enclosure.",
+    "whatIsIt": "Optical-Electrical-Optical (OEO) dual-SFP converter bridging multimode to single-mode fiber, converting wavelengths (e.g. 850/1310/1550 nm), or regenerating signal reach.",
+    "useCases": [
+      "Converting legacy OM3 multimode campus links into G.652D single-mode trunks",
+      "Extending optical reach between two POPs without deploying a managed switch"
+    ],
+    "commonFaults": [
+      "Inserting mismatched speeds (100M FX SFP on A and 1G SFP on B) without forced media rate",
+      "Forgetting optical attenuation on short 10 km/40 km SFP spans"
+    ],
+    "unverified": true,
+    "ports": [
+      {
+        "id": "sfp-a",
+        "label": "Fiber A · SFP Slot (MM/SM)",
+        "type": "SFP",
+        "position": [3, 0, 35],
+        "normal": [0, 0, 1],
+        "speed": ["1G"],
+        "medium": "mmf",
+        "polish": "N/A",
+        "notes": "Open SFP cage A (commonly populated with MMF 850 nm or upstream optic)."
+      },
+      {
+        "id": "sfp-b",
+        "label": "Fiber B · SFP Slot (SM/BiDi)",
+        "type": "SFP",
+        "position": [24, 0, 35],
+        "normal": [0, 0, 1],
+        "speed": ["1G"],
+        "medium": "smf",
+        "polish": "N/A",
+        "notes": "Open SFP cage B (commonly populated with SMF 1310/1550 nm or BiDi optic)."
+      }
+    ],
+    "slots": [
+      {
+        "id": "sfp-a",
+        "label": "Fiber A SFP Cage",
+        "acceptedModuleTypes": ["SFP"],
+        "position": [3, 0, 35],
+        "normal": [0, 0, 1]
+      },
+      {
+        "id": "sfp-b",
+        "label": "Fiber B SFP Cage",
+        "acceptedModuleTypes": ["SFP"],
+        "position": [24, 0, 35],
+        "normal": [0, 0, 1]
+      }
+    ],
+    "leds": [
+      { "id": "led-linka", "label": "LINKA", "color": "green", "position": [-35, 0, 35], "normal": [0, 0, 1], "meaning": "Fiber A SFP link synchronized" },
+      { "id": "led-linkb", "label": "LINKB", "color": "green", "position": [-24, 0, 35], "normal": [0, 0, 1], "meaning": "Fiber B SFP link synchronized" },
+      { "id": "led-pwr", "label": "PWR", "color": "green", "position": [-13, 0, 35], "normal": [0, 0, 1], "meaning": "5V DC power rail active" }
+    ],
+    "shape": { "type": "box", "cornerRadiusMM": 0.8 },
+    "faces": {
+      "front": {
+        "widthMM": 94,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "led-linka", "kind": "led", "portId": "led-linka", "x": 12, "y": 13, "w": 2.2, "h": 2.2, "props": { "ledColor": "green", "ledRole": "link", "labelText": "LINKA" } },
+          { "id": "led-linkb", "kind": "led", "portId": "led-linkb", "x": 22.5, "y": 13, "w": 2.2, "h": 2.2, "props": { "ledColor": "green", "ledRole": "link", "labelText": "LINKB" } },
+          { "id": "led-pwr", "kind": "led", "portId": "led-pwr", "x": 33, "y": 13, "w": 2.2, "h": 2.2, "props": { "ledColor": "green", "ledRole": "pwr", "labelText": "PWR" } },
+          {
+            "id": "sfp-a",
+            "kind": "port",
+            "portId": "sfp-a",
+            "x": 51.5,
+            "y": 13.5,
+            "w": 15.2,
+            "h": 11.2,
+            "props": { "subtype": "sfp", "portCount": 1, "cols": 1, "rows": 1, "withOptic": false, "labelText": "Fiber A" }
+          },
+          {
+            "id": "sfp-b",
+            "kind": "port",
+            "portId": "sfp-b",
+            "x": 72.5,
+            "y": 13.5,
+            "w": 15.2,
+            "h": 11.2,
+            "props": { "subtype": "sfp", "portCount": 1, "cols": 1, "rows": 1, "withOptic": false, "labelText": "Fiber B" }
+          }
+        ]
+      },
+      "rear": {
+        "widthMM": 94,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "sfp2sfp-rear-dc", "kind": "port", "x": 18, "y": 13, "w": 9.8, "h": 9.8, "props": { "subtype": "dc-barrel", "labelText": "DC 5V" } },
+          { "id": "sfp2sfp-rear-dip", "kind": "dip-switch", "x": 38, "y": 13, "w": 8, "h": 6.2, "props": { "cols": 2, "positions": [false, true], "labelText": "DIP LFP" } },
+          { "id": "sfp2sfp-rear-lbl", "kind": "label", "x": 69, "y": 13, "props": { "labelText": "SFP to SFP · 5V DC", "fontSizeMM": 2.2 } }
+        ]
+      },
+      "top": {
+        "widthMM": 94,
+        "heightMM": 70,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "t-tl", "kind": "screw", "x": 8, "y": 8 },
+          { "id": "t-tr", "kind": "screw", "x": 86, "y": 8 },
+          { "id": "t-bl", "kind": "screw", "x": 8, "y": 62 },
+          { "id": "t-br", "kind": "screw", "x": 86, "y": 62 },
+          {
+            "id": "sfp2sfp-top-lbl",
+            "kind": "label",
+            "x": 47,
+            "y": 35,
+            "props": { "labelText": "SFP-to-SFP Converter", "subLabel": "OEO Repeater · MM/SM · Ref Design", "fontSizeMM": 2.8 }
+          }
+        ]
+      },
+      "bottom": {
+        "widthMM": 94,
+        "heightMM": 70,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "b-1", "kind": "foot", "x": 12, "y": 11, "w": 8, "h": 8 },
+          { "id": "b-2", "kind": "foot", "x": 82, "y": 11, "w": 8, "h": 8 },
+          { "id": "b-3", "kind": "foot", "x": 12, "y": 59, "w": 8, "h": 8 },
+          { "id": "b-4", "kind": "foot", "x": 82, "y": 59, "w": 8, "h": 8 },
+          { "id": "sfp2sfp-bot-stk", "kind": "stickerArea", "x": 47, "y": 35, "w": 54, "h": 30, "props": { "labelText": "Generic-MC-SFP-to-SFP · 5V DC 1A" } }
+        ]
+      },
+      "left": {
+        "widthMM": 70,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "sfp2sfp-l-sc1", "kind": "screw", "x": 7, "y": 13 },
+          { "id": "sfp2sfp-l-sc2", "kind": "screw", "x": 63, "y": 13 },
+          { "id": "sfp2sfp-l-vent", "kind": "vent", "x": 35, "y": 13, "w": 42, "h": 14, "props": { "ventPattern": "slots", "cols": 6, "rows": 1 } }
+        ]
+      },
+      "right": {
+        "widthMM": 70,
+        "heightMM": 26,
+        "material": { "finish": "sheetMetalBlack" },
+        "elements": [
+          { "id": "sfp2sfp-r-sc1", "kind": "screw", "x": 7, "y": 13 },
+          { "id": "sfp2sfp-r-sc2", "kind": "screw", "x": 63, "y": 13 },
+          { "id": "sfp2sfp-r-vent", "kind": "vent", "x": 35, "y": 13, "w": 42, "h": 14, "props": { "ventPattern": "slots", "cols": 6, "rows": 1 } }
         ]
       }
     }

@@ -17,11 +17,13 @@ import { NetworkSimLabPage } from './features/network/NetworkSimLabPage';
 import { PonLabPage } from './features/pon/PonLabPage';
 import { ServicesInstrumentsLabPage } from './features/services/ServicesInstrumentsLabPage';
 import { MissionsLabPage } from './features/missions/MissionsLabPage';
+import { LayersLabPage } from './features/layers/LayersLabPage';
 import { DevicesGalleryPage } from './features/gallery/DevicesGalleryPage';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { PageTransition } from './ui/Feedback';
 import { StyleguidePage } from './ui/StyleguidePage';
 import { AnimLabPage } from './features/anim-lab/AnimLabPage';
+import { FidelityReviewPage } from './features/dev/FidelityReviewPage';
 import { AppPreloader } from './ui/AppPreloader';
 import { RouteProgressBar } from './ui/RouteProgressBar';
 import { syncGlobalEnginePause } from './anim';
@@ -61,12 +63,14 @@ function AppShell() {
             <Route path="/labs/pon" element={<PonLabPage />} />
             <Route path="/labs/services" element={<ServicesInstrumentsLabPage />} />
             <Route path="/labs/missions" element={<MissionsLabPage />} />
+            <Route path="/layers" element={<LayersLabPage />} />
             <Route path="/connect" element={<ConnectPage />} />
             <Route path="/learn" element={<LearnPage />} />
             <Route path="/compare" element={<ComparePage />} />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/styleguide" element={<StyleguidePage />} />
             <Route path="/anim-lab" element={<AnimLabPage />} />
+            <Route path="/dev/fidelity" element={<FidelityReviewPage />} />
           </Routes>
         </PageTransition>
       </div>

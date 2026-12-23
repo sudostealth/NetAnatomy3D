@@ -26,6 +26,7 @@ export function LedElementMesh({
 }: HardwareElementProps) {
   const meshRef = useRef<THREE.Mesh>(null);
   const reducedMotion = useMemo(() => prefersReducedMotion(), []);
+  const mats = useMemo(() => getPbrMaterialLibrary(), []);
   const props = element.props ?? {};
   const label = (props.labelText ?? element.id).toUpperCase();
   const baseColor = (props.ledColor ?? 'green') as 'green' | 'amber' | 'red' | 'blue' | 'cyan' | 'white';
@@ -102,22 +103,32 @@ export function LedElementMesh({
     );
   }
 
-  const radius = mm(Math.min(1.6, Math.max(0.85, (element.w ?? 2.4) * 0.42)));
+  const radius = mm(Math.min(1.05, Math.max(0.65, (element.w ?? 2.2) * 0.22)));
 
   return (
     <group>
       {Array.from({ length: count }, (_, idx) => {
         const lx = (idx - (count - 1) / 2) * mm(pitch);
         return (
-          <mesh
-            key={idx}
-            ref={idx === 0 ? meshRef : undefined}
-            position={[lx, 0, mm(0.4)]}
-            rotation={[Math.PI / 2, 0, 0]}
-            material={isStaticActive ? matOn : matOff}
-          >
-            <cylinderGeometry args={[radius, radius * 1.08, mm(1.1), 12]} />
-          </mesh>
+          <group key={idx} position={[lx, 0, 0]}>
+            {/* Recessed dark bezel ring around physical LED aperture */}
+            <mesh
+              position={[0, 0, mm(0.16)]}
+              rotation={[Math.PI / 2, 0, 0]}
+              material={mats.cavityDark}
+            >
+              <cylinderGeometry args={[radius * 1.48, radius * 1.55, mm(0.45), 14]} />
+            </mesh>
+            {/* Small physical 2–3 mm dome/flat LED lens */}
+            <mesh
+              ref={idx === 0 ? meshRef : undefined}
+              position={[0, 0, mm(0.32)]}
+              rotation={[Math.PI / 2, 0, 0]}
+              material={isStaticActive ? matOn : matOff}
+            >
+              <cylinderGeometry args={[radius, radius * 1.04, mm(0.75), 14]} />
+            </mesh>
+          </group>
         );
       })}
     </group>
@@ -781,3 +792,43 @@ export function ScrewInstancedMesh({
 
   return <instancedMesh ref={meshRef} args={[geo, mats.nickelPlated, elements.length]} />;
 }
+
+export function DipSwitchBankMesh({ element }: { element: FaceElementData }) {
+  const mats = useMemo(() => getPbrMaterialLibrary(), []);
+  const props = element.props ?? {};
+  const pins = Math.max(1, Math.min(8, Number(props.cols ?? props.portCount ?? 2)));
+  const positions = Array.isArray(props.positions) ? props.positions : [];
+  const bw = mm(element.w ?? Math.max(7.2, pins * 2.54 + 2.2));
+  const bh = mm(element.h ?? 6.2);
+  const slotW = mm(1.1);
+  const slotH = bh * 0.62;
+  const pitch = mm(2.54);
+
+  return (
+    <group>
+      {/* Recessed red/dark DIP switch housing */}
+      <mesh position={[0, 0, mm(0.35)]} material={mats.darkAbsMatte} castShadow>
+        <boxGeometry args={[bw, bh, mm(1.4)]} />
+      </mesh>
+      <mesh position={[0, 0, mm(0.95)]} material={mats.cavityDark}>
+        <boxGeometry args={[bw * 0.88, bh * 0.78, mm(0.5)]} />
+      </mesh>
+      {Array.from({ length: pins }, (_, idx) => {
+        const px = (idx - (pins - 1) / 2) * pitch;
+        const isUp = Boolean(positions[idx]);
+        const actuatorY = isUp ? slotH * 0.24 : -slotH * 0.24;
+        return (
+          <group key={idx} position={[px, 0, mm(1.0)]}>
+            <mesh material={mats.cavityDark}>
+              <boxGeometry args={[slotW, slotH, mm(0.6)]} />
+            </mesh>
+            <mesh position={[0, actuatorY, mm(0.55)]} material={mats.whiteAbsMatte}>
+              <boxGeometry args={[mm(0.95), slotH * 0.44, mm(1.2)]} />
+            </mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+}
+

@@ -1,0 +1,515 @@
+[
+  {
+    "deviceId": "tp-link-mc220l",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Converts copper Ethernet signals to SFP optical light without reading MAC or IP headers.",
+    "roleBn": "MAC বা IP হেডার না পড়েই কপার ইথারনেট সিগন্যালকে SFP আলোতে রূপান্তর করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": false,
+    "layerCliHint": "No CLI — verify via LED status & OPM/DDM"
+  },
+  {
+    "deviceId": "mc-1000-sc-sm-bidi-a",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "BiDi WDM media converter translating 1000BASE-T pulses to 1310/1550 nm single-fiber light.",
+    "roleBn": "1000BASE-T সিগন্যালকে 1310/1550 nm একক-ফাইবার আলোতে রূপান্তর করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-mc-sfp-to-sfp",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "OEO optical-to-optical wavelength converter and fiber repeater.",
+    "roleBn": "OEO অপটিক্যাল ওয়েভলেংথ কনভার্টার ও ফাইবার রিপিটার।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "splitter-plc-1x8",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Passive planar lightwave splitter dividing one OLT fiber into 8 paths (~10.5 dB loss).",
+    "roleBn": "প্যাসিভ PLC স্প্লিটার যা ১টি ফাইবার আলোকে ৮ ভাগে ভাগ করে (~১০.৫ dB লস)।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "splitter-plc-1x32",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Passive 1:32 FTTH splitter distributing optical light with ~17.1 dB insertion loss.",
+    "roleBn": "প্যাসিভ ১:৩২ FTTH স্প্লিটার যা ~১৭.১ dB লসে আলো বিতরণ করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-odf-24f-sc-apc",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Optical Distribution Frame terminating and cross-connecting 24 SC/APC fibers.",
+    "roleBn": "২৪টি SC/APC ফাইবার টার্মিনেট ও প্যাচ করার অপটিক্যাল ডিস্ট্রিবিউশন ফ্রেম।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "corning-cch-01u",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Rack-mount fiber patch panel organizing optical splices and jumper ports.",
+    "roleBn": "ফাইবার স্প্লাইস ও জাম্পার পোর্ট সাজিয়ে রাখার র‍্যাক প্যাচ প্যানেল।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-attenuator-sc-apc-5db",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Reduces optical signal power by 5 dB to prevent receiver overload.",
+    "roleBn": "রিসিভার ওভারলোড ঠেকাতে অপটিক্যাল পাওয়ার ৫ dB কমিয়ে দেয়।",
+    "highlightTarget": "body",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-cwdm-mux-8ch-1u",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Multiplexes 8 independent optical wavelengths onto one fiber strand.",
+    "roleBn": "একটি ফাইবারে ৮টি ভিন্ন ওয়েভলেংথ একত্রিত ও আলাদা করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-pon-wdm-triplexer",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Combines 1310/1490 nm PON data with 1550 nm CATV overlay light.",
+    "roleBn": "1310/1490 nm PON ডেটার সাথে 1550 nm CATV আলো যুক্ত করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-hub-8p-100m",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Multi-port repeater broadcasting raw electrical bits to all ports (shared collision domain).",
+    "roleBn": "কাঁচা ইলেকট্রিক্যাল বিট সব পোর্টে পাঠায় (শেয়ার্ড কলিশন ডোমেইন)।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-copper-repeater-2p",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Regenerates attenuated copper Ethernet pulses to extend run distance.",
+    "roleBn": "দুর্বল কপার ইথারনেট সিগন্যাল পুনরায় শক্তিশালী করে দূরত্ব বাড়ায়।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-optical-regenerator-2p",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "3R optical regenerator restoring amplitude, timing, and pulse shape.",
+    "roleBn": "আলোর শক্তি, টাইমিং ও আকৃতি পুনরুদ্ধারকারী 3R রিজেনারেটর।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "exfo-fpm-300",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Optical Power Meter measuring live fiber signal power in dBm.",
+    "roleBn": "চলমান ফাইবারের সিগন্যাল পাওয়ার dBm এককে পরিমাপ করে।",
+    "highlightTarget": "display",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "exfo-max-730d",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "OTDR locating fiber splices, macro-bends, and cuts by backscattered light.",
+    "roleBn": "ব্যাকস্ক্যাটার্ড আলো বিশ্লেষণ করে ফাইবারের স্প্লাইস, বাঁক ও কাট খুঁজে বের করে।",
+    "highlightTarget": "display",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-vfl-pen-650nm",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "650 nm visible red laser revealing breaks and sharp bends at connectors.",
+    "roleBn": "৬৫০ nm লাল লেজার আলো দিয়ে কানেক্টর বা ফাইবারের ভাঙন দেখায়।",
+    "highlightTarget": "body",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "fluke-microscanner2",
+    "deepestLayer": 1,
+    "layers": [1],
+    "role": "Copper cable tester checking wiremap, open/short pairs, length, and PoE.",
+    "roleBn": "কেবলের ওয়্যারম্যাপ, খোলা/শর্ট পেয়ার, দৈর্ঘ্য ও PoE যাচাই করে।",
+    "highlightTarget": "display",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "tp-link-tl-sg108",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Unmanaged gigabit switch forwarding frames by MAC table learning.",
+    "roleBn": "MAC টেবিল শিখে লোকাল ফ্রেম ফরওয়ার্ড করা আনম্যানেজড গিগাবিট সুইচ।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "mikrotik-crs326-24g-2s+",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Managed aggregation switch handling VLAN trunks, RSTP, LACP, and wire-speed switching.",
+    "roleBn": "VLAN ট্রাঙ্ক, RSTP ও LACP পরিচালনাকারী ম্যানেজড অ্যাগ্রিগেশন সুইচ।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Capable of limited L3 routing in software, typically deployed as L2 switch.",
+    "boundaryNoteBn": "সফটওয়্যারে সীমিত L3 রাউটিং পারলেও মূলত L2 সুইচ হিসেবে ব্যবহৃত হয়।",
+    "layerCliHint": "/interface bridge host print"
+  },
+  {
+    "deviceId": "cisco-catalyst-2960x-24ts-l",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Enterprise L2 access switch supporting 802.1Q VLANs, STP, and port security.",
+    "roleBn": "802.1Q VLAN, STP ও পোর্ট সিকিউরিটি সমর্থিত এন্টারপ্রাইজ L2 সুইচ।",
+    "highlightTarget": "ports",
+    "boundaryCase": false,
+    "layerCliHint": "show mac address-table"
+  },
+  {
+    "deviceId": "huawei-s5720-28p-li-ac",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "PoE access switch powering APs and switching tagged Ethernet frames.",
+    "roleBn": "AP-তে PoE বিদ্যুৎ দেয় ও ট্যাগযুক্ত ইথারনেট ফ্রেম সুইচ করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Supports basic static L3 SVIs in addition to full L2 switching.",
+    "boundaryNoteBn": "পূর্ণ L2 সুইচিংয়ের পাশাপাশি মৌলিক স্ট্যাটিক L3 SVI সমর্থন করে।"
+  },
+  {
+    "deviceId": "generic-l2-bridge-2p",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Transparent 2-port L2 bridge isolating collision domains while forwarding by MAC.",
+    "roleBn": "MAC দেখে ফ্রেম ফরওয়ার্ড করে কলিশন ডোমেইন আলাদা করা L2 ব্রিজ।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "tp-link-omada-eap610",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Wi-Fi 6 AP bridging 802.11 wireless frames to 802.3 wired Ethernet VLANs.",
+    "roleBn": "Wi-Fi 6 (802.11) ফ্রেমকে তারযুক্ত ইথারনেট VLAN-এ ব্রিজ করে।",
+    "highlightTarget": "body",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "ubiquiti-unifi-u6-pro",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Enterprise wireless AP mapping SSIDs to 802.1Q VLAN tags over PoE.",
+    "roleBn": "SSID-কে 802.1Q VLAN ট্যাগে ম্যাপ করা এন্টারপ্রাইজ ওয়্যারলেস AP।",
+    "highlightTarget": "body",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "vsol-v1600d4",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "4-port EPON OLT managing optical PHY (L1), MPCP/LLID framing, and VLAN trunks (L2).",
+    "roleBn": "৪-পোর্ট EPON OLT: অপটিক্যাল PHY (L1), MPCP/LLID ফ্রেমিং ও VLAN ট্রাঙ্ক (L2)।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "In-band management IP and OAM/OMCI touch L3/L7 control plane; user data path is L1–L2.",
+    "boundaryNoteBn": "ম্যানেজমেন্ট IP ও OAM কন্ট্রোল প্লেন L3/L7 ছোঁয়; ইউজার ডেটা পাথ L1–L2।",
+    "layerCliHint": "show epon active-onu"
+  },
+  {
+    "deviceId": "vsol-v1600g1-b",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "GPON OLT performing O1–O5 ranging, DBA scheduling, GEM framing, and VLAN translation.",
+    "roleBn": "GPON OLT: O1–O5 রেঞ্জিং, DBA শিডিউলিং, GEM ফ্রেমিং ও VLAN অনুবাদ।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Uses OMCI management channel above L2; subscriber forwarding stays L1–L2.",
+    "boundaryNoteBn": "L2-এর ওপর OMCI ম্যানেজমেন্ট ব্যবহার করে; সাবস্ক্রাইবার ডেটা L1–L2।",
+    "layerCliHint": "show gpon active-onu"
+  },
+  {
+    "deviceId": "huawei-ma5608t",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Carrier mini-OLT chassis aggregating GPON/EPON subscribers onto 10G VLAN trunks.",
+    "roleBn": "GPON/EPON গ্রাহকদের ১০G VLAN ট্রাঙ্কে একত্রিত করার ক্যারিয়ার মিনি-OLT।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Supports optional L3 uplink routing cards; standard access role is L1–L2.",
+    "boundaryNoteBn": "ঐচ্ছিক L3 রাউটিং কার্ড থাকলেও সাধারণ অ্যাক্সেস ভূমিকা L1–L2।"
+  },
+  {
+    "deviceId": "zte-zxa10-c320",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Compact GPON/XGS-PON OLT framing GEM ports and forwarding subscriber VLANs.",
+    "roleBn": "GEM পোর্ট ও গ্রাহক VLAN ফরওয়ার্ডিং চালানো কমপ্যাক্ট GPON/XGS-PON OLT।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "huawei-hg8310m",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Bridge-mode GPON ONU converting optical GEM frames to a single RJ45 Ethernet port.",
+    "roleBn": "ব্রিজ-মোড GPON ONU যা অপটিক্যাল GEM ফ্রেমকে একটি RJ45 পোর্টে রূপান্তর করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "bdcom-gp1702-1g",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Single-port GPON bridge ONU handling optical ranging and VLAN untagging.",
+    "roleBn": "অপটিক্যাল রেঞ্জিং ও VLAN আনট্যাগিং চালানো সিঙ্গেল-পোর্ট GPON ব্রিজ ONU।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "vsol-v2801q",
+    "deepestLayer": 2,
+    "layers": [1, 2],
+    "role": "Compact bridge XPON ONU terminating PON frames at L2.",
+    "roleBn": "L2-তে PON ফ্রেম টার্মিনেট করা কমপ্যাক্ট ব্রিজ XPON ONU।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-protocol-analyzer-1u",
+    "deepestLayer": 7,
+    "layers": [1, 2, 3, 4, 5, 6, 7],
+    "role": "Packet capture tap decoding every layer from L1 wire bytes up to L7 HTTP/DNS payloads.",
+    "roleBn": "L1 বাইট থেকে শুরু করে L7 HTTP/DNS পে-লোড পর্যন্ত প্রতিটি লেয়ার ডিকোড করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "mikrotik-hex-rb750gr3",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3],
+    "role": "Compact ISP edge router running IPv4/IPv6 routing, PPPoE client, NAT, and basic firewall.",
+    "roleBn": "IPv4/IPv6 রাউটিং, PPPoE ক্লায়েন্ট, NAT ও ফায়ারওয়াল চালানো কমপ্যাক্ট রাউটার।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "NAT/firewall rules inspect L4 ports alongside L3 IP routing.",
+    "boundaryNoteBn": "NAT ও ফায়ারওয়াল রুল L3 IP-এর সাথে L4 পোর্টও পরীক্ষা করে।",
+    "layerCliHint": "/ip route print"
+  },
+  {
+    "deviceId": "mikrotik-rb5009",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3],
+    "role": "Heavy-duty branch/small-PoP router handling VLAN trunks, OSPF, and NAT.",
+    "roleBn": "VLAN ট্রাঙ্ক, OSPF ও NAT চালানো ব্রাঞ্চ/ছোট-PoP রাউটার।",
+    "highlightTarget": "ports",
+    "boundaryCase": false,
+    "layerCliHint": "/routing ospf neighbor print"
+  },
+  {
+    "deviceId": "mikrotik-ccr2004-1g-12s-2xs",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3],
+    "role": "Fiber-core ISP router running BGP, OSPF, VLANs, and high-speed L3 forwarding.",
+    "roleBn": "BGP, OSPF, VLAN ও দ্রুত L3 ফরওয়ার্ডিং চালানো ফাইবার-কোর ISP রাউটার।",
+    "highlightTarget": "ports",
+    "boundaryCase": false,
+    "layerCliHint": "/routing bgp session print"
+  },
+  {
+    "deviceId": "mikrotik-ccr2116-12g-4s+",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3],
+    "role": "High-capacity core/BNG router terminating PPPoE, CGNAT, queues, and BGP full tables.",
+    "roleBn": "PPPoE, CGNAT, কিউ ও BGP ফুল টেবিল চালানো হাই-ক্যাপাসিটি কোর/BNG রাউটার।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Performs L3 routing plus L4 CGNAT port tracking and L7 RADIUS client checks.",
+    "boundaryNoteBn": "L3 রাউটিং ছাড়াও L4 CGNAT পোর্ট ট্র্যাকিং ও L7 RADIUS ক্লায়েন্ট চালায়।",
+    "layerCliHint": "/ppp active print"
+  },
+  {
+    "deviceId": "cisco-isr-4331",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3],
+    "role": "Enterprise branch router forwarding IP packets with OSPF, BGP, and ACLs.",
+    "roleBn": "OSPF, BGP ও ACL দিয়ে IP প্যাকেট ফরওয়ার্ড করা এন্টারপ্রাইজ রাউটার।",
+    "highlightTarget": "ports",
+    "boundaryCase": false,
+    "layerCliHint": "show ip route"
+  },
+  {
+    "deviceId": "cisco-asr-1001-x",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3],
+    "role": "Carrier edge aggregation router processing BGP peering, MPLS, and GRE tunnels.",
+    "roleBn": "BGP পিয়ারিং, MPLS ও GRE টানেল চালানো ক্যারিয়ার এজ রাউটার।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Supports MPLS (L2.5 boundary) alongside standard L3 routing.",
+    "boundaryNoteBn": "সাধারণ L3 রাউটিংয়ের সাথে MPLS (L2.5 boundary) সমর্থন করে।"
+  },
+  {
+    "deviceId": "juniper-mx204",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3],
+    "role": "High-throughput 100G edge router for ISP IIG peering and full BGP routing.",
+    "roleBn": "ISP IIG পিয়ারিং ও ফুল BGP রাউটিংয়ের জন্য হাই-থ্রুপুট ১০০G রাউটার।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "huawei-me60-x8",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3, 4],
+    "role": "Carrier BRAS/BNG terminating subscriber PPPoE sessions, IP pools, CGNAT, and QoS.",
+    "roleBn": "গ্রাহকের PPPoE সেশন, IP পুল, CGNAT ও QoS চালানো ক্যারিয়ার BRAS/BNG।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Spans L2 PPPoE, L3 IP routing, L4 CGNAT/QoS, and L7 RADIUS client.",
+    "boundaryNoteBn": "L2 PPPoE, L3 রাউটিং, L4 CGNAT/QoS এবং L7 RADIUS ক্লায়েন্ট জুড়ে কাজ করে।"
+  },
+  {
+    "deviceId": "huawei-echolife-hg8145v5",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3],
+    "role": "HGU route-mode ONT running GPON PHY/GEM, PPPoE dialer, NAT, DHCP, and Wi-Fi.",
+    "roleBn": "GPON PHY/GEM, PPPoE ডায়ালার, NAT, DHCP ও Wi-Fi চালানো রাউট-মোড ONT।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Combines L1 optics, L2 Wi-Fi/bridge, L3 NAT/routing, and basic L7 DHCP/DNS proxy.",
+    "boundaryNoteBn": "L1 অপটিক্স, L2 Wi-Fi/ব্রিজ, L3 NAT এবং মৌলিক L7 DHCP/DNS প্রক্সি একসাথে থাকে।"
+  },
+  {
+    "deviceId": "zte-zxhn-f670l",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3],
+    "role": "Dual-band HGU ONT acting as subscriber fiber modem, router, and Wi-Fi gateway.",
+    "roleBn": "গ্রাহকের ফাইবার মডেম, রাউটার ও Wi-Fi গেটওয়ে হিসেবে কাজ করা ডুয়াল-ব্যান্ড ONT।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-vpn-gateway-1u",
+    "deepestLayer": 3,
+    "layers": [1, 2, 3, 4],
+    "role": "Site-to-site tunnel gateway encapsulating IP packets inside IPsec (L3) or WireGuard (UDP L4).",
+    "roleBn": "IPsec (L3) বা WireGuard (UDP L4) টানেলে IP প্যাকেট এনক্যাপসুলেট করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "IPsec ESP runs at L3; UDP/TCP VPNs encapsulate across L4.",
+    "boundaryNoteBn": "IPsec ESP L3-এ চলে; UDP/TCP VPN L4 জুড়ে টানেল তৈরি করে।"
+  },
+  {
+    "deviceId": "fortinet-fortigate-60f",
+    "deepestLayer": 4,
+    "layers": [1, 2, 3, 4, 7],
+    "role": "Next-gen stateful firewall filtering IP addresses (L3), TCP/UDP ports (L4), and app signatures (L7).",
+    "roleBn": "IP (L3), TCP/UDP পোর্ট (L4) ও অ্যাপ সিগনেচার (L7) ফিল্টার করা স্টেটফুল ফায়ারওয়াল।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Core packet firewall operates at L3/L4; optional deep inspection reaches L7.",
+    "boundaryNoteBn": "মূল ফায়ারওয়াল L3/L4-এ কাজ করে; ডিপ ইন্সপেকশন L7 পর্যন্ত পৌঁছায়।"
+  },
+  {
+    "deviceId": "f5-bigip-r2600",
+    "deepestLayer": 7,
+    "layers": [3, 4, 6, 7],
+    "role": "Application delivery load balancer distributing TCP/UDP (L4), TLS (L6), and HTTP (L7) flows.",
+    "roleBn": "TCP/UDP (L4), TLS (L6) ও HTTP (L7) ট্রাফিক ব্যালেন্স করা লোড ব্যালেন্সার।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-ids-ips-1u",
+    "deepestLayer": 7,
+    "layers": [2, 3, 4, 7],
+    "role": "Intrusion prevention appliance inspecting packet headers and application signatures.",
+    "roleBn": "প্যাকেট হেডার ও অ্যাপ্লিকেশন সিগনেচার পরীক্ষা করে আক্রমণ প্রতিরোধ করে।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "tp-link-omada-oc200",
+    "deepestLayer": 7,
+    "layers": [5, 6, 7],
+    "role": "Wireless LAN controller managing AP adoption, SSIDs, and roaming policies via management APIs.",
+    "roleBn": "ম্যানেজমেন্ট API দিয়ে AP অ্যাডপশন, SSID ও রোমিং নীতি নিয়ন্ত্রণকারী WLC।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-sdn-controller-1u",
+    "deepestLayer": 7,
+    "layers": [5, 6, 7],
+    "role": "Centralized controller pushing L2/L3 flow rules and VLAN policies to network nodes.",
+    "roleBn": "নেটওয়ার্ক নোডে L2/L3 ফ্লো রুল ও VLAN নীতি পাঠানো কেন্দ্রীয় কন্ট্রোলার।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-aaa-radius-server-1u",
+    "deepestLayer": 7,
+    "layers": [4, 5, 7],
+    "role": "AAA/RADIUS appliance handling PPPoE authentication, authorization, and session accounting.",
+    "roleBn": "PPPoE অথেন্টিকেশন, অথরাইজেশন ও সেশন অ্যাকাউন্টিং চালানো AAA/RADIUS সার্ভার।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-cdn-mec-server-2u",
+    "deepestLayer": 7,
+    "layers": [4, 6, 7],
+    "role": "Local ISP cache node (GGC/FNA/OCA style) serving HTTPS/HTTP video assets with low latency.",
+    "roleBn": "কম ল্যাটেন্সিতে HTTPS/HTTP ভিডিও ও ওয়েব কনটেন্ট সরবরাহকারী লোকাল CDN ক্যাশ নোড।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-5g-core-amf-1u",
+    "deepestLayer": 7,
+    "layers": [3, 4, 5, 7],
+    "role": "5G core Access & Mobility Management Function handling subscriber registration sessions.",
+    "roleBn": "সাবস্ক্রাইবার রেজিস্ট্রেশন ও মোবিলিটি সেশন পরিচালনাকারী 5G AMF নোড।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-5g-core-smf-1u",
+    "deepestLayer": 7,
+    "layers": [3, 4, 5, 7],
+    "role": "5G Session Management Function assigning IP addresses and controlling UPF tunnels.",
+    "roleBn": "IP বরাদ্দ ও UPF টানেল নিয়ন্ত্রণকারী 5G SMF নোড।",
+    "highlightTarget": "ports",
+    "boundaryCase": false
+  },
+  {
+    "deviceId": "generic-5g-core-upf-2u",
+    "deepestLayer": 4,
+    "layers": [2, 3, 4],
+    "role": "5G User Plane Function forwarding subscriber packets and enforcing QoS rates.",
+    "roleBn": "গ্রাহকের প্যাকেট ফরওয়ার্ড ও QoS রেট প্রয়োগকারী 5G UPF নোড।",
+    "highlightTarget": "ports",
+    "boundaryCase": true,
+    "boundaryNote": "Handles GTP-U tunneling over UDP (L4) carrying inner IP packets (L3).",
+    "boundaryNoteBn": "UDP (L4)-এর ওপর GTP-U টানেলে গ্রাহকের ভেতরের IP প্যাকেট (L3) বহন করে।"
+  }
+]

@@ -9,6 +9,7 @@ import {
   ClipboardCheck,
   Gauge,
   Globe,
+  Layers,
   Menu,
   Network,
   Search,
@@ -155,7 +156,8 @@ export function Navbar() {
     location.pathname === '/labs/network' ||
     location.pathname === '/labs/pon' ||
     location.pathname === '/labs/services' ||
-    location.pathname === '/labs/missions';
+    location.pathname === '/labs/missions' ||
+    location.pathname === '/layers';
 
   // Close menus on navigation
   useEffect(() => {
@@ -268,6 +270,13 @@ export function Navbar() {
       description: t('nav.missionsLabDesc'),
       icon: ClipboardCheck,
       accent: 'text-[#FB7185]',
+    },
+    {
+      to: '/layers',
+      title: t('nav.layersLab'),
+      description: t('nav.layersLabDesc'),
+      icon: Layers,
+      accent: 'text-[#34D399]',
     },
   ];
 
