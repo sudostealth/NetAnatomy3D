@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="NetAnatomy 3D — See inside every router, OLT and optic before you touch one.">
+  <defs>
+    <linearGradient id="bg-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B12"/>
+      <stop offset="55%" stop-color="#0B0F17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glow-cyan" cx="0.24" cy="0.45" r="0.42">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="0.80" cy="0.50" r="0.38">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fiber-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="title-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="68%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .pulse-path { stroke-dasharray: 14 260; animation: travel 4.2s linear infinite; }
+      .pulse-path-b { stroke-dasharray: 10 220; animation: travel 3.5s linear infinite; animation-delay: -1.6s; }
+      .olt-float { animation: floatY 5.5s ease-in-out infinite; transform-origin: 150px 90px; }
+      .led-blink { animation: blink 1.8s ease-in-out infinite; }
+      .led-blink-2 { animation: blink 2.4s ease-in-out infinite; animation-delay: -0.9s; }
+      .node-ring { animation: ring 3.2s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+      @keyframes travel { from { stroke-dashoffset: 280; } to { stroke-dashoffset: -280; } }
+      @keyframes floatY { 0%,100% { transform: translateY(0px) rotate(-0.8deg); } 50% { transform: translateY(-6px) rotate(0.8deg); } }
+      @keyframes blink { 0%,100% { opacity: 0.95; } 50% { opacity: 0.35; } }
+      @keyframes ring { 0% { transform: scale(1); opacity: 0.65; } 100% { transform: scale(2.4); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-path, .pulse-path-b, .olt-float, .led-blink, .led-blink-2, .node-ring { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1280" height="320" rx="18" fill="url(#bg-dark)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#glow-cyan)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#glow-violet)"/>
+
+  <!-- Subtle technical grid -->
+  <g stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 80 H1280 M0 160 H1280 M0 240 H1280"/>
+    <path d="M160 0 V320 M320 0 V320 M480 0 V320 M640 0 V320 M800 0 V320 M960 0 V320 M1120 0 V320"/>
+  </g>
+
+  <!-- Fiber network links -->
+  <g fill="none" stroke="url(#fiber-grad)" stroke-width="1.5" stroke-opacity="0.55">
+    <path d="M70 250 C200 240, 290 285, 470 262 S750 220, 915 180"/>
+    <path d="M880 78 C770 60, 670 115, 560 95 S330 45, 190 62"/>
+    <path d="M905 162 C935 162, 955 162, 975 162"/>
+    <path d="M70 250 L190 62"/>
+    <path d="M470 262 L560 95"/>
+  </g>
+
+  <!-- Travelling optical light pulses -->
+  <g fill="none" stroke-linecap="round">
+    <path class="pulse-path" stroke="#22D3EE" stroke-width="2.6" d="M70 250 C200 240, 290 285, 470 262 S750 220, 915 180"/>
+    <path class="pulse-path-b" stroke="#A78BFA" stroke-width="2.2" d="M880 78 C770 60, 670 115, 560 95 S330 45, 190 62"/>
+  </g>
+
+  <!-- Network nodes -->
+  <g>
+    <circle class="node-ring" cx="70" cy="250" r="6" fill="none" stroke="#22D3EE" stroke-width="1.2"/>
+    <circle cx="70" cy="250" r="4" fill="#22D3EE"/>
+    <circle cx="190" cy="62" r="3.5" fill="#A78BFA"/>
+    <circle cx="470" cy="262" r="4" fill="#22D3EE"/>
+    <circle cx="560" cy="95" r="3.5" fill="#34D399"/>
+    <circle class="node-ring" cx="880" cy="78" r="6" fill="none" stroke="#A78BFA" stroke-width="1.2"/>
+    <circle cx="880" cy="78" r="4" fill="#A78BFA"/>
+  </g>
+
+  <!-- Left brand title block -->
+  <g transform="translate(72, 108)">
+    <text x="0" y="-12" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="2.4">ISP · FTTH · INTERACTIVE 3D HARDWARE LAB</text>
+    <text x="0" y="48" fill="url(#title-grad)" filter="url(#soft-glow)" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="750" letter-spacing="-1.2">NetAnatomy 3D</text>
+    <text x="2" y="84" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="400">See inside every router, OLT and optic before you touch one.</text>
+    <text x="2" y="114" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">1 mm accurate 3D  ·  Optical power budget  ·  OSI Layers  ·  EN + বাংলা</text>
+  </g>
+
+  <!-- Right isometric OLT + SFP silhouette -->
+  <g transform="translate(902, 74)">
+  <g class="olt-float">
+    <!-- OLT shadow -->
+    <ellipse cx="148" cy="176" rx="135" ry="18" fill="#000000" fill-opacity="0.45"/>
+    <!-- Top face -->
+    <polygon points="56,36 258,12 292,62 90,88" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+    <!-- Top vent slots -->
+    <g stroke="#0B0F17" stroke-width="3" stroke-linecap="round" opacity="0.75">
+      <line x1="92" y1="45" x2="140" y2="39"/>
+      <line x1="100" y1="54" x2="148" y2="48"/>
+      <line x1="108" y1="63" x2="156" y2="57"/>
+      <line x1="172" y1="36" x2="220" y2="30"/>
+      <line x1="180" y1="45" x2="228" y2="39"/>
+      <line x1="188" y1="54" x2="236" y2="48"/>
+    </g>
+    <!-- Right side face -->
+    <polygon points="258,12 292,62 292,130 258,82" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+    <!-- Front face -->
+    <polygon points="56,36 90,88 90,156 56,104" fill="#111827" stroke="#475569" stroke-width="1.2"/>
+    <polygon points="90,88 292,62 292,130 90,156" fill="#0F172A" stroke="#475569" stroke-width="1.4"/>
+    <!-- Front ports (4x PON SC/APC green + 4x SFP+) -->
+    <g>
+      <rect x="108" y="106" width="16" height="18" rx="2" fill="#070B12" stroke="#34D399" stroke-width="1.2"/>
+      <rect x="130" y="103" width="16" height="18" rx="2" fill="#070B12" stroke="#34D399" stroke-width="1.2"/>
+      <rect x="152" y="100" width="16" height="18" rx="2" fill="#070B12" stroke="#34D399" stroke-width="1.2"/>
+      <rect x="174" y="97" width="16" height="18" rx="2" fill="#070B12" stroke="#34D399" stroke-width="1.2"/>
+      <rect x="206" y="93" width="22" height="16" rx="2" fill="#070B12" stroke="#22D3EE" stroke-width="1.3"/>
+      <rect x="234" y="89" width="22" height="16" rx="2" fill="#070B12" stroke="#A78BFA" stroke-width="1.3"/>
+      <rect x="262" y="85" width="18" height="16" rx="2" fill="#070B12" stroke="#475569" stroke-width="1.1"/>
+    </g>
+    <!-- Live LEDs -->
+    <circle class="led-blink" cx="116" cy="98" r="2.6" fill="#34D399"/>
+    <circle class="led-blink-2" cx="138" cy="95" r="2.6" fill="#34D399"/>
+    <circle class="led-blink" cx="160" cy="92" r="2.6" fill="#22D3EE"/>
+    <circle cx="182" cy="89" r="2.6" fill="#FBBF24"/>
+    <circle class="led-blink-2" cx="217" cy="86" r="2.6" fill="#22D3EE"/>
+    <!-- Floating SFP+ transceiver pulled out -->
+    <g transform="translate(20, 128)">
+      <polygon points="0,12 52,0 64,12 12,24" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.9"/>
+      <polygon points="12,24 64,12 64,28 12,40" fill="#64748B" stroke="#475569" stroke-width="0.9"/>
+      <polygon points="0,12 12,24 12,40 0,28" fill="#1E293B" stroke="#22D3EE" stroke-width="1.2"/>
+      <!-- Blue MSA bail latch -->
+      <path d="M-2,18 L-10,20 L-10,30 L-2,28" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Optical guide line into cage -->
+      <line x1="66" y1="12" x2="188" y2="-28" stroke="#22D3EE" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7"/>
+    </g>
+    <text x="190" y="164" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">GPON OLT · SFP+ CAGE</text>
+  </g>
+  </g>
+  <rect x="0.75" y="0.75" width="1278.5" height="318.5" rx="17.25" fill="none" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5"/>
+</svg>

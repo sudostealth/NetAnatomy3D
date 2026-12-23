@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="NetAnatomy 3D Architecture Diagram">
+  <defs>
+    <linearGradient id="arch-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <style>
+      .flow { stroke-dasharray: 8 10; animation: dash 1.8s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -36; } }
+      @media (prefers-reduced-motion: reduce) { .flow { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="1120" height="340" rx="16" fill="url(#arch-bg)" stroke="#334155" stroke-width="1.2"/>
+  <text x="28" y="34" fill="#22D3EE" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.8">NETANATOMY 3D · DATA &amp; SIMULATION PIPELINE</text>
+
+  <!-- Row 1: 3D hardware pipeline -->
+  <g transform="translate(28, 64)" font-family="system-ui, -apple-system, sans-serif">
+    <rect width="185" height="92" rx="10" fill="#0F172A" stroke="#22D3EE" stroke-width="1.4"/>
+    <text x="16" y="30" fill="#22D3EE" font-size="12" font-weight="700">1. Hardware Data</text>
+    <text x="16" y="52" fill="#CBD5E1" font-size="11">src/data/*.json</text>
+    <text x="16" y="70" fill="#94A3B8" font-size="10">90 devices · 22 vendors</text>
+
+    <line x1="185" y1="46" x2="225" y2="46" stroke="#22D3EE" stroke-width="2" class="flow"/>
+
+    <rect x="225" width="185" height="92" rx="10" fill="#0F172A" stroke="#34D399" stroke-width="1.4"/>
+    <text x="241" y="30" fill="#34D399" font-size="12" font-weight="700">2. Zod Validation</text>
+    <text x="241" y="52" fill="#CBD5E1" font-size="11">schemas.ts · loader.ts</text>
+    <text x="241" y="70" fill="#94A3B8" font-size="10">validate:data &amp; check:devices</text>
+
+    <line x1="410" y1="46" x2="450" y2="46" stroke="#34D399" stroke-width="2" class="flow"/>
+
+    <rect x="450" width="185" height="92" rx="10" fill="#0F172A" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="466" y="30" fill="#A78BFA" font-size="12" font-weight="700">3. 3D Builders</text>
+    <text x="466" y="52" fill="#CBD5E1" font-size="11">ChassisBuilder · Parts</text>
+    <text x="466" y="70" fill="#94A3B8" font-size="10">1 unit = 100 mm · PBR</text>
+
+    <line x1="635" y1="46" x2="675" y2="46" stroke="#A78BFA" stroke-width="2" class="flow"/>
+
+    <rect x="675" width="185" height="92" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="691" y="30" fill="#38BDF8" font-size="12" font-weight="700">4. R3F Viewer</text>
+    <text x="691" y="52" fill="#CBD5E1" font-size="11">Viewer.tsx · PostFX</text>
+    <text x="691" y="70" fill="#94A3B8" font-size="10">6-face · Explode · Bloom</text>
+
+    <line x1="860" y1="46" x2="900" y2="46" stroke="#38BDF8" stroke-width="2" class="flow"/>
+
+    <rect x="900" width="164" height="92" rx="10" fill="#0F172A" stroke="#FB7185" stroke-width="1.4"/>
+    <text x="916" y="30" fill="#FB7185" font-size="12" font-weight="700">5. React UI</text>
+    <text x="916" y="52" fill="#CBD5E1" font-size="11">Labs · Learn · i18n</text>
+    <text x="916" y="70" fill="#94A3B8" font-size="10">EN + বাংলা · Anime.js</text>
+  </g>
+
+  <!-- Row 2: Sim Engine & Engines -->
+  <g transform="translate(28, 198)" font-family="system-ui, -apple-system, sans-serif">
+    <rect width="240" height="96" rx="10" fill="#0F172A" stroke="#FBBF24" stroke-width="1.4"/>
+    <text x="16" y="30" fill="#FBBF24" font-size="12" font-weight="700">Headless Sim Engine</text>
+    <text x="16" y="52" fill="#CBD5E1" font-size="11">src/sim/ (Comlink Worker)</text>
+    <text x="16" y="70" fill="#94A3B8" font-size="10">L2/L3 · PON · CLI · 17 Faults</text>
+
+    <line x1="240" y1="48" x2="290" y2="48" stroke="#FBBF24" stroke-width="2" class="flow"/>
+
+    <rect x="290" width="240" height="96" rx="10" fill="#0F172A" stroke="#22D3EE" stroke-width="1.4"/>
+    <text x="306" y="30" fill="#22D3EE" font-size="12" font-weight="700">Optical &amp; Compat Engine</text>
+    <text x="306" y="52" fill="#CBD5E1" font-size="11">src/engine/</text>
+    <text x="306" y="70" fill="#94A3B8" font-size="10">canConnect() · dBm budget</text>
+
+    <line x1="530" y1="48" x2="580" y2="48" stroke="#22D3EE" stroke-width="2" class="flow"/>
+
+    <rect x="580" width="230" height="96" rx="10" fill="#0F172A" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="596" y="30" fill="#A78BFA" font-size="12" font-weight="700">Zustand Stores</text>
+    <text x="596" y="52" fill="#CBD5E1" font-size="11">useAppStore · useLearnStore</text>
+    <text x="596" y="70" fill="#94A3B8" font-size="10">Camera · Language · Progress</text>
+
+    <line x1="810" y1="48" x2="860" y2="48" stroke="#A78BFA" stroke-width="2" class="flow"/>
+
+    <rect x="860" width="204" height="96" rx="10" fill="#0F172A" stroke="#34D399" stroke-width="1.4"/>
+    <text x="876" y="30" fill="#34D399" font-size="12" font-weight="700">Labs &amp; Validation</text>
+    <text x="876" y="52" fill="#CBD5E1" font-size="11">/connect · /layers · /labs/*</text>
+    <text x="876" y="70" fill="#94A3B8" font-size="10">Live LEDs · Trace · Missions</text>
+  </g>
+</svg>

@@ -19,6 +19,9 @@
     "record:lab": "tsx scripts/record-lab-u4.ts",
     "i18n:check": "tsx scripts/i18n-check.ts",
     "ty:check": "tsx scripts/ty-check.ts",
+    "readme:stats": "tsx scripts/readme-stats.ts",
+    "readme:capture": "tsx scripts/readme-capture.ts",
+    "readme:lint": "tsx scripts/readme-lint.ts",
     "anime:check": "node -e \"const fs=require('fs'),p=require('path');const bad=/\\banime\\s*\\(|\\banime\\.(timeline|stagger|set|remove)\\b/;const hits=[];function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory())walk(f);else if(/\\.(ts|tsx|js|jsx)$/.test(e.name)){const t=fs.readFileSync(f,'utf8');if(bad.test(t))hits.push(f);}}}walk('src');if(hits.length){console.error('Banned Anime.js v3 syntax found:',hits);process.exit(1);}console.log('anime:check OK (0 v3 patterns)');\""
   },
   "dependencies": {

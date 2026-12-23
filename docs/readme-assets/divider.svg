@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 18" width="1200" height="18" role="img" aria-label="Animated fiber divider">
+  <defs>
+    <linearGradient id="line-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.45"/>
+      <stop offset="80%" stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pulse-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .beam { animation: slide 3.8s linear infinite; }
+      @keyframes slide { from { transform: translateX(-220px); } to { transform: translateX(1240px); } }
+      @media (prefers-reduced-motion: reduce) { .beam { animation: none !important; opacity: 0.5; transform: translateX(480px); } }
+    </style>
+  </defs>
+  <line x1="20" y1="9" x2="1180" y2="9" stroke="url(#line-grad)" stroke-width="1.5"/>
+  <rect class="beam" x="0" y="7" width="180" height="4" rx="2" fill="url(#pulse-grad)"/>
+</svg>
