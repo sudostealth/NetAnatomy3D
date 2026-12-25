@@ -8,6 +8,7 @@ import type { OpticalBudgetResult, PonClass } from '../../engine/powerBudget';
 import { mm } from '../../three/constants';
 import { Lights } from '../../three/Lights';
 import { detectSoftwareWebGL } from '../../three/glSupport';
+import { useSceneTheme } from '../../three/useSceneTheme';
 import { getLedMaterial, getPbrMaterialLibrary } from '../../three/materials/pbrLibrary';
 import { useAppStore } from '../../store/useAppStore';
 import { useMotionReduced } from '../../anim';
@@ -141,6 +142,7 @@ function PonChainScene({
   onProjectNodes: (nodes: PonNodeProjection[]) => void;
 }) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
+  const sceneTheme = useSceneTheme();
   const chainRef = useRef<THREE.Group>(null);
   const { camera, size } = useThree();
   const mats = useMemo(() => getPbrMaterialLibrary(), []);
@@ -320,16 +322,29 @@ function PonChainScene({
 
   return (
     <>
-      <color attach="background" args={['#090d14']} />
-      <fog attach="fog" args={['#090d14', 10, 26]} />
+      <color attach="background" args={[sceneTheme.isLight ? sceneTheme.bg : '#090d14']} />
+      <fog attach="fog" args={[sceneTheme.isLight ? sceneTheme.bg : '#090d14', 10, 26]} />
       <Lights lowQuality={lowQuality} preset="studio" />
 
       {/* Bench deck */}
       <mesh position={[0, -0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[5.5, 48]} />
-        <meshStandardMaterial color="#0c1118" roughness={0.92} metalness={0.08} />
+        <meshStandardMaterial
+          color={sceneTheme.isLight ? sceneTheme.floor : '#0c1118'}
+          roughness={sceneTheme.isLight ? 0.96 : 0.92}
+          metalness={sceneTheme.isLight ? 0.02 : 0.08}
+        />
       </mesh>
-      <gridHelper args={[9.5, 24, '#1f2d40', '#131b26']} position={[0, 0, 0]} />
+      <gridHelper
+        key={sceneTheme.theme}
+        args={[
+          9.5,
+          24,
+          sceneTheme.isLight ? sceneTheme.gridMajor : '#1f2d40',
+          sceneTheme.isLight ? sceneTheme.gridMinor : '#131b26',
+        ]}
+        position={[0, 0, 0]}
+      />
 
       <group ref={chainRef}>
         {/* 1. OLT */}
@@ -460,6 +475,7 @@ function PonChainScene({
 
 export function PonLinkSandbox3D({ config, budget }: PonLinkSandbox3DProps) {
   const { t, n } = useLocale('labs');
+  const sceneTheme = useSceneTheme();
   const qualityMode = useAppStore((s) => s.qualityMode);
   const reducedMotion = useMotionReduced();
   const isSoftwareGl = useMemo(() => detectSoftwareWebGL(), []);
@@ -503,7 +519,8 @@ export function PonLinkSandbox3D({ config, budget }: PonLinkSandbox3DProps) {
 
   return (
     <div
-      className="relative h-full w-full min-h-[440px] select-none overflow-hidden bg-[#090d14]"
+      className="relative h-full w-full min-h-[440px] select-none overflow-hidden"
+      style={{ backgroundColor: sceneTheme.isLight ? sceneTheme.bg : '#090d14' }}
       onDoubleClick={() => setResetTick((v) => v + 1)}
       role="region"
       aria-label="3D FTTH PON optical budget sandbox"

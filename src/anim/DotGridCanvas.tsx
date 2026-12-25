@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createTimeline, stagger, utils, useAmbientMotionEnabled, useMotionReduced } from './index';
+import { useAppStore } from '../store/useAppStore';
 
 interface DotGridCanvasProps {
   cols?: number;
@@ -38,6 +39,8 @@ export function DotGridCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ambientEnabled = useAmbientMotionEnabled();
   const reduced = useMotionReduced();
+  const theme = useAppStore((s) => s.theme);
+  const isLight = theme === 'light';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -233,27 +236,18 @@ export function DotGridCanvas({
             ctx.beginPath();
             ctx.arc(bx + curOffX[idx], by + curOffY[idx], rad, 0, Math.PI * 2);
             if (rippleGlow > 0.25 || scan > 0.35 || curScaleExtra[idx] > 0.45) {
-              ctx.fillStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+              ctx.fillStyle = isLight
+                ? `rgba(14, 116, 144, ${Math.min(0.85, alpha * 0.92).toFixed(3)})`
+                : `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
             } else {
-              ctx.fillStyle = `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
+              ctx.fillStyle = isLight
+                ? `rgba(15, 23, 42, ${(alpha * 0.58).toFixed(3)})`
+                : `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
             }
             ctx.fill();
           }
         }
 
-        // Tiny latency ping tags for active click ripples
-        if (interactiveClick && ripples.length > 0) {
-          ctx.font = '10px "JetBrains Mono", monospace';
-          for (const rip of ripples) {
-            const age = now - rip.startTime;
-            if (age < 1300) {
-              const a = Math.max(0, 1 - age / 1300);
-              const ly = rip.y - 10 - (age / 1300) * 18;
-              ctx.fillStyle = `rgba(34, 211, 238, ${(a * 0.85).toFixed(3)})`;
-              ctx.fillText(`PING ${rip.ms}ms`, rip.x + 8, ly);
-            }
-          }
-        }
       }
 
       if (ambientEnabled) {
@@ -276,7 +270,7 @@ export function DotGridCanvas({
         window.removeEventListener('click', onClick);
       }
     };
-  }, [ambientEnabled, cols, interactiveClick, reduced, variant]);
+  }, [ambientEnabled, cols, interactiveClick, isLight, reduced, variant]);
 
   return (
     <canvas

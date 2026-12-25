@@ -8,7 +8,7 @@
     "home": "Overview",
     "catalog": "Catalog",
     "inspector": "3D Lab",
-    "inspectorDesc": "Inspect 43 routers, OLTs, and ONUs in true millimeter 3D.",
+    "inspectorDesc": "Inspect 90 active, passive, optic, and test devices in 3D.",
     "labs": "Labs",
     "connect": "Connect",
     "learn": "Learn",
@@ -38,7 +38,10 @@
     "mobileLinks": "Mobile links",
     "digitsToggle": "Digits",
     "digitsBangla": "০১২",
-    "digitsLatin": "012"
+    "digitsLatin": "012",
+    "toggleTheme": "Switch light or dark theme",
+    "lightMode": "Light",
+    "darkMode": "Dark"
   },
   "actions": {
     "openLab": "Open 3D Lab",
@@ -84,8 +87,8 @@
   },
   "landing": {
     "eyebrow": "ISP · FTTH · 3D Hardware Lab",
-    "h1": "Understand network hardware by touching it.",
-    "sub": "Explore routers, OLTs, optics and cables in real 3D. See what connects to what, and why a link fails.",
+    "h1": "See inside network hardware in 3D.",
+    "sub": "Inspect routers, OLTs, optics, and cables with accurate ports, LEDs, and optical budgets.",
     "ctaPrimary": "Explore Hardware",
     "ctaSecondary": "Open Parts Lab",
     "ctaTertiary": "Build a Fiber Link"

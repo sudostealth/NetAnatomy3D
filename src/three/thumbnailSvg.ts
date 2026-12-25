@@ -237,22 +237,28 @@ export function buildDeviceThumbnailSvg(
   device: DeviceData,
   width = 360,
   height = 180,
+  theme: 'dark' | 'light' = 'dark',
 ): string {
+  const isLight = theme === 'light';
   const pal = resolveFinishPalette(device);
   const isAp = device.category === 'access-point';
   const isRack = device.formFactor === '1U' || device.formFactor === '2U' || device.formFactor === '3U';
   const isMc = device.category === 'media-converter';
   const vbW = 360;
   const vbH = 180;
+  const shadowFill = isLight ? 'rgba(15,23,42,0.18)' : 'rgba(0,0,0,0.52)';
+  const apShadowFill = isLight ? 'rgba(15,23,42,0.16)' : 'rgba(0,0,0,0.45)';
+  const strokeColor = isLight && !pal.isDark ? '#64748b' : pal.stroke;
+  const labelColor = isLight && !pal.isDark ? '#0f172a' : pal.labelInk;
 
   let chassisMarkup = '';
 
   if (isAp) {
     chassisMarkup = `
-      <ellipse cx="180" cy="118" rx="82" ry="26" fill="rgba(0,0,0,0.45)" />
-      <ellipse cx="180" cy="100" rx="84" ry="26" fill="${pal.side}" stroke="${pal.stroke}" stroke-width="1.2" />
-      <ellipse cx="180" cy="88" rx="84" ry="26" fill="${pal.top}" stroke="${pal.stroke}" stroke-width="1" />
-      <ellipse cx="180" cy="88" rx="34" ry="10.5" fill="none" stroke="#38bdf8" stroke-width="2.1" opacity="0.88" />
+      <ellipse cx="180" cy="118" rx="82" ry="26" fill="${apShadowFill}" />
+      <ellipse cx="180" cy="100" rx="84" ry="26" fill="${pal.side}" stroke="${strokeColor}" stroke-width="1.2" />
+      <ellipse cx="180" cy="88" rx="84" ry="26" fill="${pal.top}" stroke="${strokeColor}" stroke-width="1" />
+      <ellipse cx="180" cy="88" rx="34" ry="10.5" fill="none" stroke="${isLight ? '#0e7490' : '#38bdf8'}" stroke-width="2.1" opacity="0.88" />
     `;
   } else {
     const rawW = isMc
@@ -272,12 +278,12 @@ export function buildDeviceThumbnailSvg(
     const skewX = isRack ? 28 : 42;
     const skewY = isRack ? -24 : -34;
 
-    const shadow = `<polygon points="${(x0 - 6).toFixed(1)},${(y1 + 5).toFixed(1)} ${(x1 + 8).toFixed(1)},${(y1 + 5).toFixed(1)} ${(x1 + skewX + 10).toFixed(1)},${(y1 + skewY + 10).toFixed(1)} ${(x0 + skewX - 4).toFixed(1)},${(y1 + skewY + 10).toFixed(1)}" fill="rgba(0,0,0,0.52)" />`;
+    const shadow = `<polygon points="${(x0 - 6).toFixed(1)},${(y1 + 5).toFixed(1)} ${(x1 + 8).toFixed(1)},${(y1 + 5).toFixed(1)} ${(x1 + skewX + 10).toFixed(1)},${(y1 + skewY + 10).toFixed(1)} ${(x0 + skewX - 4).toFixed(1)},${(y1 + skewY + 10).toFixed(1)}" fill="${shadowFill}" />`;
 
     const ears = isRack
       ? `
-        <rect x="${(x0 - 11).toFixed(1)}" y="${(y0 + 1).toFixed(1)}" width="11" height="${(rawH - 2).toFixed(1)}" rx="1.5" fill="${pal.side}" stroke="${pal.stroke}" stroke-width="1"/>
-        <rect x="${x1.toFixed(1)}" y="${(y0 + 1).toFixed(1)}" width="11" height="${(rawH - 2).toFixed(1)}" rx="1.5" fill="${pal.side}" stroke="${pal.stroke}" stroke-width="1"/>
+        <rect x="${(x0 - 11).toFixed(1)}" y="${(y0 + 1).toFixed(1)}" width="11" height="${(rawH - 2).toFixed(1)}" rx="1.5" fill="${pal.side}" stroke="${strokeColor}" stroke-width="1"/>
+        <rect x="${x1.toFixed(1)}" y="${(y0 + 1).toFixed(1)}" width="11" height="${(rawH - 2).toFixed(1)}" rx="1.5" fill="${pal.side}" stroke="${strokeColor}" stroke-width="1"/>
         <circle cx="${(x0 - 5.5).toFixed(1)}" cy="${(y0 + 8).toFixed(1)}" r="1.6" fill="#0B0F17"/>
         <circle cx="${(x0 - 5.5).toFixed(1)}" cy="${(y1 - 8).toFixed(1)}" r="1.6" fill="#0B0F17"/>
         <circle cx="${(x1 + 5.5).toFixed(1)}" cy="${(y0 + 8).toFixed(1)}" r="1.6" fill="#0B0F17"/>
@@ -285,9 +291,9 @@ export function buildDeviceThumbnailSvg(
       `
       : '';
 
-    const topFace = `<polygon points="${x0.toFixed(1)},${y0.toFixed(1)} ${x1.toFixed(1)},${y0.toFixed(1)} ${(x1 + skewX).toFixed(1)},${(y0 + skewY).toFixed(1)} ${(x0 + skewX).toFixed(1)},${(y0 + skewY).toFixed(1)}" fill="${pal.top}" stroke="${pal.stroke}" stroke-width="1"/>`;
-    const sideFace = `<polygon points="${x1.toFixed(1)},${y0.toFixed(1)} ${(x1 + skewX).toFixed(1)},${(y0 + skewY).toFixed(1)} ${(x1 + skewX).toFixed(1)},${(y1 + skewY).toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}" fill="${pal.side}" stroke="${pal.stroke}" stroke-width="1"/>`;
-    const frontFace = `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${rawW.toFixed(1)}" height="${rawH.toFixed(1)}" rx="1.8" fill="${pal.front}" stroke="${pal.stroke}" stroke-width="1.2"/>`;
+    const topFace = `<polygon points="${x0.toFixed(1)},${y0.toFixed(1)} ${x1.toFixed(1)},${y0.toFixed(1)} ${(x1 + skewX).toFixed(1)},${(y0 + skewY).toFixed(1)} ${(x0 + skewX).toFixed(1)},${(y0 + skewY).toFixed(1)}" fill="${pal.top}" stroke="${strokeColor}" stroke-width="1"/>`;
+    const sideFace = `<polygon points="${x1.toFixed(1)},${y0.toFixed(1)} ${(x1 + skewX).toFixed(1)},${(y0 + skewY).toFixed(1)} ${(x1 + skewX).toFixed(1)},${(y1 + skewY).toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}" fill="${pal.side}" stroke="${strokeColor}" stroke-width="1"/>`;
+    const frontFace = `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${rawW.toFixed(1)}" height="${rawH.toFixed(1)}" rx="1.8" fill="${pal.front}" stroke="${strokeColor}" stroke-width="1.2"/>`;
 
     // Side ventilation slots if present or on media converters
     const sideHasVents =
@@ -342,15 +348,25 @@ export function buildDeviceThumbnailSvg(
     );
     const modelTag = escapeXml(device.model.replace(/\s*\(reference design\)/i, '').slice(0, 22));
     const topLabel = isMc
-      ? `<text x="${(x0 + rawW * 0.45 + skewX * 0.5).toFixed(1)}" y="${(y0 + skewY * 0.48).toFixed(1)}" text-anchor="middle" fill="${pal.labelInk}" opacity="0.58" font-family="ui-monospace, monospace" font-size="8.2" font-weight="600">${modelTag}</text>` +
-        `<text x="${(x0 + rawW * 0.45 + skewX * 0.5).toFixed(1)}" y="${(y0 + skewY * 0.25).toFixed(1)}" text-anchor="middle" fill="#64748b" opacity="0.65" font-family="ui-monospace, monospace" font-size="6.4">${brandTag}</text>`
+      ? `<text x="${(x0 + rawW * 0.45 + skewX * 0.5).toFixed(1)}" y="${(y0 + skewY * 0.48).toFixed(1)}" text-anchor="middle" fill="${labelColor}" opacity="0.62" font-family="ui-monospace, monospace" font-size="8.2" font-weight="600">${modelTag}</text>` +
+        `<text x="${(x0 + rawW * 0.45 + skewX * 0.5).toFixed(1)}" y="${(y0 + skewY * 0.25).toFixed(1)}" text-anchor="middle" fill="${isLight ? '#475569' : '#64748b'}" opacity="0.72" font-family="ui-monospace, monospace" font-size="6.4">${brandTag}</text>`
       : '';
 
     chassisMarkup = `${shadow}${ears}${topFace}${topScrews}${topLabel}${sideFace}${sideVents}${frontFace}${faceDetails}`;
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${vbW} ${vbH}">
-  <defs>
+  const studioDefs = isLight
+    ? `
+    <radialGradient id="studio" cx="50%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="68%" stop-color="#E2E8F0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.18"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8EDF4"/>
+      <stop offset="100%" stop-color="#DCE3EE"/>
+    </linearGradient>`
+    : `
     <radialGradient id="studio" cx="50%" cy="44%" r="58%">
       <stop offset="0%" stop-color="#1e293b" stop-opacity="0.45"/>
       <stop offset="70%" stop-color="#0f172a" stop-opacity="0.18"/>
@@ -359,11 +375,15 @@ export function buildDeviceThumbnailSvg(
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0f1520"/>
       <stop offset="100%" stop-color="#090d14"/>
-    </linearGradient>
+    </linearGradient>`;
+  const gridStroke = isLight ? 'rgba(15,23,42,0.085)' : 'rgba(148,163,184,0.06)';
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${vbW} ${vbH}">
+  <defs>${studioDefs}
   </defs>
   <rect width="100%" height="100%" fill="url(#bg)"/>
   <rect width="100%" height="100%" fill="url(#studio)"/>
-  <g stroke="rgba(148,163,184,0.06)" stroke-width="1">
+  <g stroke="${gridStroke}" stroke-width="1">
     <line x1="0" y1="142" x2="${vbW}" y2="142"/>
     <line x1="0" y1="162" x2="${vbW}" y2="162"/>
     <line x1="60" y1="126" x2="0" y2="180"/>
@@ -376,6 +396,9 @@ export function buildDeviceThumbnailSvg(
 </svg>`;
 }
 
-export function buildDeviceThumbnailDataUrl(device: DeviceData): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildDeviceThumbnailSvg(device, 360, 180))}`;
+export function buildDeviceThumbnailDataUrl(
+  device: DeviceData,
+  theme: 'dark' | 'light' = 'dark',
+): string {
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildDeviceThumbnailSvg(device, 360, 180, theme))}`;
 }

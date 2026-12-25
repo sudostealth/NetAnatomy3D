@@ -23,7 +23,6 @@
     "githubRepo": "গিটহাব রিপোজিটরি"
   },
   "profile": {
-    "online": "অনলাইন",
     "stars": "স্টার",
     "followers": "ফলোয়ার",
     "repos": "রিপো",
@@ -32,8 +31,9 @@
   },
   "controls": {
     "languageLabel": "ভাষা বদলান",
-    "lowQualityOn": "লো কোয়ালিটি: চালু",
-    "lowQualityOff": "লো কোয়ালিটি: বন্ধ",
+    "themeLabel": "থিম বদলান",
+    "lightMode": "লাইট",
+    "darkMode": "ডার্ক",
     "backToTop": "উপরে ফিরুন"
   }
 }

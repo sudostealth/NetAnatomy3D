@@ -39,7 +39,7 @@ export function RouteProgressBar() {
         ref={barRef}
         data-testid="route-progress-bar"
         style={{ width: '100%', transformOrigin: 'left center', transform: 'scaleX(0)', opacity: 0 }}
-        className="h-full bg-gradient-to-r from-[#22D3EE] via-[#34D399] to-[#A78BFA] shadow-[0_0_8px_rgba(34,211,238,0.65)] will-change-transform"
+        className="h-full bg-gradient-to-r from-[#22D3EE] to-[#5EEAD4] will-change-transform"
       />
     </div>
   );

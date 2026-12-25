@@ -146,7 +146,7 @@ export function LiveDashboardPanel({ state, onShareToast }: LiveDashboardPanelPr
                 {l.up && !reducedMotion && (
                   <circle className="sim-pkt-dot" cx={mx - 18} cy={my} r="3.5" fill={color} />
                 )}
-                <text x={mx} y={my - 8} textAnchor="middle" fill="#94A3B8" fontSize="10" fontFamily="monospace">
+                <text x={mx} y={my - 8} textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="monospace">
                   {l.label} ({l.utilizationPct}%)
                 </text>
               </g>
@@ -171,15 +171,15 @@ export function LiveDashboardPanel({ state, onShareToast }: LiveDashboardPanelPr
                   width="88"
                   height="44"
                   rx="8"
-                  fill="#111827"
-                  stroke={faulted ? '#F43F5E' : '#334155'}
+                  fill="var(--surface-solid)"
+                  stroke={faulted ? '#F43F5E' : 'var(--border-strong)'}
                   strokeWidth={faulted ? 2 : 1.2}
                 />
                 <circle className={faulted ? 'sim-led-pulse' : undefined} cx={n.x + 32} cy={n.y - 10} r="4" fill={ledColor} />
-                <text x={n.x} y={n.y - 1} textAnchor="middle" fill="#F1F5F9" fontSize="10" fontWeight="600" fontFamily="monospace">
+                <text x={n.x} y={n.y - 1} textAnchor="middle" fill="var(--text-primary)" fontSize="10" fontWeight="600" fontFamily="monospace">
                   {n.hostname}
                 </text>
-                <text x={n.x} y={n.y + 13} textAnchor="middle" fill="#94A3B8" fontSize="9" fontFamily="monospace">
+                <text x={n.x} y={n.y + 13} textAnchor="middle" fill="var(--text-muted)" fontSize="9" fontFamily="monospace">
                   {n.tempC}°C · {n.cpuPct}%
                 </text>
               </g>

@@ -1,7 +1,7 @@
 {
   "eyebrow": "ISP · FTTH · 3D Hardware Lab",
-  "h1": "Understand network hardware by touching it.",
-  "sub": "Explore routers, OLTs, optics and cables in real 3D. See what connects to what, and why a link fails.",
+  "h1": "See inside network hardware in 3D.",
+  "sub": "Inspect routers, OLTs, optics, and cables with accurate ports, LEDs, and optical budgets.",
   "ctaPrimary": "Explore Hardware",
   "ctaSecondary": "Open Parts Lab",
   "ctaTertiary": "Build a Fiber Link",
@@ -28,7 +28,7 @@
   },
   "brands": {
     "title": "Explore by brand",
-    "subtitleMobile": "Filter millimeter-accurate routers, OLTs, switches, and optics by vendor.",
+    "subtitleMobile": "Filter routers, OLTs, switches, and optics by vendor.",
     "subtitleDesktop": "Scroll to sweep vendors — hover any chip to see catalog model count.",
     "browseCatalog": "Browse catalog",
     "modelsCount": "{{count}} models",
@@ -112,8 +112,8 @@
     ]
   },
   "faultTeaser": {
-    "title": "Find faults like a NOC engineer",
-    "subtitle": "Read real optical clues to isolate bent drops, APC/UPC mismatches, and red LOS alarms in seconds.",
+    "title": "Diagnose optical faults step by step",
+    "subtitle": "Read dBm clues to isolate bent drops, APC/UPC mismatches, and LOS alarms.",
     "cta": "Open Fault Lab",
     "quickCheck": "Quick check",
     "prompt": "Pole splitter output #4 measures -18.8 dBm and neighbor ONUs stay online, but one home ONU shows red LOS.",
@@ -123,8 +123,8 @@
     "feedbackWrong": "Neighbor ONUs remain online, so the issue is after the splitter on the subscriber drop."
   },
   "terminal": {
-    "title": "See it like a NOC",
-    "subtitle": "Match physical ports directly to real GPON OLT, MikroTik RouterOS, and PPPoE verification outputs. Hover any command for context.",
+    "title": "Ports matched to live CLI",
+    "subtitle": "Compare front-panel ports directly with GPON OLT, MikroTik RouterOS, and PPPoE diagnostics.",
     "previewLabel": "CLI trace preview",
     "cta": "Inspect CLI commands",
     "tooltips": {
@@ -134,8 +134,8 @@
     }
   },
   "bdBanner": {
-    "title": "Built for Bangladeshi ISP workflows",
-    "subtitle": "Modeled around MikroTik CCRs, V-SOL and BDCOM OLTs, Huawei/ZTE ONTs, and rooftop FDB splitters—with English and বাংলা interface support.",
+    "title": "Tailored for Bangladeshi ISP networks",
+    "subtitle": "Modeled around MikroTik CCRs, V-SOL and BDCOM OLTs, Huawei/ZTE ONTs, and rooftop FDB splitters, with English and বাংলা support.",
     "cta": "Read docs & notes"
   }
 }

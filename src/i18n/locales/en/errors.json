@@ -1,6 +1,6 @@
 {
   "boundaryTitle": "NetAnatomy 3D Viewport Recovery",
-  "boundaryFallback": "An unexpected rendering error occurred.",
+  "boundaryFallback": "The 3D view stopped responding. Reload to restore the workspace.",
   "reloadApp": "Reload Application",
   "webglLost": "WebGL context was lost. Try lowering quality mode or resetting the view.",
   "webglUnsupported": "3D acceleration is unavailable on this browser. Showing 2D fallback preview.",

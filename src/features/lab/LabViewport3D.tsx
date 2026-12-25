@@ -10,6 +10,7 @@ import { Stage } from '../../three/Stage';
 import { LabelBadge3D } from '../../three/LabelBadge3D';
 import { Hotspots, HotspotsOverlay } from '../../three/Hotspots';
 import { isWebGLAvailable } from '../../three/glSupport';
+import { useSceneTheme } from '../../three/useSceneTheme';
 import { getProceduralBuilder } from '../../three/builders/registry';
 import {
   AssemblyWalkthrough3D,
@@ -452,6 +453,7 @@ export function LabViewport3D({
   onRegisterScreenshot,
   onInsertStateChange,
 }: LabViewport3DProps) {
+  const sceneTheme = useSceneTheme();
   const [contextLost, setContextLost] = useState(false);
   const hotspotOverlayRefs = useRef<Map<string, HTMLDivElement | null>>(new Map());
   const webglOk = useMemo(() => isWebGLAvailable(), []);
@@ -488,7 +490,10 @@ export function LabViewport3D({
 
   if (!webglOk || contextLost) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-[#0a0e14] p-6 text-center">
+      <div
+        className="flex h-full w-full flex-col items-center justify-center p-6 text-center"
+        style={{ backgroundColor: sceneTheme.bg }}
+      >
         <p className="text-sm font-medium text-slate-200">
           {contextLost ? '3D WebGL context was interrupted.' : '3D WebGL viewport unavailable in this browser.'}
         </p>
@@ -521,7 +526,10 @@ export function LabViewport3D({
     >
       <ErrorBoundary
         fallback={
-          <div className="flex h-full items-center justify-center bg-[#0a0e14] text-xs text-slate-300">
+          <div
+            className="flex h-full items-center justify-center text-xs text-slate-300"
+            style={{ backgroundColor: sceneTheme.bg }}
+          >
             Unable to initialize 3D viewport.
           </div>
         }
@@ -552,8 +560,8 @@ export function LabViewport3D({
             });
           }}
         >
-          <color attach="background" args={['#0a0e14']} />
-          <fog attach="fog" args={['#0a0e14', 4.5, 14]} />
+          <color attach="background" args={[sceneTheme.bg]} />
+          <fog attach="fog" args={[sceneTheme.bg, 4.5, 14]} />
 
           <Lights lowQuality={lowQuality} studioBoost />
 

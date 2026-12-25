@@ -1,6 +1,7 @@
 import { CheckCircle2, AlertTriangle, XCircle } from 'lucide-react';
 import type { CableData, PortData } from '../../data/schemas';
 import { useLocale } from '../../lib/i18nFormat';
+import { useAppStore } from '../../store/useAppStore';
 
 interface PortInspectorPipProps {
   portA?: PortData;
@@ -51,11 +52,13 @@ function EndFaceSvg({
   color,
   side,
   mismatch,
+  isLight,
 }: {
   spec: ReturnType<typeof getFerruleSpec>;
   color: string;
   side: 'left' | 'right';
   mismatch: boolean;
+  isLight: boolean;
 }) {
   const isLeft = side === 'left';
 
@@ -69,8 +72,8 @@ function EndFaceSvg({
           width={36}
           height={28}
           rx={3}
-          fill="#1e293b"
-          stroke={mismatch ? '#f87171' : color}
+          fill={isLight ? '#E2E8F0' : '#1e293b'}
+          stroke={mismatch ? (isLight ? '#B91C1C' : '#f87171') : color}
           strokeWidth={1.6}
         />
         {/* 8 gold pins */}
@@ -119,8 +122,8 @@ function EndFaceSvg({
               ? `${ferruleX},${y0 + 4} ${ferruleTipX},${y0 + 4 + tilt} ${ferruleTipX},${y0 + h - 4 + tilt} ${ferruleX},${y0 + h - 4}`
               : `${ferruleX},${y0 + 4} ${ferruleTipX},${y0 + 4 + tilt} ${ferruleTipX},${y0 + h - 4 + tilt} ${ferruleX},${y0 + h - 4}`
           }
-          fill="#e2e8f0"
-          stroke={mismatch ? '#f87171' : '#94a3b8'}
+          fill={isLight ? '#FFFFFF' : '#e2e8f0'}
+          stroke={mismatch ? (isLight ? '#B91C1C' : '#f87171') : isLight ? '#64748B' : '#94a3b8'}
           strokeWidth={1}
         />
         {/* Core laser line */}
@@ -129,7 +132,7 @@ function EndFaceSvg({
           x2={ferruleTipX}
           y1={30}
           y2={30 + (spec.angleDeg === 8 ? tilt * 0.45 : 0)}
-          stroke="#22d3ee"
+          stroke={isLight ? '#0E7490' : '#22d3ee'}
           strokeWidth={1.4}
           strokeDasharray="3 2"
         />
@@ -145,12 +148,12 @@ function EndFaceSvg({
         width={36}
         height={24}
         rx={2}
-        fill="#0f172a"
-        stroke={mismatch ? '#f87171' : '#a78bfa'}
+        fill={isLight ? '#F1F5F9' : '#0f172a'}
+        stroke={mismatch ? (isLight ? '#B91C1C' : '#f87171') : isLight ? '#475569' : '#a78bfa'}
         strokeWidth={1.6}
         strokeDasharray="3 2"
       />
-      <text x={18} y={17} textAnchor="middle" fill="#cbd5e1" fontSize="8" fontFamily="JetBrains Mono, ui-monospace, monospace">
+      <text x={18} y={17} textAnchor="middle" fill={isLight ? '#0F172A' : '#cbd5e1'} fontSize="8" fontFamily="JetBrains Mono, ui-monospace, monospace">
         {spec.shape === 'cage' ? 'CAGE' : '?'}
       </text>
     </g>
@@ -163,6 +166,8 @@ function EndFaceSvg({
  */
 export function PortInspectorPip({ portA, portB, cable, verdict }: PortInspectorPipProps) {
   const { t } = useLocale('labs');
+  const theme = useAppStore((s) => s.theme);
+  const isLight = theme === 'light';
   const specA = getFerruleSpec(portA);
   const specB = getFerruleSpec(portB);
   const colorA = getConnectorColor(portA?.type ?? '', portA?.polish ?? 'N/A');
@@ -204,7 +209,9 @@ export function PortInspectorPip({ portA, portB, cable, verdict }: PortInspector
       {/* Macro side-view SVG facing each other */}
       <svg
         viewBox="0 0 166 60"
-        className="h-[60px] w-full rounded-[8px] border border-white/[0.06] bg-[#070B11]"
+        className={`h-[60px] w-full rounded-[8px] border ${
+          isLight ? 'border-slate-300/80 bg-[#F8FAFC]' : 'border-white/[0.06] bg-[#070B11]'
+        }`}
         role="img"
         aria-label={`${portA?.type ?? 'Empty'} facing ${portB?.type ?? 'Empty'}`}
       >
@@ -214,24 +221,24 @@ export function PortInspectorPip({ portA, portB, cable, verdict }: PortInspector
           y1={8}
           x2={83}
           y2={52}
-          stroke={shapeMismatch ? '#f87171' : polishMismatch ? '#fbbf24' : '#334155'}
+          stroke={shapeMismatch ? '#f87171' : polishMismatch ? '#fbbf24' : isLight ? '#94A3B8' : '#334155'}
           strokeWidth={1}
           strokeDasharray="3 3"
         />
-        <EndFaceSvg spec={specA} color={colorA} side="left" mismatch={shapeMismatch} />
-        <EndFaceSvg spec={specB} color={colorB} side="right" mismatch={shapeMismatch} />
+        <EndFaceSvg spec={specA} color={colorA} side="left" mismatch={shapeMismatch} isLight={isLight} />
+        <EndFaceSvg spec={specB} color={colorB} side="right" mismatch={shapeMismatch} isLight={isLight} />
 
         {/* Mismatch X or air-gap warning dot */}
         {(shapeMismatch || polishMismatch) && (
           <g transform="translate(83, 30)">
-            <circle r={8} fill="#070B11" stroke={shapeMismatch ? '#f87171' : '#fbbf24'} strokeWidth={1.4} />
+            <circle r={8} fill={isLight ? '#FFFFFF' : '#070B11'} stroke={shapeMismatch ? '#ef4444' : '#d97706'} strokeWidth={1.4} />
             {shapeMismatch ? (
               <>
-                <line x1={-3.5} y1={-3.5} x2={3.5} y2={3.5} stroke="#f87171" strokeWidth={1.6} />
-                <line x1={3.5} y1={-3.5} x2={-3.5} y2={3.5} stroke="#f87171" strokeWidth={1.6} />
+                <line x1={-3.5} y1={-3.5} x2={3.5} y2={3.5} stroke="#ef4444" strokeWidth={1.6} />
+                <line x1={3.5} y1={-3.5} x2={-3.5} y2={3.5} stroke="#ef4444" strokeWidth={1.6} />
               </>
             ) : (
-              <text y={3} textAnchor="middle" fill="#fbbf24" fontSize="9" fontWeight="bold">
+              <text y={3} textAnchor="middle" fill="#d97706" fontSize="9" fontWeight="bold">
                 !
               </text>
             )}

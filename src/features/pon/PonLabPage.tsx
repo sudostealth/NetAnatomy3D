@@ -206,17 +206,17 @@ export function PonLabPage() {
 
           {/* OLT node */}
           <g transform="translate(80, 120)">
-            <rect x="-64" y="-36" width="128" height="72" rx="10" fill="#111827" stroke="#22D3EE" strokeWidth="1.8" />
-            <text y="-10" textAnchor="middle" fill="#F1F5F9" fontSize="13" fontWeight="600" fontFamily="monospace">OLT {port.id}</text>
-            <text y="8" textAnchor="middle" fill="#22D3EE" fontSize="11" fontFamily="monospace">{port.tech === 'gpon' ? 'GPON' : port.tech === 'epon' ? 'EPON' : 'XGS-PON'} {port.ponClass}</text>
-            <text y="24" textAnchor="middle" fill="#94A3B8" fontSize="10" fontFamily="monospace">Max {port.maxOnus} ONUs</text>
+            <rect x="-64" y="-36" width="128" height="72" rx="10" fill="var(--surface-solid)" stroke="var(--accent-primary)" strokeWidth="1.8" />
+            <text y="-10" textAnchor="middle" fill="var(--text-primary)" fontSize="13" fontWeight="600" fontFamily="monospace">OLT {port.id}</text>
+            <text y="8" textAnchor="middle" fill="var(--accent-primary)" fontSize="11" fontFamily="monospace">{port.tech === 'gpon' ? 'GPON' : port.tech === 'epon' ? 'EPON' : 'XGS-PON'} {port.ponClass}</text>
+            <text y="24" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="monospace">Max {port.maxOnus} ONUs</text>
           </g>
 
           {/* Splitter node */}
           <g transform="translate(435, 120)">
-            <rect x="-46" y="-32" width="92" height="64" rx="10" fill="#111827" stroke={snapshot.fiberVisual.splitterStatus === 'fail' ? '#F87171' : '#FBBF24'} strokeWidth="1.8" />
-            <text y="-6" textAnchor="middle" fill="#F1F5F9" fontSize="12" fontWeight="600" fontFamily="monospace">PLC 1:{port.splitterRatio}</text>
-            <text y="12" textAnchor="middle" fill={snapshot.fiberVisual.splitterStatus === 'fail' ? '#FCA5A5' : '#FCD34D'} fontSize="11" fontFamily="monospace">
+            <rect x="-46" y="-32" width="92" height="64" rx="10" fill="var(--surface-solid)" stroke={snapshot.fiberVisual.splitterStatus === 'fail' ? 'var(--status-red)' : 'var(--status-amber)'} strokeWidth="1.8" />
+            <text y="-6" textAnchor="middle" fill="var(--text-primary)" fontSize="12" fontWeight="600" fontFamily="monospace">PLC 1:{port.splitterRatio}</text>
+            <text y="12" textAnchor="middle" fill={snapshot.fiberVisual.splitterStatus === 'fail' ? 'var(--status-red)' : 'var(--status-amber)'} fontSize="11" fontFamily="monospace">
               {snapshot.fiberVisual.splitterStatus === 'fail' ? 'FAILED' : `${SPLITTER_TYPICAL_LOSS_DB[port.splitterRatio]} dB`}
             </text>
           </g>
@@ -228,8 +228,8 @@ export function PonLabPage() {
             const stLabel = tech === 'epon' ? s.eponState : s.gponState;
             return (
               <g key={s.onuId} transform={`translate(835, ${ty})`}>
-                <rect x="-100" y="-26" width="200" height="52" rx="10" fill="#111827" stroke={c} strokeWidth="1.5" />
-                <text y="-6" textAnchor="middle" fill="#F1F5F9" fontSize="12" fontWeight="600" fontFamily="monospace">{s.label}</text>
+                <rect x="-100" y="-26" width="200" height="52" rx="10" fill="var(--surface-solid)" stroke={c} strokeWidth="1.5" />
+                <text y="-6" textAnchor="middle" fill="var(--text-primary)" fontSize="12" fontWeight="600" fontFamily="monospace">{s.label}</text>
                 <text y="13" textAnchor="middle" fill={c} fontSize="11" fontFamily="monospace">{stLabel} · DBA {s.allocatedUpstreamMbps}M · V{s.userVlan}→{s.uplinkVlan}</text>
               </g>
             );

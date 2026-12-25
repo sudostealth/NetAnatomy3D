@@ -425,7 +425,7 @@ export function NetworkSimLabPage() {
                       y1={a.y}
                       x2={b.x}
                       y2={b.y}
-                      stroke={isCut ? '#F87171' : '#334155'}
+                      stroke={isCut ? 'var(--status-red)' : 'var(--border-strong)'}
                       strokeWidth={isCut ? 3 : 2.5}
                       strokeDasharray={isCut ? '7 6' : undefined}
                     />
@@ -433,7 +433,7 @@ export function NetworkSimLabPage() {
                       x={(a.x + b.x) / 2}
                       y={(a.y + b.y) / 2 - 8}
                       textAnchor="middle"
-                      fill={isCut ? '#FCA5A5' : '#94A3B8'}
+                      fill={isCut ? 'var(--status-red)' : 'var(--text-muted)'}
                       fontSize="10"
                       fontFamily="monospace"
                     >
@@ -453,7 +453,7 @@ export function NetworkSimLabPage() {
                     strokeWidth="2.5"
                     strokeDasharray="6 5"
                   />
-                  <text x="495" y="92" textAnchor="middle" fill="#FCD34D" fontSize="10" fontFamily="monospace">
+                  <text x="495" y="92" textAnchor="middle" fill="var(--status-amber)" fontSize="10" fontFamily="monospace">
                     STP BLOCKED (ALT: {stpState.blockedPorts.map((p) => `${p.deviceId}:${p.portId}`).join(', ')})
                   </text>
                 </g>
@@ -487,14 +487,14 @@ export function NetworkSimLabPage() {
                     width="108"
                     height="52"
                     rx="10"
-                    fill="#111827"
+                    fill="var(--surface-solid)"
                     stroke={node.color}
                     strokeWidth="1.5"
                   />
-                  <text y="-6" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="600" fontFamily="monospace">
+                  <text y="-6" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="600" fontFamily="monospace">
                     {node.label}
                   </text>
-                  <text y="9" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="monospace">
+                  <text y="9" textAnchor="middle" fill="var(--text-muted)" fontSize="8.5" fontFamily="monospace">
                     {node.ip}
                   </text>
                   <text y="21" textAnchor="middle" fill={node.color} fontSize="8" fontFamily="monospace">

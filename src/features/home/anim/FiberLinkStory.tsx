@@ -19,7 +19,6 @@ import {
 } from '../../../anim';
 import { useLocale } from '../../../lib/i18nFormat';
 import { useHomeAnim } from './homeAnimContext';
-import { WordSplitReveal } from './WordSplitReveal';
 
 interface StoryStep {
   number: number;
@@ -176,7 +175,7 @@ function StepDiagram({
   }, [activeStep, gaugePct, isBroken, reducedMotion]);
 
   return (
-    <div className="relative flex min-h-[290px] w-full flex-col justify-center overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#0B0F17]/92 p-6 sm:p-8 shadow-[var(--shadow-calm)]">
+    <div className="relative flex min-h-[290px] w-full flex-col justify-center overflow-hidden rounded-[12px] border border-white/[0.08] border-t-white/[0.15] bg-[#111419] p-6 sm:p-8 shadow-[var(--shadow-calm)]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -201,8 +200,8 @@ function StepDiagram({
               <span>POP Core</span>
             </div>
             <div className="relative flex items-center justify-between">
-              <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[12px] border border-white/[0.12] bg-[#172033]">
-                <span className="font-mono text-[13px] font-semibold text-slate-200">NTTN</span>
+              <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[8px] border border-white/[0.12] bg-[#1A1F27]">
+                <span className="font-mono text-[13px] font-semibold text-[#F0F2F5]">NTTN</span>
                 <span className="font-mono text-[13px] text-[#34D399]">TX OK</span>
               </div>
               <svg viewBox="0 0 220 28" className="mx-2 h-7 flex-1 overflow-visible" aria-hidden="true">
@@ -210,7 +209,7 @@ function StepDiagram({
                   id="uplink-fiber-path"
                   d="M 0 14 C 70 4, 150 24, 220 14"
                   fill="none"
-                  stroke="rgba(34,211,238,0.35)"
+                  stroke="rgba(234,179,8,0.4)"
                   strokeWidth="2.5"
                 />
                 <circle
@@ -218,13 +217,12 @@ function StepDiagram({
                   cx="0"
                   cy="0"
                   r="4.5"
-                  fill="#67E8F9"
-                  style={{ filter: 'drop-shadow(0 0 6px rgba(34,211,238,0.9))' }}
+                  fill="var(--accent-primary)"
                 />
               </svg>
-              <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[12px] border border-[#22D3EE]/45 bg-[#111827]">
+              <div className="z-10 flex h-16 w-20 flex-col items-center justify-center rounded-[8px] border border-[#22D3EE]/45 bg-[#08090C]">
                 <span className="font-mono text-[13px] font-semibold text-[#22D3EE]">POP</span>
-                <span className="font-mono text-[13px] text-slate-400">10G SFP+</span>
+                <span className="font-mono text-[13px] text-[var(--text-muted)]">10G SFP+</span>
               </div>
             </div>
             <div className="text-center font-mono text-xs text-slate-300">
@@ -238,7 +236,7 @@ function StepDiagram({
           <div className="w-full max-w-md space-y-5">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-[#22D3EE]">{t('story.downstream')}</span>
-              <span className="text-[#A78BFA]">{t('story.upstream')}</span>
+              <span className="text-[#FBBF24]">{t('story.upstream')}</span>
             </div>
             <div className="space-y-4">
               <div className="relative h-3 w-full overflow-hidden rounded-full bg-white/[0.06]">
@@ -248,18 +246,18 @@ function StepDiagram({
                 />
               </div>
               <div className="flex items-center justify-center gap-3">
-                <div className="rounded-[10px] border border-[#22D3EE]/35 bg-[#111827] px-4 py-2 font-mono text-xs text-[#22D3EE]">
+                <div className="rounded-[8px] border border-[#22D3EE]/35 bg-[#08090C] px-4 py-2 font-mono text-xs text-[#22D3EE]">
                   OLT GPON SFP (Class B+)
                 </div>
                 <div className="flex gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]" />
-                  <span className="h-2 w-2 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]" />
+                  <span className="h-2 w-2 rounded-full bg-[#34D399]" />
+                  <span className="h-2 w-2 rounded-full bg-[#FBBF24]" />
                 </div>
               </div>
               <div className="relative h-3 w-full overflow-hidden rounded-full bg-white/[0.06]">
                 <div
                   id="bidi-up-pkt"
-                  className="h-full w-24 rounded-full bg-gradient-to-l from-transparent via-[#A78BFA] to-[#C4B5FD]"
+                  className="h-full w-24 rounded-full bg-gradient-to-l from-transparent via-[#FBBF24] to-[#FDE68A]"
                 />
               </div>
             </div>
@@ -279,8 +277,8 @@ function StepDiagram({
             >
               <defs>
                 <linearGradient id="split-in" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.2" />
-                  <stop offset="100%" stopColor="#22D3EE" stopOpacity="1" />
+                  <stop offset="0%" stopColor="var(--accent-primary)" stopOpacity="0.25" />
+                  <stop offset="100%" stopColor="var(--accent-primary)" stopOpacity="1" />
                 </linearGradient>
               </defs>
               <line
@@ -297,15 +295,15 @@ function StepDiagram({
                 y="45"
                 width="66"
                 height="60"
-                rx="10"
-                fill="#172033"
-                stroke="#A78BFA"
+                rx="8"
+                fill="var(--surface-raised)"
+                stroke="var(--fiber-smf)"
                 strokeWidth="1.5"
               />
-              <text x="171" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="11" fontFamily="JetBrains Mono, ui-monospace, monospace">
+              <text x="171" y="73" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontFamily="JetBrains Mono, ui-monospace, monospace">
                 PLC 1:4
               </text>
-              <text x="171" y="89" textAnchor="middle" fill="#A78BFA" fontSize="9.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
+              <text x="171" y="89" textAnchor="middle" fill="var(--fiber-smf)" fontSize="9.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
                 -7.2 dB
               </text>
               {[24, 58, 92, 126].map((targetY, idx) => (
@@ -314,11 +312,11 @@ function StepDiagram({
                     className="splitter-branch"
                     d={`M 204 ${57 + idx * 12} C 245 ${57 + idx * 12}, 255 ${targetY}, 315 ${targetY}`}
                     fill="none"
-                    stroke="#22D3EE"
+                    stroke="var(--accent-primary)"
                     strokeWidth="2"
-                    strokeOpacity="0.82"
+                    strokeOpacity="0.85"
                   />
-                  <text x="324" y={targetY + 4} fill="#94a3b8" fontSize="10" fontFamily="JetBrains Mono, ui-monospace, monospace">
+                  <text x="324" y={targetY + 4} fill="var(--text-muted)" fontSize="10" fontFamily="JetBrains Mono, ui-monospace, monospace">
                     25% · -7.2 dB
                   </text>
                 </g>
@@ -349,7 +347,7 @@ function StepDiagram({
                   stroke="none"
                   className="hidden"
                 />
-                <line x1="60" y1="6" x2="60" y2="38" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 2" opacity="0.4" />
+                <line x1="60" y1="6" x2="60" y2="38" stroke="var(--text-muted)" strokeWidth="1" strokeDasharray="3 2" opacity="0.55" />
                 <path d="M 64 8 L 110 8 L 110 36 L 64 36 Z" fill="rgba(52,211,153,0.45)" stroke="#34d399" strokeWidth="1.2" />
               </svg>
               <div className="font-mono text-xs font-semibold text-sky-300">
@@ -470,6 +468,7 @@ export function FiberLinkStory() {
 
   const wrapperRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const dbmReadoutRef = useRef<HTMLSpanElement>(null);
   const timelineRef = useRef<ReturnType<typeof createTimeline> | null>(null);
   const [scrollStep, setScrollStep] = useState(0);
   const [manualStep, setManualStep] = useState<number | null>(null);
@@ -525,6 +524,11 @@ export function FiberLinkStory() {
         const p = Math.max(0, Math.min(1, self.progress));
         if (progressBarRef.current) {
           progressBarRef.current.style.transform = `scaleX(${p})`;
+        }
+        if (dbmReadoutRef.current) {
+          // Continuous optical budget scrub: +3.5 dBm (OLT Tx) down to -21.4 dBm (ONU Rx)
+          const dbm = 3.5 - p * 24.9;
+          dbmReadoutRef.current.textContent = `${dbm >= 0 ? '+' : ''}${dbm.toFixed(1)} dBm`;
         }
         const idx = Math.min(4, Math.max(0, Math.floor(p * 5)));
         setScrollStep((prev) => {
@@ -607,7 +611,7 @@ export function FiberLinkStory() {
             <div
               key={s.id}
               data-testid={`fiber-static-card-${s.number}`}
-              className="rounded-[16px] border border-white/[0.06] bg-[#111827]/72 p-5 space-y-2.5"
+              className="rounded-[12px] border border-white/[0.08] bg-[#111419] p-5 space-y-2.5"
             >
               <div className="font-mono text-[13px] text-[#22D3EE]">{n(s.eyebrow)}</div>
               <h3 className="text-base font-semibold text-slate-100">{s.title}</h3>
@@ -643,33 +647,63 @@ export function FiberLinkStory() {
       tabIndex={0}
       onKeyDown={handleKeyDown}
       aria-label={t('story.ariaLabel')}
-      className="relative outline-none focus-visible:ring-1 focus-visible:ring-[#22D3EE]/40 rounded-[20px]"
-      style={{ height: '300vh' }}
+      className="relative outline-none focus-visible:ring-1 focus-visible:ring-[#22D3EE]/40 rounded-[12px]"
+      style={{ height: '190vh' }}
     >
       <div className="sticky top-[68px] flex h-[calc(100vh-80px)] min-h-[540px] flex-col justify-center gap-6 py-4">
         <div className="flex items-center justify-between gap-4">
-          <WordSplitReveal
-            text={t('story.title')}
-            as="h2"
-            className="text-[26px] sm:text-[32px] leading-[1.15] font-semibold tracking-tight text-slate-100"
-          />
-          <button
-            type="button"
-            onClick={() => scrollToSection('learn')}
-            data-testid="skip-fiber-story"
-            className="text-xs font-medium text-slate-400 hover:text-[#22D3EE] transition-colors whitespace-nowrap cursor-pointer"
-          >
-            {t('story.skip')}
-          </button>
+          <h2 className="text-[26px] sm:text-[32px] leading-[1.15] font-semibold tracking-tight text-slate-100">
+            {t('story.title')}
+          </h2>
+          <div className="flex items-center gap-4 shrink-0">
+            <span
+              data-readout
+              className="hidden sm:inline-flex items-center gap-2 rounded-[6px] border border-white/[0.08] bg-[#111827] px-2.5 py-1 font-mono text-[13px] tabular-nums"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#EAB308]" aria-hidden="true" />
+              <span
+                ref={dbmReadoutRef}
+                className={activeStep === 4 && isBroken ? 'text-[#F87171]' : 'text-[#34D399]'}
+              >
+                {activeStep === 4 && isBroken ? n('-34.8 dBm') : n('+3.5 dBm')}
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={() => scrollToSection('learn')}
+              data-testid="skip-fiber-story"
+              className="text-[13px] font-medium text-slate-400 hover:text-[#22D3EE] transition-colors whitespace-nowrap cursor-pointer"
+            >
+              {t('story.skip')}
+            </button>
+          </div>
         </div>
 
-        {/* Hairline timeline progress bar synced directly to onScroll */}
-        <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]" aria-hidden="true">
-          <div
-            ref={progressBarRef}
-            style={{ transformOrigin: '0% 50%', transform: 'scaleX(0)' }}
-            className="h-full w-full bg-gradient-to-r from-[#22D3EE] to-[#A78BFA]"
-          />
+        {/* Continuous optical-budget progress rail synced directly to scroll */}
+        <div className="space-y-2">
+          <div className="h-[2px] w-full overflow-hidden rounded-[1px] bg-white/[0.07]" aria-hidden="true">
+            <div
+              ref={progressBarRef}
+              style={{ transformOrigin: '0% 50%', transform: 'scaleX(0)' }}
+              className="h-full w-full bg-gradient-to-r from-[#22D3EE] via-[#EAB308] to-[#34D399]"
+            />
+          </div>
+          <div className="grid grid-cols-5 gap-2 text-[13px] font-mono text-[var(--text-muted)]">
+            {['UPLINK', 'OLT B+', '1:4 PLC', 'DROP', 'ONU Rx'].map((label, idx) => (
+              <span
+                key={label}
+                className={`truncate transition-colors ${
+                  idx === activeStep
+                    ? 'text-[#22D3EE] font-semibold'
+                    : idx < activeStep
+                      ? 'text-[var(--text-primary)]'
+                      : 'text-[var(--text-muted)]'
+                }`}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
@@ -730,37 +764,37 @@ export function FiberLinkStory() {
                     data-testid={`story-step-btn-${s.number}`}
                     aria-current={isActive ? 'step' : undefined}
                     onClick={() => jumpToStep(idx)}
-                    className={`inline-flex h-8 min-w-[36px] items-center justify-center rounded-[10px] px-2.5 font-mono text-xs font-medium transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[#22D3EE] text-[#0B0F17] font-semibold'
-                        : 'bg-[#111827] text-slate-400 border border-white/[0.06] hover:text-slate-200 hover:bg-[#172033]'
-                    }`}
-                  >
-                    {n(s.number)}
-                  </button>
-                );
-              })}
+                  className={`inline-flex h-8 min-w-[36px] items-center justify-center rounded-[8px] px-2.5 font-mono text-[13px] font-medium transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-[#22D3EE] text-[#08090C] font-semibold'
+                      : 'bg-[#111419] text-[var(--text-muted)] border border-white/[0.08] hover:text-[var(--text-primary)] hover:bg-[#1A1F27]'
+                  }`}
+                >
+                  {n(s.number)}
+                </button>
+              );
+            })}
 
-              <div className="ml-2 inline-flex items-center gap-1">
-                <button
-                  type="button"
-                  aria-label={t('story.prevStep')}
-                  onClick={() => jumpToStep(activeStep - 1)}
-                  disabled={activeStep === 0}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-white/[0.06] bg-[#111827] text-slate-300 disabled:opacity-35 hover:bg-[#172033] cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  aria-label={t('story.nextStep')}
-                  onClick={() => jumpToStep(activeStep + 1)}
-                  disabled={activeStep === 4}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-white/[0.06] bg-[#111827] text-slate-300 disabled:opacity-35 hover:bg-[#172033] cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+            <div className="ml-2 inline-flex items-center gap-1">
+              <button
+                type="button"
+                aria-label={t('story.prevStep')}
+                onClick={() => jumpToStep(activeStep - 1)}
+                disabled={activeStep === 0}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-white/[0.08] bg-[#111419] text-[var(--text-secondary)] disabled:opacity-35 hover:bg-[#1A1F27] cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label={t('story.nextStep')}
+                onClick={() => jumpToStep(activeStep + 1)}
+                disabled={activeStep === 4}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-white/[0.08] bg-[#111419] text-[var(--text-secondary)] disabled:opacity-35 hover:bg-[#1A1F27] cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
             </div>
 
             <div className="pt-1">

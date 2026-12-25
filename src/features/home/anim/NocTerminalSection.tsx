@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Terminal } from 'lucide-react';
 import { animate, onScroll, stagger, ANIME_EASES } from '../../../anim';
-import { animateScrambleOrFade } from '../../../anim/text';
 import { useTranslation } from 'react-i18next';
 import { useHomeAnim } from './homeAnimContext';
 import { LinkUpCard } from './LinkUpCard';
-import { WordSplitReveal } from './WordSplitReveal';
 
 interface NocTrace {
   id: string;
@@ -105,34 +103,26 @@ export function NocTerminalSection() {
     const ledsEl = ledsRef.current;
     if (!cmdEl || !outEl || !ledsEl) return;
 
-    const cleanupScramble = animateScrambleOrFade(cmdEl, activeTrace.command, {
-      duration: 620,
-      chars: '01abcdef/-:_>',
-      cursor: '▒',
-      reduced: reducedMotion,
-    });
-
     const lines = outEl.querySelectorAll('[data-noc-line]');
     const leds = ledsEl.querySelectorAll('[data-noc-led]');
 
     const lineAnim = animate(lines, {
       opacity: [0, 1],
-      translateX: reducedMotion ? [0, 0] : [-8, 0],
-      duration: reducedMotion ? 160 : 320,
-      delay: reducedMotion ? 0 : stagger(65, { start: 260 }),
+      translateX: reducedMotion ? [0, 0] : [-6, 0],
+      duration: reducedMotion ? 160 : 260,
+      delay: reducedMotion ? 0 : stagger(55, { start: 80 }),
       ease: ANIME_EASES.outExpo,
     });
 
     const ledAnim = animate(leds, {
-      scale: reducedMotion ? [1, 1] : [0.5, 1.15, 1],
-      opacity: [0.3, 1],
-      duration: reducedMotion ? 160 : 340,
-      delay: reducedMotion ? 0 : stagger(65, { start: 290 }),
+      scale: reducedMotion ? [1, 1] : [0.65, 1.08, 1],
+      opacity: [0.4, 1],
+      duration: reducedMotion ? 160 : 280,
+      delay: reducedMotion ? 0 : stagger(55, { start: 100 }),
       ease: ANIME_EASES.springSnap,
     });
 
     return () => {
-      cleanupScramble();
       lineAnim.revert();
       ledAnim.revert();
     };
@@ -145,10 +135,10 @@ export function NocTerminalSection() {
       data-testid="noc-terminal-section"
       className="py-14 md:py-20 grid gap-10 lg:grid-cols-12 lg:items-center"
     >
-      <LinkUpCard className="lg:col-span-7 lg:order-1 order-2" ledPosition="top-right">
-        <div className="rounded-[16px] border border-white/[0.06] bg-[#111827]/72 p-5 sm:p-6 space-y-4 shadow-[var(--shadow-calm)]">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-300">
+      <LinkUpCard className="lg:col-span-7 lg:order-1 order-2" ledPosition="top-right" showStatusLed>
+        <div className="rounded-[12px] border border-white/[0.08] border-t-white/[0.15] bg-[#111419] p-5 sm:p-6 space-y-4 shadow-[var(--shadow-calm)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pr-4">
+            <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--text-secondary)]">
               <Terminal className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
               <span>{t('terminal.previewLabel')}</span>
             </div>
@@ -163,10 +153,10 @@ export function NocTerminalSection() {
                     aria-selected={active}
                     data-testid={`noc-tab-${trace.id}`}
                     onClick={() => setTraceIdx(i)}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`rounded-[6px] px-2.5 py-1 text-[13px] font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#22D3EE]/18 text-[#22D3EE] border border-[#22D3EE]/40'
-                        : 'bg-[#172033]/70 text-slate-400 border border-white/[0.06] hover:text-slate-200'
+                        ? 'bg-[#22D3EE]/16 text-[#22D3EE] border border-[#22D3EE]/40'
+                        : 'bg-[#08090C] text-[var(--text-muted)] border border-white/[0.08] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     {trace.label}
@@ -176,7 +166,7 @@ export function NocTerminalSection() {
             </div>
           </div>
 
-          <div className="flex gap-3 rounded-[12px] bg-[#0B0F17] p-4 border border-white/[0.05]">
+          <div className="theme-keep-dark flex gap-3 rounded-[8px] bg-[#08090C] p-4 border border-white/[0.06]">
             <div
               ref={ledsRef}
               aria-hidden="true"
@@ -249,11 +239,9 @@ export function NocTerminalSection() {
       </LinkUpCard>
 
       <div className="space-y-4 lg:col-span-5 lg:pl-4 lg:order-2 order-1">
-        <WordSplitReveal
-          text={t('terminal.title')}
-          as="h2"
-          className="text-[28px] leading-[1.2] font-semibold tracking-tight text-slate-100"
-        />
+        <h2 className="text-[28px] leading-[1.2] font-semibold tracking-tight text-slate-100">
+          {t('terminal.title')}
+        </h2>
         <p className="max-w-[52ch] text-base leading-[1.6] text-slate-400">
           {t('terminal.subtitle')}
         </p>

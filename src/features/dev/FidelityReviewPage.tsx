@@ -8,6 +8,7 @@ import type { DeviceData, FaceName } from '../../data/schemas';
 import { ChassisBuilder } from '../../three/builders/chassis/ChassisBuilder';
 import { Stage } from '../../three/Stage';
 import { detectSoftwareWebGL } from '../../three/glSupport';
+import { useSceneTheme } from '../../three/useSceneTheme';
 import { mm } from '../../three/constants';
 
 const FACE_PRESETS: Array<{ id: FaceName; label: string; dir: [number, number, number] }> = [
@@ -57,6 +58,7 @@ function CameraPresetRig({
 }
 
 export function FidelityReviewPage() {
+  const sceneTheme = useSceneTheme();
   const devices = useMemo(() => {
     const all = getDevices();
     return [...all].sort((a, b) => {
@@ -331,11 +333,14 @@ export function FidelityReviewPage() {
               )}
             </div>
 
-            <div className="relative flex-1 overflow-hidden rounded-[10px] bg-[#080C14]">
+            <div
+              className="relative flex-1 overflow-hidden rounded-[10px]"
+              style={{ backgroundColor: sceneTheme.isLight ? sceneTheme.bg : '#080C14' }}
+            >
               {isSoftwareGl ? (
                 <div className="flex h-full min-h-[360px] flex-col items-center justify-center gap-3 p-4">
                   <img
-                    src={`/thumbs/${device.id}-720.svg`}
+                    src={`/thumbs/${device.id}-720${sceneTheme.isLight ? '-light' : ''}.svg`}
                     alt={`${device.name} hardware preview`}
                     className="max-h-[280px] w-full object-contain"
                   />
@@ -349,10 +354,10 @@ export function FidelityReviewPage() {
                   dpr={[1, 2]}
                   camera={{ fov: 35, near: 0.05, far: 50, position: [0.3, 0.25, 0.9] }}
                 >
-                  <color attach="background" args={['#080c14']} />
-                  <ambientLight intensity={0.45} />
-                  <directionalLight position={[3, 4, 5]} intensity={1.6} castShadow />
-                  <directionalLight position={[-3, 2, -4]} intensity={0.7} />
+                  <color attach="background" args={[sceneTheme.isLight ? sceneTheme.bg : '#080c14']} />
+                  <ambientLight intensity={sceneTheme.isLight ? 0.65 : 0.45} />
+                  <directionalLight position={[3, 4, 5]} intensity={sceneTheme.isLight ? 1.45 : 1.6} castShadow />
+                  <directionalLight position={[-3, 2, -4]} intensity={sceneTheme.isLight ? 0.65 : 0.7} />
                   <Environment resolution={128} frames={1}>
                     <Lightformer
                       intensity={2.2}

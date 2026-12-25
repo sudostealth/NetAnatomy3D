@@ -23,6 +23,7 @@ import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { getDevicePartsTree } from '../data/partsTreeLoader';
 import { PartsLeaderOverlay } from './parts/PartsLeaderOverlay';
 import { useAppStore, type CameraPreset } from '../store/useAppStore';
+import { useSceneTheme } from './useSceneTheme';
 
 export interface ViewerHandle {
   resetCamera: () => void;
@@ -846,6 +847,7 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
   const bloomGlow = useAppStore((s) => s.bloomGlow);
   const materialDebugMode = useAppStore((s) => s.materialDebugMode);
 
+  const sceneTheme = useSceneTheme();
   const isBlueprint = renderMode === 'blueprint';
   const isSoftwareGl = useMemo(() => detectSoftwareWebGL(), []);
   const lowQuality = qualityMode === 'low' || isSoftwareGl;
@@ -954,7 +956,10 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
 
   if (!isWebGLAvailable() || contextLost) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-[#0a0e14] p-6 text-center">
+      <div
+        className="flex h-full w-full flex-col items-center justify-center p-6 text-center"
+        style={{ backgroundColor: sceneTheme.bg }}
+      >
         <p className="text-sm font-medium text-slate-200">
           {contextLost ? '3D WebGL context was interrupted.' : '3D WebGL context is disabled in this browser.'}
         </p>
@@ -974,7 +979,7 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
     );
   }
 
-  const bgHex = isBlueprint ? '#071326' : '#0a0e14';
+  const bgHex = isBlueprint ? sceneTheme.blueprintBg : sceneTheme.bg;
   const showMacroScaleBar = zoomPct >= 220;
   const scaleMmLabel =
     mmPer100Px < 2 ? `${mmPer100Px.toFixed(1)} mm` : `${Math.round(mmPer100Px)} mm`;
@@ -982,9 +987,8 @@ export const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
   return (
     <div
       ref={containerRef}
-      className={`relative h-full w-full select-none ${
-        isBlueprint ? 'bg-[#071326]' : 'bg-[#0a0e14]'
-      } ${measureMode ? 'cursor-crosshair' : moveToolActive ? 'cursor-grab active:cursor-grabbing' : ''}`}
+      style={{ backgroundColor: bgHex }}
+      className={`relative h-full w-full select-none ${measureMode ? 'cursor-crosshair' : moveToolActive ? 'cursor-grab active:cursor-grabbing' : ''}`}
       onDoubleClick={() => {
         if (!measureMode) triggerCameraReset();
       }}

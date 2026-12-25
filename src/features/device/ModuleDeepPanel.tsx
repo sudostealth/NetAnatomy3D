@@ -248,23 +248,23 @@ export function ModuleDeepPanel({
         <div className="h-44 w-full rounded border border-white/10 bg-[#0a0e14] p-2">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={reachData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }}>
-              <CartesianGrid stroke="#1e293b" strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="fiber" tick={{ fill: '#94a3b8', fontSize: 10 }} axisLine={{ stroke: '#334155' }} />
-              <YAxis tick={{ fill: '#94a3b8', fontSize: 10 }} axisLine={{ stroke: '#334155' }} />
+              <CartesianGrid stroke="var(--border-subtle)" strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="fiber" tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={{ stroke: 'var(--border-strong)' }} />
+              <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={{ stroke: 'var(--border-strong)' }} />
               <Tooltip
-                cursor={{ fill: 'rgba(56, 189, 248, 0.08)' }}
+                cursor={{ fill: 'rgba(14, 116, 144, 0.08)' }}
                 contentStyle={{
-                  backgroundColor: '#0b1018',
-                  borderColor: 'rgba(255,255,255,0.15)',
+                  backgroundColor: 'var(--surface-solid)',
+                  borderColor: 'var(--border-strong)',
                   borderRadius: '6px',
                   fontSize: '11px',
-                  color: '#f1f5f9',
+                  color: 'var(--text-primary)',
                 }}
                 formatter={(val) => [`${Number(val)} km`, 'Max Reach']}
               />
               <Bar dataKey="km" radius={[4, 4, 0, 0]}>
                 {reachData.map((entry, idx) => (
-                  <Cell key={idx} fill={entry.supported ? '#38bdf8' : '#334155'} />
+                  <Cell key={idx} fill={entry.supported ? '#0EA5E9' : 'var(--border-strong)'} />
                 ))}
               </Bar>
             </BarChart>

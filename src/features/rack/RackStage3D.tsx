@@ -8,6 +8,7 @@ import type { DeviceData } from '../../data/schemas';
 import { animate } from '../../anim';
 import { mm, HARDWARE_STANDARDS_MM } from '../../three/constants';
 import { detectSoftwareWebGL } from '../../three/glSupport';
+import { useSceneTheme } from '../../three/useSceneTheme';
 import { deriveCableGlowState } from '../../sim/physical/bindings';
 import {
   needsDeepRails,
@@ -1214,10 +1215,11 @@ export function RackStage3D({
   cameraView,
   cameraSignal,
 }: RackStage3DProps) {
+  const sceneTheme = useSceneTheme();
   const isSoftwareGl = useMemo(() => detectSoftwareWebGL(), []);
   const labelDomRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
-  const bgHex = '#0c1118';
+  const bgHex = sceneTheme.isLight ? sceneTheme.bg : '#0c1118';
   const isOutdoor = scene.sceneMode === 'outdoor-ftth';
   const cabDepth = getCabDepth(scene.rackHeightU);
   const fogNear = isOutdoor ? 11 : scene.rackHeightU === 42 ? 58 : 38;
@@ -1265,7 +1267,7 @@ export function RackStage3D({
   }, [scene, isOutdoor, deviceMap, cooling.alerts, selectedUid, cabDepth]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#0c1118]">
+    <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: bgHex }}>
       <Canvas
         frameloop="demand"
         dpr={isSoftwareGl ? 1 : [1, 2]}
@@ -1283,10 +1285,16 @@ export function RackStage3D({
 
         <StudioEnvironment />
 
-        <hemisphereLight args={['#c8daf2', '#1a2230', 0.9]} />
+        <hemisphereLight
+          args={[
+            sceneTheme.isLight ? '#ffffff' : '#c8daf2',
+            sceneTheme.isLight ? '#94a3b8' : '#1a2230',
+            sceneTheme.isLight ? 1.05 : 0.9,
+          ]}
+        />
         <directionalLight
           position={[14, 24, 18]}
-          intensity={2.05}
+          intensity={sceneTheme.isLight ? 1.75 : 2.05}
           castShadow={!isSoftwareGl}
           shadow-mapSize={[1024, 1024]}
           shadow-camera-left={-shadowExtent}
@@ -1296,15 +1304,32 @@ export function RackStage3D({
           shadow-camera-near={1}
           shadow-camera-far={95}
         />
-        <directionalLight position={[-12, 10, -14]} intensity={1.0} color="#a9c8f0" />
+        <directionalLight
+          position={[-12, 10, -14]}
+          intensity={sceneTheme.isLight ? 0.85 : 1.0}
+          color={sceneTheme.isLight ? '#e2e8f0' : '#a9c8f0'}
+        />
 
         {!isOutdoor && (
           <group>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
               <planeGeometry args={[140, 140]} />
-              <meshStandardMaterial color="#0f151e" roughness={0.9} metalness={0.05} />
+              <meshStandardMaterial
+                color={sceneTheme.isLight ? sceneTheme.floor : '#0f151e'}
+                roughness={sceneTheme.isLight ? 0.95 : 0.9}
+                metalness={sceneTheme.isLight ? 0.02 : 0.05}
+              />
             </mesh>
-            <gridHelper args={[64, 32, '#243040', '#16202c']} position={[0, 0.005, 0]} />
+            <gridHelper
+              key={sceneTheme.theme}
+              args={[
+                64,
+                32,
+                sceneTheme.isLight ? sceneTheme.gridMajor : '#243040',
+                sceneTheme.isLight ? sceneTheme.gridMinor : '#16202c',
+              ]}
+              position={[0, 0.005, 0]}
+            />
           </group>
         )}
 

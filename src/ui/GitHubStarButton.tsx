@@ -43,8 +43,8 @@ export function GitHubStarButton({
     if (reducedMotion || !starRef.current) return;
     animate(starRef.current, {
       rotate: 72,
-      scale: 1.15,
-      duration: 360,
+      scale: 1.12,
+      duration: 300,
       ease: ANIME_EASES.springSnap,
     });
   };
@@ -54,7 +54,7 @@ export function GitHubStarButton({
     animate(starRef.current, {
       rotate: 0,
       scale: 1,
-      duration: 300,
+      duration: 240,
       ease: ANIME_EASES.springGentle,
     });
   };
@@ -68,7 +68,7 @@ export function GitHubStarButton({
       aria-label={ariaLabel}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className={`group ${displayClass} h-9 items-center justify-center gap-1.5 rounded-full border border-white/[0.1] bg-[#111827]/88 px-3 text-[14px] font-medium text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-[border-color,background-color,box-shadow,color] duration-[220ms] ease-out hover:border-[#5EEAD4]/50 hover:bg-[#172033] hover:text-[#5EEAD4] hover:shadow-[0_0_22px_-4px_rgba(34,211,238,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4] ${
+      className={`group ${displayClass} h-9 items-center justify-center gap-1.5 rounded-[8px] border border-white/[0.1] bg-[#111419] px-3 text-[14px] font-medium text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-[border-color,background-color,color] duration-[180ms] ease-out hover:border-[#22D3EE]/45 hover:bg-[#1A1F27] hover:text-[#22D3EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE] ${
         fullWidth ? 'w-full h-11 text-[15px] gap-2' : ''
       } ${className}`}
     >

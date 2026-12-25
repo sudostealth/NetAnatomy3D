@@ -11,7 +11,6 @@ export {
 } from './homeAnimBus';
 export { ScrollFiberProgress } from './ScrollFiberProgress';
 export { RackUnitNav, HOME_RACK_SECTIONS } from './RackUnitNav';
-export { CustomCursor } from './CustomCursor';
 export { WordSplitReveal } from './WordSplitReveal';
 export { LinkUpCard } from './LinkUpCard';
 export { MagneticButton } from './MagneticButton';

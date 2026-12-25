@@ -421,7 +421,7 @@ export function RackLabPage() {
 
         {/* Top-left floating HUD toolbar (solid 85%+ backing for crisp contrast) */}
         <div className="pointer-events-none absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#0B1220]/90 p-1.5 backdrop-blur-md">
+          <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-[12px] border border-white/[0.08] bg-[#0B0F17]/94 p-1.5">
             <button
               type="button"
               onClick={() => setScene((s) => ({ ...s, sceneMode: 'indoor-rack' }))}
@@ -451,7 +451,7 @@ export function RackLabPage() {
             </button>
           </div>
 
-          <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-lg border border-slate-700/80 bg-[#0B1220]/90 p-1.5 backdrop-blur-md">
+          <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-[12px] border border-white/[0.08] bg-[#0B0F17]/94 p-1.5">
             {(['iso', 'front', 'rear'] as RackCameraView[]).map((v) => (
               <button
                 key={v}
@@ -526,7 +526,7 @@ export function RackLabPage() {
         </div>
 
         {/* Bottom-left live telemetry chip */}
-        <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-700/80 bg-[#0B1220]/90 px-3 py-1.5 text-[13px] backdrop-blur-md">
+        <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-2 rounded-[12px] border border-white/[0.08] bg-[#0B0F17]/94 px-3 py-1.5 text-[13px]">
           <span className="font-semibold text-[#E8ECF2]">{scene.name}</span>
           <span className="text-slate-600">|</span>
           <span className="font-mono text-teal-300">
@@ -1283,7 +1283,7 @@ export function RackLabPage() {
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 font-mono font-semibold text-[#E8ECF2]">
                           <span
-                            className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[12px] ${badgeClass}`}
+                            className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[13px] ${badgeClass}`}
                           >
                             <Icon className="h-3.5 w-3.5" />
                             {ev.verdict}
@@ -1379,7 +1379,7 @@ export function RackLabPage() {
                       <tr key={i} className="border-b border-slate-800/60 last:border-b-0">
                         <td className="px-2.5 py-2 text-[#E8ECF2]">
                           <div className="font-medium">{r.label}</div>
-                          <div className="text-[12px] text-[#8794A6]">{r.category}</div>
+                          <div className="text-[13px] text-[#8794A6]">{r.category}</div>
                         </td>
                         <td className="px-2 py-2 text-right font-mono text-[#E8ECF2]">{r.qty}</td>
                         <td className="px-2 py-2 text-right font-mono text-teal-300">

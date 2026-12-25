@@ -33,6 +33,16 @@ export default defineConfig(() => {
         '@': path.resolve(import.meta.dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          chunkFileNames: (chunkInfo) =>
+            chunkInfo.name === 'errors'
+              ? 'assets/i18n-bn-notices-[hash].js'
+              : 'assets/[name]-[hash].js',
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.

@@ -2,55 +2,80 @@ import { useEffect, useRef } from 'react';
 import { utils, useAmbientMotionEnabled } from '../../../anim';
 
 /**
- * Thin fiber scroll-progress line directly under the sticky header.
- * Synchronized smoothly with page scroll via utils.damp inside a single rAF ticker.
+ * Thin optical-bus scroll-progress bar directly under the sticky header.
+ * Uses GPU-composited scaleX + translateX (no style.left layout/paint per frame).
  */
 export function ScrollFiberProgress() {
+  const trackRef = useRef<HTMLDivElement>(null);
   const strandRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLSpanElement>(null);
   const ambientEnabled = useAmbientMotionEnabled();
 
   useEffect(() => {
     const strand = strandRef.current;
-    if (!strand) return;
+    const track = trackRef.current;
+    if (!strand || !track) return;
 
     let current = 0;
     let target = 0;
+    let trackW = track.clientWidth || window.innerWidth;
     let rafId = 0;
+    let running = false;
+
+    const applyVisual = (val: number) => {
+      strand.style.transform = `scaleX(${val})`;
+      if (headRef.current) {
+        headRef.current.style.transform = `translate3d(${(val * trackW).toFixed(1)}px, -50%, 0) translateX(-50%)`;
+        headRef.current.style.opacity = val < 0.01 ? '0.2' : val > 0.99 ? '0.45' : '1';
+      }
+    };
 
     const computeTarget = () => {
+      trackW = track.clientWidth || window.innerWidth;
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       target = Math.max(0, Math.min(1, window.scrollY / max));
     };
 
     const tick = () => {
-      if (document.hidden) {
-        rafId = requestAnimationFrame(tick);
-        return;
-      }
-      computeTarget();
       current = ambientEnabled ? utils.damp(current, target, 12, 0.016) : target;
-      strand.style.transform = `scaleX(${current})`;
-      if (headRef.current) {
-        headRef.current.style.left = `${(current * 100).toFixed(2)}%`;
-        headRef.current.style.opacity =
-          current < 0.01 ? '0.2' : current > 0.99 ? '0.5' : '1';
+      applyVisual(current);
+      if (Math.abs(current - target) < 0.0005) {
+        current = target;
+        applyVisual(current);
+        running = false;
+        rafId = 0;
+        return;
       }
       rafId = requestAnimationFrame(tick);
     };
 
-    computeTarget();
-    window.addEventListener('scroll', computeTarget, { passive: true });
-    rafId = requestAnimationFrame(tick);
+    const onScrollOrResize = () => {
+      computeTarget();
+      if (!ambientEnabled) {
+        current = target;
+        applyVisual(current);
+        return;
+      }
+      if (!running) {
+        running = true;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    onScrollOrResize();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', computeTarget);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
     };
   }, [ambientEnabled]);
 
   return (
     <div
+      ref={trackRef}
       aria-hidden="true"
       data-testid="scroll-fiber-progress"
       className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-white/[0.04]"
@@ -58,13 +83,13 @@ export function ScrollFiberProgress() {
       <div
         ref={strandRef}
         style={{ transformOrigin: '0% 50%', transform: 'scaleX(0)' }}
-        className="h-full w-full bg-gradient-to-r from-[#22D3EE]/35 via-[#22D3EE] to-[#A78BFA]/85"
+        className="h-full w-full bg-gradient-to-r from-[#22D3EE]/35 via-[#22D3EE] to-[#5EEAD4]"
       />
       {ambientEnabled && (
         <span
           ref={headRef}
-          style={{ left: '0%', opacity: 0.25 }}
-          className="absolute top-1/2 h-[6px] w-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#67E8F9] shadow-[0_0_10px_2px_rgba(34,211,238,0.85)]"
+          style={{ left: 0, top: '50%', opacity: 0.25 }}
+          className="absolute h-[3px] w-[14px] rounded-[1px] bg-[#5EEAD4] will-change-transform"
         />
       )}
     </div>

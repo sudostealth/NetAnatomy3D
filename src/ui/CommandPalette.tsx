@@ -16,6 +16,7 @@ import { localizeFaultScenario, localizeLesson } from '../data/i18n';
 import { useAppStore } from '../store/useAppStore';
 import { animate, ANIME_DURATIONS, ANIME_EASES, stagger, useMotionReduced } from '../anim';
 import { Kbd } from './primitives';
+import { useFocusTrap } from './useFocusTrap';
 
 interface CommandItem {
   id: string;
@@ -41,6 +42,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const reduced = useMotionReduced();
   const backdropRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(open, modalRef);
 
   const allItems = useMemo<CommandItem[]>(() => {
     const groups: CommandItem[] = CATALOG_GROUPS.map((g) => ({

@@ -4,6 +4,7 @@ import { useThree } from '@react-three/fiber';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 import type { LightingPreset } from '../store/useAppStore';
+import { useSceneTheme } from './useSceneTheme';
 
 interface LightsProps {
   lowQuality: boolean;
@@ -70,16 +71,20 @@ export function Lights({
   maxExtentMm = 450,
 }: LightsProps) {
   const { gl, scene, invalidate } = useThree();
+  const sceneTheme = useSceneTheme();
   const rig = PRESET_RIG[preset] ?? PRESET_RIG.studio;
   const boost = studioBoost ? 1.12 : 1;
   const shadowScale = Math.max(1, maxExtentMm / 500);
+  const envScale = sceneTheme.isLight ? 0.88 : 1;
 
   useEffect(() => {
     const pmremGenerator = new THREE.PMREMGenerator(gl);
     const roomEnv = new RoomEnvironment();
     const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
     scene.environment = envTarget.texture;
-    scene.environmentIntensity = blueprintMode ? 0.22 : rig.env * boost;
+    scene.environmentIntensity = blueprintMode
+      ? sceneTheme.isLight ? 0.34 : 0.22
+      : rig.env * boost * envScale;
     invalidate();
 
     return () => {
@@ -88,15 +93,17 @@ export function Lights({
       roomEnv.dispose();
       pmremGenerator.dispose();
     };
-  }, [blueprintMode, boost, gl, invalidate, rig.env, scene]);
+  }, [blueprintMode, boost, envScale, gl, invalidate, rig.env, scene, sceneTheme.isLight]);
 
   return (
     <>
       <hemisphereLight
         args={[
-          blueprintMode ? '#dbeafe' : '#bdd4f0',
-          '#11161f',
-          blueprintMode ? 0.68 : rig.hemi * boost,
+          blueprintMode ? '#dbeafe' : sceneTheme.isLight ? '#ffffff' : '#bdd4f0',
+          sceneTheme.isLight ? '#94a3b8' : '#11161f',
+          blueprintMode
+            ? sceneTheme.isLight ? 0.92 : 0.68
+            : rig.hemi * boost * (sceneTheme.isLight ? 1.6 : 1),
         ]}
       />
       <directionalLight

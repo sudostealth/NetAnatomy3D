@@ -252,11 +252,11 @@ export function ServicesInstrumentsLabPage() {
             <span className="font-mono text-xs text-slate-400">{cross.otdr.events.length} event(s)</span>
           </div>
           <svg viewBox="0 0 580 155" className="h-[155px] w-full rounded bg-[#090E18]">
-            <line x1="30" y1="18" x2="30" y2="133" stroke="#334155" strokeWidth="1" />
-            <line x1="30" y1="133" x2="550" y2="133" stroke="#334155" strokeWidth="1" />
-            <path d={otdrPathD} fill="none" stroke="#22D3EE" strokeWidth="2.5" />
-            <text x="34" y="147" fill="#94A3B8" fontSize="11" fontFamily="monospace">0 km</text>
-            <text x="515" y="147" fill="#94A3B8" fontSize="11" fontFamily="monospace">{cross.otdr.totalLengthKm} km</text>
+            <line x1="30" y1="18" x2="30" y2="133" stroke="var(--border-strong)" strokeWidth="1" />
+            <line x1="30" y1="133" x2="550" y2="133" stroke="var(--border-strong)" strokeWidth="1" />
+            <path d={otdrPathD} fill="none" stroke="var(--accent-primary)" strokeWidth="2.5" />
+            <text x="34" y="147" fill="var(--text-muted)" fontSize="11" fontFamily="monospace">0 km</text>
+            <text x="515" y="147" fill="var(--text-muted)" fontSize="11" fontFamily="monospace">{cross.otdr.totalLengthKm} km</text>
           </svg>
           <div className="flex flex-wrap gap-2 font-mono text-xs text-slate-300">
             <span className="rounded bg-[#111827] px-2 py-1">OLS: {ols.wavelengthNm} nm ({ols.modulation})</span>

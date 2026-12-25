@@ -16,8 +16,7 @@ import {
   useAmbientMotionEnabled,
   useMotionReduced,
 } from '../anim';
-import { animateLinesReveal, animateScrambleOrFade } from '../anim/text';
-import { DotGridCanvas } from '../anim/DotGridCanvas';
+import { animateLinesReveal } from '../anim/text';
 import { RingCursor } from '../anim/RingCursor';
 import {
   getBrands,
@@ -27,6 +26,7 @@ import {
 } from '../data/loader';
 import { CATALOG_GROUPS, countDevicesByGroup } from '../data/categories';
 import { useLocale } from '../lib/i18nFormat';
+import { countPhysicalPorts } from '../lib/deviceCounts';
 import { HeroTopology3D } from '../three/HeroTopology3D';
 import { Card } from './primitives';
 import {
@@ -40,19 +40,16 @@ import {
   SignalStat,
   TiltTeaserCard,
   WordSplitReveal,
-  triggerPing,
-  useHomeAnim,
 } from '../features/home/anim';
 
 const LEARN_META = [
   { to: '/learn?tab=lessons&lesson=cables-connectors', icon: Cable, accent: 'text-[#22D3EE]' },
-  { to: '/learn?tab=lessons&lesson=optics-sfp', icon: Cpu, accent: 'text-[#A78BFA]' },
+  { to: '/learn?tab=lessons&lesson=optics-sfp', icon: Cpu, accent: 'text-[#EAB308]' },
   { to: '/learn?tab=lessons&lesson=pon-architecture', icon: Layers, accent: 'text-[#34D399]' },
 ] as const;
 
 function LandingPageContent() {
   const { t, n } = useLocale('home');
-  const { disableRichMotion } = useHomeAnim();
   const reduced = useMotionReduced();
   const ambientEnabled = useAmbientMotionEnabled();
 
@@ -68,7 +65,7 @@ function LandingPageContent() {
   const rules = useMemo(() => getCompatibilityRules(), []);
 
   const totalPorts = useMemo(
-    () => devices.reduce((acc, d) => acc + d.ports.length, 0),
+    () => devices.reduce((acc, d) => acc + countPhysicalPorts(d), 0),
     [devices],
   );
 
@@ -80,23 +77,14 @@ function LandingPageContent() {
     body: string;
   }>) || [];
 
-  // Hero eyebrow scrambleText (or Bangla fade-up) + sub-text splitText lines
+  // Sub-text reveal (eyebrow stays crisp & legible — no matrix scramble glyphs)
   useEffect(() => {
     const cleanups: Array<() => void> = [];
-    if (eyebrowRef.current) {
-      cleanups.push(
-        animateScrambleOrFade(eyebrowRef.current, t('eyebrow'), {
-          duration: 720,
-          cursor: '░▒▓█',
-          reduced,
-        }),
-      );
-    }
     if (subRef.current) {
       cleanups.push(
         animateLinesReveal(subRef.current, {
-          delay: 180,
-          staggerMs: 65,
+          delay: 140,
+          staggerMs: 55,
           reduced,
         }),
       );
@@ -104,7 +92,7 @@ function LandingPageContent() {
     return () => {
       for (const fn of cleanups) fn();
     };
-  }, [reduced, t]);
+  }, [reduced]);
 
   // Single glowing packet traversing hero fiber path via Anime.js createMotionPath every ~5 s
   useEffect(() => {
@@ -149,15 +137,6 @@ function LandingPageContent() {
     };
   }, [reduced]);
 
-  const handleHeroEmptyClick = (e: React.MouseEvent<HTMLElement>) => {
-    if (disableRichMotion) return;
-    const target = e.target as HTMLElement;
-    if (target.closest('a, button, input, textarea, [data-testid="hero-3d-stage"]')) {
-      return;
-    }
-    triggerPing(e.clientX, e.clientY);
-  };
-
   return (
     <>
       <RingCursor />
@@ -167,55 +146,40 @@ function LandingPageContent() {
         {/* HERO with 21x11 Anime.js DotGridCanvas + createMotionPath fiber packet */}
         <section
           id="hero"
-          onClick={handleHeroEmptyClick}
-          className="relative overflow-hidden pt-10 pb-10 md:pt-16 md:pb-14"
+          className="relative overflow-hidden pt-10 pb-10 md:pt-14 md:pb-12"
         >
-          {/* 21x11 Geometric Interactive Dot Grid */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 opacity-75"
-            style={{
-              WebkitMaskImage:
-                'radial-gradient(ellipse 82% 76% at 62% 48%, black 22%, transparent 94%)',
-              maskImage:
-                'radial-gradient(ellipse 82% 76% at 62% 48%, black 22%, transparent 94%)',
-            }}
-          >
-            <DotGridCanvas cols={21} rows={11} variant="hero" interactiveClick />
-          </div>
-
-          {/* Single subtle fiber SVG with traveling motion-path packet every ~5s */}
+          {/* Single subtle SMF fiber SVG with traveling motion-path packet every ~5s */}
           {ambientEnabled && (
             <svg
               aria-hidden="true"
               viewBox="0 0 1200 180"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-x-0 bottom-6 -z-10 h-32 w-full opacity-55"
+              className="pointer-events-none absolute inset-x-0 bottom-8 -z-10 h-28 w-full opacity-40"
             >
               <path
                 ref={heroFiberRef}
                 d="M -20 130 C 260 150, 420 20, 740 70 C 960 104, 1080 32, 1220 56"
                 fill="none"
-                stroke="rgba(34,211,238,0.16)"
+                stroke="rgba(234,179,8,0.22)"
                 strokeWidth="1.2"
               />
               <circle
                 ref={heroPacketRef}
                 cx="0"
                 cy="0"
-                r="4"
-                fill="#67E8F9"
-                style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.95))' }}
+                r="3.5"
+                fill="#22D3EE"
               />
             </svg>
           )}
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="space-y-6 rounded-[20px] bg-[#0B0F17]/84 p-5 sm:p-6 backdrop-blur-[4px] lg:col-span-5">
+            <div className="space-y-6 lg:col-span-5">
               <p
                 ref={eyebrowRef}
-                className="ty-eyebrow min-h-[20px]"
+                className="ty-eyebrow inline-flex items-center gap-2 font-mono text-[13px] text-[#22D3EE]"
               >
+                <span className="h-1.5 w-1.5 rounded-[1px] bg-[#EAB308]" aria-hidden="true" />
                 {t('eyebrow')}
               </p>
 
@@ -251,26 +215,26 @@ function LandingPageContent() {
 
           <div
             data-testid="hero-stats"
-            className="mt-10 space-y-3 rounded-[14px] border-t border-white/[0.08] bg-[#0B0F17]/86 px-4 py-5 text-[15px] text-[var(--text-secondary)]"
+            className="mt-10 space-y-3 border-t border-white/[0.08] py-5 text-[15px] text-[var(--text-secondary)]"
           >
             <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
               <SignalStat target={devices.length} label={t('stats.devices')} strength={0.92} delay={0} />
-              <span className="hidden h-1 w-1 rounded-full bg-slate-500 sm:inline-block" aria-hidden="true" />
+              <span className="hidden h-1 w-1 rounded-full bg-slate-600 sm:inline-block" aria-hidden="true" />
               <SignalStat target={totalPorts} label={t('stats.ports')} strength={0.96} delay={0.08} />
-              <span className="hidden h-1 w-1 rounded-full bg-slate-500 sm:inline-block" aria-hidden="true" />
+              <span className="hidden h-1 w-1 rounded-full bg-slate-600 sm:inline-block" aria-hidden="true" />
               <SignalStat target={modules.length} label={t('stats.modules')} strength={0.78} delay={0.16} />
-              <span className="hidden h-1 w-1 rounded-full bg-slate-500 sm:inline-block" aria-hidden="true" />
+              <span className="hidden h-1 w-1 rounded-full bg-slate-600 sm:inline-block" aria-hidden="true" />
               <SignalStat target={rules.length} label={t('stats.rules')} strength={0.85} delay={0.24} />
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-white/[0.06] pt-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 border-t border-white/[0.06] pt-3.5">
               {(() => {
                 const groupCounts = countDevicesByGroup(devices);
                 return CATALOG_GROUPS.map((group) => (
                   <Link
                     key={group.id}
                     to={`/catalog?group=${group.id}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#111827]/85 px-3 py-1 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[#5EEAD4]/40 hover:text-[#5EEAD4]"
+                    className="inline-flex items-center gap-2 rounded-[8px] border border-white/[0.08] bg-[#111419] px-3 py-1 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[#22D3EE]/40 hover:text-[#22D3EE]"
                   >
                     <span>{t(group.homeStatKey)}</span>
                     <span
@@ -296,11 +260,9 @@ function LandingPageContent() {
         <section id="learn" className="py-14 md:py-20 space-y-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
-              <WordSplitReveal
-                text={t('learnSection.title')}
-                as="h2"
-                className="text-[var(--text-h2)] leading-[var(--leading-h2)] font-semibold tracking-[var(--tracking-h2)] text-[var(--text-primary)]"
-              />
+              <h2 className="text-[var(--text-h2)] leading-[var(--leading-h2)] font-semibold tracking-[var(--tracking-h2)] text-[var(--text-primary)]">
+                {t('learnSection.title')}
+              </h2>
               <p className="max-w-[66ch] text-[16px] text-[var(--text-secondary)]">
                 {t('learnSection.subtitle')}
               </p>
@@ -323,10 +285,10 @@ function LandingPageContent() {
                 <LinkUpCard key={item.step} delay={idx * 0.08} ledPosition="top-right">
                   <TiltTeaserCard variant="learn" className="h-full">
                     <Link to={meta.to} data-cursor="link" className="block h-full">
-                      <Card className="h-full space-y-4 p-6 pb-10 transition-colors hover:bg-[#172033]">
+                      <Card className="h-full space-y-4 p-6 pb-10 transition-colors hover:bg-[#1A1F27]">
                         <div className="flex items-center justify-between pr-4">
                           <span
-                            className={`inline-flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#172033] ${meta.accent}`}
+                            className={`inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-white/[0.08] bg-[#08090C] ${meta.accent}`}
                           >
                             <Icon className="h-5 w-5" aria-hidden="true" />
                           </span>
@@ -355,11 +317,9 @@ function LandingPageContent() {
         {/* 4. FIND FAULTS LIKE A NOC ENGINEER */}
         <section className="py-14 md:py-20 grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-5">
-            <WordSplitReveal
-              text={t('faultTeaser.title')}
-              as="h2"
-              className="text-[var(--text-h2)] leading-[var(--leading-h2)] font-semibold tracking-[var(--tracking-h2)] text-[var(--text-primary)]"
-            />
+            <h2 className="text-[var(--text-h2)] leading-[var(--leading-h2)] font-semibold tracking-[var(--tracking-h2)] text-[var(--text-primary)]">
+              {t('faultTeaser.title')}
+            </h2>
             <p className="max-w-[52ch] text-[16px] leading-[1.62] text-[var(--text-secondary)]">
               {t('faultTeaser.subtitle')}
             </p>
@@ -376,9 +336,18 @@ function LandingPageContent() {
           </div>
 
           <div className="lg:col-span-7">
-            <LinkUpCard ledPosition="top-left">
-              <TiltTeaserCard variant="fault">
-                <Card className="p-6 sm:p-7 space-y-4">
+            <LinkUpCard>
+              <TiltTeaserCard
+                variant="fault"
+                faultState={
+                  pickedFaultChoice === 'b'
+                    ? 'ok'
+                    : pickedFaultChoice === 'a'
+                      ? 'warn'
+                      : 'idle'
+                }
+              >
+                <Card bordered className="p-6 sm:p-7 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 pr-20">
                     <span
                       data-readout
@@ -399,10 +368,10 @@ function LandingPageContent() {
                       type="button"
                       data-cursor="button"
                       onClick={() => setPickedFaultChoice('a')}
-                      className={`rounded-[12px] px-4 py-3 text-left text-[15px] transition-colors cursor-pointer ${
+                      className={`rounded-[8px] px-4 py-3 text-left text-[15px] transition-colors cursor-pointer ${
                         pickedFaultChoice === 'a'
                           ? 'border border-[#FBBF24]/40 bg-[#FBBF24]/14 text-[#FDE68A]'
-                          : 'bg-[#172033]/85 text-[var(--text-primary)] hover:bg-[#1E293B]'
+                          : 'border border-white/[0.08] bg-[#1A1F27]/85 text-[var(--text-primary)] hover:bg-[#222833]'
                       }`}
                     >
                       {t('faultTeaser.choiceA')}
@@ -411,10 +380,10 @@ function LandingPageContent() {
                       type="button"
                       data-cursor="button"
                       onClick={() => setPickedFaultChoice('b')}
-                      className={`rounded-[12px] px-4 py-3 text-left text-[15px] transition-colors cursor-pointer ${
+                      className={`rounded-[8px] px-4 py-3 text-left text-[15px] transition-colors cursor-pointer ${
                         pickedFaultChoice === 'b'
                           ? 'border border-[#34D399]/40 bg-[#34D399]/14 text-[#A7F3D0]'
-                          : 'bg-[#172033]/85 text-[var(--text-primary)] hover:bg-[#1E293B]'
+                          : 'border border-white/[0.08] bg-[#1A1F27]/85 text-[var(--text-primary)] hover:bg-[#222833]'
                       }`}
                     >
                       {t('faultTeaser.choiceB')}
@@ -445,13 +414,11 @@ function LandingPageContent() {
         {/* 6. BUILT FOR BANGLADESHI ISP WORKFLOWS */}
         <section ref={bdBannerRef} className="py-14 md:py-20">
           <LinkUpCard>
-            <div className="flex flex-col gap-6 rounded-[20px] bg-gradient-to-r from-[#111827]/92 via-[#111827]/88 to-[#172033]/86 px-7 py-10 sm:px-10 sm:py-12 md:flex-row md:items-center md:justify-between shadow-[var(--shadow-calm)]">
+            <div className="flex flex-col gap-6 rounded-[12px] border border-white/[0.08] border-t-white/[0.15] bg-[#111419] px-7 py-9 sm:px-10 sm:py-10 md:flex-row md:items-center md:justify-between shadow-[var(--shadow-calm)]">
               <div className="space-y-2.5 max-w-[66ch]">
-                <WordSplitReveal
-                  text={t('bdBanner.title')}
-                  as="h2"
-                  className="text-[var(--text-h2)] leading-[var(--leading-h2)] font-semibold tracking-[var(--tracking-h2)] text-[var(--text-primary)]"
-                />
+                <h2 className="text-[var(--text-h2)] leading-[var(--leading-h2)] font-semibold tracking-[var(--tracking-h2)] text-[var(--text-primary)]">
+                  {t('bdBanner.title')}
+                </h2>
                 <p className="text-[16px] leading-[1.62] text-[var(--text-secondary)]">
                   {t('bdBanner.subtitle')}
                 </p>

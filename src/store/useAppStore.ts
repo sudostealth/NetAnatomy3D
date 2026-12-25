@@ -5,17 +5,38 @@ import type { LedScenarioId, LedSizeBoost } from '../three/led/types';
 
 export type QualityMode = 'high' | 'low';
 export type AppLanguage = 'en' | 'bn';
+export type AppTheme = 'dark' | 'light';
 
 export const LANG_STORAGE_KEY = 'netanatomy:lang';
 export const BN_DIGITS_STORAGE_KEY = 'netanatomy:bn-digits';
 export const ANIM_PAUSED_STORAGE_KEY = 'netanatomy:anim-paused';
+export const THEME_STORAGE_KEY = 'netanatomy:theme';
 
-function readStoredAnimPaused(): boolean {
-  if (typeof window === 'undefined') return false;
+function clearStoredAnimPaused(): void {
+  if (typeof window === 'undefined') return;
   try {
-    return window.localStorage.getItem(ANIM_PAUSED_STORAGE_KEY) === 'true';
+    window.localStorage.removeItem(ANIM_PAUSED_STORAGE_KEY);
   } catch {
-    return false;
+    // ignore storage errors
+  }
+}
+
+export function applyThemeToDom(theme: AppTheme): void {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  root.classList.toggle('dark', theme === 'dark');
+  root.classList.toggle('light', theme === 'light');
+  root.style.colorScheme = theme;
+}
+
+function readStoredTheme(): AppTheme {
+  if (typeof window === 'undefined') return 'dark';
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return saved === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
   }
 }
 
@@ -114,6 +135,7 @@ interface AppState {
   exposureDiagnostic: boolean;
   language: AppLanguage;
   useBanglaDigits: boolean;
+  theme: AppTheme;
   animationsPaused: boolean;
   compareIds: string[];
   setSelectedDeviceId: (id: string) => void;
@@ -164,6 +186,8 @@ interface AppState {
   setExposureDiagnostic: (enabled: boolean) => void;
   setLanguage: (lang: AppLanguage) => void;
   setUseBanglaDigits: (enabled: boolean) => void;
+  setTheme: (theme: AppTheme) => void;
+  toggleTheme: () => void;
   setAnimationsPaused: (paused: boolean) => void;
   toggleCompareId: (id: string) => void;
   clearCompareIds: () => void;
@@ -189,6 +213,10 @@ function writeSessionPoses(poses: Record<string, SavedCameraPose>) {
     // ignore storage errors
   }
 }
+
+clearStoredAnimPaused();
+const initialTheme = readStoredTheme();
+applyThemeToDom(initialTheme);
 
 export const useAppStore = create<AppState>((set) => ({
   selectedDeviceId: 'test-calibration-cube',
@@ -244,7 +272,8 @@ export const useAppStore = create<AppState>((set) => ({
   exposureDiagnostic: false,
   language: readStoredLanguage(),
   useBanglaDigits: readStoredBnDigits(),
-  animationsPaused: readStoredAnimPaused(),
+  theme: initialTheme,
+  animationsPaused: false,
   compareIds: ['mikrotik-ccr2004-1g-12s-2xs', 'mikrotik-ccr2116-12g-4s+'],
   setSelectedDeviceId: (id) =>
     set({
@@ -408,15 +437,33 @@ export const useAppStore = create<AppState>((set) => ({
     }
     set({ useBanglaDigits });
   },
-  setAnimationsPaused: (animationsPaused) => {
+  setTheme: (theme) => {
     if (typeof window !== 'undefined') {
       try {
-        window.localStorage.setItem(ANIM_PAUSED_STORAGE_KEY, String(animationsPaused));
+        window.localStorage.setItem(THEME_STORAGE_KEY, theme);
       } catch {
         // ignore storage errors
       }
     }
-    set({ animationsPaused });
+    applyThemeToDom(theme);
+    set({ theme });
+  },
+  toggleTheme: () =>
+    set((state) => {
+      const next: AppTheme = state.theme === 'dark' ? 'light' : 'dark';
+      if (typeof window !== 'undefined') {
+        try {
+          window.localStorage.setItem(THEME_STORAGE_KEY, next);
+        } catch {
+          // ignore storage errors
+        }
+      }
+      applyThemeToDom(next);
+      return { theme: next };
+    }),
+  setAnimationsPaused: () => {
+    clearStoredAnimPaused();
+    set({ animationsPaused: false });
   },
   toggleCompareId: (id) =>
     set((state) => {

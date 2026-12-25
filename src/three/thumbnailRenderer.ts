@@ -9,6 +9,7 @@ const THUMB_HEIGHT = 180;
 const thumbnailCache = new Map<string, string>();
 const pendingQueue: Array<{
   device: DeviceData;
+  theme: 'dark' | 'light';
   resolve: (url: string) => void;
 }> = [];
 let isProcessing = false;
@@ -33,8 +34,12 @@ function categoryAccentHex(category: DeviceData['category']): string {
   }
 }
 
-function buildFallbackSvgDataUrl(device: DeviceData): string {
-  return buildDeviceThumbnailDataUrl(device);
+function cacheKey(deviceId: string, theme: 'dark' | 'light'): string {
+  return `${deviceId}:${theme}`;
+}
+
+function buildFallbackSvgDataUrl(device: DeviceData, theme: 'dark' | 'light'): string {
+  return buildDeviceThumbnailDataUrl(device, theme);
 }
 
 function ensureOffscreenContext() {
@@ -79,10 +84,11 @@ function ensureOffscreenContext() {
   }
 }
 
-function renderDeviceIntoOffscreen(device: DeviceData): string {
+function renderDeviceIntoOffscreen(device: DeviceData, theme: 'dark' | 'light'): string {
   if (!sharedRenderer || !sharedScene || !sharedCamera) {
-    return buildFallbackSvgDataUrl(device);
+    return buildFallbackSvgDataUrl(device, theme);
   }
+  sharedScene.background = new THREE.Color(theme === 'light' ? '#DCE2EB' : '#080d1a');
 
   const group = new THREE.Group();
   const scale = 0.004;
@@ -157,7 +163,12 @@ function renderDeviceIntoOffscreen(device: DeviceData): string {
   }
 
   // Ground subtle grid plane under miniature chassis
-  const grid = new THREE.GridHelper(3.4, 14, '#1e3a5f', '#0f172a');
+  const grid = new THREE.GridHelper(
+    3.4,
+    14,
+    theme === 'light' ? '#8A99AE' : '#1e3a5f',
+    theme === 'light' ? '#BCC7D6' : '#0f172a',
+  );
   grid.position.y = -h * 0.55;
   group.add(grid);
 
@@ -189,12 +200,13 @@ function drainQueue() {
     while (pendingQueue.length > 0) {
       const next = pendingQueue.shift();
       if (!next) break;
-      const cached = thumbnailCache.get(next.device.id);
+      const key = cacheKey(next.device.id, next.theme);
+      const cached = thumbnailCache.get(key);
       if (cached) {
         next.resolve(cached);
       } else {
-        const svgUrl = buildFallbackSvgDataUrl(next.device);
-        thumbnailCache.set(next.device.id, svgUrl);
+        const svgUrl = buildFallbackSvgDataUrl(next.device, next.theme);
+        thumbnailCache.set(key, svgUrl);
         next.resolve(svgUrl);
       }
     }
@@ -209,12 +221,13 @@ function drainQueue() {
   }
 
   requestAnimationFrame(() => {
-    const cached = thumbnailCache.get(next.device.id);
+    const key = cacheKey(next.device.id, next.theme);
+    const cached = thumbnailCache.get(key);
     if (cached) {
       next.resolve(cached);
     } else {
-      const url = renderDeviceIntoOffscreen(next.device);
-      thumbnailCache.set(next.device.id, url);
+      const url = renderDeviceIntoOffscreen(next.device, next.theme);
+      thumbnailCache.set(key, url);
       next.resolve(url);
     }
     isProcessing = false;
@@ -224,18 +237,25 @@ function drainQueue() {
   });
 }
 
-export function getCachedDeviceThumbnail(deviceId: string): string | undefined {
-  return thumbnailCache.get(deviceId);
+export function getCachedDeviceThumbnail(
+  deviceId: string,
+  theme: 'dark' | 'light' = 'dark',
+): string | undefined {
+  return thumbnailCache.get(cacheKey(deviceId, theme));
 }
 
-export function requestDeviceThumbnail(device: DeviceData): Promise<string> {
-  const cached = thumbnailCache.get(device.id);
+export function requestDeviceThumbnail(
+  device: DeviceData,
+  theme: 'dark' | 'light' = 'dark',
+): Promise<string> {
+  const key = cacheKey(device.id, theme);
+  const cached = thumbnailCache.get(key);
   if (cached) {
     return Promise.resolve(cached);
   }
 
   return new Promise((resolve) => {
-    pendingQueue.push({ device, resolve });
+    pendingQueue.push({ device, theme, resolve });
     drainQueue();
   });
 }

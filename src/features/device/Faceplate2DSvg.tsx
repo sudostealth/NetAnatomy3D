@@ -5,6 +5,7 @@ import type { ReferenceDevice, ReferenceElement } from '../../data/referenceSche
 import type { DeviceHotspotView } from '../../data/loader';
 import type { FaceName } from '../../data/schemas';
 import { FACE_LABELS, FACE_NAMES } from '../../three/builders/chassis/faceCoordinates';
+import { useAppStore } from '../../store/useAppStore';
 
 interface Faceplate2DSvgProps {
   deviceName: string;
@@ -46,6 +47,16 @@ export function Faceplate2DSvg({
   onHoverCallout,
   onRequestReport,
 }: Faceplate2DSvgProps) {
+  const theme = useAppStore((s) => s.theme);
+  const isLight = theme === 'light';
+  const cadBg = isLight ? '#F8FAFC' : '#060c18';
+  const cadLine = isLight ? '#0E7490' : '#38bdf8';
+  const cadDimText = isLight ? '#0E7490' : '#7dd3fc';
+  const cadShellFill = isLight ? '#E8EEF5' : '#0d1726';
+  const cadEarFill = isLight ? '#DCE4EE' : '#131f31';
+  const cadPanelFill = isLight ? '#CBD5E1' : '#070b14';
+  const cadLabelFill = isLight ? '#334155' : '#94a3b8';
+
   const hotspotIndexById = useMemo(() => {
     const map = new Map<string, { hotspot: DeviceHotspotView; indexNumber: number }>();
     hotspots.forEach((h, idx) => {
@@ -161,7 +172,11 @@ export function Faceplate2DSvg({
           )}
         </div>
       ) : (
-      <div className="overflow-hidden rounded-[10px] border border-white/[0.06] bg-[#060c18] p-2">
+      <div
+        className={`overflow-hidden rounded-[10px] border p-2 ${
+          isLight ? 'border-slate-300/80 bg-[#F8FAFC]' : 'border-white/[0.06] bg-[#060c18]'
+        }`}
+      >
         <svg
           viewBox={`0 0 ${svgW} ${svgH}`}
           className="w-full h-auto max-h-[210px]"
@@ -175,7 +190,7 @@ export function Faceplate2DSvg({
             y1={originY - 9}
             x2={originX + faceW}
             y2={originY - 9}
-            stroke="#38bdf8"
+            stroke={cadLine}
             strokeWidth="0.7"
             strokeOpacity="0.7"
           />
@@ -184,7 +199,7 @@ export function Faceplate2DSvg({
             y1={originY - 12}
             x2={originX}
             y2={originY - 5}
-            stroke="#38bdf8"
+            stroke={cadLine}
             strokeWidth="0.7"
           />
           <line
@@ -192,7 +207,7 @@ export function Faceplate2DSvg({
             y1={originY - 12}
             x2={originX + faceW}
             y2={originY - 5}
-            stroke="#38bdf8"
+            stroke={cadLine}
             strokeWidth="0.7"
           />
           <rect
@@ -201,13 +216,13 @@ export function Faceplate2DSvg({
             width="44"
             height="10"
             rx="2"
-            fill="#060c18"
+            fill={cadBg}
           />
           <text
             x={originX + faceW / 2}
             y={originY - 8}
             textAnchor="middle"
-            fill="#7dd3fc"
+            fill={cadDimText}
             fontSize="6.2"
             fontFamily="JetBrains Mono, ui-monospace, monospace"
           >
@@ -220,7 +235,7 @@ export function Faceplate2DSvg({
             y1={originY}
             x2={originX - 10}
             y2={originY + faceH}
-            stroke="#38bdf8"
+            stroke={cadLine}
             strokeWidth="0.7"
             strokeOpacity="0.7"
           />
@@ -228,7 +243,7 @@ export function Faceplate2DSvg({
             x={originX - 12}
             y={originY + faceH / 2 + 2}
             textAnchor="end"
-            fill="#7dd3fc"
+            fill={cadDimText}
             fontSize="5.6"
             fontFamily="JetBrains Mono, ui-monospace, monospace"
           >
@@ -245,8 +260,8 @@ export function Faceplate2DSvg({
                 width={faceW}
                 height={faceH}
                 rx="2"
-                fill="#0d1726"
-                stroke="#38bdf8"
+                fill={cadShellFill}
+                stroke={cadLine}
                 strokeWidth="0.9"
               />
 
@@ -285,7 +300,7 @@ export function Faceplate2DSvg({
                       y={originY + 1}
                       width={earW}
                       height={Math.max(6, faceH - 2)}
-                      fill="#131f31"
+                      fill={cadEarFill}
                       stroke="#64748b"
                       strokeWidth="0.7"
                     />
@@ -301,7 +316,7 @@ export function Faceplate2DSvg({
                       width={el.size.widthMM}
                       height={el.size.heightMM}
                       rx="1"
-                      fill="#070b14"
+                      fill={cadPanelFill}
                       stroke="#475569"
                       strokeWidth="0.5"
                       strokeDasharray="1.5 1.2"
@@ -319,11 +334,11 @@ export function Faceplate2DSvg({
                         width={el.size.widthMM}
                         height={el.size.heightMM}
                         rx="1.5"
-                        fill="#0b1320"
+                        fill={cadEarFill}
                         stroke="#64748b"
                         strokeWidth="0.6"
                       />
-                      <circle cx={cx} cy={cy} r={r * 0.78} fill="#070b14" stroke="#94a3b8" strokeWidth="0.6" />
+                      <circle cx={cx} cy={cy} r={r * 0.78} fill={cadPanelFill} stroke={isLight ? '#475569' : '#94a3b8'} strokeWidth="0.6" />
                       <circle cx={cx} cy={cy} r={r * 0.22} fill="#475569" />
                     </g>
                   );
@@ -338,8 +353,8 @@ export function Faceplate2DSvg({
                         width={el.size.widthMM}
                         height={el.size.heightMM}
                         rx="1.5"
-                        fill="#172336"
-                        stroke="#94a3b8"
+                        fill={cadEarFill}
+                        stroke={isLight ? '#475569' : '#94a3b8'}
                         strokeWidth="0.7"
                       />
                       <rect
@@ -348,7 +363,7 @@ export function Faceplate2DSvg({
                         width="14"
                         height="10"
                         rx="1"
-                        fill="#070b14"
+                        fill={cadPanelFill}
                         stroke="#64748b"
                         strokeWidth="0.5"
                       />
@@ -452,7 +467,7 @@ export function Faceplate2DSvg({
                         x={cx}
                         y={Math.min(originY + faceH - 1.5, cy + el.size.heightMM / 2 + 5.2)}
                         textAnchor="middle"
-                        fill="#94a3b8"
+                        fill={cadLabelFill}
                         fontSize="3.8"
                         fontFamily="JetBrains Mono, ui-monospace, monospace"
                       >
@@ -489,16 +504,22 @@ export function Faceplate2DSvg({
                       cx={c.svgX}
                       cy={c.svgY}
                       r={radius}
-                      fill={selected ? '#22d3ee' : hovered ? '#0ea5e9' : '#070b14'}
+                      fill={
+                        selected
+                          ? isLight ? '#0E7490' : '#22d3ee'
+                          : hovered
+                            ? '#0284c7'
+                            : isLight ? '#0F172A' : '#070b14'
+                      }
                       fillOpacity={selected ? 0.98 : 0.92}
-                      stroke={selected || hovered ? '#a5f3fc' : '#38bdf8'}
+                      stroke={selected || hovered ? (isLight ? '#0891b2' : '#a5f3fc') : cadLine}
                       strokeWidth={selected ? 1.1 : 0.7}
                     />
                     <text
                       x={c.svgX}
                       y={c.svgY + radius * 0.34}
                       textAnchor="middle"
-                      fill={selected ? '#070b14' : '#e0f2fe'}
+                      fill={selected ? (isLight ? '#FFFFFF' : '#070b14') : '#e0f2fe'}
                       fontSize={radius * 0.95}
                       fontWeight="700"
                       fontFamily="JetBrains Mono, ui-monospace, monospace"

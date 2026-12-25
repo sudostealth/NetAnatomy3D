@@ -3,47 +3,53 @@
 :root {
   color-scheme: dark;
 
-  /* Background & Surfaces (80%+ backing on glass/blur & 3D overlays for contrast) */
-  --bg-canvas: #0B0F17;
-  --surface-glass: rgba(17, 24, 39, 0.86);
-  --surface-overlay: rgba(11, 15, 23, 0.92);
-  --surface-solid: #111827;
-  --surface-raised: #172033;
+  /* Anodized Graphite Surfaces (neutral matte-black rack hierarchy with clear step contrast) */
+  --bg-canvas: #08090C;
+  --surface-glass: rgba(17, 20, 25, 0.88);
+  --surface-overlay: rgba(8, 9, 12, 0.94);
+  --surface-solid: #111419;
+  --surface-raised: #1A1F27;
+  --surface-colophon: #0E1015;
   --surface-blur: 12px;
 
   /* Borders & Shadow */
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --border-focus: #5EEAD4;
   --shadow-calm:
-    0 1px 2px rgba(2, 6, 23, 0.45),
-    0 18px 42px -18px rgba(2, 6, 23, 0.78);
+    0 1px 2px rgba(0, 0, 0, 0.55),
+    0 18px 40px -18px rgba(0, 0, 0, 0.85);
 
-  /* Text Hierarchy (WCAG AA/AAA verified on #0B0F17 and #111827) */
-  --text-primary: #E8ECF2;    /* ~15.9:1 on #0B0F17, ~14.4:1 on #111827 */
-  --text-secondary: #A9B3C1;  /* ~8.8:1 on #0B0F17, ~7.9:1 on #111827 */
-  --text-muted: #8794A6;      /* ~6.0:1 on #0B0F17, ~5.4:1 on #111827 */
-  --text-disabled: #5C6778;   /* Strictly for truly disabled controls */
-  --text-link: #5EEAD4;       /* ~11.8:1 on #0B0F17 */
-  --text-link-hover: #22D3EE; /* ~10.9:1 on #0B0F17 */
+  /* Text Hierarchy (WCAG AA/AAA verified on #08090C, #111419, and #1A1F27) */
+  --text-primary: #F0F2F5;    /* ~17.5:1 on #08090C, ~16.1:1 on #111419 */
+  --text-secondary: #AEB6C4;  /* ~9.8:1 on #08090C, ~8.9:1 on #111419 */
+  --text-muted: #8B95A5;      /* ~6.6:1 on #08090C, ~6.0:1 on #111419 */
+  --text-disabled: #5C6573;   /* Strictly for truly disabled controls */
+  --text-link: #5EEAD4;       /* ~12.4:1 on #08090C */
+  --text-link-hover: #22D3EE; /* ~11.4:1 on #08090C */
 
-  /* Accents */
+  /* Accents & Optical Bench Semantics (TIA/ITU cabling colors) */
   --accent-primary: #22D3EE;
-  --accent-secondary: #A78BFA;
+  --accent-secondary: #64748B;
+  --fiber-smf: #EAB308;     /* Single-mode yellow jacket (OS2) */
+  --fiber-om3: #06B6D4;     /* Multimode aqua jacket (OM3/OM4) */
+  --conn-apc: #16A34A;      /* SC/APC green angled polish */
+  --conn-upc: #2563EB;      /* SC/UPC blue flat/ultra polish (solid housings) */
+  --conn-upc-text: #60A5FA; /* SC/UPC accessible text tone on dark (~7.5:1) */
 
-  /* Semantic Status (always paired with icon or text label) */
+  /* Semantic Status (strictly paired with live link/alarm states) */
   --status-green: #34D399;
   --status-amber: #FBBF24;
   --status-red: #F87171;
 
-  /* Radii */
-  --radius-card: 16px;
-  --radius-control: 12px;
+  /* Crisp Hardware Radii */
+  --radius-card: 12px;
+  --radius-control: 8px;
   --radius-pill: 999px;
 
   /* Font Families */
   --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-display: 'Sora', 'Sora Fallback', 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, monospace;
   --font-bn: 'Noto Sans Bengali', 'Noto Sans Bengali Fallback', 'Inter', 'Inter Fallback', system-ui, sans-serif;
 
@@ -108,4 +114,46 @@
   --duration-fast: 250ms;
   --duration-mid: 350ms;
   --duration-slow: 450ms;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+
+  /* Daylight Optical Lab Surfaces (crisp drafting-paper alabaster with hairline step contrast) */
+  --bg-canvas: #F5F6F8;
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  --surface-overlay: rgba(245, 246, 248, 0.96);
+  --surface-solid: #FFFFFF;
+  --surface-raised: #ECEFF3;
+  --surface-colophon: #ECEFF3;
+
+  /* Borders & Shadow */
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-focus: #0E7490;
+  --shadow-calm:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 14px 32px -18px rgba(15, 23, 42, 0.16);
+
+  /* Text Hierarchy (WCAG AA/AAA verified on #FFFFFF and #F5F6F8) */
+  --text-primary: #0F172A;    /* ~17.9:1 on #FFFFFF, ~16.5:1 on #F5F6F8 */
+  --text-secondary: #334155;  /* ~10.3:1 on #FFFFFF, ~9.5:1 on #F5F6F8 */
+  --text-muted: #475569;      /* ~7.5:1 on #FFFFFF, ~6.9:1 on #F5F6F8 */
+  --text-disabled: #94A3B8;   /* Strictly for truly disabled controls */
+  --text-link: #0E7490;       /* ~5.4:1 on #FFFFFF */
+  --text-link-hover: #155E75; /* ~7.2:1 on #FFFFFF */
+
+  /* Accents & Optical Bench Semantics (accessible daylight equivalents) */
+  --accent-primary: #0E7490;
+  --accent-secondary: #475569;
+  --fiber-smf: #A16207;
+  --fiber-om3: #0E7490;
+  --conn-apc: #15803D;
+  --conn-upc: #1D4ED8;
+  --conn-upc-text: #1D4ED8;
+
+  /* Semantic Status */
+  --status-green: #047857;
+  --status-amber: #B45309;
+  --status-red: #B91C1C;
 }

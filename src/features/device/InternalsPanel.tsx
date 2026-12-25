@@ -7,6 +7,7 @@ import { SourceBadge } from '../../ui/SourceBadge';
 import { GlossaryText } from '../../ui/GlossaryTerm';
 import { useLocale } from '../../lib/i18nFormat';
 import { ExplodeAssemblyPanel } from './ExplodeAssemblyPanel';
+import { useAppStore } from '../../store/useAppStore';
 
 interface InternalsPanelProps {
   device: DeviceData;
@@ -24,6 +25,15 @@ export function InternalsPanel({
   onToggleOpenCase,
 }: InternalsPanelProps) {
   const { isBn, n } = useLocale('device');
+  const theme = useAppStore((s) => s.theme);
+  const isLight = theme === 'light';
+  const boxFill = isLight ? '#FFFFFF' : '#0d1726';
+  const coreFill = isLight ? '#F1F5F9' : '#101f33';
+  const titleInk = isLight ? '#0F172A' : '#f1f5f9';
+  const subTitleInk = isLight ? '#334155' : '#cbd5e1';
+  const docInk = isLight ? '#0E7490' : '#7dd3fc';
+  const coreDocInk = isLight ? '#0E7490' : '#67e8f9';
+  const warnInk = isLight ? '#B45309' : '#fbbf24';
   const internals = useMemo(
     () => buildDeviceInternalsSpec(device, reference),
     [device, reference],
@@ -90,7 +100,11 @@ export function InternalsPanel({
           </span>
         </div>
 
-        <div className="overflow-hidden rounded-md border border-white/10 bg-[#070d18] p-2.5">
+        <div
+          className={`overflow-hidden rounded-md border p-2.5 ${
+            isLight ? 'border-slate-300/80 bg-[#F8FAFC]' : 'border-white/10 bg-[#070d18]'
+          }`}
+        >
           <svg
             viewBox="0 0 436 186"
             className="w-full h-auto"
@@ -98,11 +112,11 @@ export function InternalsPanel({
             aria-label={`Hardware subsystem block diagram for ${device.name}`}
           >
             {/* Connections */}
-            <line x1="98" y1="52" x2="152" y2="52" stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="3 2" />
-            <line x1="98" y1="128" x2="152" y2="104" stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="3 2" />
-            <line x1="284" y1="52" x2="328" y2="52" stroke="#22c55e" strokeWidth="1.5" />
-            <line x1="284" y1="128" x2="328" y2="128" stroke="#22d3ee" strokeWidth="1.5" />
-            <line x1="218" y1="84" x2="218" y2="106" stroke="#f59e0b" strokeWidth="1.2" />
+            <line x1="98" y1="52" x2="152" y2="52" stroke={isLight ? '#0E7490' : '#38bdf8'} strokeWidth="1.2" strokeDasharray="3 2" />
+            <line x1="98" y1="128" x2="152" y2="104" stroke={isLight ? '#0E7490' : '#38bdf8'} strokeWidth="1.2" strokeDasharray="3 2" />
+            <line x1="284" y1="52" x2="328" y2="52" stroke={isLight ? '#047857' : '#22c55e'} strokeWidth="1.5" />
+            <line x1="284" y1="128" x2="328" y2="128" stroke={isLight ? '#0E7490' : '#22d3ee'} strokeWidth="1.5" />
+            <line x1="218" y1="84" x2="218" y2="106" stroke={isLight ? '#B45309' : '#f59e0b'} strokeWidth="1.2" />
 
             {/* Top Left: Flash */}
             <rect
@@ -111,14 +125,14 @@ export function InternalsPanel({
               width="90"
               height="54"
               rx="4"
-              fill="#0d1726"
-              stroke={flash?.documented ? '#38bdf8' : '#64748b'}
+              fill={boxFill}
+              stroke={flash?.documented ? (isLight ? '#0E7490' : '#38bdf8') : '#64748b'}
               strokeDasharray={flash?.documented ? undefined : '3 2'}
             />
-            <text x="53" y="43" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontWeight="600">
+            <text x="53" y="43" textAnchor="middle" fill={subTitleInk} fontSize="8.5" fontWeight="600">
               Flash Storage
             </text>
-            <text x="53" y="59" textAnchor="middle" fill={flash?.documented ? '#7dd3fc' : '#fbbf24'} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
+            <text x="53" y="59" textAnchor="middle" fill={flash?.documented ? docInk : warnInk} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(flash, 'Not documented', 16)}
             </text>
 
@@ -129,14 +143,14 @@ export function InternalsPanel({
               width="90"
               height="54"
               rx="4"
-              fill="#0d1726"
-              stroke={ram?.documented ? '#38bdf8' : '#64748b'}
+              fill={boxFill}
+              stroke={ram?.documented ? (isLight ? '#0E7490' : '#38bdf8') : '#64748b'}
               strokeDasharray={ram?.documented ? undefined : '3 2'}
             />
-            <text x="53" y="121" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontWeight="600">
+            <text x="53" y="121" textAnchor="middle" fill={subTitleInk} fontSize="8.5" fontWeight="600">
               System RAM
             </text>
-            <text x="53" y="137" textAnchor="middle" fill={ram?.documented ? '#7dd3fc' : '#fbbf24'} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
+            <text x="53" y="137" textAnchor="middle" fill={ram?.documented ? docInk : warnInk} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(ram, 'Not documented', 16)}
             </text>
 
@@ -147,15 +161,15 @@ export function InternalsPanel({
               width="132"
               height="64"
               rx="5"
-              fill="#101f33"
-              stroke={cpu?.documented ? '#22d3ee' : '#f59e0b'}
+              fill={coreFill}
+              stroke={cpu?.documented ? (isLight ? '#0E7490' : '#22d3ee') : isLight ? '#B45309' : '#f59e0b'}
               strokeWidth="1.2"
               strokeDasharray={cpu?.documented ? undefined : '4 2'}
             />
-            <text x="218" y="41" textAnchor="middle" fill="#f1f5f9" fontSize="9.5" fontWeight="700">
+            <text x="218" y="41" textAnchor="middle" fill={titleInk} fontSize="9.5" fontWeight="700">
               CPU / Control SoC
             </text>
-            <text x="218" y="58" textAnchor="middle" fill={cpu?.documented ? '#67e8f9' : '#fbbf24'} fontSize="7.2" fontFamily="JetBrains Mono, ui-monospace, monospace">
+            <text x="218" y="58" textAnchor="middle" fill={cpu?.documented ? coreDocInk : warnInk} fontSize="7.2" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(cpu, 'Not documented', 24)}
             </text>
 
@@ -166,35 +180,35 @@ export function InternalsPanel({
               width="132"
               height="56"
               rx="5"
-              fill="#101f33"
-              stroke={sw?.documented ? '#38bdf8' : '#64748b'}
+              fill={coreFill}
+              stroke={sw?.documented ? (isLight ? '#0E7490' : '#38bdf8') : '#64748b'}
               strokeDasharray={sw?.documented ? undefined : '4 2'}
             />
-            <text x="218" y="127" textAnchor="middle" fill="#f1f5f9" fontSize="9" fontWeight="700">
+            <text x="218" y="127" textAnchor="middle" fill={titleInk} fontSize="9" fontWeight="700">
               Switch / Forwarding ASIC
             </text>
-            <text x="218" y="144" textAnchor="middle" fill={sw?.documented ? '#7dd3fc' : '#fbbf24'} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
+            <text x="218" y="144" textAnchor="middle" fill={sw?.documented ? docInk : warnInk} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(sw, 'Not documented', 24)}
             </text>
 
             {/* Right Top: PSU & Thermal */}
-            <rect x="328" y="20" width="100" height="64" rx="4" fill="#0d1726" stroke="#f59e0b" />
-            <text x="378" y="39" textAnchor="middle" fill="#fde68a" fontSize="8.5" fontWeight="600">
+            <rect x="328" y="20" width="100" height="64" rx="4" fill={boxFill} stroke={isLight ? '#B45309' : '#f59e0b'} />
+            <text x="378" y="39" textAnchor="middle" fill={warnInk} fontSize="8.5" fontWeight="600">
               Power &amp; Thermal
             </text>
-            <text x="378" y="55" textAnchor="middle" fill="#e2e8f0" fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
+            <text x="378" y="55" textAnchor="middle" fill={subTitleInk} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(psu, `${device.powerW} W`, 18)}
             </text>
-            <text x="378" y="70" textAnchor="middle" fill={fans?.documented ? '#94a3b8' : '#fbbf24'} fontSize="6.6" fontFamily="JetBrains Mono, ui-monospace, monospace">
+            <text x="378" y="70" textAnchor="middle" fill={fans?.documented ? (isLight ? '#475569' : '#94a3b8') : warnInk} fontSize="6.6" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {fmtSvgValue(fans, 'Cooling', 18)}
             </text>
 
             {/* Right Bottom: PHYs & Front Panel Ports */}
-            <rect x="328" y="106" width="100" height="56" rx="4" fill="#0d1726" stroke="#22c55e" />
-            <text x="378" y="125" textAnchor="middle" fill="#86efac" fontSize="8.5" fontWeight="600">
+            <rect x="328" y="106" width="100" height="56" rx="4" fill={boxFill} stroke={isLight ? '#047857' : '#22c55e'} />
+            <text x="378" y="125" textAnchor="middle" fill={isLight ? '#047857' : '#86efac'} fontSize="8.5" fontWeight="600">
               PHYs &amp; I/O Cages
             </text>
-            <text x="378" y="142" textAnchor="middle" fill="#e2e8f0" fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
+            <text x="378" y="142" textAnchor="middle" fill={subTitleInk} fontSize="7" fontFamily="JetBrains Mono, ui-monospace, monospace">
               {`${device.ports.length} ports · ${device.slots.length} cages`}
             </text>
           </svg>

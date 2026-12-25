@@ -13,6 +13,15 @@
 }
 
 @font-face {
+  font-family: 'Sora Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 103.5%;
+}
+
+@font-face {
   font-family: 'JetBrains Mono Fallback';
   src: local('Liberation Mono'), local('Menlo'), local('Consolas'), local('Courier New');
   ascent-override: 96%;

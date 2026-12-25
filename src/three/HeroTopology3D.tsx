@@ -9,6 +9,7 @@ import { detectSoftwareWebGL, isWebGLAvailable, prefersReducedMotion } from './g
 import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { useLocale } from '../lib/i18nFormat';
 import { setGlobalCursorMode, triggerPing } from '../features/home/anim/homeAnimBus';
+import { SCENE_THEMES } from './useSceneTheme';
 
 interface TopologyNodeMeta {
   id: string;
@@ -46,7 +47,7 @@ const TOPOLOGY_NODES: Record<string, TopologyNodeMeta> = {
     title: '1:4 PLC SC/APC Splitter',
     detail: 'Passive quartz waveguide · balanced -7.2 dB optical split',
     rxMetric: '-7.2 dB insertion',
-    accent: '#8b5cf6',
+    accent: '#16a34a',
   },
   onu1: {
     id: 'onu1',
@@ -170,7 +171,7 @@ function FiberLink({
           </mesh>
           <mesh ref={reversePulseRef}>
             <sphereGeometry args={[thickness * 1.85, 8, 8]} />
-            <meshBasicMaterial color="#8b5cf6" />
+            <meshBasicMaterial color="#fbbf24" />
           </mesh>
         </>
       )}
@@ -228,6 +229,7 @@ interface HeroSceneContentProps {
   autoRotate: boolean;
   onInteract: () => void;
   pointerNormRef: React.MutableRefObject<{ x: number; y: number }>;
+  isLight: boolean;
 }
 
 function HeroSceneContent({
@@ -238,6 +240,7 @@ function HeroSceneContent({
   autoRotate,
   onInteract,
   pointerNormRef,
+  isLight,
 }: HeroSceneContentProps) {
   const rigRef = useRef<THREE.Group>(null);
   const { camera, size } = useThree();
@@ -297,7 +300,16 @@ function HeroSceneContent({
   return (
     <group ref={rigRef}>
       {/* Ground architectural grid */}
-      <gridHelper args={[6.5, 18, '#1e3a5f', '#0f172a']} position={[0, -0.92, 0]} />
+      <gridHelper
+        key={isLight ? 'light' : 'dark'}
+        args={[
+          6.5,
+          18,
+          isLight ? SCENE_THEMES.light.gridMajor : '#1e3a5f',
+          isLight ? SCENE_THEMES.light.gridMinor : '#0f172a',
+        ]}
+        position={[0, -0.92, 0]}
+      />
 
       {/* 1. OLT CHASSIS WITH PROTRUDING SFP MODULES */}
       <group
@@ -383,7 +395,7 @@ function HeroSceneContent({
               <mesh position={[0, -0.006, 0.047]}>
                 <boxGeometry args={[0.048, 0.014, 0.008]} />
                 <meshStandardMaterial
-                  color={isPrimaryTrunkSfp ? '#22d3ee' : i === 0 ? '#8b5cf6' : '#3b82f6'}
+                  color={isPrimaryTrunkSfp ? '#22d3ee' : i === 0 ? '#16a34a' : '#3b82f6'}
                   roughness={0.35}
                 />
               </mesh>
@@ -408,7 +420,7 @@ function HeroSceneContent({
             </mesh>
             <BlinkingLed
               position={[0, 0.03, 0.005]}
-              color={i === 0 ? '#A78BFA' : '#34D399'}
+              color={i === 0 ? '#22d3ee' : '#34D399'}
               rate={2.8 + i * 0.6}
               phase={i * 0.9}
               reducedMotion={reducedMotion}
@@ -463,17 +475,17 @@ function HeroSceneContent({
         <mesh castShadow receiveShadow>
           <boxGeometry args={[0.34, 0.19, 0.24]} />
           <meshStandardMaterial
-            color={splitterHovered ? '#3b2b6b' : '#283454'}
-            metalness={0.5}
+            color={splitterHovered ? '#475569' : '#334155'}
+            metalness={0.55}
             roughness={0.38}
-            emissive={splitterHovered ? '#7c3aed' : '#1e1b4b'}
-            emissiveIntensity={splitterHovered ? 0.35 : 0.15}
+            emissive={splitterHovered ? '#166534' : '#0f172a'}
+            emissiveIntensity={splitterHovered ? 0.24 : 0.06}
           />
         </mesh>
-        {/* Top violet indicator bar */}
+        {/* Top SC/APC anodized green indicator strip */}
         <mesh position={[0, 0.097, 0]}>
           <boxGeometry args={[0.32, 0.008, 0.22]} />
-          <meshBasicMaterial color="#8b5cf6" />
+          <meshStandardMaterial color="#16a34a" roughness={0.4} metalness={0.1} />
         </mesh>
         {/* SC/APC green input adapter */}
         <mesh position={[-0.178, 0, 0]}>
@@ -604,13 +616,15 @@ export function HeroTopology3D() {
   const { t, isBn, n } = useLocale('home');
   const navigate = useNavigate();
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const tooltipElRef = useRef<HTMLDivElement | null>(null);
+  const tooltipPosRef = useRef<{ x: number; y: number }>({ x: 180, y: 120 });
   const pointerNormRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
-  const qualityMode = useAppStore((s) => s.qualityMode);
+  const theme = useAppStore((s) => s.theme);
+  const isLight = theme === 'light';
   const isSoftwareGl = useMemo(() => detectSoftwareWebGL(), []);
   const reducedMotion = useMemo(() => prefersReducedMotion(), []);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [userInteracted, setUserInteracted] = useState(false);
-  const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number }>({ x: 180, y: 120 });
   const [contextLost, setContextLost] = useState(false);
   const [inViewport, setInViewport] = useState(true);
   const [tabHidden, setTabHidden] = useState(false);
@@ -660,40 +674,74 @@ export function HeroTopology3D() {
 
   const webglReady = useMemo(() => isWebGLAvailable(), []);
   const pauseLoop = tabHidden || !inViewport;
-  const staticEffects = reducedMotion || qualityMode === 'low';
+  const staticEffects = reducedMotion;
 
   const topologyFallback = (
-    <div className="flex h-full flex-col justify-center gap-3 bg-[#080d1a] p-5">
+    <div
+      className={`flex h-full flex-col justify-center gap-3 p-5 ${
+        isLight ? 'bg-[#DCE2EB]' : 'bg-[#080d1a]'
+      }`}
+    >
       <div className="grid grid-cols-3 items-center gap-3 text-xs">
         <button
           type="button"
           onClick={() => handleSelectRoute(TOPOLOGY_NODES.olt.route)}
-          className="rounded-lg border border-cyan-400/35 bg-[#0d1627] p-3 text-left hover:border-cyan-400"
+          className={`rounded-lg border p-3 text-left transition-colors ${
+            isLight
+              ? 'border-[#0E7490]/35 bg-white hover:border-[#0E7490]'
+              : 'border-cyan-400/35 bg-[#0d1627] hover:border-cyan-400'
+          }`}
         >
-          <div className="font-mono text-[13px] text-cyan-300">POP · OLT</div>
-          <div className="mt-0.5 font-semibold text-slate-100">V-SOL V1600D4</div>
-          <div className="mt-1 font-mono text-[13px] text-emerald-300">TX +3.5 dBm</div>
+          <div className={`font-mono text-[13px] ${isLight ? 'text-[#0E7490]' : 'text-cyan-300'}`}>
+            POP · OLT
+          </div>
+          <div className={`mt-0.5 font-semibold ${isLight ? 'text-[#0F172A]' : 'text-slate-100'}`}>
+            V-SOL V1600D4
+          </div>
+          <div className={`mt-1 font-mono text-[13px] ${isLight ? 'text-[#047857]' : 'text-emerald-300'}`}>
+            TX +3.5 dBm
+          </div>
         </button>
         <button
           type="button"
           onClick={() => handleSelectRoute(TOPOLOGY_NODES.splitter.route)}
-          className="rounded-lg border border-violet-400/35 bg-[#0d1627] p-3 text-left hover:border-violet-400"
+          className={`rounded-lg border p-3 text-left transition-colors ${
+            isLight
+              ? 'border-[#475569]/35 bg-white hover:border-[#15803D]'
+              : 'border-slate-500/40 bg-[#0d1627] hover:border-emerald-400'
+          }`}
         >
-          <div className="font-mono text-[13px] text-violet-300">ODN · SPLITTER</div>
-          <div className="mt-0.5 font-semibold text-slate-100">1:4 PLC SC/APC</div>
-          <div className="mt-1 font-mono text-[13px] text-amber-300">-7.2 dB Split</div>
+          <div className={`font-mono text-[13px] ${isLight ? 'text-[#15803D]' : 'text-emerald-300'}`}>
+            ODN · SPLITTER
+          </div>
+          <div className={`mt-0.5 font-semibold ${isLight ? 'text-[#0F172A]' : 'text-slate-100'}`}>
+            1:4 PLC SC/APC
+          </div>
+          <div className={`mt-1 font-mono text-[13px] ${isLight ? 'text-[#B45309]' : 'text-amber-300'}`}>
+            -7.2 dB Split
+          </div>
         </button>
         <button
           type="button"
           onClick={() => handleSelectRoute(TOPOLOGY_NODES.onu1.route)}
-          className="rounded-lg border border-emerald-400/35 bg-[#0d1627] p-3 text-left hover:border-emerald-400"
+          className={`rounded-lg border p-3 text-left transition-colors ${
+            isLight
+              ? 'border-[#047857]/35 bg-white hover:border-[#047857]'
+              : 'border-emerald-400/35 bg-[#0d1627] hover:border-emerald-400'
+          }`}
         >
-          <div className="font-mono text-[13px] text-emerald-300">CPE · 3× ONUs</div>
-          <div className="mt-0.5 font-semibold text-slate-100">HG8310M / V2801Q</div>
-          <div className="mt-1 font-mono text-[13px] text-emerald-300">RX -17.4 dBm</div>
+          <div className={`font-mono text-[13px] ${isLight ? 'text-[#047857]' : 'text-emerald-300'}`}>
+            CPE · 3× ONUs
+          </div>
+          <div className={`mt-0.5 font-semibold ${isLight ? 'text-[#0F172A]' : 'text-slate-100'}`}>
+            HG8310M / V2801Q
+          </div>
+          <div className={`mt-1 font-mono text-[13px] ${isLight ? 'text-[#047857]' : 'text-emerald-300'}`}>
+            RX -17.4 dBm
+          </div>
         </button>
       </div>
-      <p className="text-center font-mono text-[13px] text-slate-400">
+      <p className={`text-center font-mono text-[13px] ${isLight ? 'text-[#334155]' : 'text-slate-400'}`}>
         {isBn
           ? 'ইন্টারঅ্যাক্টিভ FTTH স্কিম্যাটিক মোড (স্পেক দেখতে যেকোনো নোডে ক্লিক করুন)'
           : 'Interactive FTTH schematic mode (click any node to open full hardware specs)'}
@@ -722,9 +770,13 @@ export function HeroTopology3D() {
       onPointerMove={(e) => {
         if (!stageRef.current) return;
         const rect = stageRef.current.getBoundingClientRect();
-        const x = Math.min(Math.max(e.clientX - rect.left + 14, 14), Math.max(14, rect.width - 245));
+        const x = Math.min(Math.max(e.clientX - rect.left + 14, 14), Math.max(14, rect.width - 248));
         const y = Math.min(Math.max(e.clientY - rect.top - 78, 48), Math.max(48, rect.height - 172));
-        setTooltipPos({ x, y });
+        tooltipPosRef.current.x = x;
+        tooltipPosRef.current.y = y;
+        if (tooltipElRef.current) {
+          tooltipElRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        }
         if (!staticEffects && e.pointerType === 'mouse') {
           pointerNormRef.current = {
             x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1,
@@ -736,12 +788,11 @@ export function HeroTopology3D() {
         pointerNormRef.current = { x: 0, y: 0 };
       }}
       onPointerDown={(e) => {
-        // Trigger PING ripple when clicking empty space in hero stage
         if (!staticEffects && !hoveredNodeId) {
           triggerPing(e.clientX, e.clientY);
         }
       }}
-      className="relative flex h-[430px] w-full flex-col overflow-hidden rounded-[20px] border border-white/[0.06] bg-[#0B0F17]/90 shadow-[var(--shadow-calm)] sm:h-[490px]"
+      className="relative flex h-[430px] w-full flex-col overflow-hidden rounded-[12px] border border-white/[0.08] border-t-white/[0.15] bg-[#0E131D] shadow-[var(--shadow-calm)] sm:h-[490px]"
     >
       {/* Interactive WebGL Viewport — no permanent label clutter */}
       <div className="relative flex-1">
@@ -787,18 +838,33 @@ export function HeroTopology3D() {
                 });
               }}
             >
-              <color attach="background" args={['#0B0F17']} />
-              <fog attach="fog" args={['#0B0F17', 6.4, 13.0]} />
-              <ambientLight intensity={0.75} />
-              <hemisphereLight args={['#e2e8f0', '#0f172a', 0.8]} />
+              <color attach="background" args={[isLight ? SCENE_THEMES.light.bg : '#0B0D12']} />
+              <fog attach="fog" args={[isLight ? SCENE_THEMES.light.bg : '#0B0D12', 6.8, 13.8]} />
+              <ambientLight intensity={isLight ? SCENE_THEMES.light.ambientIntensity : 0.62} />
+              <hemisphereLight
+                args={[
+                  isLight ? SCENE_THEMES.light.hemiSky : '#f1f5f9',
+                  isLight ? SCENE_THEMES.light.hemiGround : '#1e293b',
+                  isLight ? SCENE_THEMES.light.hemiIntensity : 0.92,
+                ]}
+              />
               <directionalLight
-                position={[2.8, 4.6, 4.2]}
-                intensity={1.4}
-                color="#f8fafc"
+                position={[3.2, 5.2, 4.4]}
+                intensity={isLight ? SCENE_THEMES.light.keyIntensity : 1.55}
+                color="#fffaf0"
                 castShadow={!isSoftwareGl}
               />
-              <pointLight position={[-1.6, 0.9, 2.0]} intensity={0.75} color="#22D3EE" />
-              <pointLight position={[1.6, 0.6, 1.8]} intensity={0.55} color="#A78BFA" />
+              {/* Neutral architectural rim & fill lighting */}
+              <directionalLight
+                position={[-3.4, 2.2, -2.6]}
+                intensity={isLight ? SCENE_THEMES.light.rimIntensity : 0.65}
+                color={isLight ? SCENE_THEMES.light.rimColor : '#cbd5e1'}
+              />
+              <pointLight
+                position={[0.2, 1.8, 2.8]}
+                intensity={isLight ? 0.28 : 0.35}
+                color="#f8fafc"
+              />
 
               <HeroSceneContent
                 hoveredNodeId={hoveredNodeId}
@@ -808,24 +874,49 @@ export function HeroTopology3D() {
                 autoRotate={!userInteracted && !hoveredNodeId}
                 onInteract={handleInteract}
                 pointerNormRef={pointerNormRef}
+                isLight={isLight}
               />
             </Canvas>
           </ErrorBoundary>
         )}
 
+        {/* Quiet optical-bench wavelength reference strip (bottom-left) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-4 bottom-3.5 hidden sm:flex items-center gap-3 font-mono text-[13px] text-slate-400"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-3 rounded-[1px] bg-[#EAB308]" />
+            <span>SMF-28</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />
+            <span>1490nm ↓</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FBBF24]" />
+            <span>1310nm ↑</span>
+          </span>
+        </div>
+
         {/* Whisper-quiet corner hint that fades away on interaction */}
         {!hoveredNodeId && !userInteracted && (
-          <div className="pointer-events-none absolute right-4 bottom-3.5 text-xs text-[var(--text-muted)]">
+          <div className="pointer-events-none absolute right-4 bottom-3.5 text-[13px] text-[var(--text-muted)]">
             {t('orbitHint')}
           </div>
         )}
 
-        {/* Dynamic Hover Tooltip — labels appear ONLY on hover */}
+        {/* Dynamic Hover Tooltip — ref-positioned (zero pointermove re-renders) */}
         {hoveredNodeId && TOPOLOGY_NODES[hoveredNodeId] && (
           <div
+            ref={tooltipElRef}
             role="tooltip"
-            style={{ left: tooltipPos.x, top: tooltipPos.y }}
-            className="pointer-events-none absolute z-20 w-60 rounded-[12px] border border-white/[0.1] bg-[#111827]/95 p-3 shadow-[var(--shadow-calm)]"
+            style={{
+              left: 0,
+              top: 0,
+              transform: `translate3d(${tooltipPosRef.current.x}px, ${tooltipPosRef.current.y}px, 0)`,
+            }}
+            className="pointer-events-none absolute z-20 w-60 rounded-[10px] border border-white/[0.12] border-t-white/[0.18] bg-[#111827]/96 p-3 shadow-[var(--shadow-calm)] will-change-transform"
           >
             <div className="flex items-center justify-between gap-2 font-mono text-[13px]">
               <span className="text-[#22D3EE]">
@@ -838,7 +929,7 @@ export function HeroTopology3D() {
             <div className="mt-1 text-sm font-semibold text-slate-100">
               {TOPOLOGY_NODES[hoveredNodeId].title}
             </div>
-            <div className="mt-0.5 text-xs leading-snug text-slate-400">
+            <div className="mt-0.5 text-[13px] leading-snug text-slate-400">
               {TOPOLOGY_NODES[hoveredNodeId].detail}
             </div>
             <div className="mt-1.5 text-[13px] font-medium text-[#22D3EE]">

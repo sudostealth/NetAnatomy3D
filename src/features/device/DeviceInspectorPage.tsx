@@ -516,7 +516,7 @@ export function DeviceInspectorPage() {
                     <div className="text-[13px] font-semibold text-[#E8ECF2] leading-snug">
                       {t('vnf.title')}
                     </div>
-                    <p className="text-[12px] leading-snug text-[#A9B3C1]">
+                    <p className="text-[13px] leading-snug text-[#A9B3C1]">
                       {t('vnf.note')}
                     </p>
                   </div>
@@ -539,7 +539,7 @@ export function DeviceInspectorPage() {
                           <div
                             key={vf.code}
                             title={vf.description}
-                            className={`rounded-md border px-2 py-0.5 text-[12px] leading-tight ${tone}`}
+                            className={`rounded-md border px-2 py-0.5 text-[13px] leading-tight ${tone}`}
                           >
                             <span className="font-mono font-semibold">{vf.code}</span>
                             <span className="ml-1 opacity-80">{planeLabel}</span>
@@ -555,7 +555,7 @@ export function DeviceInspectorPage() {
                     {device.logicalInterfaces!.map((li) => (
                       <div
                         key={li.name}
-                        className="flex items-center justify-between gap-2 rounded-md border border-white/[0.07] bg-[#111827] px-2 py-1 text-[12px]"
+                        className="flex items-center justify-between gap-2 rounded-md border border-white/[0.07] bg-[#111827] px-2 py-1 text-[13px]"
                       >
                         <div className="min-w-0 truncate">
                           <span
@@ -569,7 +569,7 @@ export function DeviceInspectorPage() {
                             {li.from}→{li.to}
                           </span>
                         </div>
-                        <span className="shrink-0 font-mono text-[12px] text-[#8794A6]">
+                        <span className="shrink-0 font-mono text-[13px] text-[#8794A6]">
                           {li.protocol}
                         </span>
                       </div>

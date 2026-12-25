@@ -7,6 +7,7 @@ import { Lights } from '../../three/Lights';
 import { Stage } from '../../three/Stage';
 import { LabelBadge3D } from '../../three/LabelBadge3D';
 import { isWebGLAvailable } from '../../three/glSupport';
+import { useSceneTheme } from '../../three/useSceneTheme';
 import { ErrorBoundary } from '../../ui/ErrorBoundary';
 import { FiberConnectorBuilder } from '../../three/builders/parts/FiberConnectorBuilder';
 import { UtpCableBuilder } from '../../three/builders/parts/UtpCableBuilder';
@@ -78,6 +79,7 @@ interface CompareModeViewportProps {
 }
 
 export function CompareModeViewport({ lowQuality }: CompareModeViewportProps) {
+  const sceneTheme = useSceneTheme();
   const [presetId, setPresetId] = useState<ComparePresetId>('lc-vs-sc');
   const webglOk = useMemo(() => isWebGLAvailable(), []);
 
@@ -90,7 +92,11 @@ export function CompareModeViewport({ lowQuality }: CompareModeViewportProps) {
   const camZ = mm(preset.camDistMm);
 
   return (
-    <div className="flex h-full flex-col bg-[#090d14]" data-testid="compare-mode-viewport">
+    <div
+      className="flex h-full flex-col"
+      style={{ backgroundColor: sceneTheme.isLight ? sceneTheme.bg : '#090d14' }}
+      data-testid="compare-mode-viewport"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0d131d] px-4 py-2.5">
         <div className="flex flex-wrap gap-1.5">
           {COMPARE_PRESETS.map((p) => (
@@ -131,7 +137,7 @@ export function CompareModeViewport({ lowQuality }: CompareModeViewportProps) {
                 toneMappingExposure: 1.1,
               }}
             >
-              <color attach="background" args={['#090d14']} />
+              <color attach="background" args={[sceneTheme.isLight ? sceneTheme.bg : '#090d14']} />
               <Lights lowQuality={lowQuality} studioBoost />
 
               <group position={[-halfSep, 0, 0]}>

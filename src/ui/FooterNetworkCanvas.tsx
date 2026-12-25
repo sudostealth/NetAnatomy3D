@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useAppStore } from '../store/useAppStore';
 
 interface FooterNetworkCanvasProps {
   /** Normalized cursor position in footer CSS px; null when pointer is outside */
@@ -63,6 +64,8 @@ export function FooterNetworkCanvas({
   staticMode,
 }: FooterNetworkCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const theme = useAppStore((s) => s.theme);
+  const isLight = theme === 'light';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -127,9 +130,15 @@ export function FooterNetworkCanvas({
           smoothPointer.y,
           260
         );
-        spot.addColorStop(0, `rgba(34, 211, 238, ${(0.085 * smoothPointer.intensity).toFixed(4)})`);
-        spot.addColorStop(0.5, `rgba(167, 139, 250, ${(0.028 * smoothPointer.intensity).toFixed(4)})`);
-        spot.addColorStop(1, 'rgba(11, 15, 23, 0)');
+        if (isLight) {
+          spot.addColorStop(0, `rgba(14, 116, 144, ${(0.07 * smoothPointer.intensity).toFixed(4)})`);
+          spot.addColorStop(0.5, `rgba(71, 85, 105, ${(0.025 * smoothPointer.intensity).toFixed(4)})`);
+          spot.addColorStop(1, 'rgba(236, 239, 243, 0)');
+        } else {
+          spot.addColorStop(0, `rgba(34, 211, 238, ${(0.085 * smoothPointer.intensity).toFixed(4)})`);
+          spot.addColorStop(0.5, `rgba(167, 139, 250, ${(0.028 * smoothPointer.intensity).toFixed(4)})`);
+          spot.addColorStop(1, 'rgba(11, 15, 23, 0)');
+        }
         ctx.fillStyle = spot;
         ctx.fillRect(0, 0, width, height);
       }
@@ -169,8 +178,10 @@ export function FooterNetworkCanvas({
           const b = nodes[j];
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < 220) {
-            const alpha = (1 - dist / 220) * 0.12;
-            ctx.strokeStyle = `rgba(148, 163, 184, ${alpha.toFixed(4)})`;
+            const alpha = (1 - dist / 220) * (isLight ? 0.14 : 0.12);
+            ctx.strokeStyle = isLight
+              ? `rgba(15, 23, 42, ${alpha.toFixed(4)})`
+              : `rgba(148, 163, 184, ${alpha.toFixed(4)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -184,8 +195,10 @@ export function FooterNetworkCanvas({
         for (const node of nodes) {
           const dist = Math.hypot(node.x - smoothPointer.x, node.y - smoothPointer.y);
           if (dist < CONNECT_RADIUS) {
-            const alpha = (1 - dist / CONNECT_RADIUS) * 0.42 * smoothPointer.intensity;
-            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(4)})`;
+            const alpha = (1 - dist / CONNECT_RADIUS) * (isLight ? 0.36 : 0.42) * smoothPointer.intensity;
+            ctx.strokeStyle = isLight
+              ? `rgba(14, 116, 144, ${alpha.toFixed(4)})`
+              : `rgba(34, 211, 238, ${alpha.toFixed(4)})`;
             ctx.beginPath();
             ctx.moveTo(smoothPointer.x, smoothPointer.y);
             ctx.lineTo(node.x, node.y);
@@ -206,8 +219,12 @@ export function FooterNetworkCanvas({
         const alpha = Math.min(0.8, 0.12 + boost * 0.58);
         ctx.fillStyle =
           boost > 0.15
-            ? `rgba(34, 211, 238, ${alpha.toFixed(4)})`
-            : `rgba(148, 163, 184, ${alpha.toFixed(4)})`;
+            ? isLight
+              ? `rgba(14, 116, 144, ${alpha.toFixed(4)})`
+              : `rgba(34, 211, 238, ${alpha.toFixed(4)})`
+            : isLight
+              ? `rgba(15, 23, 42, ${(alpha * 1.15).toFixed(4)})`
+              : `rgba(148, 163, 184, ${alpha.toFixed(4)})`;
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius + boost * 1.1, 0, Math.PI * 2);
         ctx.fill();
@@ -243,7 +260,7 @@ export function FooterNetworkCanvas({
       cancelAnimationFrame(rafId);
       observer.disconnect();
     };
-  }, [pointerRef, active, staticMode]);
+  }, [pointerRef, active, staticMode, isLight]);
 
   return (
     <canvas

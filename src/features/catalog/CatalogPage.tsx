@@ -22,6 +22,7 @@ import {
 import type { DeviceCategory, DeviceData } from '../../data/schemas';
 import { useAppStore } from '../../store/useAppStore';
 import { useLocale } from '../../lib/i18nFormat';
+import { countPhysicalPorts } from '../../lib/deviceCounts';
 import { localizeDeviceRole } from '../../data/i18n';
 import {
   getCachedDeviceThumbnail,
@@ -43,21 +44,22 @@ type CatalogSection = 'devices' | 'modules' | 'cables' | 'connectors';
 const CATEGORY_IDS: Array<'all' | DeviceCategory> = ['all', ...ALL_DEVICE_CATEGORIES];
 
 function DeviceThumbnail({ device, openLabel }: { device: DeviceData; openLabel: string }) {
-  const staticThumb = `/thumbs/${device.id}-360.svg`;
+  const theme = useAppStore((s) => s.theme);
+  const staticThumb = `/thumbs/${device.id}-360${theme === 'light' ? '-light' : ''}.svg`;
   const [src, setSrc] = useState<string | undefined>(() =>
-    getCachedDeviceThumbnail(device.id) ?? staticThumb,
+    getCachedDeviceThumbnail(device.id, theme) ?? staticThumb,
   );
   const [triedFallback, setTriedFallback] = useState(false);
 
   useEffect(() => {
     setTriedFallback(false);
-    setSrc(getCachedDeviceThumbnail(device.id) ?? `/thumbs/${device.id}-360.svg`);
-  }, [device.id]);
+    setSrc(getCachedDeviceThumbnail(device.id, theme) ?? staticThumb);
+  }, [device.id, staticThumb, theme]);
 
   const handleImgError = () => {
     if (triedFallback) return;
     setTriedFallback(true);
-    requestDeviceThumbnail(device).then((url) => setSrc(url));
+    requestDeviceThumbnail(device, theme).then((url) => setSrc(url));
   };
 
   return (
@@ -493,32 +495,33 @@ export function CatalogPage() {
   ];
 
   return (
-    <main className="relative z-10 mx-auto max-w-[1440px] space-y-8 px-5 py-10 md:py-14 pb-28 sm:px-6">
-      {/* Top: Title + one-line description + secondary gallery link */}
-      <header className="space-y-7">
-        <div className="flex flex-col items-center text-center gap-3">
-          <div className="w-full flex items-center justify-end">
-            <Link
-              to="/devices-gallery"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors hover:text-[#22D3EE]"
-            >
-              {t('blueprintGallery')}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+    <main className="relative z-10 mx-auto max-w-[1440px] space-y-6 px-5 py-6 md:py-8 pb-32 sm:px-6">
+      {/* Hardware workbench toolbar: left-aligned heading + right gallery link */}
+      <header className="space-y-4 border-b border-white/[0.07] pb-5">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="space-y-1">
+            <h1 className="text-[28px] sm:text-[34px] leading-[1.12] font-bold tracking-tight text-slate-100">
+              {t('title')}
+            </h1>
+            <p className="max-w-[65ch] text-[15px] leading-[1.55] text-slate-400">
+              {t('subtitle')}
+            </p>
           </div>
+          <Link
+            to="/devices-gallery"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-400 transition-colors hover:text-[#22D3EE] whitespace-nowrap shrink-0"
+          >
+            {t('blueprintGallery')}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
 
-          <h1 className="text-[34px] sm:text-[42px] leading-[1.1] font-bold tracking-tight text-slate-100">
-            {t('title')}
-          </h1>
-          <p className="max-w-[65ch] text-balance text-base leading-[1.6] text-slate-400">
-            {t('subtitle')}
-          </p>
-
-          {/* Centered big search input with icon */}
-          <div className="mt-2 flex w-full max-w-2xl items-center gap-2.5">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          {/* Recessed workbench search + Filters trigger */}
+          <div className="flex w-full max-w-2xl items-center gap-2">
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
                 aria-hidden="true"
               />
               <input
@@ -527,14 +530,14 @@ export function CatalogPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('searchPlaceholder')}
                 aria-label={t('searchPlaceholder')}
-                className="h-13 w-full rounded-full border border-white/[0.1] bg-[#111827]/80 pr-10 pl-12 text-base text-slate-100 placeholder:text-[var(--text-muted)] shadow-[var(--shadow-calm)] backdrop-blur-[12px] transition-colors focus:border-[#22D3EE] focus:outline-none"
+                className="h-10 w-full rounded-[8px] border border-white/[0.1] bg-[#0B0F17]/90 pr-9 pl-10 text-[14px] text-slate-100 placeholder:text-[var(--text-muted)] transition-colors focus:border-[#22D3EE] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label={isBn ? 'অনুসন্ধান মুছুন' : 'Clear search'}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-white/[0.06] hover:text-slate-100 cursor-pointer"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-[6px] p-1 text-slate-400 hover:bg-white/[0.06] hover:text-slate-100 cursor-pointer"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -546,16 +549,16 @@ export function CatalogPage() {
                 type="button"
                 data-testid="catalog-filters-btn"
                 onClick={() => setFiltersOpen(true)}
-                className={`inline-flex h-13 shrink-0 items-center gap-2 rounded-full border px-4 sm:px-5 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-[8px] border px-3.5 text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   drawerFilterCount > 0
                     ? 'border-[#22D3EE]/50 bg-[#22D3EE]/12 text-[#22D3EE]'
-                    : 'border-white/[0.1] bg-[#111827]/80 text-slate-200 hover:bg-[#172033]'
+                    : 'border-white/[0.1] bg-[#111827] text-slate-200 hover:bg-[#172033]'
                 }`}
               >
                 <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden sm:inline">{t('filtersButton')}</span>
                 {drawerFilterCount > 0 && (
-                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#22D3EE] px-1.5 font-mono text-[13px] font-semibold text-[#0B0F17] tabular-nums">
+                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#22D3EE] px-1.5 font-mono text-[13px] font-semibold text-[#0B0F17] tabular-nums">
                     {n(drawerFilterCount)}
                   </span>
                 )}
@@ -568,13 +571,13 @@ export function CatalogPage() {
             ref={segListRef}
             role="tablist"
             aria-label="Catalog resource type"
-            className="relative mt-2 inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/[0.06] bg-[#111827]/80 p-1 backdrop-blur-[12px]"
+            className="relative inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-[8px] border border-white/[0.08] bg-[#0B0F17]/90 p-1"
           >
             <span
               ref={segPillRef}
               aria-hidden="true"
               style={{ opacity: 0 }}
-              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-[#22D3EE]"
+              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-[6px] bg-[#22D3EE]"
             />
             {segmentItems.map((item) => {
               const active = section === item.id;
@@ -585,7 +588,7 @@ export function CatalogPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSection(item.id)}
-                  className={`relative inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`relative inline-flex items-center gap-1 sm:gap-1.5 rounded-[6px] px-2.5 sm:px-3.5 py-1.5 text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     active ? 'text-[#0B0F17]' : 'text-slate-400 hover:text-slate-100'
                   }`}
                 >
@@ -609,7 +612,12 @@ export function CatalogPage() {
           {/* Brand horizontal scrollable text pills (logo-free, with count) */}
           <div className="space-y-3">
             <div
-              className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]"
+              className="flex items-center gap-2 overflow-x-auto pb-1 pr-6 [scrollbar-width:thin]"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(90deg, black 0%, black 94%, transparent 100%)',
+                maskImage: 'linear-gradient(90deg, black 0%, black 94%, transparent 100%)',
+              }}
               role="group"
               aria-label="Filter by brand"
             >
@@ -617,10 +625,10 @@ export function CatalogPage() {
                 type="button"
                 aria-pressed={selectedBrand === 'all'}
                 onClick={() => handleSelectBrand('all')}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-[8px] border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   selectedBrand === 'all'
                     ? 'border-[#22D3EE]/50 bg-[#22D3EE]/14 text-[#22D3EE]'
-                    : 'border-white/[0.06] bg-[#111827]/65 text-slate-300 hover:bg-[#172033] hover:text-slate-100'
+                    : 'border-white/[0.07] bg-[#111827] text-slate-300 hover:bg-[#172033] hover:text-slate-100'
                 }`}
               >
                 <span>{t('allBrands')}</span>
@@ -639,10 +647,10 @@ export function CatalogPage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleSelectBrand(active ? 'all' : brand.id)}
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-[8px] border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? 'border-[#22D3EE]/50 bg-[#22D3EE]/14 text-[#22D3EE]'
-                        : 'border-white/[0.06] bg-[#111827]/65 text-slate-300 hover:bg-[#172033] hover:text-slate-100'
+                        : 'border-white/[0.07] bg-[#111827] text-slate-300 hover:bg-[#172033] hover:text-slate-100'
                     }`}
                   >
                     <span>{brand.name}</span>
@@ -663,10 +671,10 @@ export function CatalogPage() {
                 type="button"
                 aria-pressed={selectedGroup === 'all'}
                 onClick={() => handleSelectGroup('all')}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-[8px] border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   selectedGroup === 'all'
                     ? 'border-[#5EEAD4]/50 bg-[#22D3EE]/16 text-[#5EEAD4]'
-                    : 'border-white/[0.08] bg-[#111827]/80 text-[var(--text-secondary)] hover:bg-[#172033] hover:text-[var(--text-primary)]'
+                    : 'border-white/[0.08] bg-[#111827] text-[var(--text-secondary)] hover:bg-[#172033] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span>{t('groups.all')}</span>
@@ -681,10 +689,10 @@ export function CatalogPage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleSelectGroup(active ? 'all' : group.id)}
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-[8px] border px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? 'border-[#5EEAD4]/50 bg-[#22D3EE]/16 text-[#5EEAD4]'
-                        : 'border-white/[0.08] bg-[#111827]/80 text-[var(--text-secondary)] hover:bg-[#172033] hover:text-[var(--text-primary)]'
+                        : 'border-white/[0.08] bg-[#111827] text-[var(--text-secondary)] hover:bg-[#172033] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <span>{t(group.i18nKey)}</span>
@@ -785,7 +793,7 @@ export function CatalogPage() {
                             {brandNameMap.get(device.brand) ?? device.brand}
                           </span>
                           <span className="font-mono text-slate-400 tabular-nums shrink-0">
-                            {n(device.ports.length)} {t('card.ports')}
+                            {n(countPhysicalPorts(device))} {t('card.ports')}
                           </span>
                         </div>
                         <h3 className="text-[19px] leading-[1.25] font-semibold text-slate-100 group-hover:text-white">

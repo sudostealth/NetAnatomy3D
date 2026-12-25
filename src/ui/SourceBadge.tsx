@@ -22,7 +22,7 @@ export function SourceBadge({ provenance, compact = false }: SourceBadgeProps) {
     provenance.kind === 'verified'
       ? 'border-[#34D399]/30 bg-[#34D399]/10 text-[#A7F3D0]'
       : provenance.kind === 'typical'
-        ? 'border-[#A78BFA]/30 bg-[#A78BFA]/10 text-[#DDD6FE]'
+        ? 'border-white/[0.16] bg-white/[0.06] text-[#E2E8F0]'
         : 'border-[#FBBF24]/30 bg-[#FBBF24]/10 text-[#FDE68A]';
 
   const Icon =
@@ -35,7 +35,7 @@ export function SourceBadge({ provenance, compact = false }: SourceBadgeProps) {
   const badgeBody = (
     <span
       title={provenance.note ?? provenance.sourceTitle ?? provenance.label}
-      className={`inline-flex items-center gap-1 rounded-full border font-mono text-[13px] leading-none whitespace-nowrap shrink-0 ${toneClass} ${
+      className={`inline-flex items-center gap-1 rounded-[6px] border font-mono text-[13px] leading-none whitespace-nowrap shrink-0 ${toneClass} ${
         compact ? 'px-2 py-0.5' : 'px-2.5 py-1'
       }`}
     >

@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { animate, ANIME_DURATIONS, ANIME_EASES, useMotionReduced } from '../anim';
+import { useFocusTrap } from './useFocusTrap';
 
 export interface DrawerProps {
   open: boolean;
@@ -25,17 +26,7 @@ export function Drawer({
   const panelRef = useRef<HTMLElement>(null);
   const reduced = useMotionReduced();
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose, open]);
+  useFocusTrap(open, panelRef, onClose);
 
   useEffect(() => {
     if (!open || reduced) return;

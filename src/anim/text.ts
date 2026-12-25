@@ -21,27 +21,31 @@ export function animateHeadlineWords(
   const text = el.textContent ?? '';
 
   if (reduced) {
-    const anim = animate(el, {
-      opacity: [0, 1],
-      duration: ANIME_DURATIONS.fast,
-      ease: ANIME_EASES.outQuad,
-    });
-    return () => {
-      anim.revert();
-    };
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+    return () => {};
   }
 
-  // Bangla conjunct safety: wrap words manually with Intl-safe whitespace splits
+  // Bangla conjunct safety: wrap words via safe DOM nodes (no innerHTML mutation)
   if (containsBangla(text)) {
-    const originalHtml = el.innerHTML;
     const words = text.trim().split(/\s+/).filter(Boolean);
-    el.innerHTML = words
-      .map(
-        (w) =>
-          `<span class="inline-block overflow-hidden align-top pb-[0.14em]"><span class="anime-bn-word inline-block will-change-transform">${escapeHtml(w)}</span></span>`,
-      )
-      .join(' ');
-    const wordEls = el.querySelectorAll('.anime-bn-word');
+    const fragment = document.createDocumentFragment();
+    const wordEls: HTMLSpanElement[] = [];
+    words.forEach((w, idx) => {
+      const outer = document.createElement('span');
+      outer.className = 'inline-block overflow-hidden align-top pb-[0.14em]';
+      const inner = document.createElement('span');
+      inner.className = 'anime-bn-word inline-block will-change-transform';
+      inner.textContent = w;
+      outer.appendChild(inner);
+      fragment.appendChild(outer);
+      if (idx < words.length - 1) {
+        fragment.appendChild(document.createTextNode(' '));
+      }
+      wordEls.push(inner);
+    });
+    el.textContent = '';
+    el.appendChild(fragment);
     const anim = animate(wordEls, {
       translateY: ['105%', '0%'],
       opacity: [0, 1],
@@ -51,7 +55,7 @@ export function animateHeadlineWords(
     });
     return () => {
       anim.revert();
-      el.innerHTML = originalHtml;
+      el.textContent = text;
     };
   }
 
@@ -84,12 +88,18 @@ export function animateLinesReveal(
   const { delay = 140, staggerMs = 60, duration = 560, reduced = false } = opts;
   const text = el.textContent ?? '';
 
-  if (reduced || containsBangla(text)) {
+  if (reduced) {
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+    return () => {};
+  }
+
+  if (containsBangla(text)) {
     const anim = animate(el, {
       opacity: [0, 1],
-      translateY: reduced ? [0, 0] : [10, 0],
-      duration: reduced ? ANIME_DURATIONS.fast : duration,
-      delay: reduced ? 0 : delay,
+      translateY: [10, 0],
+      duration,
+      delay,
       ease: ANIME_EASES.outExpo,
     });
     return () => {
@@ -141,14 +151,9 @@ export function animateScrambleOrFade(
 
   if (reduced) {
     el.textContent = finalText;
-    const anim = animate(el, {
-      opacity: [0, 1],
-      duration: ANIME_DURATIONS.fast,
-      ease: ANIME_EASES.outQuad,
-    });
-    return () => {
-      anim.revert();
-    };
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+    return () => {};
   }
 
   if (containsBangla(finalText)) {
@@ -232,12 +237,4 @@ export function animateCounter(
   return () => {
     tl.revert();
   };
-}
-
-function escapeHtml(raw: string): string {
-  return raw
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 }

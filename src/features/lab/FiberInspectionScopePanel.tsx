@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, Microscope, XCircle } from 'lucide-react';
+import { useAppStore } from '../../store/useAppStore';
 
 export type EndfaceCondition = 'clean' | 'dust' | 'scratch' | 'oil';
 export type ScopePolish = 'APC' | 'UPC';
@@ -77,6 +78,8 @@ interface FiberInspectionScopePanelProps {
 export function FiberInspectionScopePanel({
   initialPolish = 'APC',
 }: FiberInspectionScopePanelProps) {
+  const theme = useAppStore((s) => s.theme);
+  const isLight = theme === 'light';
   const [condition, setCondition] = useState<EndfaceCondition>('clean');
   const [polish, setPolish] = useState<ScopePolish>(initialPolish);
 
@@ -131,7 +134,7 @@ export function FiberInspectionScopePanel({
             <div className="flex justify-center py-2">
               <svg
                 viewBox="0 0 280 280"
-                className="h-60 w-60 rounded-full border border-slate-700/80 bg-[#05080f] shadow-inner"
+                className="theme-keep-dark h-60 w-60 rounded-full border border-slate-700/80 bg-[#05080f] shadow-inner"
                 role="img"
                 aria-label={`Fiber scope end-face view showing ${condition} state`}
               >
@@ -299,7 +302,9 @@ export function FiberInspectionScopePanel({
 
               <svg
                 viewBox="0 0 320 130"
-                className="w-full rounded-lg border border-white/10 bg-[#060911]"
+                className={`w-full rounded-lg border ${
+                  isLight ? 'border-slate-300/80 bg-[#F8FAFC]' : 'border-white/10 bg-[#060911]'
+                }`}
                 role="img"
                 aria-label={`${polish} ${evalResult.polishAngleDeg} degree reflection ray diagram`}
               >
@@ -307,8 +312,8 @@ export function FiberInspectionScopePanel({
                 {polish === 'APC' ? (
                   <polygon
                     points="20,25 220,25 204,105 20,105"
-                    fill="#1e293b"
-                    stroke="#475569"
+                    fill={isLight ? '#E2E8F0' : '#1e293b'}
+                    stroke={isLight ? '#64748B' : '#475569'}
                     strokeWidth="1.5"
                   />
                 ) : (
@@ -317,13 +322,13 @@ export function FiberInspectionScopePanel({
                     y="25"
                     width="195"
                     height="80"
-                    fill="#1e293b"
-                    stroke="#475569"
+                    fill={isLight ? '#E2E8F0' : '#1e293b'}
+                    stroke={isLight ? '#64748B' : '#475569'}
                     strokeWidth="1.5"
                   />
                 )}
                 {/* Central 9um Core */}
-                <rect x="20" y="59" width="192" height="12" fill="#0e7490" opacity="0.55" />
+                <rect x="20" y="59" width="192" height="12" fill={isLight ? '#0E7490' : '#0e7490'} opacity={isLight ? 0.28 : 0.55} />
 
                 {/* Incident Laser Ray */}
                 <line
@@ -331,7 +336,7 @@ export function FiberInspectionScopePanel({
                   y1="65"
                   x2="210"
                   y2="65"
-                  stroke="#22d3ee"
+                  stroke={isLight ? '#0E7490' : '#22d3ee'}
                   strokeWidth="2.4"
                 />
 
@@ -343,11 +348,11 @@ export function FiberInspectionScopePanel({
                       y1="65"
                       x2="132"
                       y2="103"
-                      stroke="#34d399"
+                      stroke={isLight ? '#047857' : '#34d399'}
                       strokeWidth="2.2"
                       strokeDasharray="4 3"
                     />
-                    <text x="160" y="121" textAnchor="middle" fill="#34d399" fontSize="9.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
+                    <text x="160" y="121" textAnchor="middle" fill={isLight ? '#047857' : '#34d399'} fontSize="9.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
                       16° reflection escapes into cladding (&lt;= -60 dB)
                     </text>
                   </>
@@ -358,11 +363,11 @@ export function FiberInspectionScopePanel({
                       y1="62"
                       x2="34"
                       y2="62"
-                      stroke="#f59e0b"
+                      stroke={isLight ? '#B45309' : '#f59e0b'}
                       strokeWidth="2.2"
                       strokeDasharray="4 3"
                     />
-                    <text x="160" y="121" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
+                    <text x="160" y="121" textAnchor="middle" fill={isLight ? '#B45309' : '#fbbf24'} fontSize="9.5" fontFamily="JetBrains Mono, ui-monospace, monospace">
                       0° reflection travels back down core (-50 dB)
                     </text>
                   </>

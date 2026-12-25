@@ -1,6 +1,6 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { animate, ANIME_EASES } from '../../../anim';
+import { animate, createAnimatable, ANIME_EASES } from '../../../anim';
 import { useHomeAnim } from './homeAnimContext';
 
 interface MagneticButtonProps {
@@ -13,10 +13,8 @@ interface MagneticButtonProps {
 }
 
 /**
- * Primary/quiet action button powered by Anime.js:
- * - Magnetic spring pull on desktop pointer move
- * - Ink-fill horizontal sweep on hover
- * - Press scale .97 with spring snap back
+ * Primary/quiet action button powered by a single persistent Anime.js createAnimatable
+ * instance (no per-pixel tween spawning) with crisp 8px hardware corners.
  */
 export function MagneticButton({
   children,
@@ -29,66 +27,63 @@ export function MagneticButton({
   const { disableRichMotion, isTouchDevice } = useHomeAnim();
   const wrapRef = useRef<HTMLDivElement>(null);
   const sweepRef = useRef<HTMLSpanElement>(null);
+  const animRef = useRef<ReturnType<typeof createAnimatable> | null>(null);
   const enableMagnetic = !disableRichMotion && !isTouchDevice;
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || !enableMagnetic) return;
+    animRef.current = createAnimatable(el, {
+      translateX: { duration: 220, ease: ANIME_EASES.springMagnetic },
+      translateY: { duration: 220, ease: ANIME_EASES.springMagnetic },
+      scale: { duration: 220, ease: ANIME_EASES.springButton },
+    });
+    return () => {
+      animRef.current?.revert();
+      animRef.current = null;
+    };
+  }, [enableMagnetic]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!enableMagnetic || !wrapRef.current) return;
     const rect = wrapRef.current.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);
-    const tx = Math.max(-8, Math.min(8, dx * 0.22));
-    const ty = Math.max(-8, Math.min(8, dy * 0.22));
-    animate(wrapRef.current, {
-      translateX: tx,
-      translateY: ty,
-      duration: 240,
-      ease: ANIME_EASES.springMagnetic,
-    });
+    const tx = Math.max(-6, Math.min(6, dx * 0.18));
+    const ty = Math.max(-6, Math.min(6, dy * 0.18));
+    animRef.current?.translateX?.(tx);
+    animRef.current?.translateY?.(ty);
   };
 
   const handlePointerEnter = () => {
     if (disableRichMotion || !sweepRef.current) return;
     animate(sweepRef.current, {
       translateX: ['-115%', '160%'],
-      opacity: [0, 0.9, 0],
-      duration: 540,
+      opacity: [0, 0.75, 0],
+      duration: 460,
       ease: ANIME_EASES.outExpo,
     });
   };
 
   const handlePointerLeave = () => {
-    if (!wrapRef.current) return;
-    animate(wrapRef.current, {
-      translateX: 0,
-      translateY: 0,
-      scale: 1,
-      duration: 380,
-      ease: ANIME_EASES.springButton,
-    });
+    animRef.current?.translateX?.(0);
+    animRef.current?.translateY?.(0);
+    animRef.current?.scale?.(1);
   };
 
   const handlePointerDown = () => {
-    if (disableRichMotion || !wrapRef.current) return;
-    animate(wrapRef.current, {
-      scale: 0.97,
-      duration: 120,
-      ease: ANIME_EASES.outQuad,
-    });
+    if (disableRichMotion) return;
+    animRef.current?.scale?.(0.97);
   };
 
   const handlePointerUp = () => {
-    if (!wrapRef.current) return;
-    animate(wrapRef.current, {
-      scale: 1,
-      duration: 320,
-      ease: ANIME_EASES.springButton,
-    });
+    animRef.current?.scale?.(1);
   };
 
   const baseClass =
     variant === 'primary'
-      ? 'bg-[#22D3EE] text-[#0B0F17] hover:bg-[#38DFFA] shadow-[0_6px_22px_-8px_rgba(34,211,238,0.55)]'
-      : 'border border-white/[0.1] bg-[#111827]/70 text-slate-200 hover:bg-[#172033] hover:text-slate-100';
+      ? 'bg-[#22D3EE] text-[#08090C] hover:bg-[#38DFFA]'
+      : 'border border-white/[0.12] bg-[#111419] text-[var(--text-primary)] hover:border-white/[0.22] hover:bg-[#1A1F27]';
 
   const content = (
     <>
@@ -96,17 +91,17 @@ export function MagneticButton({
         ref={sweepRef}
         aria-hidden="true"
         style={{ transform: 'translateX(-115%) skewX(-12deg)', opacity: 0 }}
-        className={`pointer-events-none absolute inset-y-0 w-20 ${
+        className={`pointer-events-none absolute inset-y-0 w-16 ${
           variant === 'primary'
-            ? 'bg-gradient-to-r from-transparent via-white/55 to-transparent'
-            : 'bg-gradient-to-r from-transparent via-[#22D3EE]/35 to-transparent'
+            ? 'bg-gradient-to-r from-transparent via-white/45 to-transparent'
+            : 'bg-gradient-to-r from-transparent via-[#22D3EE]/25 to-transparent'
         }`}
       />
       <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
     </>
   );
 
-  const sharedClasses = `relative inline-flex min-h-[48px] items-center justify-center overflow-hidden rounded-[12px] px-6 py-3 text-sm font-semibold transition-colors duration-[220ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE] cursor-pointer ${baseClass} ${className}`;
+  const sharedClasses = `relative inline-flex min-h-[46px] items-center justify-center overflow-hidden rounded-[8px] px-5 py-2.5 text-sm font-semibold transition-colors duration-[180ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE] cursor-pointer ${baseClass} ${className}`;
 
   return (
     <div

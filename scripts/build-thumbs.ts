@@ -22,16 +22,26 @@ for (const file of files) {
     if (!device?.id) continue;
     fs.writeFileSync(
       path.join(OUT_DIR, `${device.id}-360.svg`),
-      buildDeviceThumbnailSvg(device, 360, 180),
+      buildDeviceThumbnailSvg(device, 360, 180, 'dark'),
       'utf8',
     );
     fs.writeFileSync(
       path.join(OUT_DIR, `${device.id}-720.svg`),
-      buildDeviceThumbnailSvg(device, 720, 360),
+      buildDeviceThumbnailSvg(device, 720, 360, 'dark'),
+      'utf8',
+    );
+    fs.writeFileSync(
+      path.join(OUT_DIR, `${device.id}-360-light.svg`),
+      buildDeviceThumbnailSvg(device, 360, 180, 'light'),
+      'utf8',
+    );
+    fs.writeFileSync(
+      path.join(OUT_DIR, `${device.id}-720-light.svg`),
+      buildDeviceThumbnailSvg(device, 720, 360, 'light'),
       'utf8',
     );
     count += 1;
   }
 }
 
-console.log(`build:thumbs OK — generated ${count * 2} thumbnails (${count} devices × 360/720) in public/thumbs/`);
+console.log(`build:thumbs OK — generated ${count * 4} thumbnails (${count} devices × 360/720 × dark/light) in public/thumbs/`);

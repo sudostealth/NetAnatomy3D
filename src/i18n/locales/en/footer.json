@@ -23,7 +23,6 @@
     "githubRepo": "GitHub Repository"
   },
   "profile": {
-    "online": "online",
     "stars": "Stars",
     "followers": "Followers",
     "repos": "Repos",
@@ -32,8 +31,9 @@
   },
   "controls": {
     "languageLabel": "Language switch",
-    "lowQualityOn": "Low Quality: On",
-    "lowQualityOff": "Low Quality: Off",
+    "themeLabel": "Theme switch",
+    "lightMode": "Light",
+    "darkMode": "Dark",
     "backToTop": "Back to top"
   }
 }

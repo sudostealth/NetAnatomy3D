@@ -14,6 +14,7 @@ import type {
 import { getDeviceById, getDeviceHotspots } from '../../data/loader';
 import { mm } from '../../three/constants';
 import { detectSoftwareWebGL } from '../../three/glSupport';
+import { useSceneTheme } from '../../three/useSceneTheme';
 import { Lights } from '../../three/Lights';
 import { Stage } from '../../three/Stage';
 import { Hotspots, HotspotsOverlay } from '../../three/Hotspots';
@@ -222,6 +223,7 @@ interface LearnViewport3DProps {
 
 export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
   const { t } = useLocale('learn');
+  const sceneTheme = useSceneTheme();
   const qualityMode = useAppStore((s) => s.qualityMode);
   const setQualityMode = useAppStore((s) => s.setQualityMode);
   const setSelectedHotspotId = useAppStore((s) => s.setSelectedHotspotId);
@@ -274,7 +276,10 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
 
   if (contextLost) {
     return (
-      <div className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-lg border border-white/10 bg-[#0a0e14] p-6 text-center">
+      <div
+        className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-lg border border-white/10 p-6 text-center"
+        style={{ backgroundColor: sceneTheme.bg }}
+      >
         <p className="text-sm font-medium text-slate-200">{t('viewport.contextLost')}</p>
         <button
           type="button"
@@ -289,7 +294,8 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
 
   return (
     <div
-      className="relative h-full min-h-[380px] w-full overflow-hidden rounded-lg border border-white/10 bg-[#0a0e14] select-none"
+      className="relative h-full min-h-[380px] w-full overflow-hidden rounded-lg border border-white/10 select-none"
+      style={{ backgroundColor: sceneTheme.bg }}
       onDoubleClick={handleReset}
       role="region"
       aria-label={t('viewport.ariaLabel')}
@@ -317,8 +323,8 @@ export function LearnViewport3D({ mode, hintBanner }: LearnViewport3DProps) {
           });
         }}
       >
-        <color attach="background" args={['#0a0e14']} />
-        <fog attach="fog" args={['#0a0e14', 5.5, 16]} />
+        <color attach="background" args={[sceneTheme.bg]} />
+        <fog attach="fog" args={[sceneTheme.bg, 5.5, 16]} />
 
         <Lights lowQuality={lowQuality} />
 

@@ -19,7 +19,7 @@
   "prev": "Prev",
   "next": "Next",
   "inspectBanner": "Inspect probes ({{done}}/{{total}})",
-  "probePrompt": "Check at least {{count}} probe points in the 3D scene to unlock your diagnosis.",
+  "probePrompt": "Check at least {{count}} probe points in the 3D scene to submit your diagnosis.",
   "moreProbes": "{{count}} more probe(s)",
   "statusFault": "FAULT",
   "statusWarn": "WARN",

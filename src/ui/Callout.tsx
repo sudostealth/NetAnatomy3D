@@ -16,21 +16,21 @@ const CALLOUT_STYLES: Record<
 > = {
   tip: {
     border: 'border-[#5EEAD4]/28',
-    bg: 'bg-[#111827]/92',
+    bg: 'bg-[#111419]',
     labelColor: 'text-[#5EEAD4]',
     defaultLabel: 'Tip',
     Icon: Lightbulb,
   },
   rule: {
-    border: 'border-[#A78BFA]/30',
-    bg: 'bg-[#111827]/92',
-    labelColor: 'text-[#C4B5FD]',
+    border: 'border-white/[0.16]',
+    bg: 'bg-[#111419]',
+    labelColor: 'text-[#E2E8F0]',
     defaultLabel: 'Field rule',
     Icon: BookOpen,
   },
   warning: {
     border: 'border-[#FBBF24]/32',
-    bg: 'bg-[#111827]/92',
+    bg: 'bg-[#111419]',
     labelColor: 'text-[#FDE68A]',
     defaultLabel: 'Warning',
     Icon: AlertTriangle,

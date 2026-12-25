@@ -13,6 +13,7 @@ import {
 } from '../../data/layers/loader';
 import type { LayerModelId, LayerNumber } from '../../data/layers/schema';
 import { useLocale } from '../../lib/i18nFormat';
+import { useAppStore } from '../../store/useAppStore';
 import { animate, ANIME_EASES, useMotionReduced } from '../../anim';
 import { EncapsulationScene } from './scenes/EncapsulationScene';
 import { HopByHopPathScene } from './scenes/HopByHopPathScene';
@@ -35,6 +36,7 @@ const TCPIP_GROUP_LABELS: Record<string, { en: string; bn: string }> = {
 export function LayersLabPage() {
   const { t } = useTranslation('layers');
   const { language: locale } = useLocale();
+  const theme = useAppStore((s) => s.theme);
   const reducedMotion = useMotionReduced();
 
   const [selectedLayer, setSelectedLayer] = useState<LayerNumber>(2);
@@ -435,7 +437,7 @@ export function LayersLabPage() {
                       className="flex gap-3 rounded-lg border border-white/10 bg-[#0B0F17] p-2.5 transition-colors hover:border-[#22D3EE]/60"
                     >
                       <img
-                        src={`/thumbs/${entry.deviceId}-360.svg`}
+                        src={`/thumbs/${entry.deviceId}-360${theme === 'light' ? '-light' : ''}.svg`}
                         alt={dev?.name ?? entry.deviceId}
                         loading="lazy"
                         className="h-14 w-16 shrink-0 rounded-md border border-white/10 bg-[#070B12] object-contain p-1"

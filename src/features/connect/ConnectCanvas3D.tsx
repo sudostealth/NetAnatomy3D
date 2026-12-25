@@ -15,6 +15,7 @@ import { HARDWARE_STANDARDS_MM, mm } from '../../three/constants';
 import { Lights } from '../../three/Lights';
 import { ModelLoader } from '../../three/ModelLoader';
 import { detectSoftwareWebGL } from '../../three/glSupport';
+import { useSceneTheme } from '../../three/useSceneTheme';
 import { getPbrMaterialLibrary } from '../../three/materials/pbrLibrary';
 import { useAppStore } from '../../store/useAppStore';
 import { useMotionReduced } from '../../anim';
@@ -587,6 +588,7 @@ function ConnectScene({
   onProjectUpdate: (data: ProjectedTagData) => void;
 }) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
+  const sceneTheme = useSceneTheme();
   const { camera, size } = useThree();
   const groupARef = useRef<THREE.Group>(null);
   const groupBRef = useRef<THREE.Group>(null);
@@ -965,16 +967,29 @@ function ConnectScene({
 
   return (
     <>
-      <color attach="background" args={['#090d14']} />
-      <fog attach="fog" args={['#090d14', 12, 34]} />
+      <color attach="background" args={[sceneTheme.isLight ? sceneTheme.bg : '#090d14']} />
+      <fog attach="fog" args={[sceneTheme.isLight ? sceneTheme.bg : '#090d14', 12, 34]} />
       <Lights lowQuality={lowQuality} preset="studio" />
 
-      {/* Studio floor deck (calibrated matte albedo from Phase FIX) */}
+      {/* Studio floor deck (calibrated matte albedo) */}
       <mesh position={[0, floorY - 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[Math.max(3.5, totalWidth * 1.8), 48]} />
-        <meshStandardMaterial color="#0c1118" roughness={0.92} metalness={0.08} />
+        <meshStandardMaterial
+          color={sceneTheme.isLight ? sceneTheme.floor : '#0c1118'}
+          roughness={sceneTheme.isLight ? 0.96 : 0.92}
+          metalness={sceneTheme.isLight ? 0.02 : 0.08}
+        />
       </mesh>
-      <gridHelper args={[Math.max(5.5, totalWidth * 2.5), 24, '#1f2d40', '#131b26']} position={[0, floorY, 0]} />
+      <gridHelper
+        key={sceneTheme.theme}
+        args={[
+          Math.max(5.5, totalWidth * 2.5),
+          24,
+          sceneTheme.isLight ? sceneTheme.gridMajor : '#1f2d40',
+          sceneTheme.isLight ? sceneTheme.gridMinor : '#131b26',
+        ]}
+        position={[0, floorY, 0]}
+      />
 
       {/* Device A */}
       <group ref={groupARef} position={[offsetA.x, offsetA.y, offsetA.z]} rotation={[0, yawA, 0]}>
@@ -1132,6 +1147,7 @@ function ConnectScene({
 
 export function ConnectCanvas3D(props: ConnectCanvas3DProps) {
   const { t, n } = useLocale('labs');
+  const sceneTheme = useSceneTheme();
   const qualityMode = useAppStore((s) => s.qualityMode);
   const reducedMotion = useMotionReduced();
   const isSoftwareGl = useMemo(() => detectSoftwareWebGL(), []);
@@ -1227,7 +1243,8 @@ export function ConnectCanvas3D(props: ConnectCanvas3DProps) {
 
   return (
     <div
-      className="relative h-full w-full min-h-[460px] select-none overflow-hidden bg-[#090d14]"
+      className="relative h-full w-full min-h-[460px] select-none overflow-hidden"
+      style={{ backgroundColor: sceneTheme.isLight ? sceneTheme.bg : '#090d14' }}
       onDoubleClick={() => setResetTick((v) => v + 1)}
       role="region"
       aria-label="Interactive 3D cable connection stage"

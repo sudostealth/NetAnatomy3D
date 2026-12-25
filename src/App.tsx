@@ -27,15 +27,19 @@ import { FidelityReviewPage } from './features/dev/FidelityReviewPage';
 import { AppPreloader } from './ui/AppPreloader';
 import { RouteProgressBar } from './ui/RouteProgressBar';
 import { syncGlobalEnginePause } from './anim';
-import { useAppStore } from './store/useAppStore';
+import { applyThemeToDom, useAppStore } from './store/useAppStore';
 
 function AppShell() {
   const location = useLocation();
-  const animationsPaused = useAppStore((s) => s.animationsPaused);
+  const theme = useAppStore((s) => s.theme);
 
   useEffect(() => {
-    syncGlobalEnginePause(animationsPaused);
-  }, [animationsPaused]);
+    syncGlobalEnginePause(false);
+  }, []);
+
+  useEffect(() => {
+    applyThemeToDom(theme);
+  }, [theme]);
 
   const isFullViewport3D =
     location.pathname.startsWith('/device/') ||
@@ -44,7 +48,7 @@ function AppShell() {
     location.pathname === '/connect';
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#0B0F17] text-slate-100">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <AppPreloader />
       <RouteProgressBar />
       {!isFullViewport3D && <NetworkBackdrop />}
@@ -84,17 +88,17 @@ export default function App() {
   return (
     <ErrorBoundary
       fallback={(err, reset) => (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B0F17] p-6 text-center text-slate-100">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-canvas)] p-6 text-center text-[var(--text-primary)]">
           <h1 className="text-xl font-semibold text-[#22D3EE]">
             {i18n.t('errors:boundaryTitle')}
           </h1>
-          <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-slate-400">
+          <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-[var(--text-secondary)]">
             {err.message || i18n.t('errors:boundaryFallback')}
           </p>
           <button
             type="button"
             onClick={reset}
-            className="mt-5 rounded-[12px] bg-[#22D3EE] px-5 py-2.5 text-sm font-semibold text-[#0B0F17] transition-colors duration-[250ms] ease-out hover:bg-[#38DFFA] cursor-pointer"
+            className="mt-5 rounded-[12px] bg-[#22D3EE] px-5 py-2.5 text-sm font-semibold text-[#08090C] transition-colors duration-[250ms] ease-out hover:bg-[#38DFFA] cursor-pointer"
           >
             {i18n.t('errors:reloadApp')}
           </button>
